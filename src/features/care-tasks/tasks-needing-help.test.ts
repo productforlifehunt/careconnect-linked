@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   wordpressCCTFetch: vi.fn(),
   wordpressFetch: vi.fn(),
-  fetchWPUserPublicProfile: vi.fn(),
+  fetchWPUserPublicProfilesBatch: vi.fn(),
 }));
 
 vi.mock("@/features/shared/wordpress-client", () => ({
@@ -12,7 +12,7 @@ vi.mock("@/features/shared/wordpress-client", () => ({
 }));
 
 vi.mock("@/features/shared/wp-users", () => ({
-  fetchWPUserPublicProfile: mocks.fetchWPUserPublicProfile,
+  fetchWPUserPublicProfilesBatch: mocks.fetchWPUserPublicProfilesBatch,
 }));
 
 vi.mock("@/services/wp-auth", () => ({
@@ -38,10 +38,9 @@ describe("shared care task reads", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.wordpressCCTFetch.mockResolvedValue([taskRow]);
-    mocks.fetchWPUserPublicProfile.mockResolvedValue({
-      full_name: "Care partner",
-      avatar_url: "avatar.png",
-      location: "Beijing",
+    mocks.fetchWPUserPublicProfilesBatch.mockResolvedValue({
+      profiles: new Map([[42, { full_name: "Care partner", avatar_url: "avatar.png", location: "Beijing" }]]),
+      relationErrors: new Map(),
     });
   });
 
@@ -51,14 +50,14 @@ describe("shared care task reads", () => {
     expect(tasks).toHaveLength(1);
     expect(tasks[0]?.title).toBe("Morning visit");
     expect(tasks[0]?.poster).toBeUndefined();
-    expect(mocks.fetchWPUserPublicProfile).not.toHaveBeenCalled();
+    expect(mocks.fetchWPUserPublicProfilesBatch).not.toHaveBeenCalled();
   });
 
   it("batches duplicate poster IDs and returns profiles keyed by user ID", async () => {
     const posters = await fetchHelpTaskPostersWordPress([42, "wp-42", 42]);
 
-    expect(mocks.fetchWPUserPublicProfile).toHaveBeenCalledTimes(1);
-    expect(mocks.fetchWPUserPublicProfile).toHaveBeenCalledWith(42);
+    expect(mocks.fetchWPUserPublicProfilesBatch).toHaveBeenCalledTimes(1);
+    expect(mocks.fetchWPUserPublicProfilesBatch).toHaveBeenCalledWith([42]);
     expect(posters["42"]).toMatchObject({
       full_name: "Care partner",
       avatar_url: "avatar.png",

@@ -143,10 +143,12 @@ export async function fetchProviderByIdWordPress(id: string, includeRatings = tr
       fetchWPUserPublicProfile(numericId),
       includeRatings ? fetchProviderRatingSummary(numericId) : Promise.resolve({ average: null, count: 0 }),
     ]);
-    const row = (Array.isArray(rows) ? rows : []).find(
+    const own = (Array.isArray(rows) ? rows : []).filter(
       (r: any) => String(r.author_id || r.cct_author_id || r.user_id) === numericId,
     );
-    if (!row || (listedOnly && !isListedProviderRow(row))) return null;
+    // Search lists the person by their listed row, so the profile must open that same row.
+    const row = own.find(isListedProviderRow) || (listedOnly ? undefined : own[0]);
+    if (!row) return null;
     if (!user) return null;
     const profile = mapProviderRow(row, user);
     if (!profile) return null;

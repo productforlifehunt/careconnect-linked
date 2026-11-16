@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   wordpressFetch: vi.fn(),
   wordpressCCTFetch: vi.fn(),
   readLinkedCCTRows: vi.fn(),
-  fetchWPUserPublicProfile: vi.fn(),
+  fetchWPUserPublicProfilesBatch: vi.fn(),
 }));
 
 vi.mock("@/features/shared/cct-rows", () => ({
@@ -33,7 +33,7 @@ vi.mock("@/features/shared/rel-batch", () => ({
 }));
 
 vi.mock("@/features/shared/wp-users", () => ({
-  fetchWPUserPublicProfile: mocks.fetchWPUserPublicProfile,
+  fetchWPUserPublicProfilesBatch: mocks.fetchWPUserPublicProfilesBatch,
 }));
 
 vi.mock("@/features/shared/app-scope", () => ({
@@ -88,15 +88,15 @@ describe("fetchConversationsWordPress", () => {
       return pendingMessages;
     });
 
-    mocks.fetchWPUserPublicProfile.mockResolvedValue({
-      full_name: "Care partner",
-      avatar_url: null,
+    mocks.fetchWPUserPublicProfilesBatch.mockResolvedValue({
+      profiles: new Map([[80, { full_name: "Care partner", avatar_url: null }]]),
+      relationErrors: new Map(),
     });
 
     const result = fetchConversationsWordPress("wp-70");
 
     await vi.waitFor(() => {
-      expect(mocks.fetchWPUserPublicProfile).toHaveBeenCalledWith(80);
+      expect(mocks.fetchWPUserPublicProfilesBatch).toHaveBeenCalledWith([80]);
     });
     expect(mocks.readLinkedCCTRows).toHaveBeenCalledWith(T.chatMessage.slug, [
       "42",
