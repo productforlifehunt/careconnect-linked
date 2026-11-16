@@ -54,7 +54,7 @@ export default function MyBookingServicesTab() {
   const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
     set(list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
 
-  const num = (v: string) => (v.trim() === "" ? null : parseFloat(v));
+  const num = (v: string) => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : null; };
 
   const handleSave = async () => {
     const updates = {

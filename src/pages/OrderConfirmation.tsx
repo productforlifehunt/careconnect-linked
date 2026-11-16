@@ -16,7 +16,7 @@ export default function OrderConfirmation() {
   const orderTotal = searchParams.get("total");
   const orderDate = searchParams.get("date");
   const providerName = searchParams.get("provider");
-  const status = searchParams.get("status") || "processing";
+  const status = searchParams.get("status") || "";
 
   const [showConfetti, setShowConfetti] = useState(true);
 

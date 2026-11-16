@@ -132,7 +132,7 @@ export async function fetchProvidersWordPress(filters?: ProviderFilters | undefi
   return filterProviders(await fetchProviderDirectoryWordPress(), filters);
 }
 
-export async function fetchProviderByIdWordPress(id: string, includeRatings = true): Promise<Profile | null> {
+export async function fetchProviderByIdWordPress(id: string, includeRatings = true, listedOnly = true): Promise<Profile | null> {
   try {
     const numericId = String(id).replace(/^wp-/, "");
     // Profile page reads the same dictionary row as search (CCT 258), so the
@@ -146,7 +146,7 @@ export async function fetchProviderByIdWordPress(id: string, includeRatings = tr
     const row = (Array.isArray(rows) ? rows : []).find(
       (r: any) => String(r.author_id || r.cct_author_id || r.user_id) === numericId,
     );
-    if (!row || !isListedProviderRow(row)) return null;
+    if (!row || (listedOnly && !isListedProviderRow(row))) return null;
     if (!user) return null;
     const profile = mapProviderRow(row, user);
     if (!profile) return null;

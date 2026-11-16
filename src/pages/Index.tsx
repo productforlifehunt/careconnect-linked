@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ProviderRates from "@/components/provider/ProviderRates";
 import { useNavigate, Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -253,14 +254,7 @@ const Index = () => {
                       </div>
                       <div className="flex items-center justify-end mt-4 pt-4 border-t">
                         <div className="text-right">
-                          {cg.care_provider_starts_hourly_rate ? (
-                            <>
-                              <span className="text-lg font-bold text-foreground">{isChinese ? "¥" : "$"}{cg.care_provider_starts_hourly_rate}</span>
-                              <span className="text-sm text-muted-foreground">{t("common.perHour")}</span>
-                            </>
-                          ) : (
-                            <span className="text-sm font-medium text-muted-foreground">{isChinese ? "价格待询" : "Rate on request"}</span>
-                          )}
+                          <ProviderRates provider={cg} zh={!!isChinese} />
                         </div>
                       </div>
 

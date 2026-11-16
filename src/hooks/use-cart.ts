@@ -3,7 +3,6 @@ import {
   getCart,
   addToCart,
   removeCartItem,
-  updateCartItemQuantity,
   applyCartCoupon,
   removeCartCoupon,
   clearCart,
@@ -72,23 +71,6 @@ export function useRemoveCartItem() {
     mutationFn: (itemKey: string) => removeCartItem(itemKey),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['wc-cart'] });
-    },
-  });
-}
-
-/** Change the quantity of a single cart line (0 removes it). */
-export function useUpdateCartQuantity() {
-  const qc = useQueryClient();
-  const { toast } = useToast();
-
-  return useMutation({
-    mutationFn: ({ itemKey, quantity }: { itemKey: string; quantity: number }) =>
-      updateCartItemQuantity(itemKey, quantity),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['wc-cart'] });
-    },
-    onError: (err: any) => {
-      toast({ title: Z('数量更新失败', 'Could not update quantity'), description: err.message, variant: 'destructive' });
     },
   });
 }

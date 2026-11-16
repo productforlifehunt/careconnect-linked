@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { MapPin, DollarSign, Briefcase, Phone, Eye, EyeOff } from "lucide-react";
+import { MapPin, Briefcase, Phone, Eye, EyeOff } from "lucide-react";
 import { useMyProfile, useUpdateProfile } from "@/hooks/use-care-data";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
@@ -28,7 +28,6 @@ export default function ProviderSettingsTab() {
   const updateProfile = useUpdateProfile();
 
   const [location, setLocation] = useState("");
-  const [hourlyRate, setHourlyRate] = useState("");
   const [bio, setBio] = useState("");
   const [phone, setPhone] = useState("");
   const [isActive, setIsActive] = useState(false);
@@ -36,7 +35,6 @@ export default function ProviderSettingsTab() {
   useEffect(() => {
     if (profile) {
       setLocation(profile.location || "");
-      setHourlyRate(profile.care_provider_starts_hourly_rate?.toString() || "");
       setBio(profile.bio || "");
       setPhone(profile.phone || "");
       setIsActive(profile.provider_is_active || false);
@@ -48,7 +46,6 @@ export default function ProviderSettingsTab() {
       // Save profile via WordPress
       await updateProfile.mutateAsync({
         ...(location !== (profile?.location || "") ? { location } : {}),
-        ...((parseFloat(hourlyRate) || 0) !== (profile?.care_provider_starts_hourly_rate || 0) ? { care_provider_starts_hourly_rate: parseFloat(hourlyRate) || 0 } : {}),
         ...(bio !== (profile?.bio || "") ? { bio } : {}),
         ...(phone !== (profile?.phone || "") ? { phone } : {}),
       });
@@ -77,7 +74,7 @@ export default function ProviderSettingsTab() {
             </div>
             <Switch aria-label={i18n.language?.startsWith("zh") ? "公开接单" : "Accept bookings publicly"} checked={isActive} disabled={visibilityPending} onCheckedChange={async next => {
               const zh = i18n.language?.startsWith("zh");
-              if (next && !canActivateProvider({ ...profile, location, bio, care_provider_starts_hourly_rate: parseFloat(hourlyRate) })) {
+              if (next && !canActivateProvider({ ...profile, location })) {
                 toast({ title: providerActivationMessage(zh), variant: "destructive" });
                 return;
               }
@@ -114,12 +111,8 @@ export default function ProviderSettingsTab() {
         <CardContent className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="provider-location" className="flex items-center gap-1.5 mb-1.5"><MapPin className="h-3.5 w-3.5" /> {t("common.location")} *</Label>
+              <Label htmlFor="provider-location" className="flex items-center gap-1.5 mb-1.5"><MapPin className="h-3.5 w-3.5" /> {t("common.location")}</Label>
               <Input id="provider-location" value={location} onChange={e => setLocation(e.target.value)} placeholder={t("providerDash.locationPlaceholder")} />
-            </div>
-            <div>
-              <Label htmlFor="provider-hourly-rate" className="flex items-center gap-1.5 mb-1.5"><DollarSign className="h-3.5 w-3.5" /> {t("becomeCaregiver.hourlyRateDollar")} ({t("providerDash.defaultRate")}) *</Label>
-              <Input id="provider-hourly-rate" type="number" value={hourlyRate} onChange={e => setHourlyRate(e.target.value)} placeholder={t("providerDash.ratePlaceholder")} />
             </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -129,7 +122,7 @@ export default function ProviderSettingsTab() {
             </div>
           </div>
           <div>
-            <Label htmlFor="provider-bio" className="mb-1.5">{t("providerDash.bioAboutMe")} *</Label>
+            <Label htmlFor="provider-bio" className="mb-1.5">{t("providerDash.bioAboutMe")}</Label>
             <Textarea id="provider-bio" value={bio} onChange={e => setBio(e.target.value)} placeholder={t("providerDash.bioPlaceholder")} rows={4} />
           </div>
         </CardContent>
@@ -139,6 +132,15 @@ export default function ProviderSettingsTab() {
       {/* Service Packages moved to the "My Booking Services" tab. */}
 
       {/* Save */}
+      <Button variant="outline" onClick={async () => {
+        const zh = i18n.language?.startsWith("zh");
+        try {
+          await updateProfile.mutateAsync({ is_care_provider: false });
+          toast({ title: zh ? "已不再是护理者" : "You are no longer a caregiver" });
+        } catch (e: any) {
+          toast({ title: t("profile.updateFailed"), description: e.message, variant: "destructive" });
+        }
+      }}>{i18n.language?.startsWith("zh") ? "不再成为护理者" : "Stop being a caregiver"}</Button>
       <Button variant="outline" asChild><Link to="/caregiver-setting?tab=services">{i18n.language?.startsWith("zh") ? "服务类型与价格" : "Service types and rates"}</Link></Button>
       <Button
         variant="coral"

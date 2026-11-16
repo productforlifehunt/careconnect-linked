@@ -558,25 +558,16 @@ export async function startConversationWordPress(
   if (!me || !other) throw new Error("startConversation: missing user ids");
   if (me === other) throw new Error("Cannot start a conversation with yourself");
 
-  // Find existing direct conversation containing both members
-  try {
-    // Conversations both people are in (REL137 parents of each), then only those rows.
-    const parentsOf = async (u: number) => new Set(((await wordpressFetch<any[]>(`jet-rel/${REL_CONV_MEMBER}/parents/${u}`)) || []).map((r: any) => String(r.parent_object_id)));
-    const [mine, theirs] = await Promise.all([parentsOf(me), parentsOf(other)]);
-    const shared = [...mine].filter((id) => theirs.has(id));
-    const convos = filterAppScope("chatConversation", await readLinkedCCTRows(CONV, shared));
-    {
-      for (const c of convos) {
-        if (c[CF.CHAT_TYPE] && c[CF.CHAT_TYPE] !== CT.ONE_TO_ONE) continue;
-        const cid = String(c.id || c._ID);
-        const memberIds = await fetchConversationMemberIds(cid);
-        if (memberIds.length === 2 && memberIds.includes(me) && memberIds.includes(other)) {
-          return cid;
-        }
-      }
-    }
-  } catch { /* fall through */ }
-
+  // Reuse the most recent existing one-to-one conversation of this app whose REL137 members are exactly these two people.
+  const parentsOf = async (u: number) => new Set(((await wordpressFetch<any[]>(`jet-rel/${REL_CONV_MEMBER}/parents/${u}`)) || []).map((r: any) => String(r.parent_object_id)));
+  const [mine, theirs] = await Promise.all([parentsOf(me), parentsOf(other)]);
+  const shared = [...mine].filter((id) => theirs.has(id));
+  const convos = filterAppScope("chatConversation", await readLinkedCCTRows(CONV, shared))
+    .filter((c: any) => String(c[CF.CHAT_TYPE]) === CT.ONE_TO_ONE)
+    .sort((a: any, b: any) => String(b[CF.LAST_MESSAGE_AT] || "").localeCompare(String(a[CF.LAST_MESSAGE_AT] || "")));
+  const memberSets = await Promise.all(convos.map((c: any) => fetchConversationMemberIds(String(c.id || c._ID))));
+  const reuse = convos.find((_: any, i: number) => memberSets[i]!.length === 2 && memberSets[i]!.includes(me) && memberSets[i]!.includes(other));
+  if (reuse) return String(reuse.id || reuse._ID);
 
   const result = await wordpressCCTFetch<any>(CONV, {
     method: "POST",
@@ -589,12 +580,12 @@ export async function startConversationWordPress(
   });
   const convoId = numId(result?.item_id || result?._ID || result?.id);
   if (!convoId) throw new Error("Failed to create conversation");
-  // Add both members via REL 142
+  // Add both members via REL137
   await Promise.all([me, other].map((uid) =>
     wordpressFetch(`jet-rel/${REL_CONV_MEMBER}`, {
       method: "POST",
       body: { parent_id: convoId, child_id: uid, context: "child", store_items_type: "update" },
-    }).catch(() => {})
+    })
   ));
   return String(convoId);
 }

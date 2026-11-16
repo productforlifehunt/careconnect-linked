@@ -401,21 +401,6 @@ export async function removeCartItem(itemKey: string) {
   return normalizeStoreCart(cart);
 }
 
-/**
- * POST /wc/store/v1/cart/update-item — change the quantity of one line.
- * Setting the quantity to 0 lets WooCommerce drop the line itself.
- */
-export async function updateCartItemQuantity(itemKey: string, quantity: number) {
-  const qty = Math.max(0, Math.floor(quantity));
-  if (qty === 0) return removeCartItem(itemKey);
-  const cart = await storeApiFetch('cart/update-item', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ key: itemKey, quantity: qty }),
-  });
-  return normalizeStoreCart(cart);
-}
-
 /** POST /wc/store/v1/cart/apply-coupon */
 export async function applyCartCoupon(code: string) {
   const cart = await storeApiFetch('cart/apply-coupon', {
@@ -448,10 +433,8 @@ export async function clearCart() {
 /**
  * POST /wc/store/v1/checkout
  * Native WooCommerce headless checkout. Returns the created order plus the
- * payment_result the gateway emitted. We pick `payment_method = ''` so WC
- * leaves the order `pending` and routes the customer to the hosted
- * pay-for-order page where they choose a real gateway (Stripe, PayPal,
- * Alipay, etc.) — the platform never holds funds in escrow.
+ * payment_result the gateway emitted. Full headless: the customer always
+ * finishes on the app's own confirmation page, never a WordPress page.
  */
 export async function checkout(billingData?: {
   first_name?: string | undefined;
@@ -485,19 +468,10 @@ export async function checkout(billingData?: {
     throw new Error('Your cart is empty — please add a booking again before paying.');
   }
 
-  // The store requires a payment method on the order. Read the gateways the
-  // store currently offers and prefer one that leaves the order awaiting
-  // payment, so the customer still settles it on the secure payment page.
-  let method = 'bacs';
-  try {
-    const available: string[] = Array.isArray(verified.raw?.payment_methods) ? verified.raw.payment_methods : [];
-    if (available.length) {
-      method = available.find((m) => m === 'bacs') || available.find((m) => m === 'cheque') || available[0]!;
-    }
-  } catch {
-    // fall back to the default below
-  }
-
+  // The store requires a payment method; use one the store currently offers.
+  const available: string[] = Array.isArray(verified.raw?.payment_methods) ? verified.raw.payment_methods : [];
+  const method = available.find((m) => m === 'bacs') || available.find((m) => m === 'cheque') || available[0];
+  if (!method) throw new Error('The store has no payment method enabled.');
 
   const result = await storeApiFetch('checkout', {
     method: 'POST',
@@ -513,19 +487,6 @@ export async function checkout(billingData?: {
 
   const orderId = result?.order_id;
   const orderKey = result?.order_key || '';
-  const server = getActiveServer();
-  // Full headless rule: the customer must never be dropped onto a WordPress
-  // page. Offline methods (bank transfer / cheque / cash) settle outside the
-  // store, so we always finish on our own confirmation screen. A hosted pay
-  // page is only ever used if a real online gateway is enabled *and* it still
-  // needs to collect money — otherwise the order would sit unpaid forever.
-  const OFFLINE_METHODS = ['bacs', 'cheque', 'cod'];
-  const paymentStatus = result?.payment_result?.payment_status || '';
-  const needsPayment = paymentStatus !== 'success' && !OFFLINE_METHODS.includes(method);
-  const payment_url = needsPayment
-    ? `${server.baseUrl.replace(/\/$/, '')}/checkout/order-pay/${orderId}/?pay_for_order=true&key=${encodeURIComponent(orderKey)}`
-    : '';
-
 
   // Cart is empty after a successful checkout — drop the stale token so the
   // next add-to-cart starts a fresh session.
@@ -539,7 +500,6 @@ export async function checkout(billingData?: {
     total: result?.totals?.total_price
       ? String(parseFloat(result.totals.total_price) / Math.pow(10, result.totals.currency_minor_unit ?? 2))
       : '0',
-    payment_url,
     totals: result?.totals,
   };
 }

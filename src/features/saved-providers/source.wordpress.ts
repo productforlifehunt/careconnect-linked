@@ -35,17 +35,14 @@ export async function fetchSavedProvidersWordPress(): Promise<any[]> {
     rels.map(async (r: any) => {
       const childId = r.child_object_id ?? r.child_id;
       if (!childId) return null;
-      let provider: any = null;
-      try {
-        provider = await fetchProviderByIdWordPress(`wp-${childId}`);
-      } catch {
-        provider = null;
-      }
+      // Saved caregivers stay in the list after they stop accepting bookings (REL295 is never removed here).
+      const provider = await fetchProviderByIdWordPress(`wp-${childId}`, true, false);
       if (!provider) return null;
       return {
         id: String(r._ID || r.id || `${userId}-${childId}`),
         provider_id: `wp-${childId}`,
         provider,
+        listed: provider.is_care_provider && provider.provider_is_active,
         provider_name: provider.full_name ?? null,
         provider_avatar: provider.avatar_url ?? null,
         created_at: r.created_at || null,

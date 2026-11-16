@@ -2,8 +2,8 @@ import { useNavigate } from "@/lib/router-compat";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingCart, Trash2, Loader2, Minus, Plus, X, Tag } from "lucide-react";
-import { useCart, useRemoveCartItem, useClearCart, useCheckout, useUpdateCartQuantity, useApplyCoupon, useRemoveCoupon } from "@/hooks/use-cart";
+import { ShoppingCart, Trash2, Loader2, X, Tag } from "lucide-react";
+import { useCart, useRemoveCartItem, useClearCart, useCheckout, useApplyCoupon, useRemoveCoupon } from "@/hooks/use-cart";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -32,7 +32,6 @@ export default function Cart() {
   const removeItem = useRemoveCartItem();
   const clearAll = useClearCart();
   const doCheckout = useCheckout();
-  const setQty = useUpdateCartQuantity();
   const applyCoupon = useApplyCoupon();
   const dropCoupon = useRemoveCoupon();
   const [couponCode, setCouponCode] = useState("");
@@ -110,23 +109,9 @@ export default function Cart() {
                     <p className="font-semibold">{decodeEntities(item.name)}</p>
                     {detail && <p className="text-xs text-muted-foreground mt-0.5">{detail}</p>}
                     {vendor && <p className="text-xs text-muted-foreground">{cn ? "服务方" : "Provider"}: {decodeEntities(String(vendor))}</p>}
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <Button variant="outline" size="icon" className="h-7 w-7" aria-label={cn ? "减少数量" : "Decrease quantity"}
-                        disabled={setQty.isPending}
-                        onClick={() => setQty.mutate({ itemKey: item.key, quantity: Number(item.quantity || 1) - 1 })}>
-                        <Minus className="h-3.5 w-3.5" />
-                      </Button>
-                      <span className="min-w-6 text-center text-sm font-medium">{item.quantity}</span>
-                      <Button variant="outline" size="icon" className="h-7 w-7" aria-label={cn ? "增加数量" : "Increase quantity"}
-                        disabled={setQty.isPending}
-                        onClick={() => setQty.mutate({ itemKey: item.key, quantity: Number(item.quantity || 1) + 1 })}>
-                        <Plus className="h-3.5 w-3.5" />
-                      </Button>
-                      <span className="text-sm text-muted-foreground">× {sym}{Number(item.price || 0).toFixed(2)}</span>
-                    </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <Badge variant="secondary">{sym}{(Number(item.price || 0) * Number(item.quantity || 1)).toFixed(2)}</Badge>
+                    <Badge variant="secondary">{sym}{Number(item.price || 0).toFixed(2)}</Badge>
                     <Button variant="ghost" size="icon" aria-label={cn ? "移除" : "Remove item"} onClick={() => removeItem.mutate(item.key)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
                   </div>
 
@@ -248,42 +233,13 @@ export default function Cart() {
                   country: country.trim() || "US",
                 });
 
-                const orderId = (result as any)?.order_id || (result as any)?.id || "";
-                const orderKey = (result as any)?.order_key || "";
-                const orderTotal = (result as any)?.totals?.total_price ? (parseInt((result as any).totals.total_price) / 100).toFixed(2) : total;
-                const paymentUrl = (result as any)?.payment_url || "";
-                const orderStatus = (result as any)?.status || "pending";
-
-                // Stash the order metadata so the confirmation page can show
-                // it after the user comes back from the gateway.
-                try {
-                  const params = new URLSearchParams();
-                  if (orderId) params.set("order_id", String(orderId));
-                  if (orderKey) params.set("order_key", orderKey);
-                  if (orderTotal) params.set("total", orderTotal);
-                  params.set("status", orderStatus);
-                  sessionStorage.setItem("cc:last_order", params.toString());
-                } catch { /* ignore */ }
-
-                // Hand the customer off to WC's hosted pay page. The
-                // platform only facilitates payment — funds settle directly
-                // through the gateway, no escrow / no platform-held balance.
-
-                if (paymentUrl) {
-                  window.location.href = paymentUrl;
-                  return;
-                }
-
-                // Fallback (no gateway configured / payment_url missing):
-                // jump straight to the local confirmation page.
                 const params = new URLSearchParams();
-                if (orderId) params.set("order_id", String(orderId));
-                if (orderKey) params.set("order_key", orderKey);
-                if (orderTotal) params.set("total", orderTotal);
-                params.set("status", orderStatus);
+                params.set("order_id", String((result as any).order_id));
+                params.set("total", String((result as any).total));
+                params.set("status", String((result as any).status));
                 navigate(`/order-confirmation?${params.toString()}`);
               }}>
-                {doCheckout.isPending ? (cn ? "处理中…" : "Processing...") : (cn ? "前往安全支付" : "Continue to Secure Payment")}
+                {doCheckout.isPending ? (cn ? "处理中…" : "Processing...") : (cn ? "提交订单" : "Place order")}
               </Button>
             </CardContent>
           </Card>
