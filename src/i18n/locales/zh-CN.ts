@@ -1,8 +1,4 @@
 const zhCN = {
-  settings: {
-    creditsGrantedTitle: "已赠送 10 个 AI 点数",
-    creditsGrantedBody: "您已获得 10 个 AI 点数，可以先试用本应用的智能助手。",
-  },
   onboarding: {
     welcome: "欢迎",
     introChallenged: "了解失智症照护知识，把每天的日常安排放在一处，和家人一起分担照护。",
@@ -13,7 +9,6 @@ const zhCN = {
     communityLabel: "您在论坛里显示的名字",
     communityPlaceholder: "发帖和回复时显示",
     communityHelp: "这个论坛名字只在本应用使用，每个应用都可以取不同的名字。",
-    creditsHint: "赠送 10 个免费 AI 点数，可以先试用智能助手。",
     continue: "保存并继续",
     skip: "暂时跳过",
     saveFailed: "保存失败",

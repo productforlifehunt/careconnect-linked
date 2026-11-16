@@ -95,12 +95,7 @@ export default function Auth() {
     setLoading(true);
     try {
       await signup(signupName, signupEmail, signupPassword, "care-seeker");
-      toast({
-        title: t("auth.accountCreated"),
-        description: t("settings.creditsGrantedBody", {
-          defaultValue: "You have 10 AI credits to try the assistant in this app.",
-        }),
-      });
+      toast({ title: t("auth.accountCreated") });
       // Signing up already signed you in, so land on the setup screen instead
       // of leaving the sign-up form on screen.
       navigate(nextPath === "/caregiver-setting" ? nextPath : withNext("/onboarding", nextPath));

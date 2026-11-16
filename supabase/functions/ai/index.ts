@@ -16,6 +16,7 @@
 // Every text call uses openai/gpt-5-nano with reasoning_effort "none".
 // ─────────────────────────────────────────────────────────────────────────────
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { meterAIResponse } from "../_shared/ai-usage.ts";
 import {
   aiBrand,
   buildFallbackReply,
@@ -1275,7 +1276,7 @@ function parseTasks(url: URL): AITask[] {
     .filter((t): t is AITask => (TASKS as readonly string[]).includes(t));
 }
 
-serve(async (req) => {
+async function dispatchAI(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   const url = new URL(req.url);
@@ -1314,4 +1315,17 @@ serve(async (req) => {
     JSON.stringify({ error: `task not implemented yet: ${tasks.join(",")}` }),
     { status: 501, headers: { ...corsHeaders, "Content-Type": "application/json" } },
   );
+}
+
+serve(async (req) => {
+  if (req.method === 'OPTIONS') return dispatchAI(req);
+  const startedAt = Date.now();
+  let app = 'unspecified';
+  try {
+    const payload = await req.clone().json();
+    if (typeof payload.site === 'string') app = payload.site;
+  } catch { /* dispatch retains its existing input error behavior */ }
+  const response = await dispatchAI(req);
+  return meterAIResponse(response, { app, task: parseTasks(new URL(req.url)).join(',') }, startedAt,
+    entry => console.info(JSON.stringify(entry)));
 });

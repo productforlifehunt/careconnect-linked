@@ -1,3 +1,9 @@
+## Current request: Unlimited AI and backend-only usage (2026-11-16)
+- [x] Removed welcome credit writes/messages; all seven profile App IDs return unlimited availability without reading balances. Existing balances preserved.
+- [x] Existing AI dispatcher deployed with common backend response metrics; real signed-in call returned reply and ai_usage log. Unlocked #6840 corrected and fully read back; bindings/lock unchanged. CCT193 inspected in GUI, not modified.
+- [x] 19/19 tests passed; test1 signed in, all three care/safety onboarding pages show no grants, Skip returned to dashboard, real AI reply succeeded; build OK.
+- [ ] CCT193 persistent per-user usage accounting and non-dispatcher AI paths are not implemented; current metrics are server logs. Other project's A/Be code and Draftbit runtime/latest remote version are unavailable/unverified. Do not claim all-app ledger parity.
+
 ## Current request: Sweep all note-color paths
 - [x] Read main/related/new-note editors, switching, cache, binding operations, AI corrections, version copies and server read/write paths. Fixed general save/new related-note omissions, color-only stale detection, related cache propagation, and version color readback checks.
 - [ ] Real researcher save/reload still blocked by supplied test account role; Draftbit runtime unverified. No existing records or permissions altered.

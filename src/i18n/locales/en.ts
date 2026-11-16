@@ -1,8 +1,4 @@
 const en = {
-  settings: {
-    creditsGrantedTitle: "10 AI credits added",
-    creditsGrantedBody: "You have 10 AI credits to try the assistant in this app.",
-  },
   onboarding: {
     welcome: "Welcome",
     introChallenged: "Learn about dementia care, keep daily routines in one place, and share the care with your family.",
@@ -13,7 +9,6 @@ const en = {
     communityLabel: "Your name on the forum",
     communityPlaceholder: "Shown on posts and replies",
     communityHelp: "This forum name is only used here, so you can pick a different one in each app.",
-    creditsHint: "You get 10 free AI credits to try the assistant.",
     continue: "Save and continue",
     skip: "Skip for now",
     saveFailed: "Could not save",

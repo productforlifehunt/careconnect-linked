@@ -22,7 +22,7 @@
  *   • exactly one row per user per app — duplicates are merged silently,
  *   • a legacy row with no a01 is adopted (stamped + migrated) instead of
  *     creating a second row,
- *   • paid apps grant 10 AI credits when the row is first created.
+ *   • AI access is unlimited in every app; profile balances are not an allowance.
  */
 import { wordpressFetch, wordpressCCTFetch } from "@/features/shared/wordpress-client";
 import { getCurrentUserIdNumber } from "@/features/shared/current-user";
@@ -75,9 +75,6 @@ function storeOnboardingDone(app: AppId, userId: number, done: boolean): void {
 
 export const YES = "b55";
 export const NO = "b56";
-
-/** Apps that charge for AI, and therefore get the 10-credit welcome grant. */
-const PAID_APPS: AppId[] = ["challenged", "carecnc", "notchsafety"];
 
 /** Legacy per-app columns, read once when a pre-a01 row is adopted. */
 const LEGACY_NAME: Partial<Record<AppId, string>> = {
@@ -161,8 +158,6 @@ async function readAppProfileRow(userId: number, app: AppId): Promise<any | null
 export interface EnsureResult {
   row: any;
   created: boolean;
-  /** Credits granted by this call (10 on first creation for a paid app). */
-  grantedCredits: number;
 }
 
 /**
@@ -175,11 +170,9 @@ export async function ensureAppProfile(app: AppId = currentAppId()): Promise<Ens
   if (!userId) return null;
 
   const existing = await getAppProfileRow(app);
-  if (existing) return { row: existing, created: false, grantedCredits: 0 };
+  if (existing) return { row: existing, created: false };
 
-  // The row exists from the first sign-in, but onboarding (a70) and the
-  // welcome credits (a91) are only stamped when the user finishes or skips the
-  // onboarding screen — see completeOnboarding().
+  // Onboarding (a70) is stamped only when finished or skipped. No credit grant.
   const body: Record<string, any> = {
     [APP_PROFILE_F.APP]: app,
     cct_author_id: String(userId),
@@ -195,10 +188,10 @@ export async function ensureAppProfile(app: AppId = currentAppId()): Promise<Ens
   const newId = created?.item_id ?? created?._ID ?? created?.id;
   if (!newId) throw new Error("Could not create the app settings record");
   await linkOwnRow(REL, newId);
-  return { row: { ...body, _ID: newId }, created: true, grantedCredits: 0 };
+  return { row: { ...body, _ID: newId }, created: true };
 }
 
-/* ── onboarding (a70) + welcome credits (a91) ───────────────────────────── */
+/* ── onboarding (a70) ──────────────────────────────────────────────────── */
 
 /** True once the user finished or skipped this app's onboarding. */
 export async function fetchOnboardingDone(app: AppId = currentAppId()): Promise<boolean> {
@@ -211,31 +204,22 @@ export async function fetchOnboardingDone(app: AppId = currentAppId()): Promise<
 
 /**
  * Marks this app's onboarding as finished or skipped, saves whatever basic
- * information was entered, and grants the 10 welcome AI credits once, on paid
- * apps only. Returns the credits granted by this call.
+ * information was entered. No credits are granted or deducted in any app.
  */
 export async function completeOnboarding(
   values: { name?: string | undefined; communityName?: string | undefined } = {},
   app: AppId = currentAppId(),
-): Promise<number> {
+): Promise<void> {
   const userId = getCurrentUserIdNumber();
   const ensured = await ensureAppProfile(app);
   if (!ensured) throw new Error("No signed-in user");
   const row = ensured.row;
 
-  const alreadyDone = isFilled(row?.[APP_PROFILE_F.ONBOARDING]);
-  const grant = !alreadyDone && PAID_APPS.includes(app) ? 10 : 0;
-
   const body: Record<string, any> = { [APP_PROFILE_F.ONBOARDING]: YES };
-  if (isFilled(values.name)) body[APP_PROFILE_F.NAME] = values.name!.trim();
-  if (isFilled(values.communityName)) body[APP_PROFILE_F.COMMUNITY_NAME] = values.communityName!.trim();
-  if (grant) {
-    const current = parseFloat(String(row?.[APP_PROFILE_F.AI_CREDITS] ?? "0"));
-    body[APP_PROFILE_F.AI_CREDITS] = String((Number.isFinite(current) ? current : 0) + grant);
-  }
+  if (values.name?.trim()) body[APP_PROFILE_F.NAME] = values.name.trim();
+  if (values.communityName?.trim()) body[APP_PROFILE_F.COMMUNITY_NAME] = values.communityName.trim();
   await wordpressCCTFetch(SLUG, { id: rowId(row), method: "PUT", body });
   if (userId && getCurrentUserIdNumber() === userId) storeOnboardingDone(app, userId, true);
-  return grant;
 }
 
 /* ── community / forum name (a56) ───────────────────────────────────────── */
@@ -273,9 +257,7 @@ export async function saveMyAppUserName(name: string, app: AppId = currentAppId(
 /* ── AI credits (a91) ───────────────────────────────────────────────────── */
 
 export async function fetchMyAiCredits(app: AppId = currentAppId()): Promise<number> {
-  const row = await getAppProfileRow(app);
-  const n = parseFloat(String(row?.[APP_PROFILE_F.AI_CREDITS] ?? ""));
-  return Number.isFinite(n) ? n : 0;
+  return Infinity;
 }
 
 /* ── "?" help button (a92) ─────────────────────────────────────────────── */

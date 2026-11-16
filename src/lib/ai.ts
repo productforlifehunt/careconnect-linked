@@ -791,7 +791,7 @@ export async function transcribeAudio(blob: Blob, language?: string | undefined)
     binary += String.fromCharCode.apply(null, Array.from(buf.subarray(i, i + 0x8000)) as any);
   }
   const { data, error } = await supabase.functions.invoke("ai?task=voice-chat", {
-    body: { audio: btoa(binary), mime: blob.type || "audio/wav", language },
+    body: { audio: btoa(binary), mime: blob.type || "audio/wav", language, site: detectSite() },
   });
   if (error || data?.error) throw new Error(String(error?.message || data?.error || "transcription failed"));
   return String(data?.text || "").trim();

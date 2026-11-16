@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { useSite } from "@/contexts/SiteContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -24,8 +24,7 @@ import {
  * comes from the active site config — no separate onboarding app per brand.
  *
  * It writes only to this app's own CCT 151 row (a55 name, a56 forum name,
- * a70 finished/skipped) and triggers the 10 welcome AI credits on paid apps,
- * on both "Continue" and "Skip".
+ * a70 finished/skipped), on both "Continue" and "Skip". No credit grant.
  */
 export default function Onboarding() {
   const { t } = useTranslation();
@@ -64,17 +63,9 @@ export default function Onboarding() {
   const finish = async (mode: "skip" | "done") => {
     setSaving(mode);
     try {
-      const granted = await completeOnboarding(
+      await completeOnboarding(
         mode === "done" ? { name, communityName } : {},
       );
-      if (granted > 0) {
-        toast({
-          title: t("settings.creditsGrantedTitle", { defaultValue: "10 AI credits added" }),
-          description: t("settings.creditsGrantedBody", {
-            defaultValue: "You have 10 AI credits to try the assistant in this app.",
-          }),
-        });
-      }
       // The gate cached "not onboarded" — refresh it before leaving.
       await qc.invalidateQueries({ queryKey: ["appOnboarding"] });
       navigate(home, { replace: true });
@@ -146,15 +137,6 @@ export default function Onboarding() {
             <p className="text-xs text-muted-foreground">
               {t("onboarding.communityHelp", {
                 defaultValue: "This forum name is only used here, so you can pick a different one in each app.",
-              })}
-            </p>
-          </div>
-
-          <div className="rounded-lg bg-muted/50 p-3 flex items-start gap-2">
-            <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-            <p className="text-xs text-muted-foreground">
-              {t("onboarding.creditsHint", {
-                defaultValue: "You get 10 free AI credits to try the assistant.",
               })}
             </p>
           </div>
