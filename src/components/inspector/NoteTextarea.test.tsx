@@ -1,5 +1,5 @@
 import { render, fireEvent } from "@testing-library/react";
-import { NoteTextarea, markedParts } from "@/components/inspector/NoteTextarea";
+import { NoteTextarea, markedParts, colorGroups } from "@/components/inspector/NoteTextarea";
 import { test, expect, vi } from "vitest";
 test("no automatic color; only user-marked words", () => {
   const t = "红段\n二行\n\n黄段";
@@ -15,4 +15,12 @@ test("no automatic color; only user-marked words", () => {
   expect(onMarksChange).toHaveBeenCalledWith([{ a: 0, b: 2, c: 0 }]);
   expect(localStorage.getItem("inspector-note-marks:t")).toBeNull();
   expect(r.container.textContent).toContain("共 4 行");
+});
+
+test("colour jump lists each coloured run with its line", () => {
+  const t = "甲乙\n丙丁\n戊己";
+  const g = colorGroups(t, markedParts(t, [{ a: 0, b: 1, c: 0 }, { a: 3, b: 4, c: 0 }, { a: 6, b: 7, c: 4 }]));
+  expect(g.map((x) => [x.color, x.items.map((i) => [i.line, i.snippet])])).toEqual([[0, [[1, "甲"], [2, "丙"]]], [4, [[3, "戊"]]]]);
+  const r = render(<NoteTextarea aria-label="y" markKey="j" marks={[{ a: 0, b: 1, c: 0 }, { a: 3, b: 4, c: 0 }]} value={t} onChange={() => {}} />);
+  expect(r.container.textContent).toContain("红色 2");
 });

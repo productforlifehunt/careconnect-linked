@@ -89,6 +89,11 @@
   --note-orange: 30 95% 88%;
   --note-green: 130 55% 88%;
   --note-blue: 210 85% 91%;
+  --note-text-red: 0 75% 42%;
+  --note-text-yellow: 42 90% 36%;
+  --note-text-orange: 25 90% 46%;
+  --note-text-green: 130 55% 30%;
+  --note-text-blue: 215 80% 46%;
   --background: 40 20% 98%;
   --foreground: 220 20% 15%;
 
