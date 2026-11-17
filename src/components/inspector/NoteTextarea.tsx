@@ -5,14 +5,14 @@ import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 const COLORS = [
-  { name: "红", v: "--note-red", t: "--note-text-red" },
-  { name: "黄", v: "--note-yellow", t: "--note-text-yellow" },
-  { name: "橙", v: "--note-orange", t: "--note-text-orange" },
-  { name: "绿", v: "--note-green", t: "--note-text-green" },
-  { name: "蓝", v: "--note-blue", t: "--note-text-blue" },
-  { name: "青", v: "--note-cyan", t: "--note-text-cyan" },
-  { name: "紫", v: "--note-purple", t: "--note-text-purple" },
-  { name: "粉", v: "--note-pink", t: "--note-text-pink" },
+  { name: "红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
+  { name: "黄", v: "--note-yellow", t: "--note-text-yellow", use: "数据字典黄页" },
+  { name: "橙", v: "--note-orange", t: "--note-text-orange", use: "区分子App" },
+  { name: "绿", v: "--note-green", t: "--note-text-green", use: "付费/费用" },
+  { name: "蓝", v: "--note-blue", t: "--note-text-blue", use: "推送/短信" },
+  { name: "青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱" },
+  { name: "紫", v: "--note-purple", t: "--note-text-purple", use: "ChallengeD/失智专有" },
+  { name: "粉", v: "--note-pink", t: "--note-text-pink", use: "AI功能" },
 ];
 /** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫粉. */
 const ORDER = [0, 2, 1, 3, 5, 4, 6, 7];
@@ -113,8 +113,9 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
       <div className="flex flex-wrap gap-1" aria-label="标色">
         {ORDER.map((i) => COLORS[i]!).map((c, k) => { const i = ORDER[k]!; return (
           <Button size="sm" variant="outline" disabled={props.disabled} key={c.name} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => paint(i)}
-            className="rounded border border-input px-1.5 text-xs font-medium" style={{ color: `hsl(var(${c.t}))` }}>
-            {c.name}
+            className="h-auto flex-col gap-0 rounded border border-input px-1.5 py-1 text-xs font-medium leading-tight" style={{ color: `hsl(var(${c.t}))` }}>
+            <span>{c.name}</span>
+            <span className="text-[10px] font-normal opacity-80">{c.use}</span>
           </Button>
         ); })}
         <Button size="sm" variant="outline" disabled={props.disabled} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => paint(-1)}
@@ -132,6 +133,7 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
               </button>
             </HoverCardTrigger>
             <HoverCardContent align="start" className="z-[10001] max-h-64 w-72 space-y-1 overflow-auto p-2">
+              <p className="text-[10px] text-muted-foreground">{COLORS[g.color]?.name}色 = {COLORS[g.color]?.use}</p>
               {g.items.map((it, n) => (
                 <button key={it.start} type="button" onClick={() => jump(it.start, it.end)}
                   className="block w-full rounded px-2 py-1 text-left text-xs hover:bg-muted">
