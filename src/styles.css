@@ -94,9 +94,11 @@
   --note-text-orange: 25 90% 46%;
   --note-text-green: 130 55% 30%;
   --note-text-blue: 215 80% 46%;
-  --note-cyan: 185 70% 88%;
+  --note-cyan: 180 90% 86%;
+  --note-pink: 330 85% 92%;
   --note-purple: 275 70% 92%;
-  --note-text-cyan: 185 85% 30%;
+  --note-text-cyan: 182 100% 33%;
+  --note-text-pink: 330 80% 52%;
   --note-text-purple: 275 65% 45%;
   --background: 40 20% 98%;
   --foreground: 220 20% 15%;

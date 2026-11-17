@@ -12,9 +12,10 @@ const COLORS = [
   { name: "蓝", v: "--note-blue", t: "--note-text-blue" },
   { name: "青", v: "--note-cyan", t: "--note-text-cyan" },
   { name: "紫", v: "--note-purple", t: "--note-text-purple" },
+  { name: "粉", v: "--note-pink", t: "--note-text-pink" },
 ];
-/** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫. */
-const ORDER = [0, 2, 1, 3, 5, 4, 6];
+/** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫粉. */
+const ORDER = [0, 2, 1, 3, 5, 4, 6, 7];
 
 export type { Mark } from "@/features/inspector/note-marks";
 type Part = { start: number; end: number; color?: number | undefined };
