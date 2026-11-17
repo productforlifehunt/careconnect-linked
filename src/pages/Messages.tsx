@@ -34,7 +34,7 @@ export default function Messages({ embedded = false, readFilter = "all" }: { emb
   const [selectedConvoId, setSelectedConvoId] = useState<string | null>(null);
   const [selectedOtherUser, setSelectedOtherUser] = useState<any>(null);
   const [newMessage, setNewMessage] = useState("");
-  const [pendingAttachment, setPendingAttachment] = useState<{ url: string; type: "image" | "file"; name?: string | undefined } | null>(null);
+  const [pendingAttachment, setPendingAttachment] = useState<{ url: string; type: "image" | "file"; name?: string | undefined; mediaId?: number | undefined } | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [newConvoOpen, setNewConvoOpen] = useState(false);
@@ -188,7 +188,7 @@ export default function Messages({ embedded = false, readFilter = "all" }: { emb
     try {
       const { uploadWPMedia } = await import("@/lib/wp-media");
       const media = await uploadWPMedia(file);
-      setPendingAttachment({ url: media.url, type: media.isImage ? "image" : "file", name: media.name || file.name });
+      setPendingAttachment({ url: media.url, type: media.isImage ? "image" : "file", name: media.name || file.name, mediaId: media.id });
     } catch {
       toast({
         title: Z("没能添加这个文件", "Couldn't add that file"),
@@ -203,13 +203,15 @@ export default function Messages({ embedded = false, readFilter = "all" }: { emb
     // conversation's member relation, so group chats and conversations with an
     // unresolved counterpart can still be replied to.
     if ((!newMessage.trim() && !pendingAttachment) || !selectedConvoId) return;
-    // The chat message CCT has no attachment column, so the uploaded media URL
-    // travels in the message body; the bubble renders it as a photo/file card.
-    const body = [newMessage.trim(), pendingAttachment?.url].filter(Boolean).join("\n");
+    // Photos are saved in the chat message Image (Media) column; other files
+    // still travel as a URL line in the body.
+    const isPhoto = pendingAttachment?.type === "image" && !!pendingAttachment.mediaId;
+    const body = [newMessage.trim(), isPhoto ? "" : pendingAttachment?.url].filter(Boolean).join("\n");
     sendMessage.mutate({
       conversationId: selectedConvoId,
       content: body,
       receiverUserId: selectedOtherUser?.id || undefined,
+      imageMediaId: isPhoto ? pendingAttachment!.mediaId : undefined,
     });
     setNewMessage("");
     setPendingAttachment(null);
@@ -442,7 +444,7 @@ export default function Messages({ embedded = false, readFilter = "all" }: { emb
               </div>
             )}
             <div className="flex gap-2">
-              <MessageAttachment onAttach={(url, type, name) => setPendingAttachment({ url, type, name })} disabled={sendMessage.isPending} />
+              <MessageAttachment onAttach={(url, type, name, mediaId) => setPendingAttachment({ url, type, name, mediaId })} disabled={sendMessage.isPending} />
 
               <Button
                 variant="ghost"

@@ -397,7 +397,7 @@ export function useSendMessage() {
   return useMutation({
     mutationFn: async (
       input:
-        | { conversationId: string; content: string; receiverUserId?: string | undefined }
+        | { conversationId: string; content: string; receiverUserId?: string | undefined; imageMediaId?: number | undefined }
         | { groupId: string; content: string }
     ) => {
       const me = getStoredWPUser();
@@ -411,7 +411,7 @@ export function useSendMessage() {
       }
       if (!convoId) throw new Error("No conversation");
       const receiver = ("receiverUserId" in input && input.receiverUserId) ? input.receiverUserId : "";
-      return sendMessageWordPress(convoId, input.content, senderId, receiver);
+      return sendMessageWordPress(convoId, input.content, senderId, receiver, "imageMediaId" in input ? input.imageMediaId : undefined);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["messages"] });

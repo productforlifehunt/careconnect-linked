@@ -472,6 +472,10 @@ export async function fetchDirectMessagesWordPress(conversationId: string): Prom
     const byId = new Map<string, any>();
     for (const m of await readLinkedCCTRows(MSG, messageIds)) byId.set(String(m.id ?? m._ID), m);
     const msgs = messageIds.map((id) => byId.get(id)).filter(Boolean);
+    // Photos: one media read for every Image (a57) value in this conversation.
+    const { resolveWPMedia, parseMediaIds } = await import("@/lib/wp-media");
+    const imageIds = msgs.flatMap((m: any) => parseMediaIds(m[MF.IMAGE_URL]));
+    const mediaById = new Map((await resolveWPMedia(imageIds)).map((x) => [x.id, x.url]));
 
     return (msgs.filter(Boolean) as any[])
       .map((m: any) => ({
@@ -481,6 +485,7 @@ export async function fetchDirectMessagesWordPress(conversationId: string): Prom
         sender_id: authorOf(m) ? `wp-${authorOf(m)}` : null,
         receiver_user_id: null,
         content: m[MF.CHAT_MESSAGE_CONTENT] || "",
+        attachment_url: mediaById.get(parseMediaIds(m[MF.IMAGE_URL])[0] ?? 0) || null,
         message_type:
           m[MF.CHAT_MESSAGE_TYPE] === MT.IMAGE ? "image"
           : m[MF.CHAT_MESSAGE_TYPE] === MT.AI ? "ai"
@@ -497,14 +502,16 @@ export async function sendMessageWordPress(
   conversationId: string,
   content: string,
   _senderUserId: string | number,
-  receiverUserId: string | number
+  receiverUserId: string | number,
+  imageMediaId?: number | undefined
 ): Promise<void> {
   // JetEngine sets author_id from the JWT — no need to send sender id
   const created = await wordpressCCTFetch<any>(MSG, {
     method: "POST",
     body: {
       [MF.CHAT_MESSAGE_CONTENT]: content,
-      [MF.CHAT_MESSAGE_TYPE]: MT.TEXT,
+      [MF.CHAT_MESSAGE_TYPE]: imageMediaId ? MT.IMAGE : MT.TEXT,
+      ...(imageMediaId ? { [MF.IMAGE_URL]: String(imageMediaId) } : {}),
     },
   });
   const messageId = numId(created?.item_id || created?._ID || created?.id);

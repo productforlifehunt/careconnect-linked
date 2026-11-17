@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { uploadWPMedia } from "@/lib/wp-media";
 
 interface MessageAttachmentProps {
-  onAttach: (url: string, type: "image" | "file", name?: string | undefined) => void;
+  onAttach: (url: string, type: "image" | "file", name?: string | undefined, mediaId?: number | undefined) => void;
   disabled?: boolean | undefined;
 }
 
@@ -29,7 +29,7 @@ export function MessageAttachment({ onAttach, disabled }: MessageAttachmentProps
     setUploading(true);
     try {
       const media = await uploadWPMedia(file);
-      onAttach(media.url, media.isImage ? "image" : "file", media.name || file.name);
+      onAttach(media.url, media.isImage ? "image" : "file", media.name || file.name, media.id);
     } catch {
       toast({
         title: Z("没能添加这个文件", "Couldn't add that file"),
