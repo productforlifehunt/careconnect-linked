@@ -640,7 +640,7 @@ export const WP = {
       f: {
         "CHAT_MESSAGE_CONTENT": "a55",  // Text
         "CHAT_MESSAGE_TYPE": "a56",  // Radio
-        "IMAGE_URL": "a57",  // Text
+        "IMAGE_URL": "a57",  // Media (GUI-changed 2026-11-18)
         "PRICE_CARD_DATA": "a58",  // Textarea
       },
       opt: {
