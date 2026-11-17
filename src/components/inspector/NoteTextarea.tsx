@@ -10,7 +10,11 @@ const COLORS = [
   { name: "橙", v: "--note-orange", t: "--note-text-orange" },
   { name: "绿", v: "--note-green", t: "--note-text-green" },
   { name: "蓝", v: "--note-blue", t: "--note-text-blue" },
+  { name: "青", v: "--note-cyan", t: "--note-text-cyan" },
+  { name: "紫", v: "--note-purple", t: "--note-text-purple" },
 ];
+/** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫. */
+const ORDER = [0, 2, 1, 3, 5, 4, 6];
 
 export type { Mark } from "@/features/inspector/note-marks";
 type Part = { start: number; end: number; color?: number | undefined };
@@ -43,7 +47,7 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
     const raw = text.slice(p.start, p.end).trim();
     g.items.push({ start: p.start, end: p.end, line: text.slice(0, p.start).split("\n").length, snippet: raw.length > 40 ? raw.slice(0, 40) + "…" : raw });
   }
-  return out.sort((a, b) => a.color - b.color);
+  return out.sort((a, b) => ORDER.indexOf(a.color) - ORDER.indexOf(b.color));
 }
 
 export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...props }: Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined }) {
@@ -106,12 +110,12 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
   return (
     <div className="space-y-1">
       <div className="flex flex-wrap gap-1" aria-label="标色">
-        {COLORS.map((c, i) => (
+        {ORDER.map((i) => COLORS[i]!).map((c, k) => { const i = ORDER[k]!; return (
           <Button size="sm" variant="outline" disabled={props.disabled} key={c.name} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => paint(i)}
             className="rounded border border-input px-1.5 text-xs font-medium" style={{ color: `hsl(var(${c.t}))` }}>
             {c.name}
           </Button>
-        ))}
+        ); })}
         <Button size="sm" variant="outline" disabled={props.disabled} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => paint(-1)}
           className="rounded border border-input px-1.5 text-xs">清除</Button>
       </div>
