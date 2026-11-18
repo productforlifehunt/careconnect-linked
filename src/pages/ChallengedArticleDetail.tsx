@@ -4,7 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Clock, Share2 } from "lucide-react";
 import { StudyNotesPanel } from "@/components/challenged/StudyNotesPanel";
 import { useTranslation } from "react-i18next";
-import { getHubArticle, HUB_ARTICLE_CONTENT_IDS, type HubKey } from "@/data/hub-articles";
+import { getHubArticle, type HubKey } from "@/data/hub-articles";
+import { contentUrl } from "@/features/challenged-content/content-url";
 
 const CATEGORY_ROUTES: Record<HubKey, string> = {
   aware: "/awared",
@@ -40,7 +41,7 @@ export default function ChallengedArticleDetail() {
   const name = CATEGORY_NAMES[article.hub];
   const title = isChinese ? article.title.zh : article.title.en;
   const body = isChinese ? article.body.zh : article.body.en;
-  const anchorId = HUB_ARTICLE_CONTENT_IDS[article.key];
+  const articleUrl = contentUrl(`${route}/${article.key}`);
 
   return (
     <article className="max-w-3xl mx-auto px-4 py-8">
@@ -65,11 +66,9 @@ export default function ChallengedArticleDetail() {
         {body.map((p, i) => <p key={i}>{p}</p>)}
       </div>
 
-      {anchorId && (
-        <div className="mb-12">
-          <StudyNotesPanel articleId={anchorId} sourceTitle={title} />
-        </div>
-      )}
+      <div className="mb-12">
+        <StudyNotesPanel articleUrl={articleUrl} sourceTitle={title} />
+      </div>
 
       <div className="flex items-center justify-end border-t pt-6">
         <Button

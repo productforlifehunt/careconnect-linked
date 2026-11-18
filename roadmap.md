@@ -1,3 +1,8 @@
+## Current request: ChallengeD content URL anchors (2026-11-18)
+- [ ] Inventory every hub article, resource module, lesson and lesson subsection; assign independent URLs while preserving existing links.
+- [ ] Replace hardcoded CCT217 IDs with exact a55 URL lookup; preserve REL255/256 and existing records. Populate a55 and missing anchors through /afresh JetEngine GUI only.
+- [ ] Run focused tests and actual page / authenticated note readback checks; report exact coverage and Draftbit verification separately.
+
 ## Current request: Word-formatted inspector note paste (2026-11-18)
 - [x] Preserve pasted Word text colors, paragraphs, lists and tables in shared note editors; existing plain notes and their exact color ranges stay unchanged until a rich paste. No existing note or WordPress structure modified.
 - [x] Formatting travels in existing a59 inspectorMarks metadata with plain a56 text. 136 inspector tests passed, then 18 focused tests including two added main/new-related Word-save regressions passed. Browser component check: 4 table cells, red rgb(255,0,0), green and bold displayed; screenshot inspected, 290px mobile editor. Automatic build OK.

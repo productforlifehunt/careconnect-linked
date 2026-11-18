@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "@/lib/router-compat";
+import { Link, useSearchParams, useParams, useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import {
   ChevronRight,
@@ -32,7 +32,7 @@ import {
   type ISupportLessonSummary,
   type ISupportQuiz,
 } from "@/data/isupport-modules";
-import { LESSON_CONTENT_IDS } from "@/data/lesson-content-ids";
+import { contentUrl, resourcePath, sectionKey } from "@/features/challenged-content/content-url";
 import { StudyNotesPanel } from "@/components/challenged/StudyNotesPanel";
 import { getCurrentUserIdNumber } from "@/features/shared/current-user";
 
@@ -60,8 +60,10 @@ export default function Resources() {
   const { i18n, t } = useTranslation();
   const isZh = i18n.language?.startsWith("zh");
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeModuleKey = searchParams.get("module");
-  const activeLessonKey = searchParams.get("lesson");
+  const params = useParams<{ module?: string; lesson?: string; section?: string }>();
+  const navigate = useNavigate();
+  const activeModuleKey = params.module ?? searchParams.get("module");
+  const activeLessonKey = params.lesson ?? searchParams.get("lesson");
   const [activeLesson, setActiveLesson] = useState<ISupportLesson | null>(null);
   const [lessonLoading, setLessonLoading] = useState(false);
   const [lessonLoadFailed, setLessonLoadFailed] = useState(false);
@@ -72,10 +74,7 @@ export default function Resources() {
   const activeModule = activeModuleKey ? getModule(activeModuleKey) : null;
 
   const openLesson = (moduleKey: string, lessonKey: string) => {
-    const next = new URLSearchParams(searchParams);
-    next.set("module", moduleKey);
-    next.set("lesson", lessonKey);
-    setSearchParams(next);
+    navigate(`${resourcePath(moduleKey, lessonKey)}?__site=challenged`);
   };
 
   const loadLesson = async (moduleKey: string, lessonKey: string) => {
@@ -141,6 +140,7 @@ export default function Resources() {
         isZh={isZh}
         isComplete={progress.has(activeLesson.key)}
         onToggleComplete={() => toggleComplete(activeLesson.key)}
+        activeSection={params.section}
       />
     );
   }
@@ -328,10 +328,7 @@ export default function Resources() {
                 <button
                   key={m.key}
                   onClick={() => {
-                    const next = new URLSearchParams(searchParams);
-                    next.set("module", m.key);
-                    next.delete("lesson");
-                    setSearchParams(next);
+                    navigate(`${resourcePath(m.key)}?__site=challenged`);
                   }}
                   className="text-left group"
                 >
@@ -482,15 +479,17 @@ function LessonView({
   isZh,
   isComplete,
   onToggleComplete,
+  activeSection,
 }: {
   module: ISupportModule;
   lesson: ISupportLesson;
   isZh: boolean;
   isComplete: boolean;
   onToggleComplete: () => void;
+  activeSection?: string | undefined;
 }) {
 
-  const lessonSections = lesson.sections ?? [];
+  const lessonSections = (lesson.sections ?? []).filter((section) => !activeSection || sectionKey(section.heading) === activeSection);
   const introText = isZh ? lesson.summaryZh : lesson.summary;
   const introLabel = isZh ? "课程导读" : "Lesson overview";
   const lessonLabel = isZh ? "完整学习内容" : "Full lesson";
@@ -558,7 +557,9 @@ function LessonView({
                     </div>
                     <div className="min-w-0 flex-1 space-y-3">
                       <h3 className="text-lg font-semibold leading-tight text-foreground">
-                        {isZh ? section.headingZh : section.heading}
+                        <Link to={`${resourcePath(module.key, lesson.key, sectionKey(section.heading))}?__site=challenged`}>
+                          {isZh ? section.headingZh : section.heading}
+                        </Link>
                       </h3>
                       <div className="space-y-3 text-base leading-7 text-foreground/90">
                         {paragraphs.map((paragraph, paragraphIdx) => (
@@ -667,14 +668,11 @@ function LessonView({
           )}
         </Button>
 
-        {/* Study notes — anchored to this lesson's CCT 217 title row */}
-        {LESSON_CONTENT_IDS[lesson.key] && (
-          <StudyNotesPanel
-            articleId={LESSON_CONTENT_IDS[lesson.key]!}
-            showFinishedToggle
-            sourceTitle={isZh ? lesson.titleZh : lesson.title}
-          />
-        )}
+        <StudyNotesPanel
+          articleUrl={contentUrl(resourcePath(module.key, lesson.key, activeSection))}
+          showFinishedToggle={!activeSection}
+          sourceTitle={isZh ? lesson.titleZh : lesson.title}
+        />
 
       </div>
     </div>

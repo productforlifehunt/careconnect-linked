@@ -20,9 +20,10 @@ import {
   markLessonFinished,
 } from "@/features/study-notes/source.wordpress";
 import { useToast } from "@/hooks/use-toast";
+import { fetchContentAnchor } from "@/features/challenged-content/url-anchor";
 
 interface Props {
-  articleId: string | number;
+  articleUrl: string;
   /** Show the "Mark as finished" toggle (only meaningful for Learn lessons). */
   showFinishedToggle?: boolean | undefined;
   /** Title of the lesson/article, shown on the shared-note page. */
@@ -43,7 +44,15 @@ export function StudyNotesPanel(props: Props) {
   return <StudyNotesInner {...props} />;
 }
 
-function StudyNotesInner({ articleId, showFinishedToggle = false, sourceTitle }: Props) {
+function StudyNotesInner({ articleUrl, showFinishedToggle = false, sourceTitle }: Props) {
+  const anchor = useQuery({ queryKey: ["content-url", articleUrl], queryFn: () => fetchContentAnchor(articleUrl) });
+  const { i18n } = useTranslation();
+  if (anchor.isPending) return <Skeleton className="h-16 w-full" />;
+  if (anchor.error || !anchor.data) return <p role="alert" className="text-sm text-destructive">{i18n.language?.startsWith("zh") ? "学习笔记关联无法加载。" : "Study note association could not load."}</p>;
+  return <ResolvedStudyNotes key={articleUrl} articleId={anchor.data} showFinishedToggle={showFinishedToggle} sourceTitle={sourceTitle} articleUrl={articleUrl} />;
+}
+
+function ResolvedStudyNotes({ articleId, articleUrl, showFinishedToggle = false, sourceTitle }: Props & { articleId: number }) {
   const location = useLocation();
   const { i18n } = useTranslation();
   const isChinese = i18n.language?.startsWith("zh");
@@ -167,7 +176,7 @@ function StudyNotesInner({ articleId, showFinishedToggle = false, sourceTitle }:
                     <h4 className="font-medium">{n.title}</h4>
                     <div className="flex gap-1">
                       <Button size="icon" variant="ghost" aria-label={isChinese ? "分享笔记" : "Share note"} onClick={async () => {
-                        const url = encodeSharedNote({ t: n.title, c: n.content, s: sourceTitle, p: location.pathname });
+                        const url = encodeSharedNote({ t: n.title, c: n.content, s: sourceTitle, p: articleUrl });
                         try { await navigator.clipboard.writeText(url); } catch { /* clipboard blocked */ }
                         toast({ title: isChinese ? "分享链接已复制" : "Share link copied", description: url.slice(0, 80) + "…" });
                       }}>

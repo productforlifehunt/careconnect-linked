@@ -1,7 +1,7 @@
 /**
  * Front-end short articles for the AwareD / CareD / CopeD / SafeD / AccompanieD hubs.
  * One article per subcategory. Content lives here (front-end only). Each article has a
- * title-only anchor row in CCT 217 (see HUB_ARTICLE_CONTENT_IDS) so study notes (REL 256)
+ * URL anchor in CCT217 a55 so study notes (REL 256)
  * can attach to it. General education only — not medical advice.
  */
 export type HubKey = "aware" | "care" | "cope" | "safe" | "accompany";
@@ -501,11 +501,6 @@ export const HUB_ARTICLES: HubArticle[] = [
       "不只联系患者本人，也要联系主要护理者。问一句“你还好吗？”和问病人的情况一样重要。",
     ]),
 ];
-
-/** hub-article key → CCT 217 title-anchor row ID (created via JetEngine GUI). */
-export const HUB_ARTICLE_CONTENT_IDS: Record<string, number> = Object.fromEntries(
-  HUB_ARTICLES.map((x, i) => [x.key, 29 + i]),
-); // rows 29–64, added in HUB_ARTICLES order
 
 export function getHubArticle(key: string) {
   return HUB_ARTICLES.find((x) => x.key === key);
