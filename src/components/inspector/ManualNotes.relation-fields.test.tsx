@@ -165,3 +165,17 @@ it("enables main-note Save when only a selected character changes color", async 
   await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: expect.objectContaining({ id: "404", text: "已有内容", marks: [{ a: 1, b: 2, c: 3 }] }) }));
   await screen.findByText("「群组注释」已保存并读回确认。");
 });
+
+it('Word paste saves the plain body and rich table together on the main note', async () => {
+  const note = { ...original, key: 'page|/word-save', id: '405', marks: [] };
+  mocks.load.mockResolvedValue({ notes: [note] });
+  mocks.list.mockResolvedValue({ notes: [note] });
+  mocks.save.mockImplementation(async ({ data }) => ({ note: { ...note, ...data } }));
+  render(<ManualNotes noteKey={note.key} scope="page" page="/word-save" label="Word" />);
+  const ta = await screen.findByRole('textbox', { name: '注释内容' }) as HTMLTextAreaElement;
+  ta.setSelectionRange(0, ta.value.length);
+  fireEvent.paste(ta, { clipboardData: { getData: (type: string) => type === 'text/html' ? '<table><tr><td><span style="color:#ff0000">Word原文</span></td></tr></table>' : '' } });
+  await waitFor(() => expect(document.querySelector('td')?.textContent).toBe('Word原文'));
+  fireEvent.click(screen.getByRole('button', { name: '保存注释' }));
+  await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: expect.objectContaining({ text: expect.stringContaining('Word原文'), marks: expect.arrayContaining([expect.objectContaining({ c: -1, document: expect.objectContaining({ type: 'doc' }) })]) }) }));
+});

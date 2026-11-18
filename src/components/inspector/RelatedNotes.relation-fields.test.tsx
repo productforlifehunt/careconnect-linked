@@ -257,3 +257,15 @@ it("new related notes submit their selected colors with the first save", async (
   fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", create: expect.objectContaining({ text: "同同", marks: [{ a: 1, b: 2, c: 4 }] }) } }));
 });
+
+it('Word paste into a new related note does not lose formatting when body and marks update together', async () => {
+  mocks.list.mockResolvedValue({ notes: [] }); mocks.link.mockResolvedValue({ notes: [] });
+  render(<RelatedNotes noteId="101" />);
+  await screen.findByText('关联注释 · 0 条');
+  fireEvent.click(screen.getByRole('button', { name: '新建关联注释' }));
+  fireEvent.change(screen.getByPlaceholderText('名字'), { target: { value: 'Word' } });
+  fireEvent.paste(screen.getByPlaceholderText('内容'), { clipboardData: { getData: (type: string) => type === 'text/html' ? '<p><span style="color:#ff0000">Word关联原文</span></p>' : '' } });
+  await waitFor(() => expect(document.querySelector('.note-rich-content')?.textContent).toContain('Word关联原文'));
+  fireEvent.click(screen.getByRole('button', { name: '保存并关联' }));
+  await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: '101', create: expect.objectContaining({ text: 'Word关联原文', marks: expect.arrayContaining([expect.objectContaining({ document: expect.objectContaining({ type: 'doc' }) })]) }) } }));
+});

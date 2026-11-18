@@ -1,6 +1,7 @@
 ## Current request: Word-formatted inspector note paste (2026-11-18)
-- [ ] Preserve pasted Word text colors, paragraphs, lists and tables in all note editors, with existing plain notes unchanged.
-- [ ] Save formatting with the current note metadata, test paste/edit/reload, and verify the actual preview; do not modify existing notes automatically.
+- [x] Preserve pasted Word text colors, paragraphs, lists and tables in shared note editors; existing plain notes and their exact color ranges stay unchanged until a rich paste. No existing note or WordPress structure modified.
+- [x] Formatting travels in existing a59 inspectorMarks metadata with plain a56 text. 136 inspector tests passed, then 18 focused tests including two added main/new-related Word-save regressions passed. Browser component check: 4 table cells, red rgb(255,0,0), green and bold displayed; screenshot inspected, 290px mobile editor. Automatic build OK.
+- [ ] Real researcher server save/reload and a clipboard copied by Microsoft Word remain unverified; browser checked pasted Word-style HTML in a temporary component harness, not authenticated live note persistence. Draftbit current remote revision/runtime unverified; no automatic Word-file synchronization implemented or claimed.
 
 ## Current request: Unlimited AI and backend-only usage (2026-11-16)
 - [x] Removed welcome credit writes/messages; all seven profile App IDs return unlimited availability without reading balances. Existing balances preserved.

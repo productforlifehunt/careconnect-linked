@@ -6,7 +6,7 @@ import { readNoteMarks, writeNoteMarks, richNoteDocument, type Mark } from '@/fe
 afterEach(cleanup);
 beforeAll(() => {
   Range.prototype.getClientRects = () => [] as unknown as DOMRectList;
-  Range.prototype.getBoundingClientRect = () => new DOMRect();
+  Range.prototype.getBoundingClientRect = () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, right: 0, bottom: 0, left: 0, toJSON: () => ({}) });
 });
 
 it('Word text colors, table cells, bold and lists survive metadata save/readback', async () => {
