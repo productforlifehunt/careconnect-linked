@@ -538,7 +538,7 @@ export async function fetchCareTipsWordPress(caredOneId: string): Promise<any[]>
   } catch (e) { throw e instanceof Error ? e : new Error(String(e)); }
 }
 
-export async function createCareTipWordPress(tip: { user_id: string; title?: string | undefined; content: string; category?: string | undefined; is_pinned?: boolean | undefined }): Promise<void> {
+export async function createCareTipWordPress(tip: { user_id: string; title?: string | undefined; content: string; category?: string | undefined; is_pinned?: boolean | undefined }): Promise<number> {
   const created = await wordpressCCTFetch<any>(T.careTip.slug, {
     method: "POST",
     body: {
@@ -550,6 +550,7 @@ export async function createCareTipWordPress(tip: { user_id: string; title?: str
   });
   const newId = normalizeWpObjectId(created?.item_id || created?._ID || created?.id);
   await linkRel(REL_USER_CARE_TIP, normalizeWpObjectId(tip.user_id), newId);
+  return newId;
 }
 
 export async function updateCareTipWordPress(id: string, updates: Record<string, any>): Promise<void> {

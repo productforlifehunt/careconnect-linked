@@ -1,12 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Pencil, Trash2, Plus, BookOpenCheck, Share2 } from "lucide-react";
+import { Pencil, Trash2, Plus, Share2, Star, HeartHandshake } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { encodeSharedNote } from "@/lib/shared-note";
 import { getCurrentUserIdNumber } from "@/features/shared/current-user";
@@ -16,16 +15,15 @@ import {
   createStudyNote,
   updateStudyNote,
   deleteStudyNote,
-  isLessonFinished,
-  markLessonFinished,
+  saveStudyNoteAsCareTip,
 } from "@/features/study-notes/source.wordpress";
 import { useToast } from "@/hooks/use-toast";
 import { fetchContentAnchor } from "@/features/challenged-content/url-anchor";
+import { isContentFavorite, markContentRead, setContentFavorite } from "@/features/challenged-content/content-local-state";
+import { useUserCaredOnes } from "@/features/dashboard/use-dashboard-data";
 
 interface Props {
   articleUrl: string;
-  /** Show the "Mark as finished" toggle (only meaningful for Learn lessons). */
-  showFinishedToggle?: boolean | undefined;
   /** Title of the lesson/article, shown on the shared-note page. */
   sourceTitle?: string | undefined;
 }
@@ -44,15 +42,15 @@ export function StudyNotesPanel(props: Props) {
   return <StudyNotesInner {...props} />;
 }
 
-function StudyNotesInner({ articleUrl, showFinishedToggle = false, sourceTitle }: Props) {
+function StudyNotesInner({ articleUrl, sourceTitle }: Props) {
   const anchor = useQuery({ queryKey: ["content-url", articleUrl], queryFn: () => fetchContentAnchor(articleUrl) });
   const { i18n } = useTranslation();
   if (anchor.isPending) return <Skeleton className="h-16 w-full" />;
   if (anchor.error || !anchor.data) return <p role="alert" className="text-sm text-destructive">{i18n.language?.startsWith("zh") ? "学习笔记关联无法加载。" : "Study note association could not load."}</p>;
-  return <ResolvedStudyNotes key={articleUrl} articleId={anchor.data} showFinishedToggle={showFinishedToggle} sourceTitle={sourceTitle} articleUrl={articleUrl} />;
+  return <ResolvedStudyNotes key={articleUrl} articleId={anchor.data} sourceTitle={sourceTitle} articleUrl={articleUrl} />;
 }
 
-function ResolvedStudyNotes({ articleId, articleUrl, showFinishedToggle = false, sourceTitle }: Props & { articleId: number }) {
+function ResolvedStudyNotes({ articleId, articleUrl, sourceTitle }: Props & { articleId: number }) {
   const location = useLocation();
   const { i18n } = useTranslation();
   const isChinese = i18n.language?.startsWith("zh");
@@ -70,10 +68,19 @@ function ResolvedStudyNotes({ articleId, articleUrl, showFinishedToggle = false,
     queryFn: () => fetchStudyNotesForArticle(articleId),
   });
 
-  const finishedQuery = useQuery({
-    queryKey: ["lesson-finished", String(articleId)],
-    queryFn: () => isLessonFinished(articleId),
-    enabled: showFinishedToggle,
+  const [favorite, setFavorite] = useState(false);
+  useEffect(() => { markContentRead(articleUrl); setFavorite(isContentFavorite(articleUrl)); }, [articleUrl]);
+  const caredOnes = useUserCaredOnes();
+  const [tipNoteId, setTipNoteId] = useState<string | null>(null);
+  const tipMut = useMutation({
+    mutationFn: (v: { caredOneId: string; title: string; content: string }) =>
+      saveStudyNoteAsCareTip({ article_id: articleId, cared_one_id: v.caredOneId, title: v.title, content: v.content }),
+    onSuccess: () => {
+      setTipNoteId(null);
+      qc.invalidateQueries({ queryKey: ["careTips"] });
+      toast({ title: isChinese ? "已存为护理贴士" : "Saved as care tip" });
+    },
+    onError: () => toast({ title: isChinese ? "保存失败" : "Save failed", variant: "destructive" }),
   });
 
   const createMut = useMutation({
@@ -103,28 +110,12 @@ function ResolvedStudyNotes({ articleId, articleUrl, showFinishedToggle = false,
     },
   });
 
-  const finishedMut = useMutation({
-    mutationFn: (next: boolean) => markLessonFinished(articleId, next),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["lesson-finished", String(articleId)] }),
-  });
-
   return (
     <section className="space-y-4">
-      {showFinishedToggle && (
-        <Card className="p-4 flex items-center gap-3">
-          <BookOpenCheck className="h-5 w-5 text-primary" />
-          <label className="flex items-center gap-2 cursor-pointer flex-1">
-            <Checkbox
-              checked={!!finishedQuery.data}
-              onCheckedChange={(v) => finishedMut.mutate(!!v)}
-              disabled={finishedMut.isPending}
-            />
-            <span className="text-sm font-medium">
-              {isChinese ? "标记此课程为已完成" : "Mark this lesson as finished"}
-            </span>
-          </label>
-        </Card>
-      )}
+      <Button size="sm" variant="outline" onClick={() => { setContentFavorite(articleUrl, !favorite); setFavorite(!favorite); }}>
+        <Star className={favorite ? "h-4 w-4 mr-2 fill-current" : "h-4 w-4 mr-2"} />
+        {favorite ? (isChinese ? "已收藏" : "Saved") : (isChinese ? "收藏" : "Save")}
+      </Button>
 
       <Card className="p-4 space-y-3">
         <h3 className="text-base font-semibold flex items-center gap-2">
@@ -193,6 +184,22 @@ function ResolvedStudyNotes({ articleId, articleUrl, showFinishedToggle = false,
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{n.content}</p>
+                  {tipNoteId === n.id ? (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(caredOnes.data ?? []).map((c: any) => (
+                        <Button key={c.cared_one.id} size="sm" variant="outline" disabled={tipMut.isPending}
+                          onClick={() => tipMut.mutate({ caredOneId: c.cared_one.id, title: n.title, content: n.content })}>
+                          {c.cared_one.full_name}
+                        </Button>
+                      ))}
+                      <Button size="sm" variant="ghost" onClick={() => setTipNoteId(null)}>{isChinese ? "取消" : "Cancel"}</Button>
+                    </div>
+                  ) : (
+                    <Button size="sm" variant="ghost" className="mt-2" onClick={() => setTipNoteId(n.id)}>
+                      <HeartHandshake className="h-3.5 w-3.5 mr-2" />
+                      {isChinese ? "存为被照护者的护理贴士" : "Save as a care tip"}
+                    </Button>
+                  )}
                 </>
               )}
             </Card>

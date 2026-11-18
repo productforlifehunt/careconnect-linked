@@ -3,24 +3,17 @@
  * Data dictionary (the only source of truth):
  *   CCT 218 `study_notes` — a55 Title, a56 Content
  *   REL 256: 217. Challenged App Content → 218. User's study notes (1:M, no meta)
- *   REL 255: Users → 217. Challenged App Content (1:M)
- *            meta a55 = "User has finished learning this lesson" { b55 Yes | b56 No }
+ *   REL 257: 217. Challenged App Content → 209. Cared one's care tip (1:M)
+ *   Progress, read state and favourites live in the browser (content-local-state.ts).
  */
 import { wordpressCCTFetch, wordpressFetch } from "@/features/shared/wordpress-client";
 import { readLinkedCCTRows } from "@/features/shared/cct-rows";
 import { getCurrentUserIdNumber } from "@/features/shared/current-user";
-import { R, T, WP } from "@/integrations/wp-schema";
+import { R, T } from "@/integrations/wp-schema";
 
 const SLUG = T.studyNote.slug;
 const F = { title: T.studyNote.f.TITLE, content: T.studyNote.f.CONTENT };
 const REL_ARTICLE_NOTES = R.contentStudyNotes;
-const REL_USER_FINISHED = R.userFinishedContent;
-const REL255 = WP.rel["255"] as unknown as {
-  f: Record<string, string>;
-  opt: Record<string, Record<string, string>>;
-};
-const FINISHED_FIELD = REL255.f["USER_HAS_FINISHED_LEARNING_THIS_LESSON"]!;
-const FINISHED_YES = REL255.opt["USER_HAS_FINISHED_LEARNING_THIS_LESSON"]!["YES"];
 
 
 export interface StudyNote {
@@ -89,32 +82,13 @@ export async function deleteStudyNote(id: string): Promise<void> {
   await wordpressCCTFetch(SLUG, { id, method: "DELETE" });
 }
 
-export async function isLessonFinished(articleId: string | number): Promise<boolean> {
-  const userId = getCurrentUserIdNumber();
-  const aid = normalizeArticleId(articleId);
-  if (!userId || !aid) return false;
-    const rels = await wordpressFetch<any[]>(`jet-rel/${REL_USER_FINISHED}/children/${userId}`);
-    // Relation meta: FINISHED_FIELD === "Yes" means the lesson is done.
-    return (Array.isArray(rels) ? rels : []).some((r: any) => {
-      if (Number(r.child_object_id) !== aid) return false;
-      const v = r?.meta?.[FINISHED_FIELD] ?? r?.[FINISHED_FIELD];
-      return String(v) === FINISHED_YES;
-    });
-}
-
-export async function markLessonFinished(articleId: string | number, finished = true): Promise<void> {
-  const userId = getCurrentUserIdNumber();
-  const aid = normalizeArticleId(articleId);
-  if (!userId || !aid) throw new Error("Authentication and a valid article ID are required");
-  if (finished) {
-    await wordpressFetch(`jet-rel/${REL_USER_FINISHED}`, {
-      method: "POST",
-      body: { parent_id: userId, child_id: aid, context: "child", store_items_type: "update", meta: { [FINISHED_FIELD]: FINISHED_YES } },
-    });
-  } else {
-    await wordpressFetch(`jet-rel/${REL_USER_FINISHED}`, {
-      method: "POST",
-      body: { parent_id: userId, child_id: aid, context: "child", store_items_type: "disconnect" },
-    });
-  }
+/** Save a study note as a care tip (CCT 209) for one cared one: REL 243 to the cared one, REL 257 to the CCT 217 content row. */
+export async function saveStudyNoteAsCareTip(input: { article_id: string | number; cared_one_id: string; title: string; content: string }): Promise<void> {
+  const aid = normalizeArticleId(input.article_id);
+  const { createCareTipWordPress } = await import("@/features/cared-ones/source.wordpress-extended");
+  const tipId = await createCareTipWordPress({ user_id: input.cared_one_id, title: input.title, content: input.content });
+  await wordpressFetch(`jet-rel/${R.contentCareTips}`, {
+    method: "POST",
+    body: { parent_id: aid, child_id: tipId, context: "child", store_items_type: "update" },
+  });
 }

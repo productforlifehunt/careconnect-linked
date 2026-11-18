@@ -670,7 +670,6 @@ function LessonView({
 
         <StudyNotesPanel
           articleUrl={contentUrl(resourcePath(module.key, lesson.key, activeSection))}
-          showFinishedToggle={!activeSection}
           sourceTitle={isZh ? lesson.titleZh : lesson.title}
         />
 
