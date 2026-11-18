@@ -1,6 +1,13 @@
 import { bindingDocument } from './position-bindings';
 
-export type Mark = { a: number; b: number; c: number };
+import type { JSONContent } from '@tiptap/core';
+
+// A zero-length unpainted entry carries the rich document through every existing
+// save, version-copy and readback path; ordinary character ranges remain intact.
+export type Mark = { a: number; b: number; c: number; document?: JSONContent | undefined };
+export function richNoteDocument(marks: Mark[] = []): JSONContent | undefined {
+  return marks.find(mark => mark.a === 0 && mark.b === 0 && mark.c === -1 && mark.document)?.document;
+}
 export function readNoteMarks(raw?: string): Mark[] | undefined {
   return bindingDocument(raw)["inspectorMarks"] as Mark[] | undefined;
 }

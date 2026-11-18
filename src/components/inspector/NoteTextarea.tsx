@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
+import { legacyNoteMarks, richNoteDocument, type Mark } from "@/features/inspector/note-marks";
+import { plainNoteDocument } from "@/features/inspector/rich-note";
+import type { RichNoteHandle } from './RichNoteEditor';
 import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
@@ -16,6 +18,7 @@ const COLORS = [
 ];
 /** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫粉. */
 const ORDER = [0, 2, 1, 3, 5, 4, 6, 7];
+const RichNoteEditor = React.lazy(() => import('./RichNoteEditor'));
 
 export type { Mark } from "@/features/inspector/note-marks";
 type Part = { start: number; end: number; color?: number | undefined };
@@ -53,6 +56,8 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
 
 export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...props }: Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined }) {
   const ref = React.useRef<HTMLTextAreaElement>(null);
+  const rich = React.useRef<RichNoteHandle>(null);
+  const [paste, setPaste] = React.useState<{ html: string; start: number; end: number }>();
   const back = React.useRef<HTMLDivElement>(null);
   const [view, setView] = React.useState({ caret: 1, visible: 0, top: 1 });
   const [marks, setMarks] = React.useState<Mark[]>([]);
@@ -60,6 +65,9 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
   const parts = React.useMemo(() => markedParts(text, marks), [text, marks]);
   const groups = React.useMemo(() => colorGroups(text, parts), [parts, text]);
   const total = text ? text.split("\n").length : 0;
+  const document = richNoteDocument(marks);
+
+  React.useEffect(() => { setPaste(undefined); }, [markKey]);
 
   React.useEffect(() => {
     const next = savedMarks ?? legacyNoteMarks(markKey);
@@ -90,6 +98,7 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
   }, [measure, text]);
 
   const jump = (start: number, end: number) => {
+    if (document || paste) { rich.current?.jump(start, end); return; }
     const el = ref.current;
     if (!el) return;
     el.focus();
@@ -101,6 +110,7 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
   };
 
   const paint = (c: number) => {
+    if (document || paste) { rich.current?.paint(c); return; }
     const el = ref.current;
     if (!el || props.disabled || el.selectionStart === el.selectionEnd) return;
     const next = [...marks, { a: el.selectionStart, b: el.selectionEnd, c }];
@@ -111,7 +121,7 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
   return (
     <div className="space-y-1">
       <div className="flex flex-wrap gap-1" aria-label="标色">
-        {ORDER.map((i) => COLORS[i]!).map((c, k) => { const i = ORDER[k]!; return (
+        {ORDER.map((i) => { const c = COLORS[i]; if (!c) return null; return (
           <Button size="sm" variant="outline" disabled={props.disabled} key={c.name} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => paint(i)}
             className="h-auto flex-col gap-0 rounded border border-input px-1.5 py-1 text-xs font-medium leading-tight" style={{ color: `hsl(var(${c.t}))` }}>
             <span>{c.name}</span>
@@ -126,26 +136,33 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
         {groups.map((g) => (
           <HoverCard key={g.color} openDelay={0} closeDelay={150}>
             <HoverCardTrigger asChild>
-              <button type="button" onClick={() => jump(g.items[0]!.start, g.items[0]!.end)}
+              <Button variant="outline" size="sm" type="button" onClick={() => { const first = g.items[0]; if (first) jump(first.start, first.end); }}
                 className="rounded border border-input bg-background px-2 py-0.5 font-medium"
                 style={{ color: `hsl(var(${COLORS[g.color]?.t}))` }}>
                 {COLORS[g.color]?.name}色 {g.items.length}
-              </button>
+              </Button>
             </HoverCardTrigger>
             <HoverCardContent align="start" className="z-[10001] max-h-64 w-72 space-y-1 overflow-auto p-2">
               <p className="text-[10px] text-muted-foreground">{COLORS[g.color]?.name}色 = {COLORS[g.color]?.use}</p>
               {g.items.map((it, n) => (
-                <button key={it.start} type="button" onClick={() => jump(it.start, it.end)}
+                <Button variant="ghost" size="sm" key={it.start} type="button" onClick={() => jump(it.start, it.end)}
                   className="block w-full rounded px-2 py-1 text-left text-xs hover:bg-muted">
                   <span className="text-muted-foreground">{n + 1} · 第 {it.line} 行　</span>
                   <span style={{ color: `hsl(var(${COLORS[g.color]?.t}))` }}>{it.snippet}</span>
-                </button>
+                </Button>
               ))}
             </HoverCardContent>
           </HoverCard>
         ))}
       </div>
-      <div className="relative">
+      {document || paste ? <React.Suspense fallback={<p className="text-muted-foreground">读取中…</p>}>
+        <RichNoteEditor key={markKey} ref={rich} document={document ?? plainNoteDocument(text, marks)} paste={paste}
+          disabled={props.disabled} label={props['aria-label'] || '注释内容'} rows={props.rows || 8}
+          onChange={(value, next) => {
+            setMarks(next); onMarksChange?.(next);
+            props.onChange?.({ target: { value }, currentTarget: { value } } as React.ChangeEvent<HTMLTextAreaElement>);
+          }} />
+      </React.Suspense> : <><div className="relative">
         <div
           ref={back}
           aria-hidden
@@ -166,11 +183,17 @@ export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...pro
           style={{ scrollbarGutter: "stable", color: "transparent", caretColor: "hsl(var(--foreground))", ...props.style }}
           onScroll={(e) => { measure(); props.onScroll?.(e); }}
           onSelect={(e) => { measure(); props.onSelect?.(e); }}
+          onPaste={(event) => {
+            const html = event.clipboardData.getData('text/html');
+            if (!html || props.disabled) { props.onPaste?.(event); return; }
+            event.preventDefault();
+            setPaste({ html, start: event.currentTarget.selectionStart, end: event.currentTarget.selectionEnd });
+          }}
         />
       </div>
       <p className="text-right text-xs text-muted-foreground">
         第 {view.top}–{Math.min(total, view.top + view.visible - 1) || 0} 行 · 光标第 {view.caret} 行 · 共 {total} 行
-      </p>
+      </p></>}
     </div>
   );
 }

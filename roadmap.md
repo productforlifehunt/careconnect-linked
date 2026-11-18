@@ -1,3 +1,7 @@
+## Current request: Word-formatted inspector note paste (2026-11-18)
+- [ ] Preserve pasted Word text colors, paragraphs, lists and tables in all note editors, with existing plain notes unchanged.
+- [ ] Save formatting with the current note metadata, test paste/edit/reload, and verify the actual preview; do not modify existing notes automatically.
+
 ## Current request: Unlimited AI and backend-only usage (2026-11-16)
 - [x] Removed welcome credit writes/messages; all seven profile App IDs return unlimited availability without reading balances. Existing balances preserved.
 - [x] Existing AI dispatcher deployed with common backend response metrics; real signed-in call returned reply and ai_usage log. Unlocked #6840 corrected and fully read back; bindings/lock unchanged. CCT193 inspected in GUI, not modified.

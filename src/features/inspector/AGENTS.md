@@ -5,3 +5,4 @@
 - Page note keys are route + sub-app (`page|/cared-ones/:id/medicine?__site=<site>`), never host; historic unscoped page bindings stay readable on every sub-app, and this app's 所有子App scope uses `site|challenged-all` so it never mixes with other apps sharing CCT324.
 
 - Inspector highlight ranges save with each CCT324 record in a59 inspectorMarks through existing manual Save actions, preserving bindings and plain a56 text so colors travel with the note.
+- Word-pasted notes use the existing Tiptap schema; a zero-length c=-1 inspectorMarks entry carries its JSON document through all save/version paths while a56 stays readable plain text, avoiding a second storage contract or WordPress schema change.

@@ -158,7 +158,7 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
                   relationDetails: n.relationDetails,
                 };
                 const set = (v: Partial<Edit>) =>
-                  { setState((current) => ({ ...current, success: undefined, error: undefined })); setEdits((m) => ({ ...m, [n.id]: { ...e, ...v } })); };
+                  { setState((current) => ({ ...current, success: undefined, error: undefined })); setEdits((m) => ({ ...m, [n.id]: { ...(m[n.id] || e), ...v } })); };
                 const dirty =
                   JSON.stringify(e.marks ?? []) !== JSON.stringify(n.marks ?? []) ||
                   e.title !== n.title ||
@@ -401,11 +401,11 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
           </label>
           <NoteTextarea
             marks={draft.marks}
-            onMarksChange={(marks) => setDraft({ ...draft, marks })}
+            onMarksChange={(marks) => setDraft(current => current ? { ...current, marks } : current)}
             rows={6}
             placeholder="内容"
             value={draft.text}
-            onChange={(e) => setDraft({ ...draft, text: e.target.value })}
+            onChange={(e) => { const text = e.target.value; setDraft(current => current ? { ...current, text } : current); }}
           />
           <label className="flex items-center gap-2">
             <Switch

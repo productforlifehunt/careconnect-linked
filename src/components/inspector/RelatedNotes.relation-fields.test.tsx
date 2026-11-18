@@ -236,7 +236,7 @@ it("color-only edits save exact ranges and reload from the note", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /#202 · 标色测试/ }));
   const input = screen.getByLabelText("关联注释内容") as HTMLTextAreaElement;
   input.setSelectionRange(2, 4);
-  fireEvent.click(screen.getByRole("button", { name: /^红$/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^红 / }));
   fireEvent.click(screen.getByRole("button", { name: /^保存$/ }));
   await waitFor(() => expect(mocks.update).toHaveBeenCalledWith({ data: expect.objectContaining({ text: "同词同词", marks: [{ a: 2, b: 4, c: 0 }] }) }));
   await screen.findByText("修改成功");
@@ -253,7 +253,7 @@ it("new related notes submit their selected colors with the first save", async (
   const ta = screen.getByPlaceholderText("内容") as HTMLTextAreaElement;
   fireEvent.change(ta, { target: { value: "同同" } });
   ta.setSelectionRange(1, 2);
-  fireEvent.click(screen.getByRole("button", { name: /^蓝$/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^蓝 / }));
   fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", create: expect.objectContaining({ text: "同同", marks: [{ a: 1, b: 2, c: 4 }] }) } }));
 });
