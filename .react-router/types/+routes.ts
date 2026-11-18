@@ -59,6 +59,24 @@ type Pages = {
   "/order-confirmation": {
     params: {};
   };
+  "/resources/:module": {
+    params: {
+      "module": string;
+    };
+  };
+  "/resources/:module/:lesson": {
+    params: {
+      "module": string;
+      "lesson": string;
+    };
+  };
+  "/resources/:module/:lesson/:section": {
+    params: {
+      "module": string;
+      "lesson": string;
+      "section": string;
+    };
+  };
   "/sync-test-draftbit": {
     params: {};
   };
@@ -279,7 +297,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/cared-ones/:personId" | "/cared-ones/:personId/:card" | "/api/public/family-voices" | "/search-remote-caregiver" | "/search-local-caregiver" | "/care-circle/:groupId" | "/search-care-facility" | "/facilities/:id/edit" | "/accompanied" | "/api/server-actions" | "/favorite-caregiver" | "/order-confirmation" | "/sync-test-draftbit" | "/cared-ones" | "/caregiver-setting" | "/delete-after-read" | "/share/card/:token" | "/community" | "/search-caregiver" | "/accompanied/:id" | "/articles" | "/xianyu-listings" | "/facilities/new" | "/group/:groupId" | "/reset-password" | "/awared" | "/brand-compare" | "/caregiver/:id" | "/community/:id" | "/notifications" | "/ai-companion" | "/appointments" | "/articles/:id" | "/cared" | "/coped" | "/facility/:id" | "/how-it-works" | "/safed" | "/trust-safety" | "/care-circle" | "/get-started" | "/awared/:id" | "/join/:code" | "/onboarding" | "/share/note" | "/assistant" | "/cared/:id" | "/check-ins" | "/companion" | "/coped/:id" | "/dashboard" | "/documents" | "/resources" | "/safed/:id" | "/sync-test" | "/bookings" | "/calendar" | "/medicine" | "/messages" | "/settings" | "/checkin" | "/profile" | "/welcome" | "/places" | "/search" | "/inbox" | "/learn" | "/tasks" | "/auth" | "/cart" | "/chat" | "/find" | "/help" | "/ai" | "/*";
+    page: "/" | "/cared-ones/:personId" | "/cared-ones/:personId/:card" | "/api/public/family-voices" | "/search-remote-caregiver" | "/search-local-caregiver" | "/care-circle/:groupId" | "/search-care-facility" | "/facilities/:id/edit" | "/accompanied" | "/api/server-actions" | "/favorite-caregiver" | "/order-confirmation" | "/resources/:module" | "/resources/:module/:lesson" | "/resources/:module/:lesson/:section" | "/sync-test-draftbit" | "/cared-ones" | "/caregiver-setting" | "/delete-after-read" | "/share/card/:token" | "/community" | "/search-caregiver" | "/accompanied/:id" | "/articles" | "/xianyu-listings" | "/facilities/new" | "/group/:groupId" | "/reset-password" | "/awared" | "/brand-compare" | "/caregiver/:id" | "/community/:id" | "/notifications" | "/ai-companion" | "/appointments" | "/articles/:id" | "/cared" | "/coped" | "/facility/:id" | "/how-it-works" | "/safed" | "/trust-safety" | "/care-circle" | "/get-started" | "/awared/:id" | "/join/:code" | "/onboarding" | "/share/note" | "/assistant" | "/cared/:id" | "/check-ins" | "/companion" | "/coped/:id" | "/dashboard" | "/documents" | "/resources" | "/safed/:id" | "/sync-test" | "/bookings" | "/calendar" | "/medicine" | "/messages" | "/settings" | "/checkin" | "/profile" | "/welcome" | "/places" | "/search" | "/inbox" | "/learn" | "/tasks" | "/auth" | "/cart" | "/chat" | "/find" | "/help" | "/ai" | "/*";
   };
   "routes/cared-ones.$personId._index.tsx": {
     id: "routes/cared-ones.$personId._index";
@@ -328,6 +346,18 @@ type RouteFiles = {
   "routes/order-confirmation.tsx": {
     id: "routes/order-confirmation";
     page: "/order-confirmation";
+  };
+  "routes/resources_.$module.tsx": {
+    id: "routes/resources_.$module";
+    page: "/resources/:module" | "/resources/:module/:lesson" | "/resources/:module/:lesson/:section";
+  };
+  "routes/resources_.$module.$lesson.tsx": {
+    id: "routes/resources_.$module.$lesson";
+    page: "/resources/:module/:lesson" | "/resources/:module/:lesson/:section";
+  };
+  "routes/resources_.$module.$lesson.$section.tsx": {
+    id: "routes/resources_.$module.$lesson.$section";
+    page: "/resources/:module/:lesson/:section";
   };
   "routes/sync-test-draftbit.tsx": {
     id: "routes/sync-test-draftbit";
@@ -601,6 +631,9 @@ type RouteModules = {
   "routes/api.server-actions": typeof import("./src/app/routes/api.server-actions.ts");
   "routes/favorite-caregiver": typeof import("./src/app/routes/favorite-caregiver.tsx");
   "routes/order-confirmation": typeof import("./src/app/routes/order-confirmation.tsx");
+  "routes/resources_.$module": typeof import("./src/app/routes/resources_.$module.tsx");
+  "routes/resources_.$module.$lesson": typeof import("./src/app/routes/resources_.$module.$lesson.tsx");
+  "routes/resources_.$module.$lesson.$section": typeof import("./src/app/routes/resources_.$module.$lesson.$section.tsx");
   "routes/sync-test-draftbit": typeof import("./src/app/routes/sync-test-draftbit.tsx");
   "routes/cared-ones._index": typeof import("./src/app/routes/cared-ones._index.tsx");
   "routes/caregiver-setting": typeof import("./src/app/routes/caregiver-setting.tsx");
