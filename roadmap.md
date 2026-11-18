@@ -1,7 +1,9 @@
 ## Current request: ChallengeD content URL anchors (2026-11-18)
-- [ ] Inventory every hub article, resource module, lesson and lesson subsection; assign independent URLs while preserving existing links.
+- [x] Inventory: 36 hub articles, 5 modules, 23 lessons, 160 subsections = 224 distinct URLs. 2026-11-18 all 224 localhost pages opened and displayed the exact expected content headings.
 - [ ] Replace hardcoded CCT217 IDs with exact a55 URL lookup; preserve REL255/256 and existing records. Populate a55 and missing anchors through /afresh JetEngine GUI only.
-- [ ] Run focused tests and actual page / authenticated note readback checks; report exact coverage and Draftbit verification separately.
+- [x] Requested read-only API audit: all 224 exact a55 queries returned 200 after retrying two timeouts. 87 matched exactly, 137 missing, zero duplicates. Existing 51 rows still contain titles; 86 missing new anchors. REL255/256 reads on 87 matched rows returned 200 and empty arrays. Full item results: docs/challenged-content-url-audit.md. No WordPress GUI login or mutation performed this audit.
+- [x] Focused tests 3/3 pass; preview build OK. CCT verification API-only preference saved.
+- [ ] Remaining implementation: 137 missing URL associations; authenticated note save/readback and published/Draftbit runtime unverified. This request audits, not database mutation.
 
 ## Current request: Word-formatted inspector note paste (2026-11-18)
 - [x] Preserve pasted Word text colors, paragraphs, lists and tables in shared note editors; existing plain notes and their exact color ranges stay unchanged until a rich paste. No existing note or WordPress structure modified.
