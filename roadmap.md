@@ -1,7 +1,7 @@
 ## Current request: Supplement actual operations in note section 4 (2026-11-19)
-- [ ] Read all current-app bound notes with section 4; compare each functional note with its forms.
-- [ ] Add only missing operations through /afresh note API; preserve all existing text, commercial sections, colors, bindings and locks.
-- [ ] Read back every change and verify protected data; list locked notes needing new specific authorization.
+- [x] API-read 10,664 notes; reviewed current-app 36 bound notes containing section 4 (20 functional all-sub-app notes plus 16 page/element notes); separate commercial #10769 left unchanged.
+- [x] Supplemented 24 notes with concise form/actions descriptions; 12 already describe their interactions and were unchanged. Specific authorization received for #10658/#6866/#6861/#6859/#6856; locks remain enabled.
+- [x] Immediate readbacks 24/24 passed; independent whole-catalogue read confirms 10,640 other bodies/metadata unchanged and all titles/locks preserved. Original text and colored text remain exact; 3 Word documents preserve original nodes. Current-app section-4 scope only; other projects and notes without section 4 not rewritten. No App behavior or WordPress structure changed.
 
 ## Current request: Finish all-sub-app note formatting and verification (2026-11-19)
 - [x] API read current 11 displayed notes; 9 formatted, sample #6862 and commercial #10769 preserved; outside-scope #6840 restored.
