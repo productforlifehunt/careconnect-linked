@@ -12,7 +12,7 @@
 import { T } from "@/integrations/wp-schema";
 
 /** The apps that share the backend. */
-export type AppScope = "afresh" | "adry" | "ablocked" | "benotch" | "challenged" | "carecnc";
+export type AppScope = "afresh" | "adry" | "ablocked" | "notchsafety" | "challenged" | "carecnc";
 
 /**
  * Opaque option codes for the "App" radio. Identical option order on CCT 121 /
@@ -41,12 +41,12 @@ const COMMUNITY_APP_NAME: Record<string, AppScope> = {
   afresh: "afresh",
   adry: "adry",
   ablocked: "ablocked",
-  benotch: "benotch",
+  benotch: "notchsafety",
   challenged: "challenged",
   carecnc: "carecnc",
   careconnected: "carecnc",
-  safety: "benotch",
-  notchsafety: "benotch",
+  safety: "notchsafety",
+  notchsafety: "notchsafety",
 };
 
 function appNameFromSite(value: string | null | undefined): AppScope | undefined {
@@ -110,7 +110,7 @@ const SCOPE_KEY: Record<AppScope, string> = {
   afresh: "AFRESH",
   adry: "ADRY",
   ablocked: "ABLOCKED",
-  benotch: "BENOTCH",
+  notchsafety: "BENOTCH",
   challenged: "CHALLENGED",
   carecnc: "CARECNC",
 };
@@ -161,14 +161,14 @@ export function filterAppScope<TRow extends Record<string, any>>(
  * Per-app user name field on CCT 151 (User's extended profile).
  * The WordPress user login/display name is SHARED across every app on the
  * merged backend and must never be shown. Each app stores its own display
- * name in its own column: a55 afresh, a551 adry, a552 ablocked, a555 benotch,
+ * name in its own column: a55 afresh, a551 adry, a552 ablocked, a555 notchsafety,
  * a556 ChallengeD, a557 CareCNC.
  */
 const USER_NAME_FIELD: Record<AppScope, string> = {
   afresh: T.userProfile.f.USER_NAME_FOR_AFRESH,
   adry: T.userProfile.f.USER_NAME_FOR_ADRY,
   ablocked: T.userProfile.f.USER_NAME_FOR_ABLOCKED,
-  benotch: T.userProfile.f.USER_NAME_FOR_BENOTCH,
+  notchsafety: T.userProfile.f.USER_NAME_FOR_BENOTCH,
   challenged: T.userProfile.f.USER_NAME_FOR_CHALLENGED,
   carecnc: T.userProfile.f.USER_NAME_FOR_CARECNC,
 };

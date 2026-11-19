@@ -5,7 +5,7 @@ vi.mock('@/features/shared/current-user', () => ({ getCurrentUserIdNumber: () =>
 vi.mock('@/features/shared/own-profile-row', () => ({ linkOwnRow: vi.fn() }));
 vi.mock('@/contexts/SiteContext', () => ({ detectSite: () => 'challenged' }));
 import { completeOnboarding, fetchMyAiCredits, type AppId } from './app-profile';
-const apps: AppId[] = ['challenged', 'carecnc', 'notchsafety', 'afresh', 'adry', 'ablocked', 'benotch'];
+const apps: AppId[] = ['challenged', 'carecnc', 'notchsafety', 'afresh', 'adry', 'ablocked'];
 beforeEach(() => { vi.clearAllMocks(); window.dispatchEvent(new Event('wp-write')); });
 it.each(apps)('%s has unlimited credits without reading a finite balance', async app => {
   await expect(fetchMyAiCredits(app)).resolves.toBe(Infinity);

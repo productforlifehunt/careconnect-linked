@@ -39,10 +39,10 @@ describe("CCT 149 app separation", () => {
     ["afresh", "afresh"],
     ["adry", "adry"],
     ["ablocked", "ablocked"],
-    ["benotch", "benotch"],
+    ["benotch", "notchsafety"],
     ["challenged-p1-v1", "challenged"],
     ["carecnc", "carecnc"],
-    ["safety", "benotch"],
+    ["safety", "notchsafety"],
   ])("resolves %s to the canonical app name", (site, appName) => {
     setSite(site);
     expect(communityAppName()).toBe(appName);
@@ -87,7 +87,7 @@ describe("CCT 149 app separation", () => {
 
     expect(fetchCCT).toHaveBeenCalledWith("afresh_community_pos", {
       method: "POST",
-      body: { a55: "Title", a56: "Body", a01: "benotch", a59: "", a58: "", a60: "" },
+      body: { a55: "Title", a56: "Body", a01: "notchsafety", a59: "", a58: "", a60: "" },
     });
   });
 

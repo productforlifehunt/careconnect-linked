@@ -84,7 +84,6 @@ const LEGACY_NAME: Partial<Record<AppId, string>> = {
   afresh: "a55",
   adry: "a551",
   ablocked: "a552",
-  benotch: "a555",
 };
 const LEGACY_SETTINGS: Partial<Record<AppId, string>> = {
   challenged: "a95",
@@ -93,7 +92,6 @@ const LEGACY_SETTINGS: Partial<Record<AppId, string>> = {
   afresh: "a87",
   adry: "a88",
   ablocked: "a89",
-  benotch: "a90",
 };
 
 async function childRowIds(userId: number): Promise<string[]> {

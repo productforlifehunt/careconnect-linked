@@ -3,7 +3,8 @@
 - [x] Replace incorrect note descriptions with the supplied specification, independent of implementation status.
 - [x] User confirmed: caregiver default is caregiver (typo in spec); "no response" logs as missed dose/check-in. Both already match implementation.
 - [x] Remaining confirmed items resolved: both knowledge files already carry Agent Skills front matter; ai-dynamic-knowledge already owns AI reads/writes by design (field codes stay in feature layer per its own rule 4 — no wholesale move); AISmartBriefing now render-only via useAIBriefing hook in src/lib/ai-briefing.ts; family-voice impersonation verified to exist only in explicit call mode (AICompanionChat voiceStyle returns "" unless mode==="call"), main chat unaffected; voice+image already processed together (voice-chat transcribe → vision-chat with image). 10/10 AI tests pass, typecheck clean, build OK.
-- [ ] Blocked on user answers: benotch→notchsafety legacy data rename; image/voice generation model substitution (GPT-5 Nano cannot).
+- [x] benotch→notchsafety rename (code + 1 legacy calendar row)
+- [ ] Image generation model: voice already uses Aliyun Qwen/CosyVoice; image output still blocked on model choice
 - [ ] Run relevant tests and real signed-in AI flows; report specification conflicts, remaining blockers and unverified Draftbit separately.
 
 ## Current request: Forum and facility related notes (2026-11-19)

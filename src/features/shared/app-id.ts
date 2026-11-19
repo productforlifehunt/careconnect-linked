@@ -7,8 +7,7 @@ export type AppId =
   | "notchsafety"
   | "afresh"
   | "adry"
-  | "ablocked"
-  | "benotch";
+  | "ablocked";
 
 /**
  * Resolve the running product without loading the WordPress schema used by
