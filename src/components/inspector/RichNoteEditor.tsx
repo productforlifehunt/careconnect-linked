@@ -75,6 +75,9 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
     <div className="note-rich-editor rounded-md border border-input bg-background text-sm text-foreground" style={{ '--note-editor-height': `${Math.max(rows, 4) * 1.5 + 1}rem` } as React.CSSProperties}>
       <EditorContent editor={editor} />
     </div>
+    <div className="flex items-center justify-between gap-2">
+    <button type="button" disabled={disabled || !editor} className="rounded border border-input px-2 py-0.5 text-xs text-muted-foreground hover:bg-muted disabled:opacity-50" onClick={() => { if (!editor) return; const { from, to } = editor.state.selection; editor.chain().focus().selectAll().unsetFontFamily().unsetFontSize().setTextSelection({ from, to }).run(); }}>统一字体字号（Inter · 14px）</button>
     <p className="text-right text-xs text-muted-foreground">光标第 {caret} 行 · 共 {editor?.getText({ blockSeparator: '\n' }).split('\n').length || 0} 行</p>
+    </div>
   </>;
 });
