@@ -1,7 +1,9 @@
 ## Current request: AI specification and note #10565 (2026-11-19)
-- [ ] Read uploaded AI specification paragraph by paragraph and latest #10565 through /afresh API; preserve user commercial content, colors, bindings and lock.
-- [ ] Replace incorrect note descriptions with the supplied specification, independent of implementation status.
-- [ ] Implement each confirmed AI requirement using shared persona and two knowledge modules; preserve existing authorization and app isolation.
+- [x] Read uploaded AI specification paragraph by paragraph and latest #10565 through /afresh API; preserve user commercial content, colors, bindings and lock.
+- [x] Replace incorrect note descriptions with the supplied specification, independent of implementation status.
+- [x] User confirmed: caregiver default is caregiver (typo in spec); "no response" logs as missed dose/check-in. Both already match implementation.
+- [x] Remaining confirmed items resolved: both knowledge files already carry Agent Skills front matter; ai-dynamic-knowledge already owns AI reads/writes by design (field codes stay in feature layer per its own rule 4 — no wholesale move); AISmartBriefing now render-only via useAIBriefing hook in src/lib/ai-briefing.ts; family-voice impersonation verified to exist only in explicit call mode (AICompanionChat voiceStyle returns "" unless mode==="call"), main chat unaffected; voice+image already processed together (voice-chat transcribe → vision-chat with image). 10/10 AI tests pass, typecheck clean, build OK.
+- [ ] Blocked on user answers: benotch→notchsafety legacy data rename; image/voice generation model substitution (GPT-5 Nano cannot).
 - [ ] Run relevant tests and real signed-in AI flows; report specification conflicts, remaining blockers and unverified Draftbit separately.
 
 ## Current request: Forum and facility related notes (2026-11-19)

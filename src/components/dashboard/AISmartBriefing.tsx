@@ -1,48 +1,15 @@
-import { useCallback, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Sparkles, RefreshCw, AlertTriangle } from "lucide-react";
-import { invokeAI, parseAIJson } from "@/lib/ai";
-import { buildBriefingRequest } from "@/lib/ai-dynamic-knowledge";
-import { resolveBriefingFacts } from "@/lib/ai-dynamic-knowledge";
+import { useAIBriefing } from "@/lib/ai-briefing";
 import i18n from "@/i18n/config";
 import { formatDate } from "@/lib/locale";
-
-type Briefing = {
-  alerts?:
-    | Array<{ level?: string | undefined; text?: string | undefined }>
-    | undefined;
-  summary?: string | undefined;
-  suggestions?:
-    | Array<{ title?: string | undefined; detail?: string | undefined }>
-    | undefined;
-};
 
 export function AISmartBriefing() {
   const isCN = (i18n.language || "").startsWith("zh");
   const Z = (cn: string, en: string) => (isCN ? cn : en);
-  const [data, setData] = useState<Briefing | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const run = useCallback(async () => {
-    setLoading(true);
-    setFailed(false);
-    try {
-      const facts = await resolveBriefingFacts({ isChinese: isCN });
-      const reply = await invokeAI(buildBriefingRequest(facts, isCN), {
-        language: isCN ? "zh" : "en",
-      });
-      const parsed = parseAIJson<Briefing>(reply);
-      if (parsed) setData(parsed);
-      else setData({ summary: reply });
-    } catch {
-      setFailed(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [isCN]);
+  const { data, loading, failed, run } = useAIBriefing(isCN);
 
   const buttonLabel = data
     ? Z("重新生成简报", "Regenerate briefing")
