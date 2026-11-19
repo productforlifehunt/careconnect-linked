@@ -63,6 +63,7 @@ export function buildSystemPrompt(language = "auto", site?: string): string {
  * self-narration that says it is talking to the user; keep ordinary greetings.
  */
 const OPENER_PATTERNS: RegExp[] = [
+  /^[^\n:：]{1,40}[（(](?:listener|speaker|听者|说话者|对象)[)）]\s*[:：]\s*/i,
   /^i(?:'|’)m (?:talking|speaking) (?:to|with) you(?: now)?[^.!?\n]*[.!?]?\s*/i,
   /^(?:你好[，,]\s*)?我(?:现在)?(?:就)?(?:在)?(?:直接)?(?:和|跟)(?:你|您|她|他)(?:说话|聊|聊天|说)(?:了|吧)?[，。!！,\s]*/,
 ];

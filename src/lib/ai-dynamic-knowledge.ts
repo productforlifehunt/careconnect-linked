@@ -337,7 +337,7 @@ function viewerRoleText(profile: any, isChinese: boolean): string {
   if (roles.some((role) => role.includes("cared"))) {
     return Z(isChinese, "账号登记为被护理者本人（只是起始假设，可随对话改变）", "account is registered as the person receiving care (starting assumption only; it may change during the conversation)");
   }
-  if (roles.some((role) => role.includes("care"))) {
+  if (roles.some((role) => role.includes("caring") || role.includes("care"))) {
     return Z(isChinese, "账号登记为照护者（只是起始假设，可随对话改变）", "account is registered as a caregiver (starting assumption only; it may change during the conversation)");
   }
   return Z(isChinese, "账号登记身份未明确（请根据当前对话判断）", "the account role is not specified; infer the speaker from the current conversation");
