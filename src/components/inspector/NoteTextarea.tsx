@@ -54,13 +54,19 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
   return out.sort((a, b) => ORDER.indexOf(a.color) - ORDER.indexOf(b.color));
 }
 
-export function NoteTextarea({ markKey, marks: savedMarks, onMarksChange, ...props }: Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined }) {
+type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined };
+
+export function NoteTextarea(props: NoteTextareaProps) {
+  return <NoteTextareaContent key={props.markKey} {...props} />;
+}
+
+function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...props }: NoteTextareaProps) {
   const ref = React.useRef<HTMLTextAreaElement>(null);
   const rich = React.useRef<RichNoteHandle>(null);
   const [paste, setPaste] = React.useState<{ html: string; start: number; end: number }>();
   const back = React.useRef<HTMLDivElement>(null);
   const [view, setView] = React.useState({ caret: 1, visible: 0, top: 1 });
-  const [marks, setMarks] = React.useState<Mark[]>([]);
+  const [marks, setMarks] = React.useState<Mark[]>(() => savedMarks ?? legacyNoteMarks(markKey));
   const text = props.value;
   const parts = React.useMemo(() => markedParts(text, marks), [text, marks]);
   const groups = React.useMemo(() => colorGroups(text, parts), [parts, text]);

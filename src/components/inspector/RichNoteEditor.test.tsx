@@ -43,3 +43,18 @@ it('clipboard strips executable elements and retains table content', () => {
   expect(cleaned).not.toContain('<script'); expect(cleaned).not.toContain('<iframe');
   expect(cleaned).toContain('不改内容');
 });
+
+it('switching between saved Word notes displays each note without changing either document', async () => {
+  const changed = vi.fn(); const marked = vi.fn();
+  const first = '信息卡片\n原文'; const second = '护理方法\n第二条';
+  const firstMarks: Mark[] = [{ a: 0, b: 0, c: -1, document: plainNoteDocument(first, []) }];
+  const secondMarks: Mark[] = [{ a: 0, b: 0, c: -1, document: plainNoteDocument(second, []) }];
+  const view = render(<NoteTextarea aria-label="切换笔记" markKey="6855" value={first} marks={firstMarks} onChange={changed} onMarksChange={marked} />);
+  await waitFor(() => expect(view.getByRole('textbox').textContent).toBe('信息卡片原文'));
+  view.rerender(<NoteTextarea aria-label="切换笔记" markKey="6862" value={second} marks={secondMarks} onChange={changed} onMarksChange={marked} />);
+  await waitFor(() => expect(view.getByRole('textbox').textContent).toBe('护理方法第二条'));
+  view.rerender(<NoteTextarea aria-label="切换笔记" markKey="6855" value={first} marks={firstMarks} onChange={changed} onMarksChange={marked} />);
+  await waitFor(() => expect(view.getByRole('textbox').textContent).toBe('信息卡片原文'));
+  expect(changed).not.toHaveBeenCalled();
+  expect(marked).not.toHaveBeenCalled();
+});

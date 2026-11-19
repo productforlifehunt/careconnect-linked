@@ -43,7 +43,7 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
     },
     onSelectionUpdate: ({ editor: e }) => setCaret(e.state.doc.textBetween(0, e.state.selection.from, '\n').split('\n').length),
   });
-  React.useEffect(() => { editor?.setEditable(!disabled); }, [disabled, editor]);
+  React.useEffect(() => { editor?.setEditable(!disabled, false); }, [disabled, editor]);
   React.useEffect(() => {
     if (editor && JSON.stringify(editor.getJSON()) !== JSON.stringify(document)) editor.commands.setContent(document, { emitUpdate: false });
   }, [document, editor]);

@@ -1,3 +1,9 @@
+## Current request: Finish all-sub-app note formatting and verification (2026-11-19)
+- [x] API read current 11 displayed notes; 9 formatted, sample #6862 and commercial #10769 preserved; outside-scope #6840 restored.
+- [x] Reproduce rich-note switching showing previous document in regression test; isolate editor state by note identity.
+- [x] All 10 functional bodies match API after note switching; Word samples #6862/#6868 visibly inspected, refresh succeeds. Original bindings/title/lock values and commercial #10769 unchanged; explicit commercial clauses in #6856/#6868 exact. 139/139 inspector tests pass; preview build OK.
+- [x] Inspected all 10 functional notes; removed old audit/comparison sentences from unlocked #10589, corrected its CCT126 a57 Media/image flow, API readback passed. Locked standards received no further edits. Scope is the 11 displayed all-sub-app notes, not every page-linked note.
+
 ## Current request: ChallengeD content URL anchors (2026-11-18)
 - [x] Inventory: 36 hub articles, 5 modules, 23 lessons, 160 subsections = 224 distinct URLs. 2026-11-18 all 224 localhost pages opened and displayed the exact expected content headings.
 - [ ] Replace hardcoded CCT217 IDs with exact a55 URL lookup; preserve REL255/256 and existing records. Populate a55 and missing anchors through /afresh JetEngine GUI only.
