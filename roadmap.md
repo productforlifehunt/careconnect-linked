@@ -1,3 +1,8 @@
+## Current request: Supplement actual operations in note section 4 (2026-11-19)
+- [ ] Read all current-app bound notes with section 4; compare each functional note with its forms.
+- [ ] Add only missing operations through /afresh note API; preserve all existing text, commercial sections, colors, bindings and locks.
+- [ ] Read back every change and verify protected data; list locked notes needing new specific authorization.
+
 ## Current request: Finish all-sub-app note formatting and verification (2026-11-19)
 - [x] API read current 11 displayed notes; 9 formatted, sample #6862 and commercial #10769 preserved; outside-scope #6840 restored.
 - [x] Reproduce rich-note switching showing previous document in regression test; isolate editor state by note identity.
