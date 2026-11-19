@@ -345,7 +345,6 @@ export function AICompanionChat({
         sheetContext: contextScope.sheetContext,
         history: messages.slice(-4).map((message) => ({ role: message.role, content: message.content })),
         writeSkills: contextScope.writeSkills,
-        selectedCareTipsOnly: !contextScope.sharedCard,
         sharedCard: contextScope.sharedCard,
       });
     } catch (e) {

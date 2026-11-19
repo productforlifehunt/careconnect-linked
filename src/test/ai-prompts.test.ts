@@ -28,10 +28,9 @@ describe("central AI prompt registry", () => {
     const prompt = buildSystemPrompt("en", "carecnc");
     expect(prompt).toContain("CareCNC AI Assistant");
     expect(prompt).toContain("without refusing");
-    expect(prompt).toContain("identify who is currently speaking");
-    expect(prompt).toContain("do not ask and relay the message in the same reply");
-    expect(prompt).toContain("treat the callee as the listener");
-    expect(prompt.length).toBeLessThan(1000);
+    expect(prompt).not.toContain("Dad");
+    expect(prompt).not.toContain("pending tips");
+    expect(prompt.length).toBeLessThan(500);
   });
 
   it("loads speaker, companion, and open-chat guidance from the static skill", () => {
@@ -40,11 +39,10 @@ describe("central AI prompt registry", () => {
       fallbackToIndex: false,
     });
     expect(context).toContain("At every turn");
-    expect(context).toContain("Do not ask that question and deliver the message in the same reply");
-    expect(context).toContain("output only one sentence addressed to the parent");
-    expect(context).toContain("Do not preface it with empathy, explanation, or an introduction");
-    expect(context).toContain("Never say that they just ate");
-    expect(context).toContain("without steering it back to care, safety, or location");
+    expect(context).toContain("the account role is only a starting clue");
+    expect(context).toContain("keep her company");
+    expect(context).toContain("Most of the time (99%)");
+    expect(context).toContain("without steering back to care, safety, location");
     expect(context).toContain("## Care-tip understanding and use");
     expect(context).toContain("newly sent tips awaiting the user's choice");
   });

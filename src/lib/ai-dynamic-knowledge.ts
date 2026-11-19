@@ -739,9 +739,10 @@ export async function resolveSettingFacts({ isChinese }: Lang): Promise<string> 
 // ──────────────────────────── Request dispatcher ────────────────────────────
 
 /** Cheap, deterministic intent detection. Rules, not a model. */
-function needs(question: string) {
+export function assistantDataNeeds(question: string) {
   const q = (question || "").toLowerCase();
   const has = (...terms: string[]) => terms.some((t) => q.includes(t));
+  const careConversation = has("陪她", "陪他", "陪陪", "被护理者", "给她讲", "给他讲", "劝她", "劝他", "劝不动", "被偷", "keep her company", "keep him company", "tell her a story", "tell him a story", "cared one");
   const saveAction = has("save", "remember", "write down", "note down", "record", "保存", "存下", "记下", "记住", "记录");
   const careTipTerm = has("care tip", "care tips", "caregiving tip", "caregiving advice", "care preference", "care preferences", "care experience", "tip", "likes", "prefers", "dislikes", "hates", "favorite", "favourite", "routine", "小贴士", "照护经验", "护理建议", "偏好", "喜欢", "不喜欢", "讨厌", "最喜欢", "习惯");
   return {
@@ -752,12 +753,14 @@ function needs(question: string) {
     tasks: has("my care task", "my open task", "open care tasks", "task for my family", "my to-do", "my todo", "我的任务", "未完成任务", "照护任务", "待办"),
     settings: has("app setting", "notification setting", "notification preference", "change language", "app language", "display setting", "text size", "quiet hours", "privacy setting", "permission setting", "应用设置", "通知设置", "提醒方式", "修改语言", "更改语言", "字号设置", "免打扰", "权限设置", "隐私设置"),
     viewer: has("who do i care for", "who is in my care group", "my care groups", "my cared ones", "my profile", "my account details", "what do you know about my family", "我照护的人", "我的护理群组", "我的群组", "我的家人", "我的资料", "账号资料", "我照顾谁"),
-    careTips: has("care tip", "care tips", "care preference", "what should i watch", "what should i know about", "daily routine", "her allergies", "his allergies", "her routine", "his routine", "what does she like", "what does he like", "tips for her", "tips for him", "护理小贴士", "照护要点", "喜好", "习惯", "忌口", "过敏", "注意事项", "今天需要注意", "她喜欢什么", "他喜欢什么", "她有什么习惯", "他有什么习惯", "照护须知"),
+    careTips: careConversation || has("care tip", "care tips", "care preference", "what should i watch", "what should i know about", "daily routine", "her allergies", "his allergies", "her routine", "his routine", "what does she like", "what does he like", "tips for her", "tips for him", "护理小贴士", "照护要点", "喜好", "习惯", "忌口", "过敏", "注意事项", "今天需要注意", "她喜欢什么", "他喜欢什么", "她有什么习惯", "他有什么习惯", "照护须知"),
     carePlans: has("care plan", "care schedule", "daily care routine", "routine for her", "routine for him", "护理计划", "照护计划", "日常护理安排", "护理安排"),
     careNotes: has("care note", "care notes", "what is noted about", "previous care note", "护理记录", "护理笔记", "之前的记录", "保存过的照护信息"),
     saveCareTip: saveAction && careTipTerm,
   };
 }
+
+const needs = assistantDataNeeds;
 
 type ChatHistoryMessage = { role: "user" | "assistant"; content: string };
 
@@ -873,9 +876,9 @@ export async function resolveAssistantContext(input: AssistantContextInput): Pro
     needPersonFacts || allowCareTipWrite
       ? resolveAssistantSubject(question, caredOneId, sharedCard)
       : Promise.resolve({ id: caredOneId, access: sharedCard ? "shared-card" as const : "none" as const }),
-    want.tasks ? resolveTaskFacts(lang) : Promise.resolve(""),
+    want.tasks && !sharedCard ? resolveTaskFacts(lang) : Promise.resolve(""),
     want.settings && !sharedCard ? resolveSettingFacts(lang) : Promise.resolve(""),
-    groupId || groupName ? resolveGroupFacts(groupId, groupName, lang) : Promise.resolve(""),
+    !sharedCard && (groupId || groupName) ? resolveGroupFacts(groupId, groupName, lang) : Promise.resolve(""),
     sharedCard ? Promise.resolve("") : want.viewer ? resolveViewerFacts(lang) : resolveViewerRoleFacts(lang),
   ]);
   const dynamic: string[] = [
