@@ -1,3 +1,9 @@
+## Current request: AI specification and note #10565 (2026-11-19)
+- [ ] Read uploaded AI specification paragraph by paragraph and latest #10565 through /afresh API; preserve user commercial content, colors, bindings and lock.
+- [ ] Replace incorrect note descriptions with the supplied specification, independent of implementation status.
+- [ ] Implement each confirmed AI requirement using shared persona and two knowledge modules; preserve existing authorization and app isolation.
+- [ ] Run relevant tests and real signed-in AI flows; report specification conflicts, remaining blockers and unverified Draftbit separately.
+
 ## Current request: Forum and facility related notes (2026-11-19)
 - [x] Read latest #10761/#6867 through /afresh API; read 7 live CCT definitions and 9 relation definitions, and verified forum/facility forms, comments, votes, profiles and reviews against current source. Both AI-edit locks are off.
 - [x] Filled empty #10761 and normalized #6867 to sections 1/3/4; added real form/actions descriptions and corrected facility-member a55/a56 ownership to REL249 rather than CCT215. Preserved existing ownership/manual-review wording; metadata, colors, bindings and locks byte-for-byte unchanged. API readback 2/2 passed. No App behavior or WordPress structure changed; not an end-to-end functionality test.
