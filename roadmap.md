@@ -818,3 +818,8 @@
 - [ ] Real Draftbit runtime/install/Recheck and production SSR hosting remain unverified; no surviving Draftbit browser session in this sandbox. Do not claim dual-editor compatibility.
 - [x] "所有子App"关联笔记《4》加身份标识（相关页面N / 相关页面N tabN / 不依赖页面的组件N），20/20 条写回并读回核对，含用户授权的 5 条锁定笔记；红黄橙原文未动。#10769 正文为空未改。
 - [ ] 待用户确认：#6866《4》①写"/find 三个页签 地图、提醒、区域"，实际页面页签为"我、我的亲友、我的群组"（锁定笔记，只加标识未改原文）。
+
+## Current request: Clean rewrite of note #6858 section 4 (2026-11-20)
+- [x] User authorized whole-section replacement of locked note #6858 《4》 with the clean draft (《1》《3》 and red text untouched, generic push paragraph kept once).
+- [x] API write + readback 13/13 checks: body exact, head untouched, title/bindings/relatedNoteIds/lock unchanged, red mark kept, generic push paragraph exactly once, 6x duplicated shared-note blocks removed (30420 → 7020 chars).
+- [x] Visual check in real inspector (researcher login): red text renders red, generic paragraph renders 兰博基尼橙 #FF6600, color jump bar shows 警灯红 1 / 兰博基尼橙 2, note now 136 lines.
