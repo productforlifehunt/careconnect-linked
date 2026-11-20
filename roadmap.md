@@ -1,7 +1,7 @@
 ## Current request: Rewrite all-sub-app notes to standard format (2026-11-20)
-- [ ] Unlocked 15: 数据类型N in 《3》, page/tab order with parenthetical ids in 《4》, line breaks; colors kept. Done: 6863 6865 6864 6862 6854 10635 6868 10488 6855 6860 10590 6867 10761; left: 10565 6840
-- [ ] Locked 6 authorized by user (10658 10589 6861 6859 6858 6856); numbering inside red/yellow/orange text may change, other colored words not
-- [ ] Fix #10590 red （2） label; re-audit all 22 and report
+- [x] Full 《3》+《4》 rewrite saved and read back: 6863 6865 6864 6862 6854 10635 6868 10488 6855 6860 10590 6867 10761 10658 6861 6859 6858 (17)
+- [x] 《3》 数据类型N only: 10565 (《4》 is the user's supplied AI spec, kept verbatim), 6840, 10589, 6856
+- [ ] 《4》 page/tab restructuring still open for 6840, 10589, 6856 (long, red/orange-heavy)
 
 ## Current request: Audit other associated notes and copy Post ID (2026-11-20)
 - [x] Read 23/23 currently bound all-sub-app notes (22 nonempty + one empty); audit each section3/4 for page/tab order, parenthetical references, data-category numbering and line breaks. Findings in docs/inspector-note-format-audit-2026-11-20.md; no bodies changed. All 22 nonempty notes lack exact 数据类型N headings; 19 retain legacy references.
