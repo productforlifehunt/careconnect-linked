@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { legacyNoteMarks, richNoteDocument, type Mark } from "@/features/inspector/note-marks";
-import { plainNoteDocument } from "@/features/inspector/rich-note";
+import { markedHtml, plainNoteDocument } from "@/features/inspector/rich-note";
 import type { RichNoteHandle } from './RichNoteEditor';
 import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
@@ -189,6 +189,15 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
           style={{ scrollbarGutter: "stable", color: "transparent", caretColor: "hsl(var(--foreground))", ...props.style }}
           onScroll={(e) => { measure(); props.onScroll?.(e); }}
           onSelect={(e) => { measure(); props.onSelect?.(e); }}
+          onCopy={(event) => {
+            const { selectionStart: from, selectionEnd: to } = event.currentTarget;
+            if (from !== to) {
+              event.preventDefault();
+              event.clipboardData.setData('text/plain', text.slice(from, to));
+              event.clipboardData.setData('text/html', markedHtml(text, parts, from, to));
+            }
+            props.onCopy?.(event);
+          }}
           onPaste={(event) => {
             const html = event.clipboardData.getData('text/html');
             if (!html || props.disabled) { props.onPaste?.(event); return; }

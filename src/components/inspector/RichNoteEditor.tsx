@@ -4,7 +4,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { TextStyleKit } from '@tiptap/extension-text-style';
 import { TableKit } from '@tiptap/extension-table';
 import TextAlign from '@tiptap/extension-text-align';
-import { clipboardHtml, noteColorTokens } from '@/features/inspector/rich-note';
+import { clipboardHtml, noteColorTokens, wordColorHtml } from '@/features/inspector/rich-note';
 import type { Mark } from '@/features/inspector/note-marks';
 
 export type RichNoteHandle = { paint: (color: number) => void; jump: (start: number, end: number) => void };
@@ -71,8 +71,14 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
       if (from !== undefined && to !== undefined) editor.chain().focus().setTextSelection({ from, to: to + 1 }).scrollIntoView().run();
     },
   }), [editor, disabled]);
+  // The editor has already filled the clipboard; only its color values are rewritten for Word.
+  const wordColors = (event: React.ClipboardEvent) => {
+    const html = event.clipboardData.getData('text/html');
+    if (html) event.clipboardData.setData('text/html', wordColorHtml(html));
+  };
   return <>
-    <div className="note-rich-editor rounded-md border border-input bg-background text-sm text-foreground" style={{ '--note-editor-height': `${Math.max(rows, 4) * 1.5 + 1}rem` } as React.CSSProperties}>
+    <div className="note-rich-editor rounded-md border border-input bg-background text-sm text-foreground" style={{ '--note-editor-height': `${Math.max(rows, 4) * 1.5 + 1}rem` } as React.CSSProperties}
+      onCopy={wordColors} onCut={wordColors}>
       <EditorContent editor={editor} />
     </div>
     <div className="flex items-center justify-between gap-2">

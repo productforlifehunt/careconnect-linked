@@ -20,6 +20,34 @@ export function plainNoteDocument(text: string, marks: Mark[]): JSONContent {
   }) };
 }
 
+/** Word cannot resolve CSS variables, so copied note colors are written as literal hex values. */
+export function hslToHex(value: string): string | undefined {
+  const m = value.trim().match(/^(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%$/);
+  if (!m) return undefined;
+  const h = Number(m[1]), s = Number(m[2]) / 100, l = Number(m[3]) / 100;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return '#' + [0, 8, 4].map(n => Math.round(f(n) * 255).toString(16).padStart(2, '0')).join('');
+}
+
+const cssVar = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(token);
+
+export function wordColorHtml(html: string, read: (token: string) => string = cssVar): string {
+  return html.replace(/hsl\(\s*var\(\s*(--note-text-[a-z]+)\s*\)\s*\)/g, (all, token: string) => hslToHex(read(token)) ?? all);
+}
+
+export function markedHtml(text: string, parts: { start: number; end: number; color?: number | undefined }[], from: number, to: number, read: (token: string) => string = cssVar): string {
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return '<div>' + parts.map(p => {
+    const a = Math.max(p.start, from), b = Math.min(p.end, to);
+    if (a >= b) return '';
+    const t = esc(text.slice(a, b)).replace(/\n/g, '<br>');
+    const token = p.color === undefined ? undefined : noteColorTokens[p.color];
+    const hex = token ? hslToHex(read(token)) : undefined;
+    return hex ? `<span style="color:${hex}">${t}</span>` : t;
+  }).join('') + '</div>';
+}
+
 /** Only the parsed editor schema is persisted, never executable clipboard HTML. */
 export function clipboardHtml(html: string): string {
   const doc = new DOMParser().parseFromString(html, 'text/html');
