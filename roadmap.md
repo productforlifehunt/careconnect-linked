@@ -1,4 +1,11 @@
-## Current request: Rewrite all-sub-app notes to standard format (2026-11-20)
+## Current request: Standardize exactly 19 associated notes with symbol headings (2026-11-20)
+- [x] New authorization: #6856 #6858 #6859 #6861 #6866 may receive this symbol/order rewrite; #10589 also authorized; orange status-sentence removal authorized and saved/readback passed.
+- [x] Confirm 19 IDs from user's list; read every current body and preserve untargeted notes.
+- [ ] Standardize section4: - pages, -- page types, = elements, =- element types, + notification/push, * other; order each group and parenthetical reference, remove development-status prose.
+- [x] Saved 18 nonempty authorized records; independent API readback 18/18 and checker full-text comparison 18/18 pass. #10769 is empty and unchanged. #10589 authorized orange status sentence removed.
+- [ ] Remaining: final sentence-level reference cleanup (some broad name substitutions can refer to page labels rather than business nouns); complete section4 visual scroll verification. Draftbit unverified.
+
+## Previous request: Rewrite all-sub-app notes to standard format (2026-11-20)
 - [x] Full 《3》+《4》 rewrite saved and read back: 6863 6865 6864 6862 6854 10635 6868 10488 6855 6860 10590 6867 10761 10658 6861 6859 6858 (17)
 - [x] 《3》 数据类型N only: 10565 (《4》 is the user's supplied AI spec, kept verbatim), 6840, 10589, 6856
 - [x] #6866 (missed earlier) fully reformatted; #6840 is outside the 19 and was restored to its original text.
