@@ -1,3 +1,9 @@
+## Current request: Clarify note-writing standard for other workspaces (2026-11-20)
+- [x] Read #10770 current body and metadata; read screenshot-linked #10764 without editing its locked body.
+- [x] Expand #10770 with chapter purpose, page-based complete operation chains, App/URL/file requirements, per-element brackets, explicit data and shared-resource rules; retain + notification / * other as user confirmed.
+- [x] Save/readback: 8005 characters equal; title, colours/bindings, AI lock and classifications unchanged. Actual inspector textarea matches all 8005 characters; new section headings and formatting visibly inspected.
+- [x] Prepare copyable rectification instructions; only #10770 changed remotely, not the other workspace's locked note.
+
 ## Current request: Standardize exactly 19 associated notes with symbol headings (2026-11-20)
 - [x] New authorization: #6856 #6858 #6859 #6861 #6866 may receive this symbol/order rewrite; #10589 also authorized; orange status-sentence removal authorized and saved/readback passed.
 - [x] Confirm 19 IDs from user's list; read every current body and preserve untargeted notes.
