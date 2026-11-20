@@ -1,3 +1,8 @@
+## Current request: #10590 page/tab ordering (2026-11-20)
+- [x] Read screenshot note #10590 and actual group tab order; AI-edit lock is off.
+- [x] Rewrite only section 4: items 3–16 cover page1 tab1–tab14 in order; every named page/tab/dialog uses the requested parenthetical identifier. Preserve sections 1/3 and red/yellow/orange text.
+- [x] /afresh API save/readback 6/6 passed: body, colors, prefix, title, AI lock and bindings. No app logic or WordPress structure changed; Draftbit and inspector visual check not performed.
+
 ## Current request: 红牛蓝 purpose = SEO文 (2026-11-20)
 - [x] Blue purpose line changed from 短信/marketing to SEO文/短信; marketing dropped pending the user's answer on whether to keep it.
 - [x] User answered 只写 SEO文: purpose line is now exactly 红牛蓝 / SEO文; 短信 is no longer a color-marked category (推送 stays 推特青). Memory legend updated.
