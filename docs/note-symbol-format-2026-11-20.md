@@ -14,9 +14,34 @@ Verification:
 - Symbol grouping/order checks passed for the 18 nonempty drafts.
 - Screenshots captured for all 18. Some scroll captures show section3 instead of section4; not complete visual verification.
 
-Remaining:
-- Review every sentence for name-substitution artifacts and ensure references describe the named UI, not similarly named business nouns.
-- Finish visual section4 scroll checks across all records.
-- Draftbit has not been inspected.
+Final recheck (2026-11-20 09:54 UTC request):
+- All 18 nonempty bodies reviewed, not a sample.
+- Missing references corrected in full page/dialog names; erroneous brackets on business nouns removed.
+- #6863 section3 now numbers CCT210 as data type1 and REL244 as data type2.
+- Red/yellow/orange character sequences preserved exactly in all 18 records during these corrections.
+- Strict symbol-group ordering, unique consecutive headings and data-type numbering: 18/18 passed.
+- API save/readback and title/lock/binding preservation: 18/18 passed.
+- Actual researcher inspector full-body comparisons after final changes: 18/18 passed.
+- Inspector screenshots inspected for each nonempty record. They verify rendered excerpts, not every line visually; all lines were checked in the full-body comparison.
+- #10769 empty body confirmed; no invented content added.
+- Draftbit not inspected; no application logic, schema or routing changed.
 
-No claim of complete formatting compliance is made.
+Per-record final checks (format / API / inspector text):
+- #10590: PASS / PASS / PASS
+- #10565: PASS / PASS / PASS
+- #6866: PASS / PASS / PASS
+- #6856: PASS / PASS / PASS
+- #10589: PASS / PASS / PASS
+- #6859: PASS / PASS / PASS
+- #6860: PASS / PASS / PASS
+- #6855: PASS / PASS / PASS
+- #6862: PASS / PASS / PASS
+- #6868: PASS / PASS / PASS
+- #6854: PASS / PASS / PASS
+- #6867: PASS / PASS / PASS
+- #6864: PASS / PASS / PASS
+- #6858: PASS / PASS / PASS
+- #6863: PASS / PASS / PASS
+- #6861: PASS / PASS / PASS
+- #6865: PASS / PASS / PASS
+- #10488: PASS / PASS / PASS
