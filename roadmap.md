@@ -1,5 +1,6 @@
 ## Current request: 红牛蓝 purpose = SEO文 (2026-11-20)
 - [x] Blue purpose line changed from 短信/marketing to SEO文/短信; marketing dropped pending the user's answer on whether to keep it.
+- [x] User answered 只写 SEO文: purpose line is now exactly 红牛蓝 / SEO文; 短信 is no longer a color-marked category (推送 stays 推特青). Memory legend updated.
 
 ## Current request: Lamborghini orange color name and value (2026-11-20)
 - [x] Orange button renamed 兰博基尼橙, purpose line 多App战略/区分子App; value switched to Lamborghini bright orange #FF6600 per user answer.
