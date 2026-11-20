@@ -253,7 +253,7 @@ it("new related notes submit their selected colors with the first save", async (
   const ta = screen.getByPlaceholderText("内容") as HTMLTextAreaElement;
   fireEvent.change(ta, { target: { value: "同同" } });
   ta.setSelectionRange(1, 2);
-  fireEvent.click(screen.getByRole("button", { name: /^蓝 / }));
+  fireEvent.click(screen.getByRole("button", { name: /^红牛蓝 / }));
   fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", create: expect.objectContaining({ text: "同同", marks: [{ a: 1, b: 2, c: 4 }] }) } }));
 });

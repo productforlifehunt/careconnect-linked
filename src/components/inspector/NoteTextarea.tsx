@@ -11,9 +11,9 @@ const COLORS = [
   { name: "黄页黄", v: "--note-yellow", t: "--note-text-yellow", use: "数据字典黄页" },
   { name: "橙", v: "--note-orange", t: "--note-text-orange", use: "区分子App" },
   { name: "美元绿", v: "--note-green", t: "--note-text-green", use: "付费/费用" },
-  { name: "蓝", v: "--note-blue", t: "--note-text-blue", use: "推送/短信" },
-  { name: "推特青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱" },
-  { name: "失智紫", v: "--note-purple", t: "--note-text-purple", use: "ChallengeD/失智专有" },
+  { name: "红牛蓝", v: "--note-blue", t: "--note-text-blue", use: "短信/marketing" },
+  { name: "推特青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱/推送" },
+  { name: "老年痴呆紫", v: "--note-purple", t: "--note-text-purple", use: "ChallengeD/老年痴呆专有" },
   { name: "草莓粉", v: "--note-pink", t: "--note-text-pink", use: "AI功能" },
 ];
 /** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫粉. */
