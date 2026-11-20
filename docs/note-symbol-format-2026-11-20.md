@@ -45,3 +45,7 @@ Per-record final checks (format / API / inspector text):
 - #6861: PASS / PASS / PASS
 - #6865: PASS / PASS / PASS
 - #10488: PASS / PASS / PASS
+
+Tab wording and format note (2026-11-20 10:15 UTC request):
+- All "页面N typeM"/"非页面元素N typeM" labels changed to "tab": 94 labels in 10 notes (10590 17, 10565 6, 6866 19, 6856 12, 10589 18, 6859 5, 6860 4, 6858 9, 6854 3, 10488 1). CCT column names containing "type" untouched. Colour offsets shifted; colored text otherwise identical. API readback 10/10 PASS; 0 "type" labels left in all 19.
+- #10770 「笔记格式与章节」 now holds the full format, section and writing rules; API readback PASS, visible in researcher inspector.
