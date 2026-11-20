@@ -845,3 +845,4 @@
 - [x] User authorized whole-section replacement of locked note #6858 《4》 with the clean draft (《1》《3》 and red text untouched, generic push paragraph kept once).
 - [x] API write + readback 13/13 checks: body exact, head untouched, title/bindings/relatedNoteIds/lock unchanged, red mark kept, generic push paragraph exactly once, 6x duplicated shared-note blocks removed (30420 → 7020 chars).
 - [x] Visual check in real inspector (researcher login): red text renders red, generic paragraph renders 兰博基尼橙 #FF6600, color jump bar shows 警灯红 1 / 兰博基尼橙 2, note now 136 lines.
+- [~] 2026-11-20 笔记每个显示/填写项后加[来源]：#10770规则、#6865、#6864、#6863、#10488 完成；剩 #10590 #10565 #6860 #6855 #6862 #6868 #6854 #6867；锁定6条待授权

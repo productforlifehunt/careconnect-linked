@@ -50,3 +50,9 @@ Tab wording and format note (2026-11-20 10:15 UTC request):
 - All "页面N typeM"/"非页面元素N typeM" labels changed to "tab": 94 labels in 10 notes (10590 17, 10565 6, 6866 19, 6856 12, 10589 18, 6859 5, 6860 4, 6858 9, 6854 3, 10488 1). CCT column names containing "type" untouched. Colour offsets shifted; colored text otherwise identical. API readback 10/10 PASS; 0 "type" labels left in all 19.
 - #10770 「笔记格式与章节」 now holds the full format, section and writing rules; API readback PASS, visible in researcher inspector.
 - 2026-11-20 10:40 UTC: #10770 expanded (chapter meaning vs data dictionary, 《3》 reuse/see-note rule, 《4》 form/read/write/Woo/Dokan detail, editing method, colour rules); API readback and inspector check PASS.
+
+Bracket-source items (2026-11-20 11:06 UTC request):
+- #10770 gained the rule: every display/input item on its own line followed by [读取/写入 CCT列 (a编号)]. API readback PASS.
+- Done, API readback PASS (body, a59 marks, title, lock): #6865, #6864, #6863, #10488.
+- Remaining unlocked: #10590, #10565, #6860, #6855, #6862, #6868, #6854, #6867 (several hold rich documents needing document-aware edits).
+- Locked #6856, #6858, #6859, #6861, #6866, #10589 await explicit user approval.
