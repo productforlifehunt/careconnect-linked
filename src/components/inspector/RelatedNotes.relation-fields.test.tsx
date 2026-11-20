@@ -236,7 +236,7 @@ it("color-only edits save exact ranges and reload from the note", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /#202 · 标色测试/ }));
   const input = screen.getByLabelText("关联注释内容") as HTMLTextAreaElement;
   input.setSelectionRange(2, 4);
-  fireEvent.click(screen.getByRole("button", { name: /^红 / }));
+  fireEvent.click(screen.getByRole("button", { name: /^警灯红 / }));
   fireEvent.click(screen.getByRole("button", { name: /^保存$/ }));
   await waitFor(() => expect(mocks.update).toHaveBeenCalledWith({ data: expect.objectContaining({ text: "同词同词", marks: [{ a: 2, b: 4, c: 0 }] }) }));
   await screen.findByText("修改成功");

@@ -159,7 +159,7 @@ it("enables main-note Save when only a selected character changes color", async 
   const save = screen.getByRole("button", { name: "保存注释" });
   expect(save.hasAttribute("disabled")).toBe(true);
   ta.setSelectionRange(1, 2);
-  fireEvent.click(screen.getByRole("button", { name: /^绿 / }));
+  fireEvent.click(screen.getByRole("button", { name: /^美元绿 / }));
   expect(save.hasAttribute("disabled")).toBe(false);
   fireEvent.click(save);
   await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: expect.objectContaining({ id: "404", text: "已有内容", marks: [{ a: 1, b: 2, c: 3 }] }) }));

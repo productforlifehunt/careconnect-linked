@@ -11,7 +11,7 @@ test("no automatic color; only user-marked words", () => {
   const r = render(<NoteTextarea aria-label="x" markKey="t" onMarksChange={onMarksChange} value={t} onChange={() => {}} />);
   const ta = r.getByLabelText("x") as HTMLTextAreaElement;
   ta.setSelectionRange(0, 2);
-  fireEvent.click(r.getByText("红"));
+  fireEvent.click(r.getByText("警灯红"));
   expect(onMarksChange).toHaveBeenCalledWith([{ a: 0, b: 2, c: 0 }]);
   expect(localStorage.getItem("inspector-note-marks:t")).toBeNull();
   expect(r.container.textContent).toContain("共 4 行");
@@ -22,5 +22,5 @@ test("colour jump lists each coloured run with its line", () => {
   const g = colorGroups(t, markedParts(t, [{ a: 0, b: 1, c: 0 }, { a: 3, b: 4, c: 0 }, { a: 6, b: 7, c: 4 }]));
   expect(g.map((x) => [x.color, x.items.map((i) => [i.line, i.snippet])])).toEqual([[0, [[1, "甲"], [2, "丙"]]], [4, [[3, "戊"]]]]);
   const r = render(<NoteTextarea aria-label="y" markKey="j" marks={[{ a: 0, b: 1, c: 0 }, { a: 3, b: 4, c: 0 }]} value={t} onChange={() => {}} />);
-  expect(r.container.textContent).toContain("红色 2");
+  expect(r.container.textContent).toContain("警灯红 2");
 });
