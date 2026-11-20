@@ -69,6 +69,19 @@ it("uses the position list returned with the initial note read", async () => {
   expect(mocks.list).not.toHaveBeenCalled();
 });
 
+it("copies the selected note ID without saving or changing its title", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  const note = { key: "page|/copy-id", id: "10590", title: "护理群组", text: "原文", noteType: "b55", updatedAt: "2026-11-20" };
+  mocks.load.mockResolvedValue({ notes: [note], positionNotes: [note] });
+  render(<ManualNotes noteKey={note.key} scope="page" page="/copy-id" label="群组" />);
+  await screen.findByDisplayValue("原文");
+  fireEvent.click(screen.getByRole("button", { name: "复制笔记编号" }));
+  expect(writeText).toHaveBeenCalledWith("#10590");
+  expect(screen.getByRole("textbox", { name: "注释名字" })).toHaveValue("护理群组");
+  expect(mocks.update).not.toHaveBeenCalled();
+});
+
 it("saves a selected note under the chosen type and moves it to that type's tabs", async () => {
   const note = {
     key: "page|/care-circle",

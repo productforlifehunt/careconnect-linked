@@ -1170,8 +1170,25 @@ export function ManualNotes({
         {aiLocked !== savedAiLocked && <span className="text-muted-foreground">（未保存）</span>}
       </label>
       <div className="grid gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(8rem,1fr)]">
-        <label className="block space-y-1">
-          <span className="text-muted-foreground">标题{selected ? ` · Post ID #${selected}` : ""}</span>
+        <div className="block space-y-1">
+          <div className="flex items-center gap-1 text-muted-foreground" data-no-drag>
+            <span className="select-text">标题 · Post ID <span data-testid="inspector-note-id" className="cursor-text select-text">#{selected}</span></span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-6 w-6 shrink-0"
+              aria-label="复制笔记编号"
+              title="复制笔记编号"
+              onClick={() => {
+                void navigator.clipboard.writeText(`#${selected}`).catch((error: unknown) => {
+                  setState((current) => ({ ...current, error: error instanceof Error ? error.message : String(error) }));
+                });
+              }}
+            >
+              <Copy className="h-3.5 w-3.5" />
+            </Button>
+          </div>
           <Input
             aria-label="注释名字"
             value={title}
@@ -1179,7 +1196,7 @@ export function ManualNotes({
             maxLength={240}
             disabled={state.loading || state.saving}
           />
-        </label>
+        </div>
         <label className="block space-y-1">
           <span className="text-muted-foreground">版本</span>
           <Input

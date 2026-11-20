@@ -1,3 +1,7 @@
+## Current request: Audit other associated notes and copy Post ID (2026-11-20)
+- [ ] Read all currently bound all-sub-app notes; audit page/tab order, parenthetical references, data-category numbering and line breaks without changing locked/protected text.
+- [ ] Make Post ID selectable and copyable; run focused tests and verify actual selection/copy in the inspector.
+
 ## Current request: #10590 page/tab ordering (2026-11-20)
 - [x] Read screenshot note #10590 and actual group tab order; AI-edit lock is off.
 - [x] Rewrite only section 4: items 3–16 cover page1 tab1–tab14 in order; every named page/tab/dialog uses the requested parenthetical identifier. Preserve sections 1/3 and red/yellow/orange text.
