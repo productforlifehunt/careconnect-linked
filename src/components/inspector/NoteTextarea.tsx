@@ -9,7 +9,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 const COLORS = [
   { name: "警灯红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
   { name: "黄页黄", v: "--note-yellow", t: "--note-text-yellow", use: "数据字典黄页" },
-  { name: "橙", v: "--note-orange", t: "--note-text-orange", use: "区分子App" },
+  { name: "兰博基尼橙", v: "--note-orange", t: "--note-text-orange", use: "多App战略/区分子App" },
   { name: "美元绿", v: "--note-green", t: "--note-text-green", use: "付费/费用" },
   { name: "红牛蓝", v: "--note-blue", t: "--note-text-blue", use: "短信/marketing" },
   { name: "推特青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱/推送" },

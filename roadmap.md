@@ -1,3 +1,6 @@
+## Current request: Lamborghini orange color name and value (2026-11-20)
+- [x] Orange button renamed 兰博基尼橙, purpose line 多App战略/区分子App; value switched to Lamborghini bright orange #FF6600 per user answer.
+
 ## Current request: Standard field-description format in all-sub-app notes (2026-11-20)
 - [x] Authorized locked #10589/#6856/#6859/#6866: field lines converted to the CCT197 standard format; red/yellow/orange text in locked notes untouched (13 + 20 colored "（Label/Name: …）" left in #10589/#6856).
 - [x] Colored field segments rewritten with original colors kept: #6860 section 3, #10590 section 3 (incl. CCT200), #6858 notification segments, #6840 red column rows.
