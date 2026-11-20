@@ -49,7 +49,7 @@ export function markedHtml(text: string, parts: { start: number; end: number; co
 }
 
 /** Hue bands (degrees) for the eight note colors; red wraps around 0. */
-const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 200], [200, 250], [250, 290], [290, 345]];
+const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
 const bandColor = [2, 1, 3, 5, 4, 6, 7];
 
 /** Maps any pasted text color to the nearest of the eight note colors; black, grey and white return undefined. */
