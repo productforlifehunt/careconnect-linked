@@ -23,7 +23,9 @@ it('Word text colors, table cells, bold and lists survive metadata save/readback
   const doc = richNoteDocument(readNoteMarks(raw));
   expect(JSON.stringify(doc)).toContain('tableCell');
   expect(JSON.stringify(doc)).toContain('orderedList');
-  expect(JSON.stringify(doc)).toContain('rgb(255, 0, 0)');
+  expect(JSON.stringify(doc)).toContain('hsl(var(--note-text-red))');
+  expect(JSON.stringify(doc)).toContain('hsl(var(--note-text-green))');
+  expect(marks.filter(m => m.c >= 0).map(m => m.c)).toEqual([0, 3]);
   expect(JSON.stringify(doc)).toContain('bold');
   r.unmount();
   const reopened = render(<NoteTextarea aria-label="重开笔记" markKey="reloaded" value={changed.mock.calls.at(-1)?.[0].target.value} marks={readNoteMarks(raw)} onChange={() => {}} />);

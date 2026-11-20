@@ -48,6 +48,29 @@ export function markedHtml(text: string, parts: { start: number; end: number; co
   }).join('') + '</div>';
 }
 
+/** Hue bands (degrees) for the eight note colors; red wraps around 0. */
+const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 200], [200, 250], [250, 290], [290, 345]];
+const bandColor = [2, 1, 3, 5, 4, 6, 7];
+
+/** Maps any pasted text color to the nearest of the eight note colors; black, grey and white return undefined. */
+export function nearestNoteColor(css: string): number | undefined {
+  const own = noteColorTokens.findIndex(token => css.includes(`var(${token})`));
+  if (own >= 0) return own;
+  let rgb: number[] | undefined;
+  const hex = css.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+  if (hex) rgb = (hex.length === 3 ? hex.split('').map(c => c + c) : hex.match(/../g) || []).map(v => parseInt(v, 16));
+  const fn = css.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  if (fn) rgb = [Number(fn[1]), Number(fn[2]), Number(fn[3])];
+  if (!rgb) return undefined;
+  const [r, g, b] = rgb.map(v => v / 255) as [number, number, number];
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (s < 0.25 || l < 0.1 || l > 0.93) return undefined;
+  const h = (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  const band = hueBands.findIndex(([a, z]) => h >= a && h < z);
+  return band < 0 ? 0 : bandColor[band];
+}
+
 /** Only the parsed editor schema is persisted, never executable clipboard HTML. */
 export function clipboardHtml(html: string): string {
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -64,6 +87,15 @@ export function clipboardHtml(html: string): string {
     const span = doc.createElement('span');
     span.style.color = el.getAttribute('color') || '';
     span.append(...Array.from(el.childNodes)); el.replaceWith(span);
+  });
+  // Notes have only eight colors, so every pasted color snaps to the nearest one.
+  doc.querySelectorAll<HTMLElement>('[style]').forEach(el => {
+    const color = el.style.color || el.getAttribute('style')?.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i)?.[1]?.trim();
+    if (!color) return;
+    const c = nearestNoteColor(color);
+    const rest = (el.getAttribute('style') || '').split(';').filter(rule => rule.trim() && !/^\s*color\s*:/i.test(rule));
+    const token = c === undefined ? undefined : noteColorTokens[c];
+    el.setAttribute('style', [...rest, ...(token ? [`color: hsl(var(${token}))`] : [])].join(';'));
   });
   return doc.body.innerHTML;
 }
