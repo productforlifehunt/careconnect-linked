@@ -1,3 +1,8 @@
+## Current request: Purple purpose and Porsche research (2026-11-20)
+- [x] Change only purple-purpose label; preserve colour indices, values and note bodies; update standing colour legend.
+- [x] Real researcher inspector #10770 purple button displays full requested purpose; element/page screenshots visually checked; 10/10 focused tests pass, automatic build OK. No note body edited.
+- [x] Cross-check 911K early steel 911 platform (evo/Goodwood), Swindon engine (developer/Top Gear); official 996 175262, 993 68881, 964 63762; 984 never series-produced and Boxster water-cooled from launch. Screenshot video identified; its green car's exact donor year and total 984 development-prototype count are not substantiated and must not be guessed. Draftbit remains unverified.
+
 ## Current request: Clarify note-writing standard for other workspaces (2026-11-20)
 - [x] Read #10770 current body and metadata; read screenshot-linked #10764 without editing its locked body.
 - [x] Expand #10770 with chapter purpose, page-based complete operation chains, App/URL/file requirements, per-element brackets, explicit data and shared-resource rules; retain + notification / * other as user confirmed.
