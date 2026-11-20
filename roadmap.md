@@ -2,7 +2,7 @@
 - [x] Authorized locked #10589/#6856/#6859/#6866: field lines converted to the CCT197 standard format; red/yellow/orange text in locked notes untouched (13 + 20 colored "（Label/Name: …）" left in #10589/#6856).
 - [x] Colored field segments rewritten with original colors kept: #6860 section 3, #10590 section 3 (incl. CCT200), #6858 notification segments, #6840 red column rows.
 - [x] API write + readback 8/8 (text, colors, Word document, title, lock); 6 notes opened in the inspector.
-- [ ] #10565 scattered orange letters: waiting for the user's choice.
+- [x] #10565: field descriptions in 《3》 rewritten to the standard format; scattered orange inside them removed, all other colors kept (2026-11-20).
 
 ## Current request: AI specification and note #10565 (2026-11-19)
 - [x] Read uploaded AI specification paragraph by paragraph and latest #10565 through /afresh API; preserve user commercial content, colors, bindings and lock.
