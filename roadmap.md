@@ -1,6 +1,6 @@
 ## Current request: Audit other associated notes and copy Post ID (2026-11-20)
-- [ ] Read all currently bound all-sub-app notes; audit page/tab order, parenthetical references, data-category numbering and line breaks without changing locked/protected text.
-- [ ] Make Post ID selectable and copyable; run focused tests and verify actual selection/copy in the inspector.
+- [x] Read 23/23 currently bound all-sub-app notes (22 nonempty + one empty); audit each section3/4 for page/tab order, parenthetical references, data-category numbering and line breaks. Findings in docs/inspector-note-format-audit-2026-11-20.md; no bodies changed. All 22 nonempty notes lack exact 数据类型N headings; 19 retain legacy references.
+- [x] Post ID selectable via data-no-drag/select-text and copy icon; 4/4 tests pass. Actual researcher inspector drag selects #6854, button clipboard reads #6854, screenshot inspected; build OK. No Draftbit/runtime claim or publication.
 
 ## Current request: #10590 page/tab ordering (2026-11-20)
 - [x] Read screenshot note #10590 and actual group tab order; AI-edit lock is off.
