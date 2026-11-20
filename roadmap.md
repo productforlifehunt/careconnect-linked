@@ -809,3 +809,5 @@
 - [x] Repeat identical home/auth/search preview check: home content, login form and search controls render; no pageerror. First pass showed missing optimized-dependency chunks; repeat recovered without business-code changes. Search data completion and sign-in were not tested.
 - [x] Routing and inspector identity tests: 2 files, 5/5 tests passed.
 - [ ] Real Draftbit runtime/install/Recheck and production SSR hosting remain unverified; no surviving Draftbit browser session in this sandbox. Do not claim dual-editor compatibility.
+- [x] "所有子App"关联笔记《4》加身份标识（相关页面N / 相关页面N tabN / 不依赖页面的组件N），20/20 条写回并读回核对，含用户授权的 5 条锁定笔记；红黄橙原文未动。#10769 正文为空未改。
+- [ ] 待用户确认：#6866《4》①写"/find 三个页签 地图、提醒、区域"，实际页面页签为"我、我的亲友、我的群组"（锁定笔记，只加标识未改原文）。
