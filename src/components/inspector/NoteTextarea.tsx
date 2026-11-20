@@ -7,14 +7,14 @@ import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 const COLORS = [
-  { name: "红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
-  { name: "黄", v: "--note-yellow", t: "--note-text-yellow", use: "数据字典黄页" },
+  { name: "警灯红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
+  { name: "黄页黄", v: "--note-yellow", t: "--note-text-yellow", use: "数据字典黄页" },
   { name: "橙", v: "--note-orange", t: "--note-text-orange", use: "区分子App" },
-  { name: "绿", v: "--note-green", t: "--note-text-green", use: "付费/费用" },
+  { name: "美元绿", v: "--note-green", t: "--note-text-green", use: "付费/费用" },
   { name: "蓝", v: "--note-blue", t: "--note-text-blue", use: "推送/短信" },
-  { name: "青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱" },
-  { name: "紫", v: "--note-purple", t: "--note-text-purple", use: "ChallengeD/失智专有" },
-  { name: "粉", v: "--note-pink", t: "--note-text-pink", use: "AI功能" },
+  { name: "推特青", v: "--note-cyan", t: "--note-text-cyan", use: "站内信/收件箱" },
+  { name: "失智紫", v: "--note-purple", t: "--note-text-purple", use: "ChallengeD/失智专有" },
+  { name: "草莓粉", v: "--note-pink", t: "--note-text-pink", use: "AI功能" },
 ];
 /** Stored indices stay fixed (existing marks); buttons show 红橙黄绿青蓝紫粉. */
 const ORDER = [0, 2, 1, 3, 5, 4, 6, 7];
@@ -145,11 +145,11 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
               <Button variant="outline" size="sm" type="button" onClick={() => { const first = g.items[0]; if (first) jump(first.start, first.end); }}
                 className="rounded border border-input bg-background px-2 py-0.5 font-medium"
                 style={{ color: `hsl(var(${COLORS[g.color]?.t}))` }}>
-                {COLORS[g.color]?.name}色 {g.items.length}
+                {COLORS[g.color]?.name} {g.items.length}
               </Button>
             </HoverCardTrigger>
             <HoverCardContent align="start" className="z-[10001] max-h-64 w-72 space-y-1 overflow-auto p-2">
-              <p className="text-[10px] text-muted-foreground">{COLORS[g.color]?.name}色 = {COLORS[g.color]?.use}</p>
+              <p className="text-[10px] text-muted-foreground">{COLORS[g.color]?.name} = {COLORS[g.color]?.use}</p>
               {g.items.map((it, n) => (
                 <Button variant="ghost" size="sm" key={it.start} type="button" onClick={() => jump(it.start, it.end)}
                   className="block w-full rounded px-2 py-1 text-left text-xs hover:bg-muted">
