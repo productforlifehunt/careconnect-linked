@@ -2,8 +2,9 @@
 - [x] Read catalogue, then verify actual inspector scope: 20 ChallengeD B56 notes including #10590 (19 others). #10761 belongs to Afresh and its exploratory change was fully restored; #6840 untouched. Record workspace no-repeat rule.
 - [x] User explicitly authorized all protected-colour duplicate/merged passages for this notification/other cleanup; preserve unrelated commercial and core rules.
 - [x] Separate notification and other triggers in 11 current-scope notes; renumber and replace shared duplicate task/chat/delivery paragraphs with canonical references. Preserve unrelated commercial and core rules.
-- [ ] Save and read back every changed note; inspect all 20 notes in the browser inspector, including empty #10769.
-- [ ] Record per-note results and commit; Draftbit is not part of this content verification.
+- [x] API save/readback 11/11; actual inspector list 20/20 and full displayed body comparison 20/20 passed. Visually reviewed all 20 first screens and all 11 modified sections, including supplementary first-entry captures for #10565/#10589; colours and paragraphs render correctly. #10769 stays empty.
+- [x] Per-note notification/other heading counts (PASS each): #10590 26/2; #10565 0/19; #6866 18/3; #6856 6/0; #10769 0/0 (empty); #10589 57/14 (cross-note directory references, not 57 unique new business triggers); #6859 5/0; #6860 6/0; #6855 0/0; #6862 0/0; #6868 0/0; #6854 4/0; #6867 1/0; #6864 0/0; #6858 5/2; #6863 0/0; #6861 0/0; #6865 0/0; #10488 0/0; #10770 writing standard updated, no business notification/other section.
+- [x] 11 changed / 9 unchanged; shared delivery is defined once in #10589; business trigger details are defined in their feature notes and referenced from the inbox directory. Workspace and project no-repeat/browser-verification rules saved. No app behaviour or WordPress structure changed. Draftbit latest revision/runtime not verified and not part of this content verification; commit this record after edits.
 
 ## Current request: Purple purpose and Porsche research (2026-11-20)
 - [x] Change only purple-purpose label; preserve colour indices, values and note bodies; update standing colour legend.
