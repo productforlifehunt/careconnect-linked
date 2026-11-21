@@ -188,13 +188,13 @@ export default function CareFacilityProfile() {
             <Card className="border-transparent card-elevated">
               <CardContent className="p-4">
                 <div className="text-xs text-muted-foreground mb-1">{isZh ? "机构类型" : "Facility type"}</div>
-                <div className="text-base font-semibold text-foreground">{typeLabels.length ? typeLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                <div className="text-base font-semibold text-foreground">{typeLabels.length ? typeLabels.join(isZh ? "、" : ", ") : ""}</div>
               </CardContent>
             </Card>
             <Card className="border-transparent card-elevated">
               <CardContent className="p-4">
                 <div className="text-xs text-muted-foreground mb-1">{isZh ? "入住人数规模" : "Residents"}</div>
-                <div className="text-base font-semibold text-foreground">{peopleNumberLabel || (isZh ? "未填写" : "Not specified")}</div>
+                <div className="text-base font-semibold text-foreground">{peopleNumberLabel}</div>
               </CardContent>
             </Card>
           </div>
@@ -208,27 +208,27 @@ export default function CareFacilityProfile() {
               <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2">{isZh ? "机构类型" : "Facility type"}</div>
-                  <div>{typeLabels.length ? typeLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{typeLabels.length ? typeLabels.join(isZh ? "、" : ", ") : ""}</div>
                 </div>
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2 flex items-center gap-2"><Layers3 className="h-4 w-4" />{isZh ? "可照护的失智症阶段" : "Dementia stages cared for"}</div>
-                  <div>{stageLabels.length ? stageLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{stageLabels.length ? stageLabels.join(isZh ? "、" : ", ") : ""}</div>
                 </div>
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2">{isZh ? "房型" : "Room types"}</div>
-                  <div>{roomTypeLabels.length ? roomTypeLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{roomTypeLabels.length ? roomTypeLabels.join(isZh ? "、" : ", ") : ""}</div>
                 </div>
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2">{isZh ? "房间设施" : "Room facilities"}</div>
-                  <div>{roomFacilityLabels.length ? roomFacilityLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{roomFacilityLabels.length ? roomFacilityLabels.join(isZh ? "、" : ", ") : ""}</div>
                 </div>
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2">{isZh ? "公共设施" : "Community facilities"}</div>
-                  <div>{communityFacilityLabels.length ? communityFacilityLabels.join(isZh ? "、" : ", ") : (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{communityFacilityLabels.length ? communityFacilityLabels.join(isZh ? "、" : ", ") : ""}</div>
                 </div>
                 <div className="rounded-xl border p-4">
                   <div className="font-medium text-foreground mb-2">{isZh ? "入住人数规模" : "Number of residents"}</div>
-                  <div>{peopleNumberLabel || (isZh ? "未填写" : "Not specified")}</div>
+                  <div>{peopleNumberLabel}</div>
                 </div>
               </div>
             </CardContent>
@@ -241,11 +241,11 @@ export default function CareFacilityProfile() {
             <CardContent className="grid sm:grid-cols-2 gap-4 text-sm text-muted-foreground">
               <div className="rounded-xl border p-4">
                 <div className="font-medium text-foreground mb-2">{isZh ? "所在地区" : "Region / locality"}</div>
-                <div>{facility.location || (isZh ? "未填写" : "Not specified")}</div>
+                <div>{facility.location}</div>
               </div>
               <div className="rounded-xl border p-4">
                 <div className="font-medium text-foreground mb-2">{isZh ? "详细地址" : "Address"}</div>
-                <div>{facility.address || (isZh ? "未填写" : "Not specified")}</div>
+                <div>{facility.address}</div>
               </div>
             </CardContent>
           </Card>
