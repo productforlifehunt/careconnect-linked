@@ -1,3 +1,9 @@
+## Current request: Audit remaining 20 all-sub-app notes (2026-11-21)
+- [x] Read current catalogue and exactly 20 B56 bindings excluding #10590 and out-of-scope #6840; record workspace no-repeat rule.
+- [ ] Separate each notification and other trigger, renumber, replace duplicated shared logic with references; preserve protected colours unless separately authorized.
+- [ ] Save and read back every changed note; inspect all 20 notes in the browser inspector, including empty #10769.
+- [ ] Record per-note results and commit; Draftbit is not part of this content verification.
+
 ## Current request: Purple purpose and Porsche research (2026-11-20)
 - [x] Change only purple-purpose label; preserve colour indices, values and note bodies; update standing colour legend.
 - [x] Real researcher inspector #10770 purple button displays full requested purpose; element/page screenshots visually checked; 10/10 focused tests pass, automatic build OK. No note body edited.
