@@ -58,6 +58,11 @@ export const FACILITY_PEOPLE_NUMBER_OPTIONS: FacilityOption[] = [
 /** Checkbox values arrive as arrays, comma strings, or JSON strings. */
 export function toCodeList(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String).filter(Boolean);
+  if (value && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v === true || v === "true")
+      .map(([k]) => k);
+  }
   const raw = String(value ?? "").trim();
   if (!raw) return [];
   if (raw.startsWith("[")) {
