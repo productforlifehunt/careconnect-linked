@@ -299,6 +299,7 @@ export const WP = {
       name: "User‘s extended profile",
       f: {
         "USER_PHONE": "a98", // GUI: User’s phone number (text).
+        "USER_AVATAR": "a99", // Per-app avatar; single Media URL.
         "USER_NAME_FOR_AFRESH": "a55",  // Text
         "USER_NAME_FOR_ADRY": "a551",  // Text
         "USER_NAME_FOR_ABLOCKED": "a552",  // Text

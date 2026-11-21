@@ -6,6 +6,7 @@
  *                                 "carecnc", "notchsafety", "afresh", …
  *   a55  User's name for this app
  *   a56  User's community name for this app
+ *   a99  User's avatar (single Media URL, specific to this app)
  *   a57  Timezone   a58 Language   a59 Currency
  *   a70  Onboarding state              (b55 = done/skipped)
  *   a87  App settings (JSON textarea)

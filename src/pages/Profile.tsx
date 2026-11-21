@@ -169,8 +169,8 @@ export default function Profile() {
             <CardContent className="p-4 sm:p-6">
               <div className="flex items-center gap-4 sm:gap-6 min-w-0">
                 <div className="relative group shrink-0">
-                  {profile?.avatar_url ? (
-                    <img src={profile.avatar_url} alt="" className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover" />
+                  {avatarUrl ? (
+                    <img src={avatarUrl} alt="" className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover" />
                   ) : (
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-primary flex items-center justify-center">
                       <span className="text-primary-foreground text-xl sm:text-2xl font-bold">{displayName.charAt(0).toUpperCase()}</span>

@@ -4,6 +4,7 @@ import { T, R } from "@/integrations/wp-schema";
 import { fetchRelChildrenOf } from "@/features/shared/rel-batch";
 import { currentAppId } from "@/features/shared/app-id";
 import { APP_PROFILE_F } from "@/features/shared/app-profile-fields";
+import { appAvatarUrl } from "./app-avatar";
 
 export interface WPUserRecord {
   id: number;
@@ -25,7 +26,7 @@ function toRecord(u: any): WPUserRecord {
     first_name: u.first_name || null,
     last_name: u.last_name || null,
     roles: Array.isArray(u.roles) ? u.roles : [],
-    avatar_url: u.avatar_urls?.["96"] || u.avatar || null,
+    avatar_url: null,
   };
 }
 
@@ -298,6 +299,7 @@ export async function fetchWPUserProfile(id: number | string): Promise<WPUserPro
       : [];
   return {
     ...user,
+    avatar_url: appAvatarUrl(profile),
     profile,
     profile2,
     full_name: typeof profileName === "string" ? profileName.trim() : "",
@@ -343,7 +345,7 @@ export async function fetchWPUserPublicProfile(
   return {
     id: numeric,
     slug: user?.slug || "",
-    avatar_url: user?.avatar_url || null,
+    avatar_url: appAvatarUrl(profile),
     // People who never filled in a display name still deserve a name on screen:
     // fall back to their WordPress account name, then their login slug.
     full_name: displayName || (user?.name || "").trim() || user?.slug || "",
@@ -387,7 +389,7 @@ export async function fetchWPUserPublicProfilesBatch(
     out.set(id, {
       id,
       slug: user?.slug || "",
-      avatar_url: user?.avatar_url || null,
+      avatar_url: appAvatarUrl(profile),
       full_name: displayName || (user?.name || "").trim() || user?.slug || "",
     });
   }

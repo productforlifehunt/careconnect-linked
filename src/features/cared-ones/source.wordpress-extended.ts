@@ -153,7 +153,7 @@ async function fetchRelatedCctChildrenBulk(relationId: number, parentId: string,
  *  shared WordPress user name. */
 export async function fetchWPUserSafe(userId: number | string): Promise<any> {
   const u = await fetchWPUserProfile(userId);
-  return { ...u, avatar_urls: { "96": u.avatar_url } };
+  return u;
 }
 
 
@@ -239,13 +239,13 @@ export async function fetchGroupCaredOnesWordPress(groupId: string): Promise<any
       name: fullName,
       full_name: fullName,
       relationship: null,
-      avatar_url: user.avatar_urls?.["96"] || null,
+      avatar_url: user.avatar_url,
       profile: {
         id: `wp-${userId}`,
         user_id: `wp-${userId}`,
         full_name: fullName,
         email: user.email || null,
-        avatar_url: user.avatar_urls?.["96"] || null,
+        avatar_url: user.avatar_url,
       },
       created_at: null,
     };

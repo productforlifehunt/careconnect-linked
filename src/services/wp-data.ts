@@ -7,6 +7,7 @@
 import { getWPToken } from "./wp-auth";
 import { buildWPUrl, buildWPHeaders } from "@/lib/wp-url";
 import { T } from "@/integrations/wp-schema";
+import { fetchWPUserPublicProfiles } from "@/features/shared/wp-users";
 
 interface WPFetchOptions {
   method?: string | undefined;
@@ -69,6 +70,7 @@ export async function wpFetchPosts(perPage = 20, category?: number | undefined) 
   try {
     const posts = await wpFetch("wp/v2/posts", { params });
     if (!Array.isArray(posts)) return [];
+    const authors = await fetchWPUserPublicProfiles(posts.map((post: any) => post.author));
     return posts.map((p: any) => ({
       id: String(p.id),
       title: p.title?.rendered || "",
@@ -76,7 +78,7 @@ export async function wpFetchPosts(perPage = 20, category?: number | undefined) 
       excerpt: p.excerpt?.rendered || "",
       slug: p.slug,
       author_name: p._embedded?.author?.[0]?.name || "Author",
-      author_avatar: p._embedded?.author?.[0]?.avatar_urls?.["48"] || null,
+      author_avatar: authors.get(Number(p.author))?.avatar_url ?? null,
       featured_image: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null,
       created_at: p.date,
       updated_at: p.modified,
@@ -137,8 +139,8 @@ export interface WPBooking {
   total_cost: number;
   special_instruction: string;
   provider_id: string;
-  provider?: { full_name: string } | undefined;
-  client?: { full_name: string; email?: string | undefined } | undefined;
+  provider?: { full_name: string; avatar_url: string | null } | undefined;
+  client?: { full_name: string; email?: string | undefined; avatar_url: string | null } | undefined;
   payment_status: string;
   refund_status?: string | undefined;
   refund_reason?: string | undefined;
@@ -209,8 +211,8 @@ function mapWcOrderToBooking(o: any, nativeBookingMap?: Map<number, any>): WPBoo
     total_cost: parseFloat(o.total || '0'),
     special_instruction: specialInstruction,
     provider_id: providerId,
-    provider: { full_name: providerName },
-    client: { full_name: billingName, email: o.billing?.email || '' },
+    provider: { full_name: providerName, avatar_url: null },
+    client: { full_name: billingName, email: o.billing?.email || '', avatar_url: null },
     payment_status: o.date_paid ? 'paid' : 'pending',
     // Refund state lives on the order meta so both sides see the same answer.
     refund_status: getOrderMeta(o, '_refund_status'),
@@ -221,11 +223,26 @@ function mapWcOrderToBooking(o: any, nativeBookingMap?: Map<number, any>): WPBoo
   };
 }
 
+async function mapOrdersWithAppAvatars(orders: any[]): Promise<WPBooking[]> {
+  const providerIds = orders.map(order => getOrderMeta(order, '_provider_id') || getOrderMeta(order, '_dokan_vendor_id'));
+  const profiles = await fetchWPUserPublicProfiles([
+    ...providerIds,
+    ...orders.map(order => Number(order.customer_id)),
+  ]);
+  return orders.map((order, index) => {
+    const booking = mapWcOrderToBooking(order);
+    const providerId = Number(String(providerIds[index] ?? '').replace(/^wp-/, ''));
+    if (booking.provider) booking.provider.avatar_url = profiles.get(providerId)?.avatar_url ?? null;
+    if (booking.client) booking.client.avatar_url = profiles.get(Number(order.customer_id))?.avatar_url ?? null;
+    return booking;
+  });
+}
+
 export async function wpFetchBookings(): Promise<WPBooking[]> {
   try {
     const orders = await wpFetchOrders(50);
     if (!Array.isArray(orders)) return [];
-    return orders.map((o: any) => mapWcOrderToBooking(o));
+    return mapOrdersWithAppAvatars(orders);
   } catch {
     return [];
   }
@@ -259,12 +276,13 @@ export async function wpFetchProviders(): Promise<any[]> {
   try {
     const stores = await wpFetch("dokan/v1/stores", { params: { per_page: 50 } });
     if (!Array.isArray(stores)) return [];
+    const profiles = await fetchWPUserPublicProfiles(stores.map((store: any) => store.id));
     return stores.map((s: any) => ({
       id: String(s.id),
       user_id: `wp-${s.id}`,
       full_name: s.store_name || s.first_name || "Provider",
       email: s.email || null,
-      avatar_url: s.gravatar || null,
+      avatar_url: profiles.get(Number(s.id))?.avatar_url ?? null,
       bio: s.description || null,
       location: s.address?.city || null,
       address: s.address ? `${s.address.street_1 || ""}, ${s.address.city || ""}, ${s.address.state || ""}`.replace(/^, |, $/g, "") : null,
@@ -317,7 +335,7 @@ export async function wpFetchProviderBookings(): Promise<WPBooking[]> {
     const { getDokanVendorOrders } = await import('./woocommerce-api');
     const orders = await getDokanVendorOrders();
     if (!Array.isArray(orders)) return [];
-    return orders.map((o: any) => mapWcOrderToBooking(o));
+    return mapOrdersWithAppAvatars(orders);
   } catch {
     return [];
   }

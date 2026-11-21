@@ -4,7 +4,7 @@ vi.mock('@/features/shared/wordpress-adapter', () => ({ getWordPressFeature: moc
 vi.mock('@/features/shared/wordpress-client', () => ({ wordpressCCTFetch: mocks.cct }));
 vi.mock('@/features/shared/own-profile-row', () => ({ findOwnRow: mocks.row, findOwnRowId: async () => (await mocks.row())?._ID ?? null, linkOwnRow: vi.fn() }));
 vi.mock('@/features/profile/app-user-name', () => ({ fetchMyAppUserName: mocks.name, saveMyAppUserName: mocks.saveName }));
-vi.mock('@/features/shared/app-profile', () => ({ getAppProfileRow: mocks.appRow, patchAppProfile: mocks.appWrite, APP_PROFILE_F: { PHONE: 'a98', NAME: 'a55' } }));
+vi.mock('@/features/shared/app-profile', () => ({ getAppProfileRow: mocks.appRow, patchAppProfile: mocks.appWrite, APP_PROFILE_F: { PHONE: 'a98', NAME: 'a55', AVATAR: 'a99' } }));
 vi.mock('@/services/wp-auth', () => ({ getStoredWPUser: () => ({ user_id: 46 }) }));
 import { carryProfileWriteTargets, fetchMyProfileWordPress, updateProfileWordPress } from './source.wordpress';
 it('starts the CCT258 write without waiting for the independent phone save', async () => {
@@ -60,4 +60,22 @@ it('reads biography and phone from the exact user-specified columns', async () =
   mocks.row.mockResolvedValue({ a107: '护理简介' });
   mocks.appRow.mockResolvedValue({ a01: 'challenged', a98: '12345678' });
   expect(await fetchMyProfileWordPress()).toMatchObject({ bio: '护理简介', phone: '12345678', full_name: '本应用姓名' });
+});
+it('reads only the current-app avatar from CCT151 a99, not the WordPress avatar', async () => {
+  mocks.coreRead.mockResolvedValue({ id: 'wp-46', avatar_url: 'https://example.com/global.png' });
+  mocks.appRow.mockResolvedValue({ a01: 'challenged', a99: 'https://example.com/app.png' });
+  expect((await fetchMyProfileWordPress())?.avatar_url).toBe('https://example.com/app.png');
+});
+it('writes avatar to CCT151 a99 on the relation-resolved current-app row', async () => {
+  mocks.coreRead.mockResolvedValue({ id: 'wp-46' });
+  mocks.appRow.mockResolvedValue({ _ID: '1511', a01: 'challenged' });
+  const profile = await fetchMyProfileWordPress();
+  await updateProfileWordPress({ avatar_url: 'https://example.com/new.png' }, profile ?? undefined);
+  expect(mocks.cct).toHaveBeenCalledWith('users_extended_prof', { id: '1511', method: 'PUT', body: { a99: 'https://example.com/new.png' } });
+  expect(mocks.coreWrite).not.toHaveBeenCalled();
+});
+it('clears only the current-app avatar, without a shared-account write', async () => {
+  await updateProfileWordPress({ avatar_url: null });
+  expect(mocks.appWrite).toHaveBeenCalledWith({ a99: '' });
+  expect(mocks.coreWrite).not.toHaveBeenCalled();
 });

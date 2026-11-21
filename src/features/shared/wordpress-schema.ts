@@ -8,6 +8,7 @@
 import { getStoredWPUser } from "@/services/wp-auth";
 import type { Booking, Profile } from "@/types/care-connector";
 import { stripHtml } from "@/features/shared/wordpress-client";
+import { fetchWPUserPublicProfile, fetchWPUserPublicProfiles } from "./wp-users";
 
 export type WordPressSchemaStatus = "confirmed";
 
@@ -92,7 +93,7 @@ interface WPCategoryEntity {
   parent?: number | undefined;
 }
 
-function mapDokanStoreToProfile(store: WPDokanStore): Profile {
+function mapDokanStoreToProfile(store: WPDokanStore, avatarUrl: string | null): Profile {
   const addr = store.address;
   const addrStr = addr ? [addr.street_1, addr.city, addr.state].filter(Boolean).join(", ") : null;
   return {
@@ -103,7 +104,7 @@ function mapDokanStoreToProfile(store: WPDokanStore): Profile {
     last_name: store.store_name?.split(" ").slice(1).join(" ") || null,
     full_name: store.store_name || store.first_name || "Provider",
     user_name: null,
-    avatar_url: store.gravatar || null,
+    avatar_url: avatarUrl,
     bio: store.description || null,
     general_user_role: ["caring one"],
     is_care_provider: true,
@@ -164,7 +165,7 @@ function mapWPUserToProfile(user: WPUserEntity): Profile {
     // CCT 151 by the caller (see features/profile/app-user-name.ts).
     full_name: "",
     user_name: user.slug || null,
-    avatar_url: user.avatar_urls?.["96"] || user.avatar_urls?.["48"] || null,
+    avatar_url: null,
     bio: user.description || null,
     general_user_role: null,
     is_care_provider: false,
@@ -185,7 +186,8 @@ function mapWPUserToProfile(user: WPUserEntity): Profile {
 }
 
 
-function mapWPPostToArticle(post: WPPostEntity) {
+async function mapWPPostToArticle(post: WPPostEntity) {
+  const author = post.author ? await fetchWPUserPublicProfile(post.author) : null;
   return {
     id: String(post.id),
     title: post.title?.rendered || "",
@@ -193,7 +195,7 @@ function mapWPPostToArticle(post: WPPostEntity) {
     excerpt: stripHtml(post.excerpt?.rendered),
     slug: post.slug,
     author_name: post._embedded?.author?.[0]?.name || "Author",
-    author_avatar: post._embedded?.author?.[0]?.avatar_urls?.["48"] || null,
+    author_avatar: author?.avatar_url ?? null,
     featured_image: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null,
     created_at: post.date,
     updated_at: post.modified,
@@ -226,12 +228,16 @@ export const wordpressSchema: Record<WordPressFeatureKey, WordPressSchemaEntry<a
     status: "confirmed",
     endpoint: "dokan/v1/stores",
     defaultParams: { per_page: 50 },
-    mapList: (stores: WPDokanStore[]) => (Array.isArray(stores) ? stores.map(mapDokanStoreToProfile) : []),
+    mapList: async (stores: WPDokanStore[]) => {
+      if (!Array.isArray(stores)) return [];
+      const profiles = await fetchWPUserPublicProfiles(stores.map(store => store.id));
+      return stores.map(store => mapDokanStoreToProfile(store, profiles.get(store.id)?.avatar_url ?? null));
+    },
   },
   provider: {
     status: "confirmed",
     endpoint: ({ id }) => `dokan/v1/stores/${String(id).replace("wp-", "")}`,
-    mapDetail: (store: WPDokanStore) => mapDokanStoreToProfile(store),
+    mapDetail: async (store: WPDokanStore) => mapDokanStoreToProfile(store, (await fetchWPUserPublicProfile(store.id)).avatar_url),
   },
   bookings: {
     status: "confirmed",
@@ -271,10 +277,10 @@ export const wordpressSchema: Record<WordPressFeatureKey, WordPressSchemaEntry<a
   wp_user: {
     status: "confirmed",
     endpoint: ({ id }) => `wp/v2/users/${id}`,
-    mapDetail: (user: any) => ({
+    mapDetail: async (user: any) => ({
       id: `wp-${user.id}`,
       full_name: user.name || "User",
-      avatar_url: user.avatar_urls?.["48"] || user.avatar_urls?.["96"] || null,
+      avatar_url: (await fetchWPUserPublicProfile(user.id)).avatar_url,
       email: null,
     }),
   },
@@ -282,7 +288,7 @@ export const wordpressSchema: Record<WordPressFeatureKey, WordPressSchemaEntry<a
     status: "confirmed",
     endpoint: "wp/v2/posts",
     defaultParams: { per_page: 20, _embed: 1 },
-    mapList: (posts: WPPostEntity[]) => (Array.isArray(posts) ? posts.map(mapWPPostToArticle) : []),
+    mapList: (posts: WPPostEntity[]) => (Array.isArray(posts) ? Promise.all(posts.map(mapWPPostToArticle)) : []),
   },
   article: {
     status: "confirmed",

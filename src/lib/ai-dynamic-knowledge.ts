@@ -1108,9 +1108,8 @@ const quietDefaults = { enabled: false, from: "22:00", to: "07:00" };
 const quietOf = (s: AppSettings) => ({ ...quietDefaults, ...(s.notifications.quiet_hours ?? {}) });
 
 export const SETTING_SKILLS: SettingSkill[] = [
-  /* 1 — personal profile (name, photo, area). CCT 151/258 through the profile
-     feature layer; every sub-app writes the same row, only the displayed name
-     differs per app (per-app name column handled in app-scope.ts). */
+  /* Personal details use the existing profile service: REL152 resolves this
+     app's CCT151 row (a01); a55 name and a99 avatar never change another app. */
   {
     name: "set-personal-profile",
     group: "profile",
@@ -1127,8 +1126,8 @@ export const SETTING_SKILLS: SettingSkill[] = [
       await updateProfileWordPress(value);
     },
     perApp: {
-      challenged: "CCT 151/258; display name in the per-app name column",
-      carecnc: "same row; CareCNC name column",
+      challenged: "REL152 current-app CCT151 row: a55 name, a99 avatar; CCT258 care details",
+      carecnc: "REL152 CareCNC CCT151 row: a55 name, a99 avatar; CCT258 care details",
     },
   },
 

@@ -13,7 +13,7 @@ vi.mock("@/features/shared/wordpress-client", () => ({
 }));
 
 import { invalidateRead } from "@/features/shared/rel-batch";
-import { fetchWPUserProfile, fetchWPUserPublicProfiles } from "./wp-users";
+import { fetchWPUserProfile, fetchWPUserPublicProfile, fetchWPUserPublicProfiles } from "./wp-users";
 
 afterEach(() => {
   invalidateRead();
@@ -122,4 +122,25 @@ it("batch reads app-scoped public profiles after resolving each user's relation"
   expect(mocks.wordpressFetch).toHaveBeenCalledTimes(3);
   expect(mocks.wordpressCCTFetch).toHaveBeenCalledTimes(1);
   expect(filters[0]?.value).toEqual(["151", "152", "153"]);
+});
+
+it("full, single public and batched public identities all use this app's a99", async () => {
+  mocks.wordpressFetch.mockImplementation(async (endpoint: string) => {
+    if (endpoint === "wp/v2/users") return [{ id: 70, slug: "member", avatar_urls: { "96": "https://example.com/global.png" } }];
+    if (endpoint === "jet-rel/152/children/70") return [{ child_object_id: "151" }, { child_object_id: "152" }];
+    return [];
+  });
+  mocks.wordpressCCTFetch.mockImplementation(async (_slug: string, request?: { id?: string }) => {
+    const rows = [
+      { id: "151", a01: "challenged", a99: "https://example.com/challenged.png" },
+      { id: "152", a01: "carecnc", a99: "https://example.com/carecnc.png" },
+    ];
+    return request?.id ? rows.find(row => row.id === request.id) : rows;
+  });
+  const [full, single, batch] = await Promise.all([
+    fetchWPUserProfile(70), fetchWPUserPublicProfile(70), fetchWPUserPublicProfiles([70]),
+  ]);
+  expect(full.avatar_url).toBe("https://example.com/challenged.png");
+  expect(single.avatar_url).toBe("https://example.com/challenged.png");
+  expect(batch.get(70)?.avatar_url).toBe("https://example.com/challenged.png");
 });

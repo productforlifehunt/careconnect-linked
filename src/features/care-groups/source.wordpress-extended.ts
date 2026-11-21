@@ -10,6 +10,7 @@ import {
   fetchWPUserPublicProfilesBatch,
 } from "@/features/shared/wp-users";
 import { APP_PROFILE_F } from "@/features/shared/app-profile-fields";
+import { appAvatarUrl } from "@/features/shared/app-avatar";
 import {
   encodeRel72Meta,
   decodeRel72Meta,
@@ -1208,7 +1209,7 @@ export async function searchProfilesWordPress(query: string): Promise<any[]> {
         user_id: `wp-${user.id}`,
         full_name: name,
         email: user.email || null,
-        avatar_url: user.avatar_urls?.["96"] || user.avatar || null,
+        avatar_url: appAvatarUrl(profile),
       };
     });
   } catch (e) {

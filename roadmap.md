@@ -1,3 +1,10 @@
+## Current request: App-specific user avatars (2026-11-21)
+- [ ] Unify all user-avatar reads/writes on REL152-resolved current-app CCT151 a99; preserve unrelated data and app isolation.
+- [ ] Read every avatar-related note, update authorized text and preserve protected/locked text until specific confirmation; verify every saved note in the browser inspector.
+- [x] User specifically authorized avatar-source-only changes in #6856/#10589 and related red/yellow/orange passages; preserve all other protected text.
+- [ ] Explain Media/Gallery and their ID/URL/array formats from official references and uploaded screenshots.
+- [ ] Run focused tests and real signed-in save/reload; record unverified Draftbit separately.
+
 ## Current request: Audit remaining 20 all-sub-app notes (2026-11-21)
 - [x] Read catalogue, then verify actual inspector scope: 20 ChallengeD B56 notes including #10590 (19 others). #10761 belongs to Afresh and its exploratory change was fully restored; #6840 untouched. Record workspace no-repeat rule.
 - [x] User explicitly authorized all protected-colour duplicate/merged passages for this notification/other cleanup; preserve unrelated commercial and core rules.

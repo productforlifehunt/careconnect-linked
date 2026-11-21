@@ -10,4 +10,5 @@ export const APP_PROFILE_F = {
   AI_CREDITS: "a91",
   HELP_HIDDEN: "a92",
   PHONE: "a98",
+  AVATAR: "a99",
 } as const;

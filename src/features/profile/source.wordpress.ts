@@ -33,6 +33,7 @@ import { T, R } from "@/integrations/wp-schema";
 import { findOwnRow, findOwnRowId, linkOwnRow } from "@/features/shared/own-profile-row";
 import { fetchMyAppUserName } from "@/features/profile/app-user-name";
 import { getAppProfileRow, patchAppProfile, APP_PROFILE_F } from "@/features/shared/app-profile";
+import { appAvatarUrl } from "@/features/shared/app-avatar";
 import {
   careServiceIdsToSlugs,
   careServiceSlugsToIds,
@@ -86,6 +87,7 @@ export async function fetchMyProfileWordPress(): Promise<Profile | null> {
     // (a556 ChallengeD / a557 CareCNC) — never the shared WP user name.
     wpProfile.full_name = appName;
     wpProfile.phone = appProfile?.[APP_PROFILE_F.PHONE] ?? null;
+    wpProfile.avatar_url = appAvatarUrl(appProfile);
     wpProfile.bio = cct?.[F.CARE_PROVIDER_DESCRIPTION] ?? null;
 
     // Resolved through Relation 259 (one-to-one). A cct_author_id query filter
@@ -147,6 +149,7 @@ export async function updateProfileWordPress(updates: Partial<Profile>, loadedPr
   const appBody: Record<string, unknown> = {};
   if (updates.full_name !== undefined) appBody[APP_PROFILE_F.NAME] = updates.full_name ?? "";
   if (updates.phone !== undefined) appBody[APP_PROFILE_F.PHONE] = updates.phone ?? "";
+  if (updates.avatar_url !== undefined) appBody[APP_PROFILE_F.AVATAR] = updates.avatar_url ?? "";
   if (Object.keys(appBody).length) {
     writes.push(ownTargets?.appRowId
       ? wordpressCCTFetch(T.userProfile.slug, { id: ownTargets.appRowId, method: "PUT", body: appBody })

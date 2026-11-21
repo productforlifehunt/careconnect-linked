@@ -17,6 +17,7 @@ import {
   type WPAuthResult,
 } from "@/services/wp-auth";
 import { useQueryClient } from "@tanstack/react-query";
+import { appAvatarUrl } from "@/features/shared/app-avatar";
 
 export type AuthSource = "wordpress" | null;
 
@@ -45,7 +46,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
  * app on this backend) — it is hydrated from this app's own column on
  * JetEngine CCT 151 (a556 ChallengeD / a557 CareCNC) right after login.
  */
-function wpUserToProfile(wp: WPUser, appName = ""): Profile {
+function wpUserToProfile(wp: WPUser, appName = "", avatarUrl: string | null = null): Profile {
   const nameParts = appName.split(" ");
   return {
     id: `wp-${wp.user_id}`,
@@ -55,7 +56,7 @@ function wpUserToProfile(wp: WPUser, appName = ""): Profile {
     last_name: nameParts.slice(1).join(" ") || null,
     full_name: appName,
     user_name: wp.user_login,
-    avatar_url: null,
+    avatar_url: avatarUrl,
     bio: null,
     general_user_role: null,
     is_care_provider: false,
@@ -163,9 +164,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     if (storedWP) {
       // Hydrate the display name from CCT 151 (this app's own column).
       import("@/features/shared/app-profile")
-        .then(({ fetchMyAppUserName }) => fetchMyAppUserName())
-        .then((appName) => {
-          if (!cancelled) setUser(wpUserToProfile(storedWP, appName));
+        .then(async ({ getAppProfileRow, APP_PROFILE_F }) => {
+          const row = await getAppProfileRow();
+          const appName = String(row?.[APP_PROFILE_F.NAME] ?? "").trim();
+          if (!cancelled) setUser(wpUserToProfile(storedWP, appName, appAvatarUrl(row)));
         })
         .catch(() => {
           /* name stays empty until the profile row exists */
@@ -204,7 +206,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           const storedName = profile.row?.[APP_PROFILE_F.NAME];
           const appName =
             typeof storedName === "string" ? storedName.trim() : "";
-          setUser(wpUserToProfile(wpUser, appName));
+          setUser(wpUserToProfile(wpUser, appName, appAvatarUrl(profile.row)));
         } catch {
           if (getWPToken() !== token) return;
           const appName = await fetchMyAppUserName().catch(() => "");
@@ -212,6 +214,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         }
       })
       .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    const refresh = () => {
+      const stored = getStoredWPUser();
+      const token = getWPToken();
+      if (!stored || !token) return;
+      void import("@/features/shared/app-profile").then(async ({ getAppProfileRow, APP_PROFILE_F }) => {
+        const row = await getAppProfileRow();
+        if (getWPToken() !== token) return;
+        setUser(wpUserToProfile(stored, String(row?.[APP_PROFILE_F.NAME] ?? "").trim(), appAvatarUrl(row)));
+      }).catch(() => undefined);
+    };
+    window.addEventListener("wp-write", refresh);
+    return () => window.removeEventListener("wp-write", refresh);
   }, []);
 
   const login = useCallback(
