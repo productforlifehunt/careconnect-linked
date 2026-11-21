@@ -865,3 +865,5 @@
 - [x] API write + readback 13/13 checks: body exact, head untouched, title/bindings/relatedNoteIds/lock unchanged, red mark kept, generic push paragraph exactly once, 6x duplicated shared-note blocks removed (30420 → 7020 chars).
 - [x] Visual check in real inspector (researcher login): red text renders red, generic paragraph renders 兰博基尼橙 #FF6600, color jump bar shows 警灯红 1 / 兰博基尼橙 2, note now 136 lines.
 - [~] 2026-11-20 笔记每个显示/填写项后加[来源]：#10770规则、#6865、#6864、#6863、#10488 完成；剩 #10590 #10565 #6860 #6855 #6862 #6868 #6854 #6867；锁定6条待授权
+
+- [x] 2026-11-21 20条笔记推送复核：补齐每条推送的站内通知类型写入值（CCT185 a55）与本机提醒说明，#10589其他6写清CCT185各列、REL188、REL189/CCT186投递；核对器浏览器复核7条显示一致。
