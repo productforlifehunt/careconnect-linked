@@ -42,6 +42,10 @@ export function inspectModeOn(): boolean {
   return isResearcherAccount() && window.localStorage.getItem(MODE_KEY) === "1";
 }
 
+let browsing = false;
+/** Browse mode lets writes go through; Select mode holds them back. */
+export function setInspectBrowsing(on: boolean) { browsing = on; }
+
 export function setInspectMode(on: boolean) {
   if (on) window.localStorage.setItem(MODE_KEY, "1");
   else window.localStorage.removeItem(MODE_KEY);
@@ -78,7 +82,7 @@ function trim(value: unknown): unknown {
 /** Called by wordpressFetchRaw before a request. Returns the entry so the caller can attach the response. */
 export function recordRequest(method: string, endpoint: string, params: Record<string, unknown> | undefined, body: unknown): RecordedRequest | null {
   if (!isResearcherAccount()) return null;
-  const blocked = method !== "GET" && inspectModeOn();
+  const blocked = method !== "GET" && inspectModeOn() && !browsing;
   const entry: RecordedRequest = {
     id: ++seq, at: Date.now(), path: window.location.pathname + window.location.search,
     method, endpoint: endpoint.replace(/^\/+/, ""), params, body, blocked, callers: callerFiles(),

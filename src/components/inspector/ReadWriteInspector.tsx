@@ -24,6 +24,7 @@ import {
   clearRecorded,
   inspectModeOn,
   setInspectMode,
+  setInspectBrowsing,
   type RecordedRequest,
 } from "@/features/inspector/recorder";
 import {
@@ -391,6 +392,7 @@ export default function ReadWriteInspector() {
   const inspectorSiteName = site.id === "researcher" ? "ChallengeD" : site.name;
   const [on, setOn] = useState(inspectModeOn());
   const [interact, setInteract] = useState(false);
+  useEffect(() => { setInspectBrowsing(on && interact); return () => setInspectBrowsing(false); }, [on, interact]);
   const [toolStatus, setToolStatus] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<Tab>("element");
