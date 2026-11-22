@@ -2,7 +2,7 @@ import { R } from "@/integrations/wp-schema";
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
-import { Building2, Loader2, Mail, MapPin, Phone, Star, Layers3, MessageSquareText, Users } from "lucide-react";
+import { Building2, Loader2, Mail, MapPin, Phone, Star, Layers3, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -319,7 +319,7 @@ export default function CareFacilityProfile() {
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid lg:grid-cols-[220px_1fr] gap-6">
+              <div className="grid gap-6">
                 <div className="rounded-2xl border p-5 bg-muted/20">
                   <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2">{isZh ? "口碑概览" : "Ratings at a glance"}</div>
                   <div className="text-4xl font-bold text-foreground mb-1">{reviewSummary.average?.toFixed(1) || "--"}</div>
@@ -341,14 +341,6 @@ export default function CareFacilityProfile() {
                     })}
                   </div>
                 </div>
-                <div className="rounded-2xl border p-5 bg-muted/10 text-sm text-muted-foreground">
-                  <div className="font-medium text-foreground mb-2 flex items-center gap-2"><MessageSquareText className="h-4 w-4" />{isZh ? "专业评价说明" : "Professional review note"}</div>
-                  <p>
-                    {isZh
-                      ? "评价目前只显示总评分、评价内容、发布时间、评价人和回复。"
-                      : "Reviews here show the overall rating, what people wrote, when they wrote it, who wrote it, and any replies."}
-                  </p>
-                </div>
               </div>
 
               {(reviews || []).length > 0 ? (reviews || []).map((review: any) => (
@@ -366,7 +358,7 @@ export default function CareFacilityProfile() {
                   <CommentsSection relationId={R.reviewComments} parentId={review.id} compact />
                 </div>
               )) : (
-                <p className="text-sm text-muted-foreground text-center py-4">{isZh ? "还没有评价" : "No reviews yet"}</p>
+                <p className="text-sm text-muted-foreground text-center py-4">{isZh ? "目前还没有评价" : "No reviews yet"}</p>
               )}
             </CardContent>
           </Card>
