@@ -55,6 +55,10 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
   return out.sort((a, b) => ORDER.indexOf(a.color) - ORDER.indexOf(b.color));
 }
 
+/** A textarea reports positions with "\r\n" folded to "\n"; map them to/from the stored text. */
+function toRaw(text: string, i: number) { let r = 0; for (let n = 0; r < text.length && n < i; r++) if (!(text[r] === "\r" && text[r + 1] === "\n")) n++; return r; }
+function fromRaw(text: string, r: number) { let n = 0; for (let k = 0; k < r && k < text.length; k++) if (!(text[k] === "\r" && text[k + 1] === "\n")) n++; return n; }
+
 type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined };
 
 export function NoteTextarea(props: NoteTextareaProps) {
@@ -109,9 +113,9 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
     const el = ref.current;
     if (!el) return;
     el.focus();
-    el.setSelectionRange(start, end);
+    el.setSelectionRange(fromRaw(text, start), fromRaw(text, end));
     const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
-    const line = el.value.slice(0, start).split("\n").length - 1;
+    const line = text.slice(0, start).split("\n").length - 1;
     el.scrollTop = Math.max(0, line * lh - el.clientHeight / 3);
     measure();
   };
@@ -120,7 +124,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
     if (document || paste) { rich.current?.paint(c); return; }
     const el = ref.current;
     if (!el || props.disabled || el.selectionStart === el.selectionEnd) return;
-    const next = [...marks, { a: el.selectionStart, b: el.selectionEnd, c }];
+    const next = [...marks, { a: toRaw(text, el.selectionStart), b: toRaw(text, el.selectionEnd), c }];
     setMarks(next);
     onMarksChange?.(next);
   };
@@ -188,10 +192,14 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
           ref={ref}
           className={`relative bg-transparent ${props.className ?? ""}`}
           style={{ scrollbarGutter: "stable", color: "transparent", caretColor: "hsl(var(--foreground))", ...props.style }}
+          onChange={(e) => {
+            if (text.includes("\r\n") && marks.length) { const next = marks.map((m) => ({ ...m, a: fromRaw(text, m.a), b: fromRaw(text, m.b) })); setMarks(next); onMarksChange?.(next); }
+            props.onChange?.(e);
+          }}
           onScroll={(e) => { measure(); props.onScroll?.(e); }}
           onSelect={(e) => { measure(); props.onSelect?.(e); }}
           onCopy={(event) => {
-            const { selectionStart: from, selectionEnd: to } = event.currentTarget;
+            const from = toRaw(text, event.currentTarget.selectionStart), to = toRaw(text, event.currentTarget.selectionEnd);
             if (from !== to) {
               event.preventDefault();
               event.clipboardData.setData('text/plain', text.slice(from, to));
@@ -203,7 +211,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
             const html = event.clipboardData.getData('text/html');
             if (!html || props.disabled) { props.onPaste?.(event); return; }
             event.preventDefault();
-            setPaste({ html, start: event.currentTarget.selectionStart, end: event.currentTarget.selectionEnd });
+            setPaste({ html, start: toRaw(text, event.currentTarget.selectionStart), end: toRaw(text, event.currentTarget.selectionEnd) });
           }}
         />
       </div>
