@@ -16,9 +16,10 @@ const COLORS = [
   { name: "老年痴呆紫", v: "--note-purple", t: "--note-text-purple", use: "老年痴呆内容/错误、意思错误、待修改内容" },
   { name: "草莓粉", v: "--note-pink", t: "--note-text-pink", use: "AI功能" },
   { name: "care.com绿", v: "--note-carecom", t: "--note-text-carecom", use: "ChallengeD系列（ChallengeD、CareCNC、NotchSafety）专有功能" },
+  { name: "Sensor Tower绿", v: "--note-sensortower", t: "--note-text-sensortower", use: "Sensor Tower绿" },
 ];
 /** Stored indices stay fixed (existing marks); buttons show 红橙黄绿、青蓝紫粉、care.com绿. */
-const ORDER = [0, 2, 1, 3, 5, 4, 6, 7, 8];
+const ORDER = [0, 2, 1, 3, 5, 4, 6, 7, 8, 9];
 const RichNoteEditor = React.lazy(() => import('./RichNoteEditor'));
 
 export type { Mark } from "@/features/inspector/note-marks";

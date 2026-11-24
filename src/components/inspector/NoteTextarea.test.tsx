@@ -29,5 +29,5 @@ test("colour buttons end with care.com green after 草莓粉", () => {
   const r = render(<NoteTextarea aria-label="o" markKey="o" value="x" onChange={() => {}} />);
   const bar = r.getByLabelText("标色");
   const names = Array.from(bar.querySelectorAll("button")).map((b) => b.querySelector("span")?.textContent ?? "").filter(Boolean);
-  expect(names).toEqual(["警灯红", "兰博基尼橙", "黄页黄", "美元绿", "推特青", "红牛蓝", "老年痴呆紫", "草莓粉", "care.com绿"]);
+  expect(names).toEqual(["警灯红", "兰博基尼橙", "黄页黄", "美元绿", "推特青", "红牛蓝", "老年痴呆紫", "草莓粉", "care.com绿", "Sensor Tower绿"]);
 });

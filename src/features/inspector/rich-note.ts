@@ -1,7 +1,7 @@
 import type { JSONContent } from '@tiptap/core';
 import type { Mark } from './note-marks';
 
-export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink', '--note-text-carecom'];
+export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink', '--note-text-carecom', '--note-text-sensortower'];
 
 export function plainNoteDocument(text: string, marks: Mark[]): JSONContent {
   let offset = 0;
@@ -49,8 +49,8 @@ export function markedHtml(text: string, parts: { start: number; end: number; co
 }
 
 /** Hue bands (degrees) for the note colors; red wraps around 0. Deep green (care.com绿) is told apart from 美元绿 by darkness. */
-const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
-const bandColor = [2, 1, 3, 5, 4, 6, 7];
+const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 185], [185, 204], [204, 250], [250, 290], [290, 345]];
+const bandColor = [2, 1, 3, 9, 5, 4, 6, 7];
 
 /** Maps any pasted text color to the nearest note color; black, grey and white return undefined. */
 export function nearestNoteColor(css: string): number | undefined {
