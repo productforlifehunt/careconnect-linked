@@ -18,12 +18,12 @@ describe('copying colored notes to Word', () => {
 
 describe('pasting Word colors snaps them to the note colors', () => {
   it.each([
-    ['#C00000', 0], ['#FF0000', 0], ['#ED7D31', 2], ['#FFC000', 2], ['#FFFF00', 1], ['#92D050', 8], ['#D0F5A3', 8], ['#00B050', 3], ['#07C160', 3], ['#85BB65', 3], ['#1DA1F2', 5],
+    ['#C00000', 0], ['#FF0000', 0], ['#ED7D31', 2], ['#FFC000', 2], ['#FFFF00', 1], ['#92D050', 3], ['#D0F5A3', 3], ['#1C5A41', 8], ['#00B050', 3], ['#07C160', 3], ['#85BB65', 3], ['#1DA1F2', 5],
     ['#00B0F0', 5], ['#0070C0', 4], ['#002060', 4], ['#7030A0', 6], ['#FF00FF', 7], ['rgb(255, 0, 0)', 0],
   ])('%s becomes color %i', (css, c) => expect(nearestNoteColor(css)).toBe(c));
   it.each(['#000000', 'windowtext', '#808080', '#FFFFFF'])('%s keeps the normal text color', css => expect(nearestNoteColor(css)).toBeUndefined());
   it('our own copied hex colors map back to the same color', () => {
-    const tokens = ['0 75% 42%', '54 100% 44%', '25 90% 46%', '98 39% 56%', '215 80% 46%', '203 89% 53%', '275 65% 45%', '330 80% 52%', '87 80% 80%'];
+    const tokens = ['0 75% 42%', '54 100% 44%', '25 90% 46%', '98 39% 56%', '215 80% 46%', '203 89% 53%', '275 65% 45%', '330 80% 52%', '155 52% 23%'];
     expect(tokens.map(t => nearestNoteColor(hslToHex(t) || ''))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   });
   it('rewrites pasted spans and drops black', () => {

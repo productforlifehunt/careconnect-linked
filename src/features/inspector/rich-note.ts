@@ -48,9 +48,9 @@ export function markedHtml(text: string, parts: { start: number; end: number; co
   }).join('') + '</div>';
 }
 
-/** Hue bands (degrees) for the note colors; red wraps around 0. Lime (care.com绿) sits between yellow and 美元绿. */
-const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 92], [92, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
-const bandColor = [2, 1, 8, 3, 5, 4, 6, 7];
+/** Hue bands (degrees) for the note colors; red wraps around 0. Deep green (care.com绿) is told apart from 美元绿 by darkness. */
+const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
+const bandColor = [2, 1, 3, 5, 4, 6, 7];
 
 /** Maps any pasted text color to the nearest note color; black, grey and white return undefined. */
 export function nearestNoteColor(css: string): number | undefined {
@@ -67,6 +67,7 @@ export function nearestNoteColor(css: string): number | undefined {
   const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
   if (s < 0.25 || l < 0.1 || l > 0.93) return undefined;
   const h = (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  if (h >= 92 && h < 180 && l < 0.32) return 8;
   const band = hueBands.findIndex(([a, z]) => h >= a && h < z);
   return band < 0 ? 0 : bandColor[band];
 }

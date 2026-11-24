@@ -230,8 +230,8 @@ function featuresFor(release: SiteRelease, brand: SiteId): SiteFeatures {
   const trimmed = release.channel === "beta" || release.channel === "public";
   return {
     paidCaregivers: !trimmed,
-    facilities: !trimmed,
-    community: !trimmed,
+    facilities: false,
+    community: false,
   };
 }
 
