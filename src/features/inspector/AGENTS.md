@@ -7,4 +7,4 @@
 - Inspector highlight ranges save with each CCT324 record in a59 inspectorMarks through existing manual Save actions, preserving bindings and plain a56 text so colors travel with the note.
 - Word-pasted notes use the existing Tiptap schema; a zero-length c=-1 inspectorMarks entry carries its JSON document through all save/version paths while a56 stays readable plain text, avoiding a second storage contract or WordPress schema change.
 - Copying note text writes clipboard HTML with literal hex colors (rich editor rewrites its own copy; plain textarea builds HTML from marks), because Word cannot read the CSS-variable colors the inspector displays.
-- Pasted text colors snap by hue to the nearest of the eight note color tokens (black/grey/white become normal text), because color counts and jumps only recognize those tokens.
+- Pasted text colors snap by hue to the nearest note color token (black/grey/white become normal text), because color counts and jumps only recognize those tokens.

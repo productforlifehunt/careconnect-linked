@@ -1,3 +1,8 @@
+## Current request: care.com绿 and shared-note ChallengeD marking (2026-11-24)
+- [x] Add 9th note colour care.com绿 (text exactly care.com #D0F5A3, user choice) with paste snapping; tests pass.
+- [ ] #10589 (user authorized locked edit), #6840, #10565: complete ChallengeD-series content from our code; mark ChallengeD-series-exclusive passages care.com绿; keep red/yellow/orange and Notch-written text.
+- [ ] Update #10770 colour legend and memory; browser-verify every edited note in the inspector.
+
 ## Current request: App-specific user avatars (2026-11-21)
 - [ ] Unify all user-avatar reads/writes on REL152-resolved current-app CCT151 a99; preserve unrelated data and app isolation.
 - [ ] Read every avatar-related note, update authorized text and preserve protected/locked text until specific confirmation; verify every saved note in the browser inspector.

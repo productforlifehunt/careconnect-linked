@@ -1,7 +1,7 @@
 import type { JSONContent } from '@tiptap/core';
 import type { Mark } from './note-marks';
 
-export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink'];
+export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink', '--note-text-carecom'];
 
 export function plainNoteDocument(text: string, marks: Mark[]): JSONContent {
   let offset = 0;
@@ -48,11 +48,11 @@ export function markedHtml(text: string, parts: { start: number; end: number; co
   }).join('') + '</div>';
 }
 
-/** Hue bands (degrees) for the eight note colors; red wraps around 0. */
-const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
-const bandColor = [2, 1, 3, 5, 4, 6, 7];
+/** Hue bands (degrees) for the note colors; red wraps around 0. Lime (care.com绿) sits between yellow and 美元绿. */
+const hueBands: [number, number][] = [[15, 50], [50, 75], [75, 92], [92, 165], [165, 204], [204, 250], [250, 290], [290, 345]];
+const bandColor = [2, 1, 8, 3, 5, 4, 6, 7];
 
-/** Maps any pasted text color to the nearest of the eight note colors; black, grey and white return undefined. */
+/** Maps any pasted text color to the nearest note color; black, grey and white return undefined. */
 export function nearestNoteColor(css: string): number | undefined {
   const own = noteColorTokens.findIndex(token => css.includes(`var(${token})`));
   if (own >= 0) return own;
@@ -88,7 +88,7 @@ export function clipboardHtml(html: string): string {
     span.style.color = el.getAttribute('color') || '';
     span.append(...Array.from(el.childNodes)); el.replaceWith(span);
   });
-  // Notes have only eight colors, so every pasted color snaps to the nearest one.
+  // Notes have a fixed color list, so every pasted color snaps to the nearest one.
   doc.querySelectorAll<HTMLElement>('[style]').forEach(el => {
     const color = el.style.color || el.getAttribute('style')?.match(/(?:^|;)\s*color\s*:\s*([^;]+)/i)?.[1]?.trim();
     if (!color) return;
