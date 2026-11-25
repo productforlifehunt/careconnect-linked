@@ -1,9 +1,9 @@
 ## Current request: Cross-reference the 23 linked notes (2026-11-25)
-- [ ] Read the exact 23 displayed notes and their section 3 data types; choose canonical descriptions only within that list.
-- [ ] Replace redundant shared data descriptions with internal references, preserving feature-specific uses, relations and protected text; obtain specific confirmation for locked edits.
-- [ ] Verify CCT121 a58 actual type and App serialization; correct verified discrepancies only.
-- [ ] User authorized this request's locked/protected duplicate paragraphs; preserve unrelated text. User chose CCT121 a58 Text: change through /afresh GUI and make chat writes/reads use lowercase App names while preserving existing conversation visibility.
-- [ ] Save/read back changes and visually verify every changed note in the signed-in inspector; report each note's outcome.
+- [x] Read the exact 23 displayed notes and their section 3 data types; canonical resource references remain within these 23 notes (no outside section-3 references).
+- [x] 16 notes revised, 7 unchanged: remove duplicate shared data schemas, retain feature-specific links and usage; user authorized this request's locked/protected paragraphs. Final check additionally removed duplicate check-in log fields in #6860 and reply-relation details in #10590.
+- [x] CCT121 a58 changed to Text through /afresh JetEngine GUI and reopened as a58 (text); shared chat writes use lowercase App names, reads retain historic b55–b60 rows. Corrected note types for CCT185/CCT186 App radios, CCT149 a01 and CCT202 a55/a57; preserved unrelated fields.
+- [x] 15/15 focused tests passed. Real test1 UI created and renamed conversation #445; API readback a58=challenged; browser reload lists the new named conversation and existing spaceship conversation together. Existing AI message submission did not produce a reply in this verification and is not claimed fixed; this task verifies conversation App serialization, not AI inference.
+- [x] API payload/readback matched for every edited note. Researcher inspector full-body comparison 23/23 after normalizing Windows CRLF/CR; all modified segments visually inspected, including final #6860/#10590 captures. Draftbit not modified or runtime-verified. Prior code commit 6ef88ef6; remote notes are live CCT324 data, not repository files.
 
 ## Current request: care.com绿 and shared-note ChallengeD marking (2026-11-24)
 - [x] Add 9th note colour care.com绿 (text exactly care.com #D0F5A3, user choice) with paste snapping; tests pass.
