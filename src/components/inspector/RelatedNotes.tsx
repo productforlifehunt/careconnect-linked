@@ -122,6 +122,26 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
             <Button size="sm" variant="outline" disabled={busy} onClick={() => { setCopyState(null); setCopyVersion((current) => ({ ...current, [n.id]: current[n.id] || "" })); setCopyState({ sourceId: n.id, version: "" }); }}>
               <Copy className="mr-1 h-3 w-3" />复制版本
             </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busy}
+              onClick={() =>
+                run(() =>
+                  unlink({
+                    data:
+                      n.side === "parent"
+                        ? { id: noteId, parent: n.id, child: noteId, ...(relationType ? { relationType } : {}) }
+                        : { id: noteId, parent: noteId, child: n.id, ...(relationType ? { relationType } : {}) },
+                  }),
+                  "关联已取消",
+                  "正在取消关联…",
+                )
+              }
+            >
+              <Unlink className="mr-1 h-3 w-3" />
+              取消链接
+            </Button>
           </div>
           {copyState?.sourceId === n.id && !copyState.note && (
             <div className="flex flex-wrap items-end gap-2 border-t p-2">
@@ -354,7 +374,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
           }
         >
           <Plus className="mr-1 h-3 w-3" />
-          新建关联注释
+          {relationType ? `新建${relationLabel}` : "新建关联注释"}
         </Button>
         <Button
           size="sm"

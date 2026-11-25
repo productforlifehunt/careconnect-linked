@@ -1,3 +1,8 @@
+## Current request: Reference-note panel polish (2026-11-25)
+- [x] Add 取消链接 button on every collapsed card in RelatedNotes (b56/b57 panels); rename create button to 新建引用笔记/新建优先核对笔记 (create already links directly via 保存并关联).
+- [ ] Browser-verify as researcher: panel order 正文→笔记关联核对→优先核对笔记→引用笔记→保存注释; cards show 取消链接; buttons 关联引用笔记/新建引用笔记 present.
+- [ ] Commit after verification.
+
 ## Current request: REL325 reference notes (2026-11-25)
 - [x] Read actual REL325 a55 checkbox metadata (array/PHP serialization); preserve b55 versions and b56 priority when adding/removing b57. Version copies retain relation types.
 - [x] Show b56 priority then b57 references in shared ManualNotes (element/page/site/all-sub-app scopes), using the same RelatedNotes editor; register all four existing relation actions in the dispatcher. No CCT/REL structure or position-binding changes.
