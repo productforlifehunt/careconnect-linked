@@ -1,3 +1,9 @@
+## Current request: Fix AI test reply (2026-11-25)
+- [x] Reproduce new-chat/immediate-send race with test1; normal delayed-send replies succeed.
+- [x] Open new chats immediately, reusing existing first-reply JetEngine persistence rather than late asynchronous switching.
+- [ ] Run focused regression tests and verify immediate send, reply, save and reload through test1 UI.
+- [ ] Check preview errors and commit; Draftbit runtime is not verified.
+
 ## Current request: Cross-reference the 23 linked notes (2026-11-25)
 - [x] Read the exact 23 displayed notes and their section 3 data types; canonical resource references remain within these 23 notes (no outside section-3 references).
 - [x] 16 notes revised, 7 unchanged: remove duplicate shared data schemas, retain feature-specific links and usage; user authorized this request's locked/protected paragraphs. Final check additionally removed duplicate check-in log fields in #6860 and reply-relation details in #10590.

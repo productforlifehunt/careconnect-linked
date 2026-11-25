@@ -361,9 +361,17 @@ export function AICompanionChat({
   // Restore the selected thread, not whichever transcript was previously visible.
   const [saveError, setSaveError] = useState<string | null>(null);
   const historyThreadRef = useRef(threadId);
+  const locallyCreatedThreadRef = useRef<string | null>(null);
   const sentTurnVersionRef = useRef(0);
   useEffect(() => {
     if (!threadId) return;
+    // The current transcript already belongs to a thread created by this chat.
+    // Its first append is still pending; reading now would replace it with [] .
+    if (locallyCreatedThreadRef.current === threadId) {
+      locallyCreatedThreadRef.current = null;
+      historyThreadRef.current = threadId;
+      return;
+    }
     const changedThread = historyThreadRef.current !== threadId;
     historyThreadRef.current = threadId;
     if (changedThread) {
@@ -404,6 +412,7 @@ export function AICompanionChat({
         if (!createdThreadId) throw new Error("Could not create the saved conversation.");
         currentThreadId = createdThreadId;
         threadIdRef.current = currentThreadId;
+        locallyCreatedThreadRef.current = currentThreadId;
         onThreadCreated?.(currentThreadId);
       }
       if (!currentThreadId) return;

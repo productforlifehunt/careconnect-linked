@@ -57,7 +57,6 @@ export function AICompanionChatDialog({
   const activeThreadRef = useRef(activeThread);
   activeThreadRef.current = activeThread;
   const [listOpen, setListOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
   const chatEngaged = useRef(false);
 
   const refresh = useCallback(async () => {
@@ -70,12 +69,16 @@ export function AICompanionChatDialog({
     }
   }, []);
 
-  const pick = useCallback((id: string) => {
+  const pick = useCallback((id: string | undefined) => {
     chatEngaged.current = true;
     setActiveThread(id);
+    activeThreadRef.current = id;
     setConversationVersion((version) => version + 1);
     setListOpen(false);
-    try { localStorage.setItem(ACTIVE_THREAD_KEY, id); } catch { /* ignore */ }
+    try {
+      if (id) localStorage.setItem(ACTIVE_THREAD_KEY, id);
+      else localStorage.removeItem(ACTIVE_THREAD_KEY);
+    } catch { /* ignore */ }
   }, []);
 
   const onThreadCreated = useCallback((id: string) => {
@@ -86,16 +89,9 @@ export function AICompanionChatDialog({
     try { localStorage.setItem(ACTIVE_THREAD_KEY, id); } catch { /* ignore */ }
   }, []);
 
-  const newThread = useCallback(async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const id = await runAssistantConversationSkill(ASSISTANT_CONVERSATION_SKILL, "create");
-      await refresh();
-      pick(id);
-    } catch { /* stay on the current chat */ }
-    finally { setBusy(false); }
-  }, [busy, refresh, pick]);
+  // Open the composer immediately. The chat's existing persistTurn creates
+  // the saved thread after its first reply, without remounting an active turn.
+  const newThread = useCallback(() => pick(undefined), [pick]);
 
   // Restore history in the background. The chat and composer remain usable
   // while WordPress returns the thread list.
@@ -171,8 +167,7 @@ export function AICompanionChatDialog({
                   </button>
                   <button
                     type="button"
-                    onClick={() => void newThread()}
-                    disabled={busy}
+                    onClick={newThread}
                     className="flex items-center gap-1 px-2 py-1.5 rounded-md hover:bg-accent text-xs text-muted-foreground disabled:opacity-50"
                   >
                     <Plus className="h-4 w-4" />
