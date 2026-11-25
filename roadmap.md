@@ -1,3 +1,9 @@
+## Current request: Audit colours and remove solid-ball clutter (2026-11-25)
+- [x] Read the actual 23 associated notes; user separately authorized locked-note edits limited to solid-ball removal and non-red colouring.
+- [ ] Remove meaningless solid balls; preserve every user-red character and colour, all unrelated text, bindings and relations.
+- [ ] Audit non-red colours, use complete sentences/paragraphs only, and restrict dollar green to payment/cost content; retain existing Care/Notch semantic colours.
+- [ ] API readback and researcher-browser visual verification for every note; report exact results and save the audit.
+
 ## Current request: Reference-note panel polish (2026-11-25)
 - [x] Add 取消链接 button on every collapsed card in RelatedNotes (b56/b57 panels); rename create button to 新建引用笔记/新建优先核对笔记 (create already links directly via 保存并关联).
 - [x] Browser-verify as researcher: panel order 正文→笔记关联核对→优先核对笔记→引用笔记→保存注释; cards show 取消链接; buttons 关联引用笔记/新建引用笔记 present.
