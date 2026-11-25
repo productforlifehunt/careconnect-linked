@@ -1,3 +1,8 @@
+## Current request: Only ⚽🏀❌ symbols in notes (2026-11-25)
+- [x] #10770 九 rule: only ⚽/🏀/❌, at sentence or paragraph start/end; no other symbols.
+- [x] Removed stray symbols (🟣🟠📍🚨⚠✓✗, ⟪⟫, doubled markers) in 8/23 notes incl. user-authorized locked #6866/#6858/#6859/#10589; colour offsets remapped; API readback 8/8.
+- [ ] Inspector visual check only text-level for #6840/#10770 (body area not captured in screenshot).
+
 ## Current request: Audit colours and remove solid-ball clutter (2026-11-25)
 - [x] Read the actual 23 associated notes; user separately authorized locked-note edits limited to solid-ball removal and non-red colouring.
 - [x] Remove meaningless solid balls: 21/23 hold; #6840 and #10761 were re-written by another session at 10:05 UTC with 🟣/🟠 markers re-inserted.
