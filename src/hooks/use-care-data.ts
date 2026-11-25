@@ -517,7 +517,7 @@ export function useCareGroupGallery(groupId: string | null) {
 export function useCreateTask() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (task: { group_id?: string | undefined; care_group_id?: string | undefined; title: string; description?: string | undefined; assigned_to?: string | string[] | undefined; due_date?: string | undefined; task_date?: string | undefined; start_time?: string | undefined; end_time?: string | undefined; location?: string | undefined; task_types?: string[] | undefined; people_needed?: number | undefined; help_status?: string | undefined; subgroupIds?: number[] | undefined; visibilityUserIds?: number[] | undefined }) => {
+    mutationFn: async (task: { group_id?: string | undefined; care_group_id?: string | undefined; title: string; description?: string | undefined; assigned_to?: string | string[] | undefined; due_date?: string | undefined; task_date?: string | undefined; start_time?: string | undefined; end_time?: string | undefined; location?: string | undefined; task_type?: string | undefined; people_needed?: number | undefined; help_status?: string | undefined; subgroupIds?: number[] | undefined; visibilityUserIds?: number[] | undefined }) => {
       const { subgroupIds, visibilityUserIds, ...payload } = task;
       const newId = await createCareTaskWordPress(payload);
       if (newId && ((subgroupIds?.length ?? 0) > 0 || (visibilityUserIds?.length ?? 0) > 0)) {

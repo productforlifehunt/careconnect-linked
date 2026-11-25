@@ -1,3 +1,9 @@
+## Current request: Care-then-Notch 《4》 and free-text task type (2026-11-25)
+- [x] #10770: 《4》 has no shared part; all Care (pages→other) wrapped 🏀, then Notch renumbered from 1 wrapped ⚽️.
+- [x] Reordered #10565, #6840, #10589 (locked, user-authorized); colours preserved char-for-char; inspector text match 5/5.
+- [x] CCT204 a57 Checkbox→Text via JetEngine GUI; task form uses free text input; 22 notes corrected.
+- [ ] Task form not exercised in the browser.
+
 ## Current request: Only ⚽🏀❌ symbols in notes (2026-11-25)
 - [x] #10770 九 rule: only ⚽/🏀/❌, at sentence or paragraph start/end; no other symbols.
 - [x] Removed stray symbols (🟣🟠📍🚨⚠✓✗, ⟪⟫, doubled markers) in 8/23 notes incl. user-authorized locked #6866/#6858/#6859/#10589; colour offsets remapped; API readback 8/8.

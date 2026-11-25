@@ -945,7 +945,7 @@ export const WP = {
       f: {
         "TITLE": "a55",  // Text
         "DESCRIPTION": "a56",  // textarea
-        "TASK_TYPE": "a57",  // Checkbox
+        "TASK_TYPE": "a57",  // Text
         "PEOPLE_NEEDED": "a58",  // Number
         "LOCATION": "a59",  // Text
         "PHOTO": "a60",  // Gallery

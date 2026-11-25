@@ -111,17 +111,13 @@ function mapTask(t: any, groupId?: string | null | undefined) {
   const helpCode = helpStatusCode(t[F.TASK_HELP_STATUS]);
   if (!FINISH_STATUS_TO_LABEL[finishCode]) throw new Error(`Invalid care-task finish status: ${finishCode}`);
   const taskTypeRaw = t[F.TASK_TYPE];
-  const taskTypes = Array.isArray(taskTypeRaw)
-    ? taskTypeRaw.map(String)
-    : taskTypeRaw
-      ? String(taskTypeRaw).split(",").map((s) => s.trim()).filter(Boolean)
-      : [];
+  const taskType = Array.isArray(taskTypeRaw) ? taskTypeRaw.join(", ") : String(taskTypeRaw ?? "");
   return {
     id,
     care_group_id: groupId || null,
     title: t[F.TITLE] || "",
     description: t[F.DESCRIPTION] || "",
-    task_types: taskTypes,
+    task_type: taskType,
     people_needed: t[F.PEOPLE_NEEDED] ? Number(t[F.PEOPLE_NEEDED]) : null,
     location: t[F.LOCATION] || "",
     // a60 is a JetEngine Gallery field: "173,174,175" (WP media IDs).
@@ -418,7 +414,7 @@ export async function createCareTaskWordPress(task: {
   title: string; description?: string | undefined;
   assigned_to?: string | string[] | undefined; cared_one_id?: string | undefined;
   // New fields
-  task_types?: string[] | undefined;
+  task_type?: string | undefined;
   people_needed?: number | undefined;
   location?: string | undefined;
   photo?: string | undefined;
@@ -435,7 +431,7 @@ export async function createCareTaskWordPress(task: {
   const body: Record<string, any> = {
     [F.TITLE]: task.title,
     [F.DESCRIPTION]: task.description || "",
-    [F.TASK_TYPE]: Array.isArray(task.task_types) ? task.task_types : [],
+    [F.TASK_TYPE]: task.task_type ?? "",
     [F.PEOPLE_NEEDED]: task.people_needed != null ? String(task.people_needed) : "",
     [F.LOCATION]: task.location || "",
     [F.PHOTO]: Array.isArray(task.photo_ids) && task.photo_ids.length
@@ -492,7 +488,7 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
   const {
     care_group_id: _careGroupId, group_id: _groupId,
     assigned_to, cared_one_id,
-    title, description, task_types, people_needed, location, photo, photo_ids,
+    title, description, task_type, people_needed, location, photo, photo_ids,
     task_date, due_date, start_time, end_time, completed_at,
     help_status, finish_status, status, needs_payment, price,
     ...rest
@@ -502,7 +498,7 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
   const body: Record<string, any> = {};
   if (title !== undefined) body[F.TITLE] = title;
   if (description !== undefined) body[F.DESCRIPTION] = description;
-  if (task_types !== undefined) body[F.TASK_TYPE] = Array.isArray(task_types) ? task_types : [];
+  if (task_type !== undefined) body[F.TASK_TYPE] = task_type;
   if (people_needed !== undefined) body[F.PEOPLE_NEEDED] = people_needed != null ? String(people_needed) : "";
   if (location !== undefined) body[F.LOCATION] = location;
   if (photo_ids !== undefined) {
