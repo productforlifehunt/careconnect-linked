@@ -320,7 +320,7 @@ export async function listRelatedNotes(rawData: unknown, request: Request) {
 }
 
 export async function linkRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57"]).optional(), otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };
@@ -341,7 +341,14 @@ export async function linkRelatedNote(rawData: unknown, request: Request) {
       ]);
       const otherTitle = data.otherId ? await s.noteTitle(otherId, token) : data.create!.title;
       const { parent, child } = s.relationDirection({ id: data.id, title: currentTitle }, { id: otherId, title: otherTitle });
-      try { await s.linkNotes(parent, child, token); }
+      try {
+        if (data.relationType) {
+          const related = await s.readRelatedNotes(data.id, token);
+          const existing = related.find((note) => note.id === otherId);
+          const types = [...new Set([...(existing?.relationTypes || []), data.relationType])];
+          await s.linkNotes(existing?.side === "parent" ? otherId : parent, existing?.side === "parent" ? data.id : child, token, { a55: types });
+        } else await s.linkNotes(parent, child, token);
+      }
       catch (e) { if (data.create) throw new Error(`新注释 #${otherId} 已保存，但关联失败：${e instanceof Error ? e.message : String(e)}`); throw e; }
       return { notes: await s.readRelatedNotes(data.id, token) };
     } catch (e) { return { error: e instanceof Error ? e.message : '关联失败' }; }
@@ -349,13 +356,20 @@ export async function linkRelatedNote(rawData: unknown, request: Request) {
 }
 
 export async function unlinkRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, parent: noteId, child: noteId }).refine(v => v.id === v.parent || v.id === v.child).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57"]).optional(), parent: noteId, child: noteId }).refine(v => v.id === v.parent || v.id === v.child).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };
     const token = wpToken(request);
     const s = await import('./inspector-notes.server');
-    try { await s.unlinkNotes(data.parent, data.child, token); return { notes: await s.readRelatedNotes(data.id, token) }; } catch (e) { return { error: e instanceof Error ? e.message : '取消关联失败' }; }
+    try {
+      const related = data.relationType ? await s.readRelatedNotes(data.id, token) : [];
+      const edge = related.find((note) => note.id === (data.id === data.parent ? data.child : data.parent));
+      const remaining = (edge?.relationTypes || []).filter((type) => type !== data.relationType);
+      if (data.relationType && remaining.length) await s.linkNotes(data.parent, data.child, token, { a55: remaining });
+      else await s.unlinkNotes(data.parent, data.child, token);
+      return { notes: await s.readRelatedNotes(data.id, token) };
+    } catch (e) { return { error: e instanceof Error ? e.message : '取消关联失败' }; }
   
 }
 

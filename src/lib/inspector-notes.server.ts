@@ -827,6 +827,7 @@ export interface RelatedNote {
   relationVerified: boolean;
   relationDetails: string;
   marks?: Mark[] | undefined;
+  relationTypes?: string[] | undefined;
 }
 async function relIds(
   side: "parents" | "children",
@@ -882,10 +883,14 @@ export async function readRelatedNotes(
   id: string,
   token?: string,
 ): Promise<RelatedNote[]> {
-  const [parents, children] = await Promise.all([
-    relIds("parents", id, token),
-    relIds("children", id, token),
+  const [parentRows, childRows] = await Promise.all([
+    rel(`/parents/${id}`, "GET", undefined, token),
+    rel(`/children/${id}`, "GET", undefined, token),
   ]);
+  if (!Array.isArray(parentRows) || !Array.isArray(childRows)) throw new Error("注释关联返回异常。");
+  const { noteRelationTypes } = await import("@/features/inspector/note-relation-types");
+  const parents = parentRows.map((row) => String(row.parent_object_id)).filter((value) => /^\d+$/.test(value));
+  const children = childRows.map((row) => String(row.child_object_id)).filter((value) => /^\d+$/.test(value));
   const entries: [string, "parent" | "child"][] = [
     ...parents.map((p) => [p, "parent"] as [string, "parent"]),
     ...children.map((c) => [c, "child"] as [string, "child"]),
@@ -903,6 +908,7 @@ export async function readRelatedNotes(
       text: row.a56 || "",
       marks: readNoteMarks(row.a59),
       side,
+      relationTypes: noteRelationTypes((side === "parent" ? parentRows : childRows).find((edge) => String(side === "parent" ? edge.parent_object_id : edge.child_object_id) === nid)?.meta?.a55),
       todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
       aiLocked: noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]),
       verified: row.a58 === "b55",
@@ -1017,6 +1023,7 @@ export async function linkNotes(
   if (!after.includes(parent) || before.some((id) => !after.includes(id)))
     throw new Error("关联保存后核对不一致。");
   if (meta) {
+    const { noteRelationTypes } = await import("@/features/inspector/note-relation-types");
     const relationData = await rel(
       `/parents/${child}`,
       "GET",
@@ -1032,7 +1039,9 @@ export async function linkNotes(
       !relation ||
       Object.entries(meta).some(
         ([field, value]) =>
-          JSON.stringify(relation.meta?.[field]) !== JSON.stringify(value),
+          field === "a55"
+            ? JSON.stringify(noteRelationTypes(relation.meta?.[field]).sort()) !== JSON.stringify(noteRelationTypes(value).sort())
+            : JSON.stringify(relation.meta?.[field]) !== JSON.stringify(value),
       )
     )
       throw new Error("关联类型保存后核对不一致。");
@@ -1187,10 +1196,14 @@ export async function duplicateNoteVersion(
 ): Promise<CCTNote> {
   const source = (await wp(`/${sourceId}`, "GET", undefined, token)) as CCTRow;
   if (String(source._ID) !== sourceId) throw new Error("原笔记不存在，未创建新版本。");
-  const [parents, children] = await Promise.all([
-    relIds("parents", sourceId, token),
-    relIds("children", sourceId, token),
+  const [parentRelations, childRelations] = await Promise.all([
+    rel(`/parents/${sourceId}`, "GET", undefined, token),
+    rel(`/children/${sourceId}`, "GET", undefined, token),
   ]);
+  if (!Array.isArray(parentRelations) || !Array.isArray(childRelations)) throw new Error("关联读取失败。");
+  const parents = parentRelations.map((edge) => String(edge.parent_object_id));
+  const children = childRelations.map((edge) => String(edge.child_object_id));
+  const { noteRelationTypes } = await import("@/features/inspector/note-relation-types");
   const result = (await wp(
     "",
     "POST",
@@ -1259,7 +1272,12 @@ export async function duplicateNoteVersion(
         token,
         edge.parent === sourceId && edge.child === newId
           ? { a55: ["b55"] }
-          : undefined,
+          : (() => {
+              const originalId = edge.parent === newId ? edge.child : edge.parent;
+              const originalEdge = (edge.parent === newId ? childRelations : parentRelations).find((row) => String(edge.parent === newId ? row.child_object_id : row.parent_object_id) === originalId);
+              const types = noteRelationTypes(originalEdge?.meta?.a55);
+              return types?.length ? { a55: types } : undefined;
+            })(),
       );
     }
     const [copiedParents, copiedChildren] = await Promise.all([

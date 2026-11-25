@@ -1,3 +1,9 @@
+## Current request: REL325 reference notes (2026-11-25)
+- [x] Read actual REL325 a55 checkbox metadata (array/PHP serialization); preserve b55 versions and b56 priority when adding/removing b57. Version copies retain relation types.
+- [x] Show b56 priority then b57 references in shared ManualNotes (element/page/site/all-sub-app scopes), using the same RelatedNotes editor; register all four existing relation actions in the dispatcher. No CCT/REL structure or position-binding changes.
+- [x] Actual inspector list is 23 associated notes (two additional records are description notes, excluded). Checked explicit references in all 23; 37 source→reference mentions resolve to b57 edges, all linked through researcher frontend and API readback confirms no missing pair. Existing reverse links reused, no duplicate edges; text unchanged.
+- [x] 31/31 focused tests pass; researcher UI linked all pairs, reopened reference lists after fresh sign-in, expanded #6856 from #6867, submitted a trailing-space title edit trimmed to the original (no text change), and observed successful save with colour editor intact. Preview build OK. Draftbit not modified or runtime-verified.
+
 ## Current request: Fix AI test reply (2026-11-25)
 - [x] Reproduce new-chat/immediate-send race with test1; normal delayed-send replies succeed.
 - [x] Open new chats immediately, reusing existing first-reply JetEngine persistence rather than late asynchronous switching.

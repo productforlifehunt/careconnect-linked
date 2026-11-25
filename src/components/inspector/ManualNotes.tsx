@@ -14,6 +14,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
+import { RelatedNotes } from "./RelatedNotes";
 import {
   loadInspectorNotes,
   saveInspectorNote,
@@ -1209,6 +1210,8 @@ export function ManualNotes({
           />
         </label>
       </div>
+      <RelatedNotes key={`${selected}-priority`} noteId={selected} relationType="b56" />
+      <RelatedNotes key={`${selected}-references`} noteId={selected} relationType="b57" />
       <label className="block max-w-sm space-y-1">
         <span className="text-muted-foreground">注释分类</span>
         <Select

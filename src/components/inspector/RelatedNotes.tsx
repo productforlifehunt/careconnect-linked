@@ -17,10 +17,10 @@ import type { ConflictReport } from '@/features/inspector/conflict-report';
 import type { CCTNote } from '@/features/inspector/cct-notes';
 import { ConflictReportView } from './ConflictReportView';
 
-type Related = { marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
+type Related = { relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
-export function RelatedNotes({ noteId }: { noteId: string }) {
+export function RelatedNotes({ noteId, relationType }: { noteId: string; relationType?: "b56" | "b57" }) {
   const list = listRelatedNotes; const link = linkRelatedNote;
   const unlink = unlinkRelatedNote; const update = updateRelatedNote;
   const duplicate = duplicateInspectorNoteVersion;
@@ -83,14 +83,16 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
   };
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
+  const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
+  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
     <div className="space-y-2 rounded-md border p-2" data-rw-inspector>
       <p className="font-medium">
-        关联注释 ·{" "}
-        {state.loading ? "读取中…" : `${notes.length} 条`}
+        {relationLabel} ·{" "}
+        {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
       </p>
-      {notes.map((n) => (
+      {visibleNotes.map((n) => (
         <div key={`${n.side}-${n.id}`} className="rounded border">
           <div className="flex items-start gap-1 p-1">
             <Button
@@ -138,7 +140,7 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
             <div className="space-y-2 border-t p-2" role="status">
               <p>新版本 v{copyState.note.version} 已创建，内容和原有直接关联已复制。是否打开新版本继续编辑？</p>
               <div className="flex gap-2">
-                <Button size="sm" onClick={() => { setOpen((current) => ({ ...current, [copyState.note!.id]: true })); setCopyState(null); setState({ success: "已打开新版本，可继续编辑。" }); }}>是，打开新版本</Button>
+              <Button size="sm" onClick={() => { const note = copyState.note; if (!note) return; setOpen((current) => ({ ...current, [note.id]: true })); setCopyState(null); setState({ success: "已打开新版本，可继续编辑。" }); }}>是，打开新版本</Button>
                 <Button size="sm" variant="outline" onClick={() => setCopyState(null)}>否，留在当前笔记</Button>
               </div>
             </div>
@@ -297,8 +299,8 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
                     unlink({
                       data:
                         n.side === "parent"
-                          ? { id: noteId, parent: n.id, child: noteId }
-                          : { id: noteId, parent: noteId, child: n.id },
+                          ? { id: noteId, parent: n.id, child: noteId, ...(relationType ? { relationType } : {}) }
+                          : { id: noteId, parent: noteId, child: n.id, ...(relationType ? { relationType } : {}) },
                     }),
                     "关联已取消",
                     "正在取消关联…",
@@ -317,7 +319,7 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
           <PopoverTrigger asChild>
             <Button size="sm" variant="outline" disabled={busy}>
               <Link2 className="mr-1 h-3 w-3" />
-              关联已有注释
+              {relationType ? `关联${relationLabel}` : "关联已有注释"}
             </Button>
           </PopoverTrigger>
           <PopoverContent
@@ -327,10 +329,10 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
           >
             <NoteSearchList
               onClose={() => setPick(false)}
-              exclude={new Set([...linked, noteId])}
+              exclude={relationType ? new Set([noteId, ...visibleNotes.map((note) => note.id)]) : linked}
               onPick={(c) => {
                 setPick(false);
-                void run(() => link({ data: { id: noteId, otherId: c.id } }), "关联成功，列表已更新。", `正在关联「${c.title}」…`);
+                void run(() => link({ data: { id: noteId, otherId: c.id, ...(relationType ? { relationType } : {}) } }), "关联成功，列表已更新。", `正在关联「${c.title}」…`);
               }}
             />
           </PopoverContent>
@@ -457,6 +459,7 @@ export function RelatedNotes({ noteId }: { noteId: string }) {
                     link({
                       data: {
                         id: noteId,
+                        ...(relationType ? { relationType } : {}),
                         create: {
                           title: d.title.trim(),
                           marks: d.marks,

@@ -8,3 +8,4 @@
 - Word-pasted notes use the existing Tiptap schema; a zero-length c=-1 inspectorMarks entry carries its JSON document through all save/version paths while a56 stays readable plain text, avoiding a second storage contract or WordPress schema change.
 - Copying note text writes clipboard HTML with literal hex colors (rich editor rewrites its own copy; plain textarea builds HTML from marks), because Word cannot read the CSS-variable colors the inspector displays.
 - Pasted text colors snap by hue to the nearest note color token (black/grey/white become normal text), because color counts and jumps only recognize those tokens.
+- Note-to-note priority/reference panels use only REL325 a55 checkbox codes b56/b57 and share one editor; preserve other selected relation types on linking/unlinking, because these links are independent of CCT324 position bindings and version links.

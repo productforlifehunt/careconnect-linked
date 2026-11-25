@@ -29,6 +29,7 @@ import {
   listRelatedNotes,
   updateRelatedNote,
   duplicateInspectorNoteVersion,
+  unlinkRelatedNote,
 } from "./inspector-notes.functions.server";
 
 const request = new Request("http://localhost/api/server-actions", {
@@ -156,4 +157,17 @@ it("creates a new note version only after researcher verification", async () => 
   expect(mocks.verify).toHaveBeenCalledExactlyOnceWith("test-session");
   expect(mocks.duplicateNoteVersion).toHaveBeenCalledExactlyOnceWith("202", "2.0", "test-session");
   expect(result).toEqual({ note });
+});
+
+it("adds b57 to an existing reverse relation without dropping b55 versions or b56 priority", async () => {
+  mocks.readRelatedNotes.mockResolvedValue([{ id: "202", side: "parent", relationTypes: ["b55", "b56"] }]);
+  await linkRelatedNote({ id: "101", otherId: "202", relationType: "b57" }, request);
+  expect(mocks.linkNotes).toHaveBeenCalledExactlyOnceWith("202", "101", "test-session", { a55: ["b55", "b56", "b57"] });
+});
+
+it("removes only b57 while leaving the priority and version link intact", async () => {
+  mocks.readRelatedNotes.mockResolvedValue([{ id: "202", side: "child", relationTypes: ["b55", "b56", "b57"] }]);
+  await unlinkRelatedNote({ id: "101", parent: "101", child: "202", relationType: "b57" }, request);
+  expect(mocks.linkNotes).toHaveBeenCalledExactlyOnceWith("101", "202", "test-session", { a55: ["b55", "b56"] });
+  expect(mocks.unlinkNotes).not.toHaveBeenCalled();
 });

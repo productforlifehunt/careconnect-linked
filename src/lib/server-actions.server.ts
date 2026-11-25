@@ -40,6 +40,14 @@ export async function runServerAction(name: string, data: unknown, request: Requ
       return (await import("@/lib/inspector-notes.functions.server")).submitNoteCorrection(data, request);
     case "duplicateInspectorNoteVersion":
       return (await import("@/lib/inspector-notes.functions.server")).duplicateInspectorNoteVersion(data, request);
+    case "listRelatedNotes":
+      return (await import("@/lib/inspector-notes.functions.server")).listRelatedNotes(data, request);
+    case "linkRelatedNote":
+      return (await import("@/lib/inspector-notes.functions.server")).linkRelatedNote(data, request);
+    case "unlinkRelatedNote":
+      return (await import("@/lib/inspector-notes.functions.server")).unlinkRelatedNote(data, request);
+    case "updateRelatedNote":
+      return (await import("@/lib/inspector-notes.functions.server")).updateRelatedNote(data, request);
     default:
       throw new Response("Unknown server action", { status: 404 });
   }
