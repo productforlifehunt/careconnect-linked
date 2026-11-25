@@ -1,8 +1,10 @@
 ## Current request: Fix AI test reply (2026-11-25)
 - [x] Reproduce new-chat/immediate-send race with test1; normal delayed-send replies succeed.
 - [x] Open new chats immediately, reusing existing first-reply JetEngine persistence rather than late asynchronous switching.
-- [ ] Run focused regression tests and verify immediate send, reply, save and reload through test1 UI.
-- [ ] Check preview errors and commit; Draftbit runtime is not verified.
+- [x] 27/27 focused tests passed: instant new composer, no old-list restoration, first-turn adoption preserves transcript, previous-thread switching and late reads, App scope and persona behavior.
+- [x] Rule audit (source-read): new chat and history picker, first-save adoption, opening/queued composer, text/read-aloud/live/family-call and care-tip sends, More/floating/AI page entrypoints, app/group/ESM help and medicine/check-in/reminder entrypoints share the same dialog. JetEngine create/load/append/touch ownership and App scope remain unchanged; no background function independently switches chat transcripts. Fixed both late-switch and first-save empty-history replacement; existing records untouched.
+- [ ] Final test1 UI send/reply/save/reload verification blocked: at 07:19:41Z AI returned 402 payment_required, Not enough credits, requires top_up, retryable false. Stopped live calls; no model substitution. Earlier reply/reload succeeded before first-save preservation fix, not sufficient to claim full final verification.
+- [x] Latest preview build OK, git diff check clean; repair saved as 93396d03. Draftbit not modified or runtime-verified. Architecture note save skipped because root AGENTS.md is over its size budget; user rules not shortened.
 
 ## Current request: Cross-reference the 23 linked notes (2026-11-25)
 - [x] Read the exact 23 displayed notes and their section 3 data types; canonical resource references remain within these 23 notes (no outside section-3 references).
