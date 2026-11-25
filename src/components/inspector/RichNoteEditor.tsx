@@ -77,7 +77,7 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
     if (html) event.clipboardData.setData('text/html', wordColorHtml(html));
   };
   return <>
-    <div className="note-rich-editor rounded-md border border-input bg-background text-sm text-foreground" style={{ '--note-editor-height': `${Math.max(rows, 4) * 1.5 + 1}rem` } as React.CSSProperties}
+    <div className="note-rich-editor resize-y overflow-hidden rounded-md border border-input bg-background text-sm text-foreground" style={{ height: `${Math.max(rows, 4) * 1.5 + 1}rem` }}
       onCopy={wordColors} onCut={wordColors}>
       <EditorContent editor={editor} />
     </div>

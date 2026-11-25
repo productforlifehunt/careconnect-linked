@@ -84,7 +84,7 @@
 }
 
 .note-rich-editor .note-rich-content {
-  height: var(--note-editor-height);
+  height: 100%;
   overflow: auto;
   padding: 0.5rem 0.75rem;
   outline: none;

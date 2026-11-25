@@ -191,7 +191,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
         <Textarea
           {...props}
           ref={ref}
-          className={`relative bg-transparent ${props.className ?? ""}`}
+          className={`relative resize-y bg-transparent ${props.className ?? ""}`}
           style={{ scrollbarGutter: "stable", color: "transparent", caretColor: "hsl(var(--foreground))", ...props.style }}
           onChange={(e) => {
             if (text.includes("\r\n") && marks.length) { const next = marks.map((m) => ({ ...m, a: fromRaw(text, m.a), b: fromRaw(text, m.b) })); setMarks(next); onMarksChange?.(next); }
