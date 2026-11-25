@@ -626,11 +626,11 @@ export const WP = {
         "CHAT_TYPE": "a55",  // Radio
         "CHAT_NAME": "a56",  // Text
         "LAST_MESSAGE_AT": "a57",  // Datetime
-        "APP": "a58",  // Radio
+        "APP": "a58",  // Text — lowercase App name; /afresh GUI verified 2026-11-25
       },
       opt: {
         "CHAT_TYPE": { "ONE_TO_ONE": "b55", "MANY_USERS": "b56", "AI": "b57" },
-        "APP": { "AFRESH": "b55", "ADRY": "b56", "ABLOCKED": "b57", "BENOTCH": "b58", "CHALLENGED": "b59", "CARECNC": "b60" },
+        "APP": { "AFRESH": "b55", "ADRY": "b56", "ABLOCKED": "b57", "BENOTCH": "b58", "CHALLENGED": "b59", "CARECNC": "b60" }, // Historic rows only, not new Text writes.
       },
     },
     /** 126. Chat Message */

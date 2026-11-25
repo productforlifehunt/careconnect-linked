@@ -1,3 +1,10 @@
+## Current request: Cross-reference the 23 linked notes (2026-11-25)
+- [ ] Read the exact 23 displayed notes and their section 3 data types; choose canonical descriptions only within that list.
+- [ ] Replace redundant shared data descriptions with internal references, preserving feature-specific uses, relations and protected text; obtain specific confirmation for locked edits.
+- [ ] Verify CCT121 a58 actual type and App serialization; correct verified discrepancies only.
+- [ ] User authorized this request's locked/protected duplicate paragraphs; preserve unrelated text. User chose CCT121 a58 Text: change through /afresh GUI and make chat writes/reads use lowercase App names while preserving existing conversation visibility.
+- [ ] Save/read back changes and visually verify every changed note in the signed-in inspector; report each note's outcome.
+
 ## Current request: care.com绿 and shared-note ChallengeD marking (2026-11-24)
 - [x] Add 9th note colour care.com绿 (text exactly care.com #D0F5A3, user choice) with paste snapping; tests pass.
 - [x] #10589 (user authorized locked edit), #6840, #10565: complete ChallengeD-series content from our code; mark ChallengeD-series-exclusive passages care.com绿; keep red/yellow/orange and Notch-written text.

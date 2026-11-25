@@ -98,7 +98,8 @@ export async function getOrCreateGroupConversationWordPress(groupId: string | nu
     // 2b) Fallback: scan chat_conversation CCT for sentinel chat_name
     const sentinel = `__group:${gid}`;
     try {
-      const all = await wordpressCCTFetch<any[]>(CONV, { params: { _limit: 5, ...appScopeParams("chatConversation"), _filters: JSON.stringify([{ field: CF.CHAT_NAME, operator: "=", value: sentinel }]) } });
+      const scopeFilters = appScopeParams("chatConversation")["_filters"];
+      const all = await wordpressCCTFetch<any[]>(CONV, { params: { _limit: 5, _filters: JSON.stringify([...(scopeFilters ? JSON.parse(scopeFilters) : []), { field: CF.CHAT_NAME, operator: "=", value: sentinel }]) } });
       const match = (Array.isArray(all) ? all : []).find(
         (c: any) => String(c[CF.CHAT_NAME] || "") === sentinel
       );

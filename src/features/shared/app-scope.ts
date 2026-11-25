@@ -15,8 +15,9 @@ import { T } from "@/integrations/wp-schema";
 export type AppScope = "afresh" | "adry" | "ablocked" | "notchsafety" | "challenged" | "carecnc";
 
 /**
- * Opaque option codes for the "App" radio. Identical option order on CCT 121 /
- * 185 / 186 / 187, but we still read each one from its own CCT definition so a
+ * Opaque option codes for radio scopes and historic CCT121 chat rows.
+ * CCT121 now stores the lowercase App name in a Text field; old rows retain
+ * their recorded option codes. Read each mapping from its own definition so a
  * future divergence is caught by the generator, not by users.
  */
 export const APP_CODE = {
@@ -106,7 +107,7 @@ export function currentAppScope(): AppScope {
   return "challenged";
 }
 
-const SCOPE_KEY: Record<AppScope, string> = {
+const SCOPE_KEY: Record<AppScope, keyof typeof T.chatConversation.opt.APP> = {
   afresh: "AFRESH",
   adry: "ADRY",
   ablocked: "ABLOCKED",
@@ -117,8 +118,8 @@ const SCOPE_KEY: Record<AppScope, string> = {
 
 /** Opaque option code for the current (or given) app on a scoped CCT. */
 export function appScopeCode(cct: ScopedCct, scope: AppScope = currentAppScope()): string {
-  const map = APP_CODE[cct] as Readonly<Record<string, string>>;
-  return map[SCOPE_KEY[scope]]!;
+  if (cct === "chatConversation") return scope === "notchsafety" ? "benotch" : scope;
+  return APP_CODE[cct][SCOPE_KEY[scope]];
 }
 
 /** `{ [appFieldCode]: appOptionCode }` — spread into a CCT create/update body. */
@@ -128,6 +129,10 @@ export function appScopeBody(cct: ScopedCct, scope: AppScope = currentAppScope()
 
 /** `{ [appFieldCode]: appOptionCode }` — spread into CCT REST query params. */
 export function appScopeParams(cct: ScopedCct, scope: AppScope = currentAppScope()): Record<string, string> {
+  if (cct === "chatConversation") {
+    const legacy = (APP_CODE.chatConversation as Readonly<Record<string, string>>)[SCOPE_KEY[scope]];
+    return { _filters: JSON.stringify([{ field: APP_FIELD.chatConversation, operator: "IN", value: [appScopeCode(cct, scope), legacy].filter(Boolean) }]) };
+  }
   return appScopeBody(cct, scope);
 }
 
@@ -144,6 +149,10 @@ export function isInAppScope(cct: ScopedCct, raw: Record<string, any>, scope: Ap
   const value = raw?.[APP_FIELD[cct]];
   if (value === undefined || value === null || value === "") return true;
   const v = String(value).trim().toLowerCase();
+  if (cct === "chatConversation") {
+    const legacy = (APP_CODE.chatConversation as Readonly<Record<string, string>>)[SCOPE_KEY[scope]];
+    return v === appScopeCode(cct, scope) || v === legacy;
+  }
   return v === String(appScopeCode(cct, scope)).toLowerCase() || v === scope;
 }
 
