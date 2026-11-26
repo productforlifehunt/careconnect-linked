@@ -1524,7 +1524,7 @@ export default function ReadWriteInspector() {
                             </span>
                           )}
                         </div>
-                        <pre className="max-h-56 overflow-auto p-1 font-mono text-[10px] leading-snug">
+                        <pre className="h-56 resize-y overflow-auto p-1 font-mono text-[10px] leading-snug">
                           {st.code.map((l, j) => (
                             <div
                               key={j}
@@ -1569,7 +1569,7 @@ export default function ReadWriteInspector() {
                       {info.handlers.map((h, i) => (
                         <pre
                           key={i}
-                          className="max-h-40 overflow-auto whitespace-pre-wrap rounded bg-muted p-2 font-mono text-[10px]"
+                          className="h-40 resize-y overflow-auto whitespace-pre-wrap rounded bg-muted p-2 font-mono text-[10px]"
                         >
                           {h.prop} @ {h.owner}
                           {"\n"}

@@ -51,7 +51,7 @@ export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (
         placeholder="搜索注释名字或编号"
         className="h-10 w-full border-b border-border bg-transparent px-3 text-sm outline-none"
       />
-      <div className="max-h-72 overflow-y-auto overscroll-contain p-1">
+      <div className="h-72 resize-y overflow-y-auto overscroll-contain p-1">
         {found.loading && results.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">搜索中…</p> : found.error ? <p className="py-6 text-center text-sm text-destructive">{found.error}</p> : results.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">没有找到注释</p> :
           results.map((n) => (
             <Button key={n.id} type="button" variant="ghost" onClick={() => onPick(n)} className="flex h-auto w-full justify-start gap-2 rounded-sm px-2 py-1.5 text-left text-sm font-normal">

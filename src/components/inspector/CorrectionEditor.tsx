@@ -67,7 +67,7 @@ export function CorrectionEditor({ suggestion, original, onSaved }: { suggestion
     <p className="font-semibold">建议修改或补充 · {labels[suggestion.target]}{original ? ` · CCT324 #${original.id} · ${original.title}` : ''}</p>
     <p>{suggestion.reason}</p>
     <p className="text-muted-foreground">功能逻辑基准：{suggestion.basisNoteIds.map(id => `#${id}`).join('、') || '尚未确认'}</p>
-    {!code && <details><summary>查看修改前的完整笔记</summary><p className="whitespace-pre-wrap">{original?.text || '缺少原笔记，不能提交'}</p></details>}
+    {!code && <details><summary>查看修改前的完整笔记</summary><p className="h-60 resize-y overflow-auto whitespace-pre-wrap">{original?.text || '缺少原笔记，不能提交'}</p></details>}
     {!code && <Input aria-label="建议修改或补充标题" value={title} maxLength={240} disabled={busy || saved} onChange={e => { setTitle(e.target.value); setConfirm(false); }} />}
     <Textarea aria-label={code ? '页面逻辑建议修改或补充' : '建议修改或补充完整正文'} rows={10} value={text} disabled={busy || saved} onChange={e => { setText(e.target.value); setConfirm(false); }} />
     {editorStatus && <p role="status">{editorStatus}</p>}
@@ -85,7 +85,7 @@ export function CorrectionEditor({ suggestion, original, onSaved }: { suggestion
       {messages.map((m, k) => <div key={k} className={m.role === 'user' ? 'ml-6 rounded-md bg-primary p-2 text-primary-foreground whitespace-pre-wrap' : 'whitespace-pre-wrap'}>
         <p>{m.content}</p>
         {m.role === 'assistant' && m.text && <div className="mt-1 space-y-1">
-          <pre className="max-h-60 overflow-auto rounded bg-background p-2 text-[11px] whitespace-pre-wrap">{m.text}</pre>
+          <pre className="max-h-none h-60 resize-y overflow-auto rounded bg-background p-2 text-[11px] whitespace-pre-wrap">{m.text}</pre>
           <div className="flex flex-wrap gap-2">
             {!saved && <Button size="sm" variant="outline" onClick={() => { setText(m.text || ''); if (m.title && !code) setTitle(m.title); setConfirm(false); setEditorStatus('建议已放进上方编辑框，尚未提交保存。'); }}>放进上面的编辑框</Button>}
             <Button size="sm" variant="ghost" disabled={clipboardStatus === '正在复制…'} onClick={() => void copy(m.text || '')}>{clipboardStatus === '正在复制…' ? '复制中…' : '复制'}</Button>
