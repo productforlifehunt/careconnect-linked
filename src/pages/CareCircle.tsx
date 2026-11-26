@@ -164,7 +164,15 @@ export default function CareCircle() {
     navigate(`${groupHref(target)}${qs ? `?${qs}` : ""}`, { replace: true });
   }, [pathGroup, legacyGroup, groupsLoading, groupsFetching, groups, searchParams, groupHref, navigate, location.pathname, base]);
 
-  const [createGroupOpen, setCreateGroupOpen] = useState(false);
+  const createGroupRequested = searchParams.get("create") === "1";
+  const [createGroupOpen, setCreateGroupOpen] = useState(createGroupRequested);
+  useEffect(() => {
+    if (createGroupRequested) setCreateGroupOpen(true);
+  }, [createGroupRequested]);
+  const handleCreateGroupOpenChange = (open: boolean) => {
+    setCreateGroupOpen(open);
+    if (!open && searchParams.has("create")) dropParam("create");
+  };
   const [joinCodeOpen, setJoinCodeOpen] = useState(false);
   const [joinCode, setJoinCode] = useState("");
   const [newGroupName, setNewGroupName] = useState("");
@@ -335,7 +343,7 @@ export default function CareCircle() {
   const handleCreateGroup = () => {
     if (!newGroupName.trim()) return;
     createGroup.mutate({ name: newGroupName, description: newGroupDesc || undefined, displayName: newGroupMyName || undefined }, {
-      onSuccess: () => { setNewGroupName(""); setNewGroupDesc(""); setNewGroupMyName(""); setCreateGroupOpen(false); toast({ title: t("careCircle.groupCreated", { group: site.careGroupSingular }) }); },
+      onSuccess: () => { setNewGroupName(""); setNewGroupDesc(""); setNewGroupMyName(""); setCreateGroupOpen(false); if (searchParams.has("create")) dropParam("create"); toast({ title: t("careCircle.groupCreated", { group: site.careGroupSingular }) }); },
     });
   };
 
@@ -480,7 +488,7 @@ export default function CareCircle() {
         <h1 className="text-2xl font-bold text-foreground mb-2">{t("careCircle.noGroupsYet", { groups: site.navLabels.careGroups })}</h1>
         <p className="text-muted-foreground mb-6">{t("careCircle.createGroupDesc", { group: site.careGroupSingular.toLowerCase() })}</p>
         <div className="flex gap-3 justify-center flex-wrap">
-          <Dialog open={createGroupOpen} onOpenChange={setCreateGroupOpen}>
+          <Dialog open={createGroupOpen} onOpenChange={handleCreateGroupOpenChange}>
             <DialogTrigger asChild><Button variant="coral"><Plus className="h-4 w-4 mr-2" /> {t("common.create")} {site.careGroupSingular}</Button></DialogTrigger>
             <DialogContent>
               <DialogHeader><DialogTitle>{t("common.create")} {site.careGroupSingular}</DialogTitle></DialogHeader>
@@ -519,7 +527,7 @@ export default function CareCircle() {
               {joinDialogBody}
             </DialogContent>
           </Dialog>
-          <Dialog open={createGroupOpen} onOpenChange={setCreateGroupOpen}>
+          <Dialog open={createGroupOpen} onOpenChange={handleCreateGroupOpenChange}>
             <DialogTrigger asChild><Button variant="outline" size="sm"><Plus className="h-4 w-4 mr-1" /> {t("careCircle.newGroup")}</Button></DialogTrigger>
             <DialogContent>
               <DialogHeader><DialogTitle>{t("common.create")} {site.careGroupSingular}</DialogTitle></DialogHeader>

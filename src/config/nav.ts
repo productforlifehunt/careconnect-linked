@@ -127,11 +127,11 @@ export function buildPublicNav({ site, t, isChinese, withHome }: Opts): NavItem[
   if (isChallenged) {
     return [
       ...home,
-      { title: t("nav.awareD"), url: "/awared", icon: Search, group: "features" as const },
-      { title: t("nav.careD"), url: "/cared", icon: Heart, group: "features" as const },
-      { title: t("nav.copeD"), url: "/coped", icon: Heart, group: "features" as const },
-      { title: t("nav.safeD"), url: "/safed", icon: Heart, group: "features" as const },
-      { title: t("nav.accompanieD"), url: "/accompanied", icon: Heart, group: "features" as const },
+      { title: t("nav.awareD"), url: "/awared", icon: Search, group: "resources" as const },
+      { title: t("nav.careD"), url: "/cared", icon: Heart, group: "resources" as const },
+      { title: t("nav.copeD"), url: "/coped", icon: Heart, group: "resources" as const },
+      { title: t("nav.safeD"), url: "/safed", icon: Heart, group: "resources" as const },
+      { title: t("nav.accompanieD"), url: "/accompanied", icon: Heart, group: "resources" as const },
       ...(paidCare
         ? [
             { title: t("nav.findCaregivers"), url: "/search-caregiver", icon: Search, group: "features" as const },
@@ -144,8 +144,8 @@ export function buildPublicNav({ site, t, isChinese, withHome }: Opts): NavItem[
       { title: isChinese ? t("nav.united") : site.navLabels.careGroups, url: "/care-circle", icon: Users, group: "features" as const },
       ...(community ? [{ title: t("nav.community"), url: "/community", icon: Newspaper, group: "resources" as const }] : []),
       { title: t("nav.articles"), url: "/articles", icon: Newspaper, group: "resources" as const },
-      { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "resources" as const },
-      { title: isChinese ? "帮助中心" : "Help center", url: "/help", icon: HelpCircle, group: "resources" as const },
+      { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "features" as const },
+      { title: t("nav.helpCenter"), url: "/help", icon: HelpCircle, group: "features" as const },
     ];
   }
 
@@ -155,8 +155,8 @@ export function buildPublicNav({ site, t, isChinese, withHome }: Opts): NavItem[
     ...(paidCare ? [{ title: t("nav.findCare"), url: "/search", icon: Search, group: "features" as const }] : []),
     ...(isCareCNC || !community ? [] : [{ title: t("nav.community"), url: "/community", icon: Newspaper, group: "resources" as const }]),
     { title: t("nav.articles"), url: "/articles", icon: Newspaper, group: "resources" as const },
-    { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "resources" as const },
-    { title: isChinese ? "帮助中心" : "Help center", url: "/help", icon: HelpCircle, group: "resources" as const },
+    { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "features" as const },
+    { title: t("nav.helpCenter"), url: "/help", icon: HelpCircle, group: "features" as const },
     ...(paidCare ? [{ title: t("nav.becomeCaregiver"), url: "/caregiver-setting", icon: UserPlus, group: "features" as const }] : []),
   ];
 }
