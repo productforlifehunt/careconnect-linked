@@ -42,19 +42,13 @@ export function AppHeader() {
   const publicNav = buildPublicNav({ site, t, isChinese });
 
 
-  // Keep the header on one row: show the first links inline, rest under "More".
-  const PRIMARY_COUNT = 5;
-  const primaryNav = publicNav.slice(0, PRIMARY_COUNT);
-  const overflowNav = publicNav.slice(PRIMARY_COUNT);
-  const headerPrimaryNav = isAuthenticated
-    ? [
-        { title: t("nav.dashboard"), url: "/dashboard", icon: LayoutDashboard },
-        ...publicNav.slice(0, PRIMARY_COUNT - 1),
-      ]
-    : primaryNav;
-  const headerOverflowNav = isAuthenticated
-    ? publicNav.slice(PRIMARY_COUNT - 1)
-    : overflowNav;
+  // Header menu like typical care sites: one "Explore" menu with two columns —
+  // features & guides first, resources second — plus "How it works" inline.
+  const featureNav = publicNav.filter((item) => item.group !== "resources");
+  const resourceNav = publicNav.filter((item) => item.group === "resources");
+  const howItWorks = publicNav.find((item) => item.url === "/how-it-works");
+  const featuresLabel = isChinese ? "功能与指南" : "Features & guides";
+  const resourcesLabel = isChinese ? "资源" : "Resources";
   const currentUrl = `${location.pathname}${location.search}`;
   const isNavActive = (url: string) =>
     url.includes("?")
@@ -89,17 +83,21 @@ export function AppHeader() {
           </Link>
         </div>
         <nav className="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-6rem)]">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-3">{t("nav.browse")}</p>
-          {publicNav.map(item => (
-            <Link
-              key={item.url}
-              to={item.url}
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${isNavActive(item.url) ? "bg-accent text-accent-foreground font-medium" : "text-foreground hover:bg-accent/50"}`}
-            >
-              <item.icon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{item.title}</span>
-            </Link>
+          {[{ label: featuresLabel, items: featureNav }, { label: resourcesLabel, items: resourceNav }].map((section) => (
+            <div key={section.label} className="pb-3">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-3">{section.label}</p>
+              {section.items.map(item => (
+                <Link
+                  key={item.url}
+                  to={item.url}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${isNavActive(item.url) ? "bg-accent text-accent-foreground font-medium" : "text-foreground hover:bg-accent/50"}`}
+                >
+                  <item.icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.title}</span>
+                </Link>
+              ))}
+            </div>
           ))}
           <div className="pt-4 mt-4 border-t space-y-2">
             <Button
@@ -146,46 +144,46 @@ export function AppHeader() {
         {/* Desktop horizontal nav — primary links inline, the rest in a More menu
             so items never wrap below the header border. */}
         <nav className="ml-4 hidden min-w-0 flex-nowrap items-center gap-1 lg:flex" aria-label={isChinese ? "主导航" : "Main navigation"}>
-          {headerPrimaryNav.map(item => (
-            <Link
-              key={item.url}
-              to={item.url}
-              aria-current={isNavActive(item.url) ? "page" : undefined}
-              className={`flex h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-3 text-sm transition-colors ${
-                isNavActive(item.url)
-                  ? "text-primary font-medium bg-accent/50"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
-              }`}
-            >
-              <span className="relative">
-                {item.title}
-                {"badge" in item && item.badge && (
-                  <span className="absolute -top-2.5 -right-7 px-1 py-px text-[9px] font-bold text-coral bg-coral/10 border border-coral/30 rounded-full whitespace-nowrap leading-tight">
-                    {item.badge}
-                  </span>
-                )}
-              </span>
+          {isAuthenticated && (
+            <Link to="/dashboard" className={`flex h-10 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors ${isNavActive("/dashboard") ? "text-primary font-medium bg-accent/50" : "text-muted-foreground hover:text-foreground hover:bg-accent/50"}`}>
+              {t("nav.dashboard")}
+            </Link>
+          )}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-10 shrink-0 gap-1 px-3 text-sm font-normal text-muted-foreground hover:text-foreground">
+                {isChinese ? "探索" : "Explore"}
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="z-[60] w-[560px] border bg-card p-3 shadow-lg">
+              <div className="grid grid-cols-2 gap-4">
+                {[{ label: featuresLabel, items: featureNav }, { label: resourcesLabel, items: resourceNav }].map((col) => (
+                  <div key={col.label} className="min-w-0">
+                    <p className="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{col.label}</p>
+                    {col.items.map(item => (
+                      <DropdownMenuItem key={item.url} asChild>
+                        <Link to={item.url} className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4 shrink-0" />
+                          <span className="truncate">{item.title}</span>
+                          {item.badge && <span className="ml-auto shrink-0 rounded-full border border-coral/30 bg-coral/10 px-1 text-[9px] font-bold text-coral">{item.badge}</span>}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {featureNav.filter((item) => item.url === "/care-circle").map(item => (
+            <Link key={item.url} to={item.url} className={`flex h-10 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors ${isNavActive(item.url) ? "text-primary font-medium bg-accent/50" : "text-muted-foreground hover:text-foreground hover:bg-accent/50"}`}>
+              {item.title}
             </Link>
           ))}
-          {headerOverflowNav.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="shrink-0 text-sm text-muted-foreground hover:text-foreground gap-1">
-                  {t("nav.more", "More")}
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56 bg-card border shadow-lg z-[60]">
-                {headerOverflowNav.map(item => (
-                  <DropdownMenuItem key={item.url} asChild>
-                    <Link to={item.url}>
-                      <item.icon className="mr-2 h-4 w-4" />
-                      <span className="truncate">{item.title}</span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+          {howItWorks && (
+            <Link to={howItWorks.url} className={`flex h-10 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors ${isNavActive(howItWorks.url) ? "text-primary font-medium bg-accent/50" : "text-muted-foreground hover:text-foreground hover:bg-accent/50"}`}>
+              {howItWorks.title}
+            </Link>
           )}
         </nav>
 

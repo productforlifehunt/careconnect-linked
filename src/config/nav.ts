@@ -43,6 +43,8 @@ export type NavItem = {
   url: string;
   icon: React.ComponentType<{ className?: string | undefined }>;
   badge?: string | undefined;
+  /** Header menu column: features & guides first, resources second. */
+  group?: "features" | "resources" | undefined;
 };
 
 const WORKSPACE_PATH_PREFIXES = [
@@ -125,34 +127,37 @@ export function buildPublicNav({ site, t, isChinese, withHome }: Opts): NavItem[
   if (isChallenged) {
     return [
       ...home,
-      { title: t("nav.awareD"), url: "/awared", icon: Search },
-      { title: t("nav.careD"), url: "/cared", icon: Heart },
-      { title: t("nav.copeD"), url: "/coped", icon: Heart },
-      { title: t("nav.safeD"), url: "/safed", icon: Heart },
-      { title: t("nav.accompanieD"), url: "/accompanied", icon: Heart },
+      { title: t("nav.awareD"), url: "/awared", icon: Search, group: "features" as const },
+      { title: t("nav.careD"), url: "/cared", icon: Heart, group: "features" as const },
+      { title: t("nav.copeD"), url: "/coped", icon: Heart, group: "features" as const },
+      { title: t("nav.safeD"), url: "/safed", icon: Heart, group: "features" as const },
+      { title: t("nav.accompanieD"), url: "/accompanied", icon: Heart, group: "features" as const },
       ...(paidCare
         ? [
-            { title: t("nav.findCaregivers"), url: "/search-caregiver", icon: Search },
-            { title: t("nav.findLocalCompanion"), url: "/search-local-caregiver", icon: Heart },
-            { title: t("nav.findRemoteCompanion"), url: "/search-remote-caregiver", icon: MessageSquare },
+            { title: t("nav.findCaregivers"), url: "/search-caregiver", icon: Search, group: "features" as const },
+            { title: t("nav.findLocalCompanion"), url: "/search-local-caregiver", icon: Heart, group: "features" as const },
+            { title: t("nav.findRemoteCompanion"), url: "/search-remote-caregiver", icon: MessageSquare, group: "features" as const },
           ]
         : []),
-      { title: t("nav.aiCompanion"), url: "/ai-companion", icon: Bot, badge: aiBrand(isChinese ? "zh" : "en") },
-      ...(facilities ? [{ title: t("nav.seniorFacilities"), url: "/search-care-facility", icon: Building2 }] : []),
-      { title: isChinese ? t("nav.united") : site.navLabels.careGroups, url: "/care-circle", icon: Users },
-      ...(community ? [{ title: t("nav.community"), url: "/community", icon: Newspaper }] : []),
-      { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle },
+      { title: t("nav.aiCompanion"), url: "/ai-companion", icon: Bot, badge: aiBrand(isChinese ? "zh" : "en"), group: "features" as const },
+      ...(facilities ? [{ title: t("nav.seniorFacilities"), url: "/search-care-facility", icon: Building2, group: "resources" as const }] : []),
+      { title: isChinese ? t("nav.united") : site.navLabels.careGroups, url: "/care-circle", icon: Users, group: "features" as const },
+      ...(community ? [{ title: t("nav.community"), url: "/community", icon: Newspaper, group: "resources" as const }] : []),
+      { title: t("nav.articles"), url: "/articles", icon: Newspaper, group: "resources" as const },
+      { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "resources" as const },
+      { title: isChinese ? "帮助中心" : "Help center", url: "/help", icon: HelpCircle, group: "resources" as const },
     ];
   }
 
   return [
     ...home,
-    { title: t("nav.careGroups"), url: "/care-circle", icon: Users },
-    ...(paidCare ? [{ title: t("nav.findCare"), url: "/search", icon: Search }] : []),
-    ...(isCareCNC || !community ? [] : [{ title: t("nav.community"), url: "/community", icon: Newspaper }]),
-    { title: t("nav.articles"), url: "/articles", icon: Newspaper },
-    { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle },
-    ...(paidCare ? [{ title: t("nav.becomeCaregiver"), url: "/caregiver-setting", icon: UserPlus }] : []),
+    { title: t("nav.careGroups"), url: "/care-circle", icon: Users, group: "features" as const },
+    ...(paidCare ? [{ title: t("nav.findCare"), url: "/search", icon: Search, group: "features" as const }] : []),
+    ...(isCareCNC || !community ? [] : [{ title: t("nav.community"), url: "/community", icon: Newspaper, group: "resources" as const }]),
+    { title: t("nav.articles"), url: "/articles", icon: Newspaper, group: "resources" as const },
+    { title: t("nav.howItWorks"), url: "/how-it-works", icon: HelpCircle, group: "resources" as const },
+    { title: isChinese ? "帮助中心" : "Help center", url: "/help", icon: HelpCircle, group: "resources" as const },
+    ...(paidCare ? [{ title: t("nav.becomeCaregiver"), url: "/caregiver-setting", icon: UserPlus, group: "features" as const }] : []),
   ];
 }
 
@@ -172,7 +177,7 @@ export function buildBottomTabs({ site, t, isChinese }: Opts): NavItem[] {
   return [
     { title: isChinese ? "首页" : "Home", url: "/dashboard", icon: LayoutDashboard },
     { title: caredOnesLabel, url: "/cared-ones", icon: Heart },
-    { title: careGroupLabel, url: "/care-circle", icon: Users },
+    { title: careGroupLabel, url: "/care-circle", icon: Users, group: "features" as const },
     { title: isChinese ? "收件箱" : "Inbox", url: "/inbox", icon: Inbox },
   ];
 }
