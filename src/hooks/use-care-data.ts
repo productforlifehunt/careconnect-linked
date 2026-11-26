@@ -69,7 +69,7 @@ import {
   fetchCommentRepliesWordPress, createCommentReplyWordPress,
   updateCommentCCTWordPress, deleteCommentCCTWordPress,
 } from "@/features/community-posts/source.wordpress";
-import { createCareTaskWordPress, updateCareTaskWordPress, deleteCareTaskWordPress, updateAssigneeStatusWordPress, linkTaskToCalendarEventWordPress } from "@/features/care-tasks/source.wordpress";
+import { createCareTaskWordPress, updateCareTaskWordPress, deleteCareTaskWordPress, updateAssigneeStatusWordPress, linkTaskToCalendarEventWordPress, clearTaskOwnTimeWordPress } from "@/features/care-tasks/source.wordpress";
 import { createCalendarEventForUserWordPress } from "@/features/calendar/source.wordpress";
 import { fetchCategoriesWordPress } from "@/features/categories/source.wordpress";
 import { fetchArticlesWordPress } from "@/features/articles/source.wordpress";
@@ -534,8 +534,10 @@ export function useCreateTask() {
         const ownerIds = Array.from(new Set(
           [creatorId, ...assignees.map((a) => String(a).replace(/^wp-/, ""))].filter(Boolean) as string[]
         ));
-        const startAt = task.start_time || task.task_date || task.due_date || "";
-        const endAt = task.end_time || startAt;
+        const day = String(task.task_date || task.due_date || "").slice(0, 10);
+        const startAt = day ? `${day} ${(task.start_time || "00:00").slice(0, 5)}:00` : "";
+        const endAt = day ? `${day} ${(task.end_time || task.start_time || "00:00").slice(0, 5)}:00` : startAt;
+        let linked = false;
         await Promise.all(ownerIds.map(async (uid) => {
           const ev = await createCalendarEventForUserWordPress(uid, {
             title: task.title,
@@ -544,11 +546,17 @@ export function useCreateTask() {
             start_at: startAt,
             end_at: endAt,
             event_type: "task" as any,
-            status: "confirmed" as any,
+            // Creator's own event is confirmed; an assignee's waits for their answer.
+            status: (uid === creatorId ? "confirmed" : "tentative") as any,
             show_as: "busy" as any,
           }).catch(() => null);
-          if (newId && ev?.id) await linkTaskToCalendarEventWordPress(newId, ev.id).catch(() => null);
+          if (newId && ev?.id) {
+            const ok = await linkTaskToCalendarEventWordPress(newId, ev.id).then(() => true).catch(() => false);
+            if (ok) linked = true;
+          }
         }));
+        // Linked schedule (REL 263) now owns the time; clear the task's own a61/a62/a63.
+        if (newId && linked) await clearTaskOwnTimeWordPress(newId);
         if (groupId) qc.invalidateQueries({ queryKey: ["calendar-events"] });
       } catch { /* non-fatal */ }
       return newId;
@@ -562,7 +570,7 @@ export function useUpdateAssigneeStatus() {
   return useMutation({
     mutationFn: ({ taskId, userId, status }: { taskId: string; userId: string; status: "pending" | "accepted" | "rejected" }) =>
       updateAssigneeStatusWordPress(taskId, userId, status),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["careTasks"] }); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["careTasks"] }); qc.invalidateQueries({ queryKey: ["calendar-events"] }); },
   });
 }
 
@@ -1524,7 +1532,7 @@ export function useDeleteTask() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => deleteCareTaskWordPress(id),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["care-tasks"] }); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["careTasks"] }); qc.invalidateQueries({ queryKey: ["care-tasks"] }); qc.invalidateQueries({ queryKey: ["calendar-events"] }); },
   });
 }
 

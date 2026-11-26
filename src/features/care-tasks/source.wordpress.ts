@@ -35,6 +35,7 @@ const REL_TASK_USERS = R.careTaskVisibleUsers;          // M:M  care_task ↔ us
 const REL_TASK_PRIVATE_GROUPS = R.careTaskPrivateMemberGroups;// 1:M  care_task → private_member_group
 const REL_TASK_CARED_ONE = R.careTaskCaredOnes;     // 1:M  care_task → users (cared ones)
 const REL_TASK_CALENDAR = R.careTaskCalendarEvents;
+import { fetchLinkedSchedulesByTaskId, applyLinkedSchedule, fetchLinkedEventIds } from "./linked-schedule";
 
 function normalizeWpObjectId(value: string | number | null | undefined): number {
   return Number(String(value ?? "").replace(/^wp-/, ""));
@@ -196,12 +197,13 @@ async function fetchCaredOneScopedTasks(
   const assigneesPromise = options.includeAssignees
     ? fetchAssigneesByTaskId(taskIds)
     : Promise.resolve(new Map<string, Array<{ user_id: string; response: string }>>());
-  const [rows, assigned, assigneesByTaskId] = await Promise.all([
+  const [rows, assigned, assigneesByTaskId, schedulesByTaskId] = await Promise.all([
     readLinkedCCTRows(CCT_SLUG, taskIds),
     options.includeAssignmentStatus && !options.includeAssignees
       ? wordpressFetch<any[]>(`jet-rel/${REL_TASK_ASSIGNEE}/parents/${userId}`)
       : Promise.resolve([]),
     assigneesPromise,
+    fetchLinkedSchedulesByTaskId(taskIds),
   ]);
   const assignedTaskIds = new Set(
     (Array.isArray(assigned) ? assigned : [])
@@ -209,7 +211,8 @@ async function fetchCaredOneScopedTasks(
       .filter((id) => id !== "0"),
   );
   const mapped = rows.map((task: any) => {
-    const base = mapTask(task);
+    const own = mapTask(task);
+    const base = applyLinkedSchedule(own, schedulesByTaskId.get(String(normalizeWpObjectId(own.id))));
     const assignees = assigneesByTaskId.get(base.id) || [];
     const assignedIds = options.includeAssignees
       ? assignees.map((assignee) => assignee.user_id)
@@ -370,13 +373,14 @@ export async function fetchCareTasksWordPress(
         return id > 0 ? [[String(id), task] as const] : [];
       }),
     );
-    const [linkedRows, assigneesByTaskId, caredOneIdsByTaskId] = await Promise.all([
+    const [linkedRows, assigneesByTaskId, caredOneIdsByTaskId, schedulesByTaskId] = await Promise.all([
       readLinkedCCTRows(
         CCT_SLUG,
         uniqueTaskIds.filter((id) => !ownById.has(id)),
       ),
       assigneesPromise,
       caredOneIdsPromise,
+      fetchLinkedSchedulesByTaskId(uniqueTaskIds),
     ]);
     const linkedById = new Map(
       linkedRows.map((task) => [String(task.id ?? task._ID), task]),
@@ -386,7 +390,8 @@ export async function fetchCareTasksWordPress(
       .filter(Boolean);
 
     const mapped = taskList.map((t: any) => {
-      const base = mapTask(t, groupId);
+      const own = mapTask(t, groupId);
+      const base = applyLinkedSchedule(own, schedulesByTaskId.get(String(normalizeWpObjectId(own.id))));
       const caredOne =
         caredOneByTaskId.get(String(normalizeWpObjectId(base.id))) ||
         caredOneIdsByTaskId.get(String(normalizeWpObjectId(base.id))) ||
@@ -507,10 +512,24 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
       .filter((n: number) => Number.isFinite(n) && n > 0)
       .join(",");
   } else if (photo !== undefined) body[F.PHOTO] = photo;
-  if (task_date !== undefined) body[F.DATE_OF_THE_TASK] = task_date || "";
-  else if (due_date !== undefined) body[F.DATE_OF_THE_TASK] = due_date || "";
-  if (start_time !== undefined) body[F.TASK_START_TIME] = start_time || "";
-  if (end_time !== undefined) body[F.TASK_END_TIME] = end_time || "";
+  const timeEdited = task_date !== undefined || due_date !== undefined || start_time !== undefined || end_time !== undefined;
+  const linkedEventIds = timeEdited ? await fetchLinkedEventIds(id) : [];
+  if (linkedEventIds.length > 0) {
+    // Linked schedule (REL 263) owns date/time: write CCT 187 a57/a58, keep task a61/a62/a63 empty.
+    const day = String(task_date ?? due_date ?? "").slice(0, 10);
+    const startAt = day ? `${day} ${(start_time || "00:00").slice(0, 5)}:00` : "";
+    const endAt = day ? `${day} ${(end_time || start_time || "00:00").slice(0, 5)}:00` : "";
+    const { updateCalendarEventWordPress } = await import("@/features/calendar/source.wordpress");
+    await Promise.all(linkedEventIds.map((eid) => updateCalendarEventWordPress(eid, { start_at: startAt, end_at: endAt })));
+    body[F.DATE_OF_THE_TASK] = "";
+    body[F.TASK_START_TIME] = "";
+    body[F.TASK_END_TIME] = "";
+  } else {
+    if (task_date !== undefined) body[F.DATE_OF_THE_TASK] = task_date || "";
+    else if (due_date !== undefined) body[F.DATE_OF_THE_TASK] = due_date || "";
+    if (start_time !== undefined) body[F.TASK_START_TIME] = start_time || "";
+    if (end_time !== undefined) body[F.TASK_END_TIME] = end_time || "";
+  }
   if (completed_at !== undefined) body[F.TASK_COMPLETED_AT] = completed_at || "";
   if (help_status !== undefined) body[F.TASK_HELP_STATUS] = helpStatusCode(help_status);
   if (needs_payment !== undefined) body[F.NEEDS_PAYMENT] = needs_payment ? O.NEEDS_PAYMENT.YES : O.NEEDS_PAYMENT.NO;
@@ -579,7 +598,17 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
 }
 
 export async function deleteCareTaskWordPress(id: string): Promise<void> {
+  const eventIds = await fetchLinkedEventIds(id).catch(() => []);
   await wordpressCCTFetch(CCT_SLUG, { id, method: "DELETE" });
+  if (eventIds.length) {
+    const { deleteCalendarEventWordPress } = await import("@/features/calendar/source.wordpress");
+    await Promise.all(eventIds.map((eid) => deleteCalendarEventWordPress(eid).catch(() => null)));
+  }
+}
+
+/** Clear the task's own a61/a62/a63 once a schedule is linked (REL 263 owns the time). */
+export async function clearTaskOwnTimeWordPress(id: string): Promise<void> {
+  await wordpressCCTFetch(CCT_SLUG, { id, method: "PUT", body: { [F.DATE_OF_THE_TASK]: "", [F.TASK_START_TIME]: "", [F.TASK_END_TIME]: "" } });
 }
 
 /**
@@ -621,6 +650,18 @@ export async function updateAssigneeStatusWordPress(taskId: string, userId: stri
     method: "POST",
     body: { parent_id: tid, child_id: uid, context: "child", store_items_type: "update", meta: { [ASSIGNEE_FIELD]: ASSIGNEE_STATUS_TO_CODE[status] } },
   });
+  // The assignee's own linked schedule follows the answer: accepted → confirmed, rejected → cancelled, pending → tentative.
+  const [eventIds, owned] = await Promise.all([
+    fetchLinkedEventIds(tid),
+    wordpressFetch<any[]>(`jet-rel/${R.userCalendarEvents}/children/${uid}`),
+  ]);
+  const ownedIds = new Set((Array.isArray(owned) ? owned : []).map((r: any) => String(normalizeWpObjectId(r?.child_object_id))));
+  const mine = eventIds.filter((eid) => ownedIds.has(eid));
+  if (mine.length) {
+    const { updateCalendarEventWordPress } = await import("@/features/calendar/source.wordpress");
+    const eventStatus = status === "accepted" ? "confirmed" : status === "rejected" ? "cancelled" : "tentative";
+    await Promise.all(mine.map((eid) => updateCalendarEventWordPress(eid, { status: eventStatus as any })));
+  }
 }
 
 // Re-export relation IDs for callers that need them

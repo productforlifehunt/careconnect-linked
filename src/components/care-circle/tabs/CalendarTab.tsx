@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, Circle, MapPin, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/lib/locale";
+import { taskOccursOn } from "@/features/care-tasks/linked-schedule";
 
 interface CalendarTabProps {
   tasks: any[];
@@ -43,6 +44,7 @@ export function CalendarTab({ tasks }: CalendarTabProps) {
   const tasksByDate = useMemo(() => {
     const map: Record<string, any[]> = {};
     (tasks || []).forEach((t: any) => {
+      if (t.schedule_linked && t.schedule_rrule) return; // repeating: placed per day below
       const d = getDateKey(t);
       if (!d) return;
       (map[d] ||= []).push(t);
@@ -73,7 +75,14 @@ export function CalendarTab({ tasks }: CalendarTabProps) {
     });
   }, [cursor]);
 
-  const selectedTasks = tasksByDate[selected] || [];
+  // Tasks with a repeating linked schedule (REL 263 → CCT 187) appear on every matching day.
+  const repeating = useMemo(() => (tasks || []).filter((t: any) => t.schedule_linked && t.schedule_rrule), [tasks]);
+  const tasksOn = (key: string) => {
+    const extra = repeating.filter((t: any) => taskOccursOn(t, key));
+    const list = [...(tasksByDate[key] || []), ...extra];
+    return extra.length ? list.sort((a, b) => fmtTime(a.start_time).localeCompare(fmtTime(b.start_time))) : list;
+  };
+  const selectedTasks = tasksOn(selected);
   const monthLabel = formatDate(
     `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}-01T00:00`,
     isCN ? "zh-CN" : "en",
@@ -113,7 +122,7 @@ export function CalendarTab({ tasks }: CalendarTabProps) {
           {gridDays.map((d) => {
             const key = toKey(d);
             const inMonth = d.getMonth() === cursor.getMonth();
-            const count = (tasksByDate[key] || []).length;
+            const count = tasksOn(key).length;
             const isToday = key === toKey(today);
             const isSelected = key === selected;
             return (

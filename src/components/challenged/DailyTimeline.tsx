@@ -1,4 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { localDay } from "@/features/schedules/recurrence";
+import { taskOccursOn } from "@/features/care-tasks/linked-schedule";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Pill, ClipboardCheck, CheckSquare, Clock, CalendarDays, Loader2 } from "lucide-react";
@@ -122,9 +124,7 @@ export function DailyTimeline({ caredOneId, caredOneName }: DailyTimelineProps) 
         String(t.created_by ?? "").replace(/^wp-/, "") !== me &&
         !assignedTaskIds.has(taskId)
       ) return false;
-      const when = t.task_date || t.due_date;
-      if (!when) return false;
-      return new Date(when).toDateString() === today;
+      return taskOccursOn(t, localDay());
     });
     todaysTasks.forEach((t: any) => {
       const start = String(t.start_time || "");
