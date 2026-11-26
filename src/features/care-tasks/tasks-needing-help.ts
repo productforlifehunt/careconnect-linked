@@ -2,8 +2,8 @@
  * Shared care tasks — the marketplace side of JetEngine CCT 204 `care_task`.
  *
  * The 2026-09-04 bible removed CCT 216 "care job": a task IS the job. A task
- * becomes visible to helpers outside the care group when a65 (Task help status)
- * is b56 "Task needs help"; b57 means help was found. Paid help uses a68
+ * becomes visible to helpers outside the care group only when a70 is b55 (Yes).
+ * a65 is help status only and never determines sharing. Paid help uses a68
  * (Needs payment) + a69 (Price).
  *
  * Relations:
@@ -57,8 +57,9 @@ function mapShared(t: any) {
     needs_payment: String(t[F.NEEDS_PAYMENT] || "") === O.NEEDS_PAYMENT.YES,
     price: t[F.PRICE] || "",
     help_status: helpCode,
-    /** open = still looking for help, filled = help found */
-    status: helpCode === O.TASK_HELP_STATUS.TASK_HAS_FOUND_HELP ? "filled" : "open",
+    shared_to_market: String(t[F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD] || "") === O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES,
+    /** Help status is independent of public sharing. */
+    status: helpCode === O.TASK_HELP_STATUS.TASK_HAS_FOUND_HELP ? "filled" : helpCode === O.TASK_HELP_STATUS.TASK_NEEDS_HELP ? "open" : "no_help_needed",
     finished: String(t[F.TASK_FINISH_STATUS] || "") === O.TASK_FINISH_STATUS.FINISHED,
     created_at: t.cct_created || t.created_at || null,
   };
@@ -66,17 +67,16 @@ function mapShared(t: any) {
 
 /** Core task rows. This read can render the task list before profile enrichment. */
 export async function fetchHelpTaskRowsWordPress(filters?: { paid?: boolean | undefined; status?: "open" | "filled" | undefined; author?: number | undefined }): Promise<any[]> {
-  // WordPress returns only shared-out tasks (a65 IN needs-help/has-help), and only mine when asked.
+  // Public sharing is a70 = Yes; help status does not grant public visibility.
   const rows = await wordpressCCTFetch<any[]>(SLUG, { params: {
     _limit: 100,
     ...(filters?.author ? { cct_author_id: String(filters.author) } : {}),
-    _filters: JSON.stringify([{ field: F.TASK_HELP_STATUS, operator: "IN", value: [O.TASK_HELP_STATUS.TASK_NEEDS_HELP, O.TASK_HELP_STATUS.TASK_HAS_FOUND_HELP] }]),
+    _filters: JSON.stringify([{ field: F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD, operator: "=", value: O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES }]),
   } });
   if (!Array.isArray(rows)) throw new Error("Care tasks returned an invalid response");
   const shared = rows
     .filter((t: any) => {
-      const code = String(t[F.TASK_HELP_STATUS] || "");
-      return code === O.TASK_HELP_STATUS.TASK_NEEDS_HELP || code === O.TASK_HELP_STATUS.TASK_HAS_FOUND_HELP;
+      return String(t[F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD] || "") === O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES;
     })
     .map(mapShared)
     .filter((t) => (filters?.paid === undefined ? true : t.needs_payment === filters.paid))
@@ -244,19 +244,19 @@ export async function shareTaskWordPress(taskId: string, opts?: { needs_payment?
   await wordpressCCTFetch(SLUG, {
     id: String(tid), method: "PUT",
     body: {
-      [F.TASK_HELP_STATUS]: O.TASK_HELP_STATUS.TASK_NEEDS_HELP,
+      [F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD]: O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES,
       [F.NEEDS_PAYMENT]: opts?.needs_payment ? O.NEEDS_PAYMENT.YES : O.NEEDS_PAYMENT.NO,
       [F.PRICE]: opts?.price || "",
     },
   });
 }
 
-/** Stop sharing a task (back to "doesn't need help"). */
+/** Stop public sharing without changing the task's help status. */
 export async function unshareTaskWordPress(taskId: string): Promise<void> {
   const tid = numId(taskId);
   if (!tid) throw new Error("Invalid task id");
   await wordpressCCTFetch(SLUG, {
     id: String(tid), method: "PUT",
-    body: { [F.TASK_HELP_STATUS]: O.TASK_HELP_STATUS.TASK_DOESN_T_NEED_HELP },
+    body: { [F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD]: O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.NO },
   });
 }

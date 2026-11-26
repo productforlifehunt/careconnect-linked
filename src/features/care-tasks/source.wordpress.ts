@@ -132,7 +132,8 @@ function mapTask(t: any, groupId?: string | null | undefined) {
     end_time: t[F.TASK_END_TIME] || null,
     completed_at: t[F.TASK_COMPLETED_AT] || null,
     due_date_time: t[F.DUE_DATE] || null,
-    // Sharing a task to the marketplace: a68 Needs payment, a69 Price.
+    shared_to_market: String(t[F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD] || "") === O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES,
+    // a70 controls public sharing; a68/a69 describe payment only.
     needs_payment: String(t[F.NEEDS_PAYMENT] || "") === O.NEEDS_PAYMENT.YES,
     price: t[F.PRICE] || "",
     help_status: helpCode,
@@ -430,6 +431,7 @@ export async function createCareTaskWordPress(task: {
   help_status?: string | undefined; // b55|b56|b57
   needs_payment?: boolean | undefined;
   price?: string | undefined;
+  shared_to_market?: boolean | undefined;
   // Legacy alias
   due_date?: string | undefined;
 }): Promise<string | null> {
@@ -450,6 +452,7 @@ export async function createCareTaskWordPress(task: {
     [F.TASK_FINISH_STATUS]: T.careTask.opt.TASK_FINISH_STATUS.NOT_FINISHED,
     [F.NEEDS_PAYMENT]: task.needs_payment ? O.NEEDS_PAYMENT.YES : O.NEEDS_PAYMENT.NO,
     [F.PRICE]: task.price || "",
+    [F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD]: task.shared_to_market ? O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES : O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.NO,
   };
   const created = await wordpressCCTFetch<any>(CCT_SLUG, { method: "POST", body });
   const taskId = normalizeWpObjectId(created?.item_id || created?._ID || created?.id);
@@ -495,7 +498,7 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
     assigned_to, cared_one_id,
     title, description, task_type, people_needed, location, photo, photo_ids,
     task_date, due_date, start_time, end_time, completed_at,
-    help_status, finish_status, status, needs_payment, price,
+    help_status, finish_status, status, needs_payment, price, shared_to_market,
     ...rest
   } = updates || {};
 
@@ -534,6 +537,7 @@ export async function updateCareTaskWordPress(id: string, updates: Record<string
   if (help_status !== undefined) body[F.TASK_HELP_STATUS] = helpStatusCode(help_status);
   if (needs_payment !== undefined) body[F.NEEDS_PAYMENT] = needs_payment ? O.NEEDS_PAYMENT.YES : O.NEEDS_PAYMENT.NO;
   if (price !== undefined) body[F.PRICE] = price || "";
+  if (shared_to_market !== undefined) body[F.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD] = shared_to_market ? O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.YES : O.TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD.NO;
   if (finish_status !== undefined) {
     const code = String(finish_status);
     if (!FINISH_STATUS_TO_LABEL[code]) throw new Error(`Invalid care-task finish status: ${code}`);

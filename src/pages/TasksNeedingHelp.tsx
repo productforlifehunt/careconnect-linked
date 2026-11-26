@@ -210,7 +210,7 @@ export default function TasksNeedingHelp() {
                 {task.description && <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{task.description}</p>}
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <Badge variant={task.status === "open" ? "default" : "secondary"}>
-                    {task.status === "open" ? Z("还在找人", "Looking for help") : Z("已找到帮手", "Help found")}
+                    {task.status === "open" ? Z("还在找人", "Looking for help") : task.status === "filled" ? Z("已找到帮手", "Help found") : Z("无需帮助", "No help needed")}
                   </Badge>
                   <div className="flex items-center gap-2">
                     {!isAuthenticated ? (
@@ -365,7 +365,7 @@ function MySharedTaskCard({ task, zh }: { task: any; zh: boolean }) {
             <h3 className="font-semibold text-foreground">{task.title}</h3>
             <div className="flex items-center gap-3 text-xs text-muted-foreground mt-1 flex-wrap">
               <Badge variant={task.status === "open" ? "default" : "secondary"} className="text-[10px]">
-                {task.status === "open" ? Z("还在找人", "Looking for help") : Z("已找到帮手", "Help found")}
+                {task.status === "open" ? Z("还在找人", "Looking for help") : task.status === "filled" ? Z("已找到帮手", "Help found") : Z("无需帮助", "No help needed")}
               </Badge>
               {task.needs_payment && <span className="flex items-center gap-1"><Coins className="h-3 w-3" /> {task.price || Z("有报酬", "Paid")}</span>}
               {task.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {task.location}</span>}

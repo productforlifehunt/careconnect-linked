@@ -958,12 +958,14 @@ export const WP = {
         "DUE_DATE": "a67",  // Datetime
         "NEEDS_PAYMENT": "a68",  // Radio
         "PRICE": "a69",  // Text
+        "TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD": "a70",  // Radio — independent of a65 help status
       },
       opt: {
         "TASK_TYPE": { "PREPARING_MEALS": "b55", "GIVING_RIDES": "b56", "SHOPPING": "b57", "CHILDCARE": "b58", "VISITS": "b59", "COVERAGE": "b60", "MEDICATIONS_MEDICAL_CARE": "b61", "MISCELLANEOUS": "b62", "OCCASIONS": "b63" },
         "TASK_HELP_STATUS": { "TASK_DOESN_T_NEED_HELP": "b55", "TASK_NEEDS_HELP": "b56", "TASK_HAS_FOUND_HELP": "b57" },
         "TASK_FINISH_STATUS": { "NOT_FINISHED": "b55", "FINISHED": "b56" },
         "NEEDS_PAYMENT": { "YES": "b55", "NO": "b56" },
+        "TASK_IS_SHARED_TO_THE_OPEN_TASK_BOARD": { "YES": "b55", "NO": "b56" },
       },
     },
     /** 206. Medicine log */

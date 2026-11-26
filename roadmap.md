@@ -1,3 +1,10 @@
+## Current request: Independent task public sharing (2026-11-26)
+- [x] Add CCT204 a70 Radio through /afresh JetEngine GUI, Yes=b55/No=b56; saved and reopened with visual proof.
+- [x] Public market reads and share/unshare writes use a70 only; new tasks default to No; a65 remains help status.
+- [x] Checked 24 associated notes; only #6858/#10590 need public-sharing updates. User-authorized 7/3 targeted changes saved, original protected text preserved; API exact readbacks, full inspector text matches (Word blank-line normalization) and all changed a70 sentences visually red.
+- [x] Real test1 flow: task #31 created a70=b56/a65=b55, shared a70=b55 with a65 unchanged, /tasks displays No help needed, withdrawn a70=b56 and disappears; frontend cleanup readback returns false. 23/23 tests, typecheck and automatic build pass. Existing deletion stale-list failure observed separately; no unrelated fix added.
+- [ ] Commit final changes. Draftbit editor/runtime not opened or verified; local branch draftbit baseline 89f387a4, no claim of cross-editor acceptance.
+
 ## Current request: Friendly contact copy and booking replacement advice (2026-11-26)
 - [x] Update English/Chinese profile contact copy: free choice of messaging and independent in-person arrangements, no platform payment for that, smile and consent-based background-check guidance without a safety guarantee.
 - [ ] Verify changed profile copy in the running page — blocked: localhost profile and / return host 404 (oj: no such file); no changed-page visual pass claimed.

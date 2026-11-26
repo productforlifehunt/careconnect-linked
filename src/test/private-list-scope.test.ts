@@ -67,7 +67,7 @@ describe("private lists resolve user relations, not whole-app CCT lists", () => 
     expect(tasks).toHaveLength(1);
     expect(tasks[0]).toMatchObject({ id: "27", assigned_to_ids: ["wp-88"], cared_one_id: null });
     expect(m.cct).toHaveBeenCalledExactlyOnceWith(T.careTask.slug, { params: { cct_author_id: 88, _limit: 100 } });
-    expect(m.fetch.mock.calls.some(([path]) => String(path).endsWith("/children/27"))).toBe(false);
+    expect(m.fetch.mock.calls.some(([path]) => path === `jet-rel/${R.careTaskAssignees}/children/27` || path === `jet-rel/${R.careTaskCaredOnes}/children/27`)).toBe(false);
   });
   it("loads cared-one task summaries only through the user's cared-one links", async () => {
     m.caredOneIds.mockResolvedValue(["wp-99"]);

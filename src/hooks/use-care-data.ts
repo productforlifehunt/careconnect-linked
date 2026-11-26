@@ -1695,6 +1695,7 @@ export function useShareTask() {
       qc.invalidateQueries({ queryKey: ["tasksNeedingHelp"] });
       qc.invalidateQueries({ queryKey: ["myHelpTasks"] });
       qc.invalidateQueries({ queryKey: ["careTasks"] });
+      qc.invalidateQueries({ queryKey: ["care-tasks"] });
     },
   });
 }
@@ -1707,6 +1708,7 @@ export function useUnshareTask() {
       qc.invalidateQueries({ queryKey: ["tasksNeedingHelp"] });
       qc.invalidateQueries({ queryKey: ["myHelpTasks"] });
       qc.invalidateQueries({ queryKey: ["careTasks"] });
+      qc.invalidateQueries({ queryKey: ["care-tasks"] });
     },
   });
 }

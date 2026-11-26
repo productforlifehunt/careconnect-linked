@@ -17,7 +17,7 @@ import { VisibilityPicker, EMPTY_VISIBILITY, type VisibilityValue } from "../Vis
 import { CommentsSection } from "@/components/comments/CommentsSection";
 import { MediaAttachments, MediaAttachmentList } from "@/components/shared/MediaAttachments";
 import { useToast } from "@/hooks/use-toast";
-import { useUpdateAssigneeStatus, useSearchProfiles } from "@/hooks/use-care-data";
+import { useUpdateAssigneeStatus, useSearchProfiles, useUnshareTask } from "@/hooks/use-care-data";
 import { useTranslation } from "react-i18next";
 import { formatDate, formatTime, formatDateTime } from "@/lib/locale";
 
@@ -66,6 +66,7 @@ export function TasksTab({
   const isCN = i18n.language?.startsWith("zh");
   const Z = (cn: string, en: string) => (isCN ? cn : en);
   const updateAssignee = useUpdateAssigneeStatus();
+  const unshareTask = useUnshareTask();
   // Assignees can also be people outside this group — searched from all app users.
   const [assigneeSearch, setAssigneeSearch] = useState("");
   const { data: assigneeResults, isFetching: assigneeSearching } = useSearchProfiles(assigneeSearch.trim());
@@ -204,7 +205,7 @@ export function TasksTab({
     }, {
       onSuccess: () => {
         toast({ title: Z("已分享出去找帮手", "Shared out for help") });
-        setShareConfirmTask(null);
+    setShareConfirmTask(null);
         setSharePaid(false);
         setSharePrice("");
       },
@@ -444,8 +445,11 @@ export function TasksTab({
                         <X className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <Button variant="ghost" size="icon" className="h-7 w-7" title={Z("分享找帮手", "Share for help")}
-                      onClick={() => setShareConfirmTask(t)}>
+                    <Button variant="ghost" size="icon" className={`h-7 w-7 ${t.shared_to_market ? "text-success" : ""}`} title={t.shared_to_market ? Z("已公开 · 收回分享", "Public · Stop sharing") : Z("分享找帮手", "Share for help")}
+                      disabled={unshareTask.isPending}
+                      onClick={() => t.shared_to_market
+                        ? unshareTask.mutate(t.id, { onSuccess: () => toast({ title: Z("已收回分享", "No longer shared") }) })
+                        : setShareConfirmTask(t)}>
                       <HeartHandshake className="h-3.5 w-3.5" />
                     </Button>
                     {canEdit && (
