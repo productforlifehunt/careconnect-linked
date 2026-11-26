@@ -1,3 +1,8 @@
+## Current request: Friendly contact copy and booking replacement advice (2026-11-26)
+- [x] Update English/Chinese profile contact copy: free choice of messaging and independent in-person arrangements, no platform payment for that, smile and consent-based background-check guidance without a safety guarantee.
+- [ ] Verify changed profile copy in the running page — blocked: localhost profile and / return host 404 (oj: no such file); no changed-page visual pass claimed.
+- [x] Inspect existing task initiation/acceptance and calendar relations; recommend CCT204 coordination with REL232 responses and CCT187 calendar via REL263, without migrating remote orders. Existing create hook makes confirmed calendar copies before acceptance; response/edit/delete synchronization needs work before reuse. 12/12 focused tests pass; automatic build OK.
+
 ## Current request: Care-then-Notch 《4》 and free-text task type (2026-11-25)
 - [x] #10770: 《4》 has no shared part; all Care (pages→other) wrapped 🏀, then Notch renumbered from 1 wrapped ⚽️.
 - [x] Reordered #10565, #6840, #10589 (locked, user-authorized); colours preserved char-for-char; inspector text match 5/5.

@@ -673,8 +673,8 @@ export default function CaregiverProfile() {
 
               <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
                 {isZh
-                  ? "你们可以用任何方式沟通和安排上门护理。决定聘用前，可请对方向当地公安机关申请无犯罪记录证明。"
-                  : <>You're free to talk and arrange in-person care however you like. Before hiring, you can run your own check through services such as <a className="underline" href="https://checkr.com" target="_blank" rel="noreferrer">Checkr</a>, <a className="underline" href="https://www.goodhire.com" target="_blank" rel="noreferrer">GoodHire</a> or <a className="underline" href="https://www.sterlingcheck.com" target="_blank" rel="noreferrer">Sterling</a>.</>}
+                  ? "用我们的站内消息，或你们喜欢的任何通讯工具，自由聊、自由安排上门护理——不用为此向我们付费 🙂 决定聘用前，建议征得对方同意并自行核查背景；可请对方向当地公安机关申请无犯罪记录证明。核查结果并不保证服务安全或质量。"
+                  : <>Use our messaging system or any messaging platform you like. You're free to chat and arrange in-person care on your own terms—and you don't need to pay us anything to do so 🙂 Before hiring, we recommend arranging a background check with the person's consent, including a review of available criminal records, through services such as <a className="underline" href="https://checkr.com" target="_blank" rel="noreferrer">Checkr</a>, <a className="underline" href="https://www.goodhire.com" target="_blank" rel="noreferrer">GoodHire</a> or <a className="underline" href="https://www.sterlingcheck.com" target="_blank" rel="noreferrer">Sterling</a>. A background check does not guarantee safety or quality of care.</>}
               </p>
 
             </CardContent>
