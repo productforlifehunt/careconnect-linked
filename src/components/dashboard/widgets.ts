@@ -19,7 +19,6 @@ export const WIDGET_REGISTRY: WidgetDef[] = [
   
   { id: "upcoming-bookings",  label: "Upcoming Bookings",          roles: ["all"] },
   { id: "care-tasks",         label: "Care Tasks",                 roles: ["caregiver", "provider"] },
-  { id: "community-feed",     label: "Community Feed",             roles: ["all"] },
 ];
 
 /** Filter widgets to those relevant for the current user & site */
