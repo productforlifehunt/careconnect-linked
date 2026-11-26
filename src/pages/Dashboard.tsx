@@ -468,7 +468,7 @@ export default function Dashboard() {
               {caredOnes!.map((co: any) => (
                 <TabsTrigger key={co.user_id} value={co.user_id}
                   className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs text-xs px-3 py-1.5 max-w-[12rem] truncate">
-                  {co.cared_one?.full_name || ""}
+                  {co.cared_one?.full_name || site.caredOneSingular}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -477,7 +477,7 @@ export default function Dashboard() {
                 <Suspense fallback={<Skeleton className="h-32 w-full rounded-xl" />}>
                   <DailyTimeline
                     caredOneId={co.user_id}
-                    caredOneName={co.cared_one?.full_name || ""}
+                    caredOneName={co.cared_one?.full_name || site.caredOneSingular}
                   />
                 </Suspense>
               </TabsContent>
@@ -487,7 +487,7 @@ export default function Dashboard() {
           <Suspense fallback={<Skeleton className="h-32 w-full rounded-xl" />}>
             <DailyTimeline
               caredOneId={firstCaredOne.user_id}
-              caredOneName={firstCaredOne.cared_one?.full_name || ""}
+              caredOneName={firstCaredOne.cared_one?.full_name || site.caredOneSingular}
             />
           </Suspense>
         )}
