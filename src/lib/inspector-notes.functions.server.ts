@@ -3,7 +3,7 @@ import { z } from "zod";
 /** Researcher-only: read manual notes for an element and its page. */
 /** Researcher-only: read every saved note in one call (the inspector caches them in the browser). */
 /** Researcher-only: save (overwrite) the manual note for one element or page. */
-const marksSchema = z.array(z.object({ a: z.number().int().nonnegative(), b: z.number().int().nonnegative(), c: z.number().int().min(-1).max(9), document: z.object({ type: z.literal('doc'), content: z.array(z.record(z.string(), z.unknown())) }).optional() })).optional();
+const marksSchema = z.array(z.object({ a: z.number().int().nonnegative(), b: z.number().int().nonnegative(), c: z.number().int().min(-1).max(10), document: z.object({ type: z.literal('doc'), content: z.array(z.record(z.string(), z.unknown())) }).optional() })).optional();
 const noteId = z.string().regex(/^\d+$/);
 /** Explicit user submission to one existing record; never creates bindings or relations. */
 function wpToken(request: Request): string | undefined {

@@ -1,7 +1,7 @@
 import type { JSONContent } from '@tiptap/core';
 import type { Mark } from './note-marks';
 
-export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink', '--note-text-carecom', '--note-text-sensortower'];
+export const noteColorTokens = ['--note-text-red', '--note-text-yellow', '--note-text-orange', '--note-text-green', '--note-text-blue', '--note-text-cyan', '--note-text-purple', '--note-text-pink', '--note-text-carecom', '--note-text-sensortower', '--note-text-carecomlight'];
 
 export function plainNoteDocument(text: string, marks: Mark[]): JSONContent {
   let offset = 0;
