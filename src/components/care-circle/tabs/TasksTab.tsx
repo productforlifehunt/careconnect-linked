@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -42,7 +43,7 @@ const EMPTY_FORM = {
   title: "", description: "", assigneeIds: [] as string[],
   task_date: "", start_time: "", end_time: "",
   location: "", task_type: "",
-  people_needed: "" as string, help_status: "b55",
+  people_needed: "" as string, help_status: "b55", shared_to_market: false,
   photo_ids: [] as number[],
 };
 
@@ -125,6 +126,7 @@ export function TasksTab({
       task_type: t.task_type || "",
       people_needed: t.people_needed != null ? String(t.people_needed) : "",
       help_status: String(t.help_status),
+      shared_to_market: !!t.shared_to_market,
       photo_ids: Array.isArray(t.photo_ids) ? t.photo_ids : [],
     });
     setVisibility(EMPTY_VISIBILITY);
@@ -146,6 +148,7 @@ export function TasksTab({
           task_type: form.task_type,
           people_needed: form.people_needed ? Number(form.people_needed) : undefined,
           help_status: form.help_status,
+          shared_to_market: form.shared_to_market,
           photo_ids: form.photo_ids,
           assigned_to: form.assigneeIds.length ? form.assigneeIds : undefined,
         },
@@ -170,6 +173,7 @@ export function TasksTab({
         task_type: form.task_type,
         people_needed: form.people_needed ? Number(form.people_needed) : undefined,
         help_status: form.help_status,
+        shared_to_market: form.shared_to_market,
         photo_ids: form.photo_ids,
         subgroupIds: visibility.subgroupIds,
         visibilityUserIds: visibility.userIds,
@@ -252,6 +256,10 @@ export function TasksTab({
                 <div><Label>{Z("所需人数", "People Needed")}</Label><Input type="number" min={1} value={form.people_needed} onChange={e => setForm(p => ({ ...p, people_needed: e.target.value }))} /></div>
               </div>
 
+              <label className="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm">
+                <span>{Z("分享到护理市场寻找帮手", "Share to the care marketplace to find help")}</span>
+                <Switch checked={form.shared_to_market} onCheckedChange={(c) => setForm(p => ({ ...p, shared_to_market: c }))} />
+              </label>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label>{Z("帮助状态", "Help Status")}</Label>

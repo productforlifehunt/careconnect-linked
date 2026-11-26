@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckCircle, Circle, Clock, Loader2, MapPin, ChevronRight, RotateCcw, Plus } from "lucide-react";
 import { useCareTasks, useCreateTask, useUpdateTaskStatus, useDeleteTask } from "@/hooks/use-care-data";
@@ -16,7 +17,7 @@ import { isPendingCareTask, pendingCareTasks } from "@/features/care-tasks/pendi
 
 const numId = (v: any) => String(v ?? "").replace(/^wp-/, "");
 
-const EMPTY = { title: "", description: "", task_date: "", start_time: "", location: "" };
+const EMPTY = { title: "", description: "", task_date: "", start_time: "", location: "", shared_to_market: false };
 
 export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
   const { toast } = useToast();
@@ -65,6 +66,7 @@ export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
       task_date: t.task_date ? String(t.task_date).slice(0, 10) : "",
       start_time: t.start_time ? String(t.start_time).slice(0, 5) : "",
       location: t.location || "",
+      shared_to_market: !!t.shared_to_market,
     });
     setOpenId(null);
   };
@@ -80,6 +82,7 @@ export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
           task_date: editForm.task_date,
           start_time: editForm.start_time,
           location: editForm.location,
+          shared_to_market: editForm.shared_to_market,
         } as any,
       },
       {
@@ -97,6 +100,7 @@ export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
       task_date: form.task_date || undefined,
       start_time: form.start_time || undefined,
       location: form.location || undefined,
+      shared_to_market: form.shared_to_market,
       cared_one_id: caredOneId,
     } as any, {
       onSuccess: () => { setForm({ ...EMPTY }); setTab("view"); toast({ title: Z("任务已添加", "Task added") }); },
@@ -113,6 +117,10 @@ export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
         <Input type="time" value={editForm.start_time} onChange={e => setEditForm(p => ({ ...p, start_time: e.target.value }))} />
       </div>
       <Input value={editForm.location} onChange={e => setEditForm(p => ({ ...p, location: e.target.value }))} placeholder={Z("地点（可留空）", "Place (optional)")} />
+      <label className="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm">
+        <span>{Z("分享到护理市场寻找帮手", "Share to the care marketplace to find help")}</span>
+        <Switch checked={editForm.shared_to_market} onCheckedChange={(c) => setEditForm(p => ({ ...p, shared_to_market: c }))} />
+      </label>
       <div className="flex gap-2 justify-end">
         <Button variant="ghost" size="sm" onClick={() => setEditId(null)}>{Z("取消", "Cancel")}</Button>
         <Button variant="coral" size="sm" onClick={saveEdit} disabled={updateTask.isPending || !editForm.title}>{Z("保存", "Save")}</Button>
@@ -192,6 +200,10 @@ export function CareTasksCard({ caredOneId }: { caredOneId: string }) {
               <Input type="time" value={form.start_time} onChange={e => setForm(p => ({ ...p, start_time: e.target.value }))} />
             </div>
             <Input value={form.location} onChange={e => setForm(p => ({ ...p, location: e.target.value }))} placeholder={Z("地点（可留空）", "Place (optional)")} />
+      <label className="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm">
+        <span>{Z("分享到护理市场寻找帮手", "Share to the care marketplace to find help")}</span>
+        <Switch checked={form.shared_to_market} onCheckedChange={(c) => setForm(p => ({ ...p, shared_to_market: c }))} />
+      </label>
             <Button variant="coral" className="w-full" onClick={submit} disabled={createTask.isPending || !form.title}>
               {createTask.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}{Z("添加任务", "Add Task")}
             </Button>
