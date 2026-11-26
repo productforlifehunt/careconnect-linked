@@ -3,7 +3,7 @@ import { getWPToken } from "@/services/wp-auth";
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** REL325 related manual notes for the current CCT324 note: collapsed list, link/unlink/create, and an AI conflict check. */
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy } from "lucide-react";
+import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,6 +28,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const [notes, setNotes] = useState<Related[]>([]);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [showAll, setShowAll] = useState(false);
+  const [search, setSearch] = useState("");
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);
@@ -43,7 +44,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   }, []);
 
   useEffect(() => {
-    let live = true; setState({ loading: true }); setNotes([]); setOpen({}); setShowAll(false); setEdits({}); setAi({}); setDraft(null);
+    let live = true; setState({ loading: true }); setNotes([]); setOpen({}); setShowAll(false); setSearch(""); setEdits({}); setAi({}); setDraft(null);
     list({ data: { id: noteId } }).then((r) => { if (!live) return; setNotes(r.notes); setState({ error: r.error }); })
       .catch((e) => live && setState({ error: String(e) }));
     return () => { live = false; };
@@ -85,7 +86,12 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
   const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
-  const displayedNotes = showAll ? visibleNotes : visibleNotes.slice(0, 2);
+  const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const matchedNotes = terms.length ? visibleNotes.filter((note) => {
+    const content = `#${note.id} ${note.title} ${note.text}`.toLocaleLowerCase();
+    return terms.every((term) => content.includes(term));
+  }) : visibleNotes;
+  const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
   const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面元素/数据类型" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
@@ -94,6 +100,18 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
       </p>
+      <div className="relative">
+        <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="search"
+          aria-label={`搜索${relationLabel}`}
+          placeholder="搜索标题、编号或正文"
+          className="pl-9"
+          value={search}
+          onChange={(event) => { setSearch(event.target.value); setShowAll(false); }}
+        />
+      </div>
+      {terms.length > 0 && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
       {displayedNotes.map((n) => (
         <div key={`${n.side}-${n.id}`} className="rounded border">
           <div className="flex items-start gap-1 p-1">
@@ -336,7 +354,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
           )}
         </div>
       ))}
-      {visibleNotes.length > 2 && (
+      {matchedNotes.length > 2 && (
         <Button
           type="button"
           size="sm"
@@ -346,7 +364,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
           onClick={() => setShowAll((current) => !current)}
         >
           {showAll ? <ChevronRight className="mr-1 h-3 w-3" /> : <ChevronDown className="mr-1 h-3 w-3" />}
-          {showAll ? "收起，只显示前 2 条" : `展开全部（共 ${visibleNotes.length} 条）`}
+          {showAll ? "收起，只显示前 2 条" : `展开全部（共 ${matchedNotes.length} 条）`}
         </Button>
       )}
       <div className="flex flex-wrap gap-2">

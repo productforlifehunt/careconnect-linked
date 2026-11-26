@@ -22,6 +22,38 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
 
 import { RelatedNotes } from "./RelatedNotes";
 
+it.each([
+  ["b56", "优先核对笔记"],
+  ["b57", "引用笔记"],
+  ["b58", "相关页面元素/数据类型"],
+] as const)("filters the full %s list by partial title, ID and case-insensitive body without changing links", async (relationType, label) => {
+  const notes = ["201", "202", "203", "204"].map((id, index) => ({
+    id, title: `页面 ${index + 1}`, text: index === 2 ? "CCT210 护理计划" : "其他正文",
+    version: "", side: "child" as const, todo: false, verified: false,
+    relationVerified: false, relationDetails: "", relationTypes: [relationType],
+  }));
+  mocks.list.mockResolvedValue({ notes });
+  render(<RelatedNotes noteId="101" relationType={relationType} />);
+  await screen.findByText(`${label} · 4 条`);
+  const input = screen.getByRole("searchbox", { name: `搜索${label}` });
+  fireEvent.change(input, { target: { value: "cct21 护理" } });
+  expect(screen.getByRole("button", { name: /#203 · 页面 3/ })).toBeDefined();
+  expect(screen.queryByRole("button", { name: /#201 · 页面 1/ })).toBeNull();
+  fireEvent.change(input, { target: { value: "#204" } });
+  expect(screen.getByRole("button", { name: /#204 · 页面 4/ })).toBeDefined();
+  fireEvent.change(input, { target: { value: "面 2" } });
+  expect(screen.getByRole("button", { name: /#202 · 页面 2/ })).toBeDefined();
+  fireEvent.change(input, { target: { value: "不存在" } });
+  expect(screen.getByText("没有匹配的笔记")).toBeDefined();
+  fireEvent.change(input, { target: { value: "" } });
+  expect(screen.getByRole("button", { name: /#201 · 页面 1/ })).toBeDefined();
+  expect(screen.queryByRole("button", { name: /#203 · 页面 3/ })).toBeNull();
+  expect(mocks.list).toHaveBeenCalledTimes(1);
+  expect(mocks.update).not.toHaveBeenCalled();
+  expect(mocks.link).not.toHaveBeenCalled();
+  expect(mocks.unlink).not.toHaveBeenCalled();
+});
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
