@@ -43,7 +43,7 @@ it("shows only the first two page/element notes until expanding, then collapses 
   mocks.list.mockResolvedValue({ notes });
   render(<RelatedNotes noteId="101" relationType="b58" />);
 
-  expect(await screen.findByText("相关页面/元素 · 4 条")).toBeDefined();
+  expect(await screen.findByText("相关页面元素/数据类型 · 4 条")).toBeDefined();
   expect(screen.getByRole("button", { name: /#201 · 页面元素 1/ })).toBeDefined();
   expect(screen.getByRole("button", { name: /#202 · 页面元素 2/ })).toBeDefined();
   expect(screen.queryByRole("button", { name: /#203 · 页面元素 3/ })).toBeNull();
@@ -61,13 +61,13 @@ it("links and creates b58 page/element notes without mixing relation types", asy
   mocks.search.mockResolvedValue({ notes: [{ id: "202", title: "已有页面说明", version: "1", verified: false }] });
   mocks.link.mockResolvedValue({ notes: [] });
   render(<RelatedNotes noteId="101" relationType="b58" />);
-  await screen.findByText("相关页面/元素 · 0 条");
+  await screen.findByText("相关页面元素/数据类型 · 0 条");
 
-  fireEvent.click(screen.getByRole("button", { name: "关联相关页面/元素" }));
+  fireEvent.click(screen.getByRole("button", { name: "关联相关页面元素/数据类型" }));
   fireEvent.click(await screen.findByRole("button", { name: /已有页面说明.*#202/ }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", otherId: "202", relationType: "b58" } }));
 
-  fireEvent.click(screen.getByRole("button", { name: "新建相关页面/元素" }));
+  fireEvent.click(screen.getByRole("button", { name: "新建相关页面元素/数据类型" }));
   fireEvent.change(screen.getByPlaceholderText("名字"), { target: { value: "新页面说明" } });
   fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", relationType: "b58", create: expect.objectContaining({ title: "新页面说明" }) } }));

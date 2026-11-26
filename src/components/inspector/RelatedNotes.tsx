@@ -86,7 +86,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const busy = state.loading || state.busy;
   const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
   const displayedNotes = showAll ? visibleNotes : visibleNotes.slice(0, 2);
-  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面/元素" : relationType === "b57" ? "引用笔记" : "关联注释";
+  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面元素/数据类型" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
     <div className="space-y-2 rounded-md border p-2" data-rw-inspector>
