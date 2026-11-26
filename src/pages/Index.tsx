@@ -230,7 +230,6 @@ const Index = () => {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold text-foreground truncate">{cg.full_name}</h3>
-                            {cg.care_provider_is_background_checked && <Shield className="h-4 w-4 text-primary shrink-0" />}
                           </div>
                           {cg.rating_average != null && (
                             <div className="flex items-center gap-1 mt-1">

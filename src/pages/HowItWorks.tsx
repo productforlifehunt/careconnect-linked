@@ -18,9 +18,7 @@ export default function HowItWorks() {
   ];
 
   const features = [
-    { icon: Shield, title: t("howItWorks.bgVerified"), desc: t("howItWorks.bgVerifiedDesc") },
     { icon: Star, title: t("howItWorks.verifiedReviews"), desc: t("howItWorks.verifiedReviewsDesc") },
-    { icon: CheckCircle, title: t("howItWorks.certifiedPros"), desc: t("howItWorks.certifiedProsDesc") },
     { icon: Heart, title: t("howItWorks.careMatching"), desc: t("howItWorks.careMatchingDesc") },
   ];
 

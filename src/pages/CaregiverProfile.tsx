@@ -152,14 +152,18 @@ export default function CaregiverProfile() {
     return options;
   }, [caregiver, isZh]);
 
+  // In-person care is arranged directly between the family and the caregiver;
+  // only remote services can go through the cart.
+  const payableOptions = useMemo(() => bookingOptions.filter((o) => o.delivery === "remote"), [bookingOptions]);
+
   // Auto-select first delivery option when dialog opens
   useEffect(() => {
-    if (bookingDialogOpen && !deliveryResourceId && bookingOptions.length > 0) {
-      setDeliveryResourceId(bookingOptions[0]!.key);
+    if (bookingDialogOpen && !deliveryResourceId && payableOptions.length > 0) {
+      setDeliveryResourceId(payableOptions[0]!.key);
     }
-  }, [bookingDialogOpen, deliveryResourceId, bookingOptions]);
+  }, [bookingDialogOpen, deliveryResourceId, payableOptions]);
 
-  const selectedResource = bookingOptions.find((o) => o.key === deliveryResourceId);
+  const selectedResource = payableOptions.find((o) => o.key === deliveryResourceId);
   const availabilityPreview = useMemo(() => {
     const weekdayLabels = isZh
       ? ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
@@ -401,7 +405,6 @@ export default function CaregiverProfile() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate">{caregiver.full_name}</h1>
-                        {caregiver.care_provider_is_background_checked && <Shield className="h-5 w-5 text-primary shrink-0" />}
                       </div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-sm text-muted-foreground">
                         {reviewCount > 0 && (
@@ -453,20 +456,6 @@ export default function CaregiverProfile() {
             </Card>
           )}
 
-          {caregiver.care_provider_is_background_checked && (
-            <Card className="border-transparent card-elevated">
-              <CardHeader><CardTitle>{isZh ? "资质" : "Qualifications"}</CardTitle></CardHeader>
-              <CardContent>
-                <div className="p-3 rounded-lg bg-success/10 flex items-center gap-2 text-sm text-success">
-                  <Shield className="h-4 w-4" /> {t("caregiverProfile.bgCheckPassed")}
-                </div>
-                {caregiver.care_provider_background_check_detail && (
-                  <p className="mt-3 text-sm text-muted-foreground">{caregiver.care_provider_background_check_detail}</p>
-                )}
-              </CardContent>
-            </Card>
-          )}
-
 
         </div>
 
@@ -512,10 +501,11 @@ export default function CaregiverProfile() {
                 )}
               </div>
 
-              <Dialog open={bookingDialogOpen} onOpenChange={setBookingDialogOpen}>
+              {payableOptions.length > 0 && (
+<Dialog open={bookingDialogOpen} onOpenChange={setBookingDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="coral" className="w-full mb-3" size="lg">
-                    <Calendar className="mr-2 h-4 w-4" /> {isZh ? "立即预约" : "Book Now"}
+                    <Calendar className="mr-2 h-4 w-4" /> {isZh ? "预约远程服务" : "Book remote service"}
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-md">
@@ -525,7 +515,7 @@ export default function CaregiverProfile() {
                   <div className="space-y-4 mt-4">
                     <div>
                       <Label>{isZh ? "服务 *" : "Service *"}</Label>
-                      {bookingOptions.length === 0 ? (
+                      {payableOptions.length === 0 ? (
                         <div className="text-sm text-muted-foreground bg-muted/50 rounded-md p-3 border border-dashed">
                           {isZh ? "该护理者还没有公开服务与价格。请发消息与他们商定价格。" : "This caregiver hasn't published services and rates yet. Send them a message to agree a price."}
                         </div>
@@ -533,7 +523,7 @@ export default function CaregiverProfile() {
                         <Select value={deliveryResourceId} onValueChange={setDeliveryResourceId}>
                           <SelectTrigger><SelectValue placeholder={isZh ? "选择服务" : "Select a service"} /></SelectTrigger>
                           <SelectContent>
-                            {bookingOptions.map((o) => (
+                            {payableOptions.map((o) => (
                               <SelectItem key={o.key} value={o.key}>
                                 {o.label} — {isZh
                                   ? `¥${o.rate}${o.unit === "hour" ? "/小时" : "/次"}`
@@ -662,6 +652,7 @@ export default function CaregiverProfile() {
                   </div>
                 </DialogContent>
               </Dialog>
+              )}
 
               <Button variant="outline" className="w-full mb-3" onClick={() => {
                 if (!isAuthenticated) { navigate("/auth"); return; }
@@ -680,14 +671,11 @@ export default function CaregiverProfile() {
                 </Button>
               )}
 
-              {caregiver.care_provider_is_background_checked && (
-                <div className="mt-6 pt-4 border-t space-y-3 text-sm">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Shield className="h-4 w-4 text-primary" />
-                    <span>{isZh ? "已通过背景核查" : "Background verified"}</span>
-                  </div>
-                </div>
-              )}
+              <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
+                {isZh
+                  ? "你们可以用任何方式沟通和安排上门护理。决定聘用前，可请对方向当地公安机关申请无犯罪记录证明。"
+                  : <>You're free to talk and arrange in-person care however you like. Before hiring, you can run your own check through services such as <a className="underline" href="https://checkr.com" target="_blank" rel="noreferrer">Checkr</a>, <a className="underline" href="https://www.goodhire.com" target="_blank" rel="noreferrer">GoodHire</a> or <a className="underline" href="https://www.sterlingcheck.com" target="_blank" rel="noreferrer">Sterling</a>.</>}
+              </p>
 
             </CardContent>
           </Card>

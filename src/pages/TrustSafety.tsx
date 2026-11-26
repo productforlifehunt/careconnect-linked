@@ -9,20 +9,11 @@ export default function TrustSafety() {
   const { t } = useTranslation();
   const site = useSite();
   const safeguards = [
-    { icon: FileCheck, title: t("trustSafety.comprehensiveBgChecks"), desc: t("trustSafety.comprehensiveBgChecksDesc"), badge: t("trustSafety.badgeRequired") },
-    { icon: Shield, title: t("trustSafety.identityVerification"), desc: t("trustSafety.identityVerificationDesc"), badge: t("trustSafety.badgeVerified") },
-    { icon: CheckCircle, title: t("trustSafety.credentialValidation"), desc: t("trustSafety.credentialValidationDesc"), badge: t("trustSafety.badgeValidated") },
     { icon: Eye, title: t("trustSafety.verifiedReviews"), desc: t("trustSafety.verifiedReviewsDesc"), badge: t("trustSafety.badgeAuthentic") },
-    { icon: Lock, title: t("trustSafety.securePayments"), desc: t("trustSafety.securePaymentsDesc"), badge: t("trustSafety.badgeEncrypted") },
     { icon: AlertTriangle, title: t("trustSafety.realtimeSafetyAlerts"), desc: t("trustSafety.realtimeSafetyAlertsDesc"), badge: t("trustSafety.badge24_7") },
   ];
 
-  const stats = [
-    { label: t("trustSafety.bgChecksCompleted"), value: "50,000+" },
-    { label: t("trustSafety.activeVerified"), value: "12,000+" },
-    { label: t("trustSafety.familiesServed"), value: "25,000+" },
-    { label: t("trustSafety.safetyIncidents"), value: "99.8%" },
-  ];
+  const stats: { label: string; value: string }[] = [];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">

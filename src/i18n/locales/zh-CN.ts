@@ -106,7 +106,7 @@ const zhCN = {
       authSubtitle: "查找和管理可信赖的护理", dashboardSubtitle: "这是您的护理概览",
       caredOneSingular: "被照顾者", careGroupSingular: "照护小组",
       becomeTitle: "成为护理人员", becomeSubtitle: "创建护理者资料，接收预约请求",
-      step1Title: "搜索与比较", step1Desc: "按专业、位置、评分和可用性浏览已验证的护理人员。无需账户即可搜索。",
+      step1Title: "搜索与比较", step1Desc: "按专业、位置、评分和可用性浏览护理人员。无需账户即可搜索。",
       step2Title: "预约与管理", step2Desc: "预约护理服务，管理日程，与护理团队协调，一站式完成。",
       step3Title: "追踪与联系", step3Desc: "使用GPS追踪、护理日志和团队协调，保持联系和知情。",
       badge1: "背景调查", badge2: "验证评价", badge3: "GPS追踪",
@@ -142,7 +142,7 @@ const zhCN = {
   },
   howItWorks: {
     subtitle: "从找到完美的护理人员到与护理团队协调——您需要的一切都在一处。",
-    step1Title: "搜索与发现", step1Desc: "按专业、位置、评分和可用性浏览已验证的护理人员。按经验、认证、语言等筛选。无需账户即可搜索。",
+    step1Title: "搜索与发现", step1Desc: "按专业、位置、评分和可用性浏览护理人员。按经验、认证、语言等筛选。无需账户即可搜索。",
     step2Title: "便捷预约", step2Desc: "查看护理人员公开的可用时段，阅读家庭评价，在线提交预约。设定日程、说明需求、与合适的护理人员沟通。",
     step3Title: "建立护理团队", step3Desc: "邀请家庭成员、亲属和护理人员协作。分享更新，分配任务，维护每个人都可以查看的护理日志。",
     step4Title: "位置分享", step4Desc: "通过GPS位置分享了解被护理者和护理人员的位置（受网络与设备影响，仅供辅助参考）。可设置地理围栏提醒，使用通知功能向亲友报平安。如遇真正紧急情况，请直接拨打120/110。",

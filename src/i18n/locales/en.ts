@@ -267,7 +267,7 @@ const en = {
       becomeTitle: "Become a Caregiver",
       becomeSubtitle: "Create a caregiver profile and receive booking requests",
       step1Title: "Search & Compare",
-      step1Desc: "Browse verified caregivers by specialty, location, ratings, and availability. No account needed to search.",
+      step1Desc: "Browse caregivers by specialty, location, ratings, and availability. No account needed to search.",
       step2Title: "Book & Manage",
       step2Desc: "Book care sessions, manage schedules, and coordinate with your care team all in one place.",
       step3Title: "Track & Connect",
@@ -341,7 +341,7 @@ const en = {
   howItWorks: {
     subtitle: "From finding the perfect caregiver to coordinating with your care team — everything you need in one place.",
     step1Title: "Search & Discover",
-    step1Desc: "Browse verified caregivers by specialty, location, ratings, and availability. Filter by experience, certifications, languages, and more. No account required to search.",
+    step1Desc: "Browse caregivers by specialty, location, ratings, and availability. Filter by experience, certifications, languages, and more. No account required to search.",
     step2Title: "Book with Confidence",
     step2Desc: "View caregiver-published availability, read reviews from past families, and submit a booking request. Set your schedule, specify needs, and connect with the right caregiver.",
     step3Title: "Build Your Care Team",

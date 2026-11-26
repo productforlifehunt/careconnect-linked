@@ -366,7 +366,6 @@ export default function SearchResults() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
                               <h3 className="font-semibold text-lg text-foreground">{cg.full_name}</h3>
-                              {cg.care_provider_is_background_checked && <Shield className="h-4 w-4 text-primary" />}
                             </div>
                             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-2">
                               {cg.rating_average != null && <span className="flex items-center gap-1"><Star className="h-4 w-4 text-warning fill-warning" /> {cg.rating_average.toFixed(1)} ({cg.rating_count || 0})</span>}
@@ -416,7 +415,7 @@ export default function SearchResults() {
                             <div>
                               <ProviderRates provider={cg} zh={!!isZh} />
                             </div>
-                            <Button variant="coral" size="sm">{t("common.bookNow")}</Button>
+                            <Button variant="coral" size="sm">{isZh ? "查看资料" : "View profile"}</Button>
                           </div>
                         </div>
                       </CardContent>

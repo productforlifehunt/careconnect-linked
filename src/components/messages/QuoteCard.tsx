@@ -140,7 +140,7 @@ export function QuoteCard({ quote, isRecipient, isMe, conversationId, otherUserI
         </p>
       )}
 
-      {status === "pending" && isRecipient && (
+      {status === "pending" && isRecipient && quote.delivery === "virtual" && (
         <div className="flex gap-2 pt-2 border-t">
           <Button
             variant="coral"

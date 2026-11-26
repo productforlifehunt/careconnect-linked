@@ -111,7 +111,7 @@ const careCNCConfig: BrandConfig = {
     { step: "2", titleKey: "step2Title", descKey: "step2Desc" },
     { step: "3", titleKey: "step3Title", descKey: "step3Desc" },
   ],
-  trustBadges: ["badge1", "badge2", "badge3"],
+  trustBadges: ["badge3"],
 };
 
 const challengedConfig: BrandConfig = {
@@ -156,7 +156,7 @@ const challengedConfig: BrandConfig = {
     { step: "2", titleKey: "step2Title", descKey: "step2Desc" },
     { step: "3", titleKey: "step3Title", descKey: "step3Desc" },
   ],
-  trustBadges: ["badge1", "badge2", "badge3", "badge4"],
+  trustBadges: ["badge1", "badge3", "badge4"],
 };
 
 // All brands keep the user's explicit language choice; never auto-overwrite it.
