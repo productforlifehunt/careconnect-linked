@@ -246,7 +246,7 @@ export default function Dashboard() {
           <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
             <PatientSummaryCard
               caredOneId={caredOnes[0].user_id}
-              name={caredOnes[0].cared_one?.full_name || ""}
+              name={caredOnes[0].cared_one?.full_name || site.caredOneSingular}
               avatarUrl={caredOnes[0].cared_one?.avatar_url}
               relationship={caredOnes[0].relationship}
               onClick={() => navigate(`/cared-ones/${String(caredOnes[0].user_id).replace(/^wp-/, "")}`)}
@@ -256,7 +256,7 @@ export default function Dashboard() {
           <Tabs defaultValue={caredOnes[0].user_id}>
             <TabsList className="w-full h-auto flex-wrap justify-start gap-1 bg-muted/40 p-1 rounded-xl">
               {caredOnes.map((co: any) => {
-                const name = co.cared_one?.full_name || "";
+                const name = co.cared_one?.full_name || site.caredOneSingular;
                 return (
                   <TabsTrigger
                     key={co.user_id}
@@ -274,7 +274,7 @@ export default function Dashboard() {
                 <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
                   <PatientSummaryCard
                     caredOneId={co.user_id}
-                    name={co.cared_one?.full_name || ""}
+                    name={co.cared_one?.full_name || site.caredOneSingular}
                     avatarUrl={co.cared_one?.avatar_url}
                     relationship={co.relationship}
                     onClick={() => navigate(`/cared-ones/${String(co.user_id).replace(/^wp-/, "")}`)}

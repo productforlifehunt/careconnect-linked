@@ -17,6 +17,7 @@ import {
   Phone, MapPin, FolderOpen, Trash2, Check, X, Clock, SkipForward,
   Search, UserPlus, IdCard, Pencil, ListChecks, AudioLines,
 
+  User,
 } from "lucide-react";
 import {
   useUserCaredOnes, useCreateUserCaredOne, useSearchProfiles,
@@ -183,7 +184,7 @@ export default function CaredOnes() {
                 {(searchResults || []).length > 0 ? (searchResults || []).map((p: any) => (
                   <button key={p.id} type="button" className="w-full min-h-11 flex items-center gap-3 p-3 hover:bg-accent text-left border-b last:border-b-0 transition-colors" onClick={() => setSelectedPerson(p)}>
                     <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      {p.avatar_url ? <img src={p.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover" /> : <span className="text-primary text-xs font-medium">{(p.full_name || p.email || "?")[0]}</span>}
+                      {p.avatar_url ? <img src={p.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover" /> : <User className="w-4 h-4 text-primary" />}
                     </div>
                     <div className="min-w-0"><p className="text-sm font-medium text-foreground truncate">{p.full_name || ""}</p><p className="text-xs text-muted-foreground truncate">{maskEmail(p.email)}</p></div>
                   </button>
@@ -193,7 +194,7 @@ export default function CaredOnes() {
             {selectedPerson && (
               <div className="rounded-lg border bg-muted/50 p-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                  {selectedPerson.avatar_url ? <img src={selectedPerson.avatar_url} alt="" className="w-10 h-10 rounded-full object-cover" /> : <span className="text-primary font-medium">{(selectedPerson.full_name || "?")[0]}</span>}
+                  {selectedPerson.avatar_url ? <img src={selectedPerson.avatar_url} alt="" className="w-10 h-10 rounded-full object-cover" /> : <User className="w-5 h-5 text-primary" />}
                 </div>
                 <div className="flex-1 min-w-0"><p className="font-medium text-foreground">{selectedPerson.full_name || ""}</p><p className="text-xs text-muted-foreground">{maskEmail(selectedPerson.email)}</p></div>
                 <Button variant="ghost" size="icon" className="min-h-11 min-w-11" aria-label={t("common.remove")} onClick={() => setSelectedPerson(null)}><X className="h-3.5 w-3.5" /></Button>
@@ -259,7 +260,7 @@ export default function CaredOnes() {
                         <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                           {person.avatar_url
                             ? <img src={person.avatar_url} alt="" className="w-12 h-12 rounded-full object-cover" />
-                            : <span className="text-primary font-medium">{String(name)[0]}</span>}
+                            : <User className="w-6 h-6 text-primary" />}
                         </div>
                         <div className="min-w-0">
                           <p className="font-medium text-foreground truncate">{name}</p>

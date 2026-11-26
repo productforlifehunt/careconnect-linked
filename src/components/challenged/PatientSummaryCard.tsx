@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Pill, ClipboardCheck, MapPin, CheckCircle, AlertTriangle, Clock } from "lucide-react";
+import { Pill, ClipboardCheck, MapPin, CheckCircle, AlertTriangle, Clock, User } from "lucide-react";
 import { useCheckins, useTodayCheckinLogs, useMedicines, useCaredOneLocation, useCareTasks } from "@/features/dashboard/use-dashboard-data";
 import { useTranslation } from "react-i18next";
 import { pendingCareTasks } from "@/features/care-tasks/pending";
@@ -42,7 +42,7 @@ export function PatientSummaryCard({ caredOneId, name, avatarUrl, relationship, 
           <Avatar className="h-11 w-11">
             <AvatarImage src={avatarUrl || undefined} />
             <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-              {name?.[0]?.toUpperCase() || "?"}
+              <User className="h-5 w-5" />
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
