@@ -320,7 +320,7 @@ export async function listRelatedNotes(rawData: unknown, request: Request) {
 }
 
 export async function linkRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57"]).optional(), otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57", "b58"]).optional(), otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };
@@ -356,7 +356,7 @@ export async function linkRelatedNote(rawData: unknown, request: Request) {
 }
 
 export async function unlinkRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57"]).optional(), parent: noteId, child: noteId }).refine(v => v.id === v.parent || v.id === v.child).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57", "b58"]).optional(), parent: noteId, child: noteId }).refine(v => v.id === v.parent || v.id === v.child).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };

@@ -1292,6 +1292,7 @@ export function ManualNotes({
         )}
       </fieldset>
       <RelatedNotes key={`${selected}-priority`} noteId={selected} relationType="b56" />
+      <RelatedNotes key={`${selected}-pages-elements`} noteId={selected} relationType="b58" />
       <RelatedNotes key={`${selected}-references`} noteId={selected} relationType="b57" />
       <div className="flex items-center gap-2">
         <Button

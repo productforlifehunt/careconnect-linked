@@ -1,4 +1,4 @@
-export type NoteRelationType = "b55" | "b56" | "b57";
+export type NoteRelationType = "b55" | "b56" | "b57" | "b58";
 
 /** REL325 a55 is a JetEngine checkbox, including PHP-serialized REST values. */
 export function noteRelationTypes(value: unknown): string[] {

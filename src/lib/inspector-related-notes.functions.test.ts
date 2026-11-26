@@ -171,3 +171,15 @@ it("removes only b57 while leaving the priority and version link intact", async 
   expect(mocks.linkNotes).toHaveBeenCalledExactlyOnceWith("101", "202", "test-session", { a55: ["b55", "b56"] });
   expect(mocks.unlinkNotes).not.toHaveBeenCalled();
 });
+
+it("adds and removes b58 without dropping version, priority or reference links", async () => {
+  mocks.readRelatedNotes.mockResolvedValue([{ id: "202", side: "child", relationTypes: ["b55", "b56", "b57"] }]);
+  await linkRelatedNote({ id: "101", otherId: "202", relationType: "b58" }, request);
+  expect(mocks.linkNotes).toHaveBeenCalledExactlyOnceWith("101", "202", "test-session", { a55: ["b55", "b56", "b57", "b58"] });
+
+  mocks.linkNotes.mockClear();
+  mocks.readRelatedNotes.mockResolvedValue([{ id: "202", side: "child", relationTypes: ["b55", "b56", "b57", "b58"] }]);
+  await unlinkRelatedNote({ id: "101", parent: "101", child: "202", relationType: "b58" }, request);
+  expect(mocks.linkNotes).toHaveBeenCalledExactlyOnceWith("101", "202", "test-session", { a55: ["b55", "b56", "b57"] });
+  expect(mocks.unlinkNotes).not.toHaveBeenCalled();
+});

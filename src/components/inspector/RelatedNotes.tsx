@@ -20,13 +20,14 @@ import { ConflictReportView } from './ConflictReportView';
 type Related = { relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
-export function RelatedNotes({ noteId, relationType }: { noteId: string; relationType?: "b56" | "b57" }) {
+export function RelatedNotes({ noteId, relationType }: { noteId: string; relationType?: "b56" | "b57" | "b58" }) {
   const list = listRelatedNotes; const link = linkRelatedNote;
   const unlink = unlinkRelatedNote; const update = updateRelatedNote;
   const duplicate = duplicateInspectorNoteVersion;
   const [edits, setEdits] = useState<Record<string, Edit>>({}); const compare = explainReadWrite;
   const [notes, setNotes] = useState<Related[]>([]);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [showAll, setShowAll] = useState(false);
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);
@@ -42,7 +43,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   }, []);
 
   useEffect(() => {
-    let live = true; setState({ loading: true }); setNotes([]); setOpen({}); setEdits({}); setAi({}); setDraft(null);
+    let live = true; setState({ loading: true }); setNotes([]); setOpen({}); setShowAll(false); setEdits({}); setAi({}); setDraft(null);
     list({ data: { id: noteId } }).then((r) => { if (!live) return; setNotes(r.notes); setState({ error: r.error }); })
       .catch((e) => live && setState({ error: String(e) }));
     return () => { live = false; };
@@ -84,7 +85,8 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
   const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
-  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
+  const displayedNotes = showAll ? visibleNotes : visibleNotes.slice(0, 2);
+  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面/元素" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
     <div className="space-y-2 rounded-md border p-2" data-rw-inspector>
@@ -92,7 +94,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
       </p>
-      {visibleNotes.map((n) => (
+      {displayedNotes.map((n) => (
         <div key={`${n.side}-${n.id}`} className="rounded border">
           <div className="flex items-start gap-1 p-1">
             <Button
@@ -334,6 +336,19 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
           )}
         </div>
       ))}
+      {visibleNotes.length > 2 && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="w-full"
+          aria-expanded={showAll}
+          onClick={() => setShowAll((current) => !current)}
+        >
+          {showAll ? <ChevronRight className="mr-1 h-3 w-3" /> : <ChevronDown className="mr-1 h-3 w-3" />}
+          {showAll ? "收起，只显示前 2 条" : `展开全部（共 ${visibleNotes.length} 条）`}
+        </Button>
+      )}
       <div className="flex flex-wrap gap-2">
         <Popover open={pick} onOpenChange={setPick}>
           <PopoverTrigger asChild>

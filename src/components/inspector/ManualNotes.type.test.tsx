@@ -28,6 +28,7 @@ vi.mock("@/features/inspector/notes-cache", () => ({
   inspectorNotesCache: { put: vi.fn(), reset: vi.fn() },
 }));
 vi.mock("./NoteSearchList", () => ({ NoteSearchList: () => null }));
+vi.mock("./RelatedNotes", () => ({ RelatedNotes: () => null }));
 
 import { ManualNotes } from "./ManualNotes";
 

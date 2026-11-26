@@ -1,3 +1,9 @@
+## Current request: Three related-note panels and safe editing (2026-11-26)
+- [x] Add REL325 a55=b58「相关页面/元素」between priority b56 and reference b57, with existing-note linking, creation, type-specific unlinking and expanded editing.
+- [x] Default each of the three lists to two cards; independently expand all and collapse back to two. Researcher UI verified reference cards 2→19→2 and screenshots inspected at the user's viewport.
+- [x] Real temporary note #10776 linked as b56/b58/b57; each panel's Save sent parent id=6840 plus otherId=10776, and parent textarea stayed byte-identical after every save. All three type-specific unlinks succeeded; temporary note deleted and direct researcher-session CCT324 readback returned false. Parent #6840 remains readable.
+- [x] Full inspector suite: 41 files / 193 tests passed; automatic build OK. Live panel order, linking, creation, editing and cleanup exercised. Draftbit editor/runtime not opened or verified; no cross-editor acceptance claimed.
+
 ## Current request: Independent task public sharing (2026-11-26)
 - [x] Add CCT204 a70 Radio through /afresh JetEngine GUI, Yes=b55/No=b56; saved and reopened with visual proof.
 - [x] Public market reads and share/unshare writes use a70 only; new tasks default to No; a65 remains help status.

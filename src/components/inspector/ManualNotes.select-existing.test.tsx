@@ -37,6 +37,7 @@ vi.mock("@/services/wp-auth", () => ({ getWPToken: () => "test-session" }));
 vi.mock("@/features/inspector/notes-cache", () => ({
   inspectorNotesCache: { put: vi.fn(), reset: vi.fn(), removePosition: mocks.removePosition, removeNote: mocks.removeNote },
 }));
+vi.mock("./RelatedNotes", () => ({ RelatedNotes: () => null }));
 
 import { ManualNotes } from "./ManualNotes";
 

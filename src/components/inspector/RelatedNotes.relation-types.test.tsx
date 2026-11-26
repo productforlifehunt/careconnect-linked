@@ -1,0 +1,101 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+
+const mocks = vi.hoisted(() => ({
+  list: vi.fn(),
+  link: vi.fn(),
+  unlink: vi.fn(),
+  update: vi.fn(),
+  duplicate: vi.fn(),
+  search: vi.fn(),
+}));
+
+vi.mock("@/lib/inspector-ai.functions", () => ({ explainReadWrite: vi.fn() }));
+vi.mock("@/lib/inspector-notes.functions", () => ({
+  listRelatedNotes: mocks.list,
+  linkRelatedNote: mocks.link,
+  unlinkRelatedNote: mocks.unlink,
+  updateRelatedNote: mocks.update,
+  duplicateInspectorNoteVersion: mocks.duplicate,
+  searchInspectorNotes: mocks.search,
+}));
+
+import { RelatedNotes } from "./RelatedNotes";
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+it("shows only the first two page/element notes until expanding, then collapses back to two", async () => {
+  const notes = ["201", "202", "203", "204"].map((id, index) => ({
+    id,
+    title: `页面元素 ${index + 1}`,
+    version: "",
+    text: `正文 ${index + 1}`,
+    side: "child" as const,
+    todo: false,
+    verified: false,
+    relationVerified: false,
+    relationDetails: "",
+    relationTypes: ["b58"],
+  }));
+  mocks.list.mockResolvedValue({ notes });
+  render(<RelatedNotes noteId="101" relationType="b58" />);
+
+  expect(await screen.findByText("相关页面/元素 · 4 条")).toBeDefined();
+  expect(screen.getByRole("button", { name: /#201 · 页面元素 1/ })).toBeDefined();
+  expect(screen.getByRole("button", { name: /#202 · 页面元素 2/ })).toBeDefined();
+  expect(screen.queryByRole("button", { name: /#203 · 页面元素 3/ })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "展开全部（共 4 条）" }));
+  expect(screen.getByRole("button", { name: /#203 · 页面元素 3/ })).toBeDefined();
+  expect(screen.getByRole("button", { name: /#204 · 页面元素 4/ })).toBeDefined();
+
+  fireEvent.click(screen.getByRole("button", { name: "收起，只显示前 2 条" }));
+  expect(screen.queryByRole("button", { name: /#203 · 页面元素 3/ })).toBeNull();
+});
+
+it("links and creates b58 page/element notes without mixing relation types", async () => {
+  mocks.list.mockResolvedValue({ notes: [] });
+  mocks.search.mockResolvedValue({ notes: [{ id: "202", title: "已有页面说明", version: "1", verified: false }] });
+  mocks.link.mockResolvedValue({ notes: [] });
+  render(<RelatedNotes noteId="101" relationType="b58" />);
+  await screen.findByText("相关页面/元素 · 0 条");
+
+  fireEvent.click(screen.getByRole("button", { name: "关联相关页面/元素" }));
+  fireEvent.click(await screen.findByRole("button", { name: /已有页面说明.*#202/ }));
+  await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", otherId: "202", relationType: "b58" } }));
+
+  fireEvent.click(screen.getByRole("button", { name: "新建相关页面/元素" }));
+  fireEvent.change(screen.getByPlaceholderText("名字"), { target: { value: "新页面说明" } });
+  fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
+  await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", relationType: "b58", create: expect.objectContaining({ title: "新页面说明" }) } }));
+});
+
+it.each(["b56", "b57", "b58"] as const)("saves an expanded %s note to its own ID, never the current parent", async (relationType) => {
+  const note = {
+    id: "202",
+    title: "被展开的笔记",
+    version: "1",
+    text: "原正文",
+    side: "child" as const,
+    todo: false,
+    verified: false,
+    relationVerified: false,
+    relationDetails: "",
+    relationTypes: [relationType],
+  };
+  mocks.list.mockResolvedValue({ notes: [note] });
+  mocks.update.mockResolvedValue({ notes: [{ ...note, text: "只改子笔记" }] });
+  render(<RelatedNotes noteId="101" relationType={relationType} />);
+
+  fireEvent.click(await screen.findByRole("button", { name: /#202 · 被展开的笔记/ }));
+  fireEvent.change(screen.getByRole("textbox", { name: "关联注释内容" }), { target: { value: "只改子笔记" } });
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+
+  await waitFor(() => expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
+    data: expect.objectContaining({ id: "101", otherId: "202", text: "只改子笔记" }),
+  }));
+  expect(mocks.update.mock.calls[0]?.[0].data.otherId).not.toBe(mocks.update.mock.calls[0]?.[0].data.id);
+});
