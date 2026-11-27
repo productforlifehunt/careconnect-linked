@@ -38,6 +38,7 @@ const SECTIONS: Section[] = [
     progressLabel: "Progress and plan",
     progress: [
       "Publish the location-tracking-only version on the App Store in China as the vehicle for presenting the co-creation and think-aloud prototypes. This is the most optimal format considering app regulations and participant access in China, and it can also serve as a vehicle for recruitment through social media.",
+      "Participants are not required to be daily caregivers, nor do they have to invite the whole care network. They only need to have experience of caring for a person with dementia (PWD). As shown in the interviews, some participants mentioned that they also helped with a relative, an uncle for instance, when they were together in their hometown during the New Year holiday, and acted as a caregiver. Such helpers can also be invited to join the co-creation and think-aloud.",
     ],
     todo: [],
     questions: [],
