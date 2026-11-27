@@ -1,3 +1,8 @@
+## Current request: Dashboard thumbnails and cared-one name sources (2026-11-27)
+- [x] Update #6413 only: remove read/write element 8; rename elements 9–12 as 被护理者缩略展示1–4; correct the shared check-in feature wording from 签到 to 探望 and use checked (b55) for a completed visit. CCT187 Health checkin (b56) remains the existing 探望 schedule source; no homepage behavior change was needed.
+- [x] Exact API readback passed (7417 characters); researcher inspector displayed body matched exactly and all 21 visible segments were visually reviewed. Title, inspector bindings, empty marks and lock state remained unchanged.
+- [x] Verify researcher REL219 people via APIs: WP user 1's ChallengeD CCT151 row 84 has a55 empty; WP user 46's legacy row 81 has a01/a55 empty but legacy a556 = Test One. Thus one name is genuinely unset and the other exists only in the old field; no profile data was changed and no unrequested legacy fallback was added.
+
 ## Current request: Dashboard whole-page note in actual card order (2026-11-27)
 - [x] Rewrite existing page-bound note #6413 into 52 ordered read/write elements: welcome/customize → Cared Ones → Today’s Events → smart briefing → stats → upcoming bookings → care tasks; settings behavior documented last. User authorized old orange corrections; no red marks existed; original page bindings and lock state preserved.
 - [x] Exact API title/body/metadata readback and researcher inspector full 7519-character body equality passed; 22 sequential visible-height captures reviewed across the complete note. Published dashboard confirms six-card order. No app behavior/schema changes; localhost remains host 404, Draftbit editor/runtime not exercised.
