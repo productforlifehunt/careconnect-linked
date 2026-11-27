@@ -1,5 +1,11 @@
 /** Supervisor report micro site (`/?__site=progress`): progress, to-do, questions and remaining works per study. */
 import ParticipantOverview from "./ParticipantOverview";
+import shot1 from "@/assets/progress/presenter-16.03.54.png.asset.json";
+import shot2 from "@/assets/progress/presenter-16.04.36.png.asset.json";
+import shot3 from "@/assets/progress/presenter-16.07.18.png.asset.json";
+import shot4 from "@/assets/progress/presenter-16.08.44.png.asset.json";
+
+const SHOTS = [shot1, shot2, shot3, shot4];
 
 import type { ReactNode } from "react";
 
@@ -84,7 +90,17 @@ export default function ProgressApp() {
                     ) : (
                       <p className="mt-2 text-muted-foreground">—</p>
                     )}
-                    {s.title === "2. Survey" && p.key === "progress" && <ParticipantOverview />}
+                    {s.title === "2. Survey" && p.key === "progress" && (
+                      <>
+                        <ParticipantOverview />
+                        <p className="mt-4 text-sm text-muted-foreground">This is an example of the web presenter.</p>
+                        <div className="mt-2 grid grid-cols-4 gap-2">
+                          {SHOTS.map((a, i) => (
+                            <a key={i} href={a.url} target="_blank" rel="noreferrer"><img src={a.url} alt={`Web presenter example ${i + 1}`} className="w-full rounded-md border border-border" /></a>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
                 ))}
               </div>
