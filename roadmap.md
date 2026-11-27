@@ -1,3 +1,7 @@
+## Current request: Dashboard whole-page note in actual card order (2026-11-27)
+- [x] Rewrite existing page-bound note #6413 into 52 ordered read/write elements: welcome/customize → Cared Ones → Today’s Events → smart briefing → stats → upcoming bookings → care tasks; settings behavior documented last. User authorized old orange corrections; no red marks existed; original page bindings and lock state preserved.
+- [x] Exact API title/body/metadata readback and researcher inspector full 7519-character body equality passed; 22 sequential visible-height captures reviewed across the complete note. Published dashboard confirms six-card order. No app behavior/schema changes; localhost remains host 404, Draftbit editor/runtime not exercised.
+
 ## Current request: Three related-note panels and safe editing (2026-11-26)
 - [x] Add REL325 a55=b58「相关页面/元素」between priority b56 and reference b57, with existing-note linking, creation, type-specific unlinking and expanded editing.
 - [x] Default each of the three lists to two cards; independently expand all and collapse back to two. Researcher UI verified reference cards 2→19→2 and screenshots inspected at the user's viewport.
