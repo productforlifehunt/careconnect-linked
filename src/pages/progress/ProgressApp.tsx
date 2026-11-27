@@ -93,8 +93,8 @@ export default function ProgressApp() {
                     {s.title === "2. Survey" && p.key === "progress" && (
                       <>
                         <ParticipantOverview />
-                        <p className="mt-4 text-sm text-muted-foreground">This is an example of the web presenter.</p>
-                        <div className="mt-2 grid grid-cols-4 gap-2">
+                        <p className="mt-4 text-sm text-muted-foreground">Example of the web presenter.</p>
+                        <div className="mt-2 grid grid-cols-2 gap-3">
                           {SHOTS.map((a, i) => (
                             <a key={i} href={a.url} target="_blank" rel="noreferrer"><img src={a.url} alt={`Web presenter example ${i + 1}`} className="w-full rounded-md border border-border" /></a>
                           ))}
@@ -107,6 +107,13 @@ export default function ProgressApp() {
             </section>
           ))}
         </div>
+        <p className="mt-10 leading-relaxed text-muted-foreground">
+          This app will be published to the App Store, but only invited participants can use the dementia-related
+          features, for co-creation purposes. Public users can only use the location-tracking related functions, which
+          are not the validation target of this co-creation study; these functions merely serve to offer the
+          dementia-related features a vehicle to be legally presented to the Chinese participants who join the
+          co-creation.
+        </p>
       </div>
     </main>
   );
