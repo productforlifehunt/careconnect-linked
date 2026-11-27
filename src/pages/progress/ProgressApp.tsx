@@ -32,7 +32,7 @@ const SECTIONS: Section[] = [
     title: "2. Survey",
     progress: [
       "Longitudinal data collection and interviews done.",
-      "Results are presented in an auto-transcribed and auto-translated web presenter, to facilitate sharing and in case a committee or publisher wants to check the original data.",
+      "Results are presented in an auto-transcribed and auto-translated web presenter, to facilitate sharing and in case a committee or publisher wants to check the original data. This web presenter enables a third-party AI to present English transcriptions directly from the original recorded Chinese interview audio, so that an English speaker can contrast and check the correctness and authenticity of the transcription and translation.",
       "Three care networks were recruited from personal connections; others were recruited online or through recruitment agencies.",
       "A formal diagnosis proof was not required. Considering it is extremely unlikely that a person would make up a story of a close relative (for example, a parent or a spouse) having a terminal disease in a 30–60 minute oral interview, only a self-assessed screening questionnaire is required.",
       <>Consent was signed online (<a className="text-primary underline" href="https://preview--careconnect-linked.lovable.app/?__site=consent" target="_blank" rel="noreferrer">consent form</a>), and participants were verbally briefed before the interview, following the latest guidelines for remote health research in China.</>,
