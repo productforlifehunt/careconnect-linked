@@ -1,7 +1,9 @@
 /** Supervisor report micro site (`/?__site=progress`): progress, to-do, questions and remaining works per study. */
 import ParticipantOverview from "./ParticipantOverview";
 
-type Section = { title: string; progressLabel?: string; progress: string[]; todo: string[]; questions: string[]; remaining: string[] };
+import type { ReactNode } from "react";
+
+type Section = { title: string; progressLabel?: string; progress: ReactNode[]; todo: ReactNode[]; planned: ReactNode[]; questions: ReactNode[]; remaining: ReactNode[] };
 
 const SECTIONS: Section[] = [
   {
@@ -13,6 +15,10 @@ const SECTIONS: Section[] = [
       "Waiting for Prof. Cao's cooperation to act as co-reviewer. He agreed with the protocol in principle, but we haven't discussed in detail when and how to start.",
       "Some word polishing may improve the writing quality, as the protocol was written at a time I couldn't see properly. Polishing can be done with me taking some painkillers and reading some inspirational stories on how great writers managed to write with only one hand (joking 😊). But polishing or not is not entirely necessary: the protocol will only be seen in the registry, and I didn't use any AI to write it, so a lack of polish will only be seen as \"lack of polishing\".",
     ],
+    planned: [
+      "Before Monday: see how well I can polish, and consider it done if I see no factual errors.",
+      "Before next Wednesday: discuss the plan with Prof. Cao in detail, if he is working as usual next week.",
+    ],
     questions: [],
     remaining: [],
   },
@@ -23,10 +29,13 @@ const SECTIONS: Section[] = [
       "Results are presented in an auto-transcribed and auto-translated web presenter, to facilitate sharing and in case a committee or publisher wants to check the original data.",
       "Three care networks were recruited from personal connections; others were recruited online or through recruitment agencies.",
       "A formal diagnosis proof was not required. Considering it is extremely unlikely that a person would make up a story of a close relative (for example, a parent or a spouse) having a terminal disease in a 30–60 minute oral interview, only a self-assessed screening questionnaire is required.",
-      "Consent was signed online, and participants were verbally briefed before the interview, following the latest guidelines for remote health research in China.",
+      <>Consent was signed online (<a className="text-primary underline" href="https://preview--careconnect-linked.lovable.app/?__site=consent" target="_blank" rel="noreferrer">consent form</a>), and participants were verbally briefed before the interview, following the latest guidelines for remote health research in China.</>,
     ],
     todo: [
       "Present the web presenter and the ATLAS.ti import to Prof. Cao. Ask whether he is also willing to use ATLAS.ti as a co-coder, and then discuss how to make the workflow work.",
+    ],
+    planned: [
+      "Before next Wednesday: discuss with Prof. Cao, and deliver an analysis protocol after the discussion.",
     ],
     questions: [],
     remaining: [
@@ -41,14 +50,16 @@ const SECTIONS: Section[] = [
       "Participants are not required to be daily caregivers, nor do they have to invite the whole care network. They only need to have experience of caring for a person with dementia (PWD). As shown in the interviews, some participants mentioned that they also helped with a relative, an uncle for instance, when they were together in their hometown during the New Year holiday, and acted as a caregiver. Such helpers can also be invited to join the co-creation and think-aloud.",
     ],
     todo: [],
+    planned: ["Submit to the App Store in China by next week."],
     questions: [],
     remaining: [],
   },
 ];
 
-const PARTS: { key: "progress" | "todo" | "questions" | "remaining"; label: string }[] = [
+const PARTS: { key: "progress" | "todo" | "planned" | "questions" | "remaining"; label: string }[] = [
   { key: "progress", label: "Progress" },
   { key: "todo", label: "To do" },
+  { key: "planned", label: "Planned delivery time" },
   { key: "questions", label: "Questions" },
   { key: "remaining", label: "Remaining works" },
 ];
