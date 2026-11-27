@@ -7,7 +7,7 @@ import shot4 from "@/assets/progress/presenter-16.08.44.png.asset.json";
 
 const SHOTS = [shot1, shot2, shot3, shot4];
 
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 type Section = { title: string; progressLabel?: string; progress: ReactNode[]; todo: ReactNode[]; planned: ReactNode[]; questions: ReactNode[]; remaining: ReactNode[] };
 
@@ -77,7 +77,8 @@ export default function ProgressApp() {
         <h1 className="text-3xl font-semibold tracking-tight">Progress, To-do and Questions</h1>
         <div className="mt-10 space-y-10">
           {SECTIONS.map((s) => (
-            <section key={s.title} className="rounded-2xl border border-border bg-card p-6">
+            <Fragment key={s.title}>
+            <section className="rounded-2xl border border-border bg-card p-6">
               <h2 className="text-xl font-semibold">{s.title}</h2>
               <div className="mt-5 space-y-5">
                 {PARTS.map((p) => (
@@ -105,15 +106,18 @@ export default function ProgressApp() {
                 ))}
               </div>
             </section>
+            {s.title === "1. Review paper" && (
+              <p className="leading-relaxed text-muted-foreground">
+                This app will be published to the App Store, but only invited participants can use the dementia-related
+                features, for co-creation purposes. Public users can only use the location-tracking related functions,
+                which are not the validation target of this co-creation study; these functions merely serve to offer the
+                dementia-related features a vehicle to be legally presented to the Chinese participants who join the
+                co-creation.
+              </p>
+            )}
+            </Fragment>
           ))}
         </div>
-        <p className="mt-10 leading-relaxed text-muted-foreground">
-          This app will be published to the App Store, but only invited participants can use the dementia-related
-          features, for co-creation purposes. Public users can only use the location-tracking related functions, which
-          are not the validation target of this co-creation study; these functions merely serve to offer the
-          dementia-related features a vehicle to be legally presented to the Chinese participants who join the
-          co-creation.
-        </p>
       </div>
     </main>
   );
