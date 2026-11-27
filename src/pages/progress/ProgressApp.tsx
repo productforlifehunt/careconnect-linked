@@ -1,7 +1,7 @@
 /** Supervisor report micro site (`/?__site=progress`): progress, to-do, questions and remaining works per study. */
 import ParticipantOverview from "./ParticipantOverview";
 
-type Section = { title: string; progress: string[]; todo: string[]; questions: string[]; remaining: string[] };
+type Section = { title: string; progressLabel?: string; progress: string[]; todo: string[]; questions: string[]; remaining: string[] };
 
 const SECTIONS: Section[] = [
   {
@@ -33,9 +33,19 @@ const SECTIONS: Section[] = [
       "It is possible to invite another three care networks. One participant said she could also try to invite her uncle's care network in a rural area. Two care networks living in ‘mega communities’ could also be added. I have not contacted them further because I was busy with treatment for my hand and experiencing associated depression; they can still be added.",
     ],
   },
+  {
+    title: "3. Co-creation recruitment and preparation",
+    progressLabel: "Progress and plan",
+    progress: [
+      "Publish the location-tracking-only version on the App Store in China as the vehicle for presenting the co-creation and think-aloud prototypes. This is the most optimal format considering app regulations and participant access in China, and it can also serve as a vehicle for recruitment through social media.",
+    ],
+    todo: [],
+    questions: [],
+    remaining: [],
+  },
 ];
 
-const PARTS: { key: keyof Omit<Section, "title">; label: string }[] = [
+const PARTS: { key: "progress" | "todo" | "questions" | "remaining"; label: string }[] = [
   { key: "progress", label: "Progress" },
   { key: "todo", label: "To do" },
   { key: "questions", label: "Questions" },
@@ -54,7 +64,7 @@ export default function ProgressApp() {
               <div className="mt-5 space-y-5">
                 {PARTS.map((p) => (
                   <div key={p.key}>
-                    <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{p.label}</h3>
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{p.key === "progress" ? s.progressLabel ?? p.label : p.label}</h3>
                     {s[p.key].length ? (
                       <ol className="mt-2 list-decimal space-y-2 pl-5 leading-relaxed">
                         {s[p.key].map((t, i) => <li key={i}>{t}</li>)}

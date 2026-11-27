@@ -1,3 +1,8 @@
+## Current request: Supervisor report co-creation plan and no links (2026-11-27)
+- [x] Add section 3, Co-creation recruitment and preparation, with the supplied China App Store, prototype presentation and social-media recruitment plan.
+- [x] Remove every clickable link from the progress report while retaining the live participant overview as plain text.
+- [x] Browser-verified at 798×669: section 3 and all four labels render, 20 participant rows remain, zero main/link-role anchors and zero page errors; both screenshots inspected. Automatic build OK. Draftbit not modified or runtime-verified.
+
 ## Current request: Dashboard thumbnails and cared-one name sources (2026-11-27)
 - [x] Update #6413 only: remove read/write element 8; rename elements 9–12 as 被护理者缩略展示1–4; correct the shared check-in feature wording from 签到 to 探望 and use checked (b55) for a completed visit. CCT187 Health checkin (b56) remains the existing 探望 schedule source; no homepage behavior change was needed.
 - [x] Exact API readback passed (7417 characters); researcher inspector displayed body matched exactly and all 21 visible segments were visually reviewed. Title, inspector bindings, empty marks and lock state remained unchanged.

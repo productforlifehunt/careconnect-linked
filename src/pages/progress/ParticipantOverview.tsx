@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { listRecordings, displayName, type Recording } from "@/features/interviews/transcribe";
 import { compareResearchTitles } from "@/features/interviews/research-order";
 
@@ -31,17 +30,12 @@ export default function ParticipantOverview() {
       ) : (
         <ul className="mt-3 divide-y divide-border">
           {items.map((record) => (
-            <li key={record.path} className="py-3">
-              <a className="break-words text-sm leading-relaxed text-primary underline underline-offset-4" href={`/?__site=researcher&rec=${encodeURIComponent(record.path)}`}>
-                {record.meta.title || displayName(record.path)}
-              </a>
+            <li key={record.path} className="break-words py-3 text-sm leading-relaxed">
+              {record.meta.title || displayName(record.path)}
             </li>
           ))}
         </ul>
       )}
-      <Button variant="outline" asChild className="mt-3">
-        <a href="/?__site=researcher&rec=1790784395705_69.wav">Open interview presenter</a>
-      </Button>
     </div>
   );
 }
