@@ -23,7 +23,7 @@ const SECTIONS: Section[] = [
     ],
     planned: [
       "Before Monday: see how well I can polish, and consider it done if I see no factual errors.",
-      "Before next Wednesday: discuss the plan with Prof. Cao in detail, if he is working as usual next week.",
+      "Before Wednesday: discuss the plan with Prof. Cao in detail, if he is working as usual next week.",
     ],
     questions: [],
     remaining: [],
@@ -41,7 +41,7 @@ const SECTIONS: Section[] = [
       "Present the web presenter and the ATLAS.ti import to Prof. Cao. Ask whether he is also willing to use ATLAS.ti as a co-coder, and then discuss how to make the workflow work.",
     ],
     planned: [
-      "Before next Wednesday: discuss with Prof. Cao, and deliver an analysis protocol after the discussion.",
+      "Before Wednesday: discuss with Prof. Cao, and deliver an analysis protocol after the discussion.",
     ],
     questions: [],
     remaining: [
