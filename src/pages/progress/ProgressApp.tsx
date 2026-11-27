@@ -10,7 +10,7 @@ const SECTIONS: Section[] = [
       "Protocol paper approved in principle in early September.",
     ],
     todo: [
-      "Waiting for Prof. Cao's cooperation to act as co-author. He agreed with the protocol in principle, and we haven't discussed in detail when and how to start.",
+      "Waiting for Prof. Cao's cooperation to act as co-author. He agreed with the protocol in principle, but we haven't discussed in detail when and how to start.",
       "Some word polishing may improve the writing quality, as the protocol was written at a time I couldn't see properly. Polishing can be done with me taking some painkillers and reading some inspirational stories on how great writers managed to write with only one hand (joking 😊). But polishing or not is not entirely necessary: the protocol will only be seen in the registry, and I didn't use any AI to write it, so a lack of polish will only be seen as \"lack of polishing\".",
     ],
     questions: [],
@@ -22,7 +22,7 @@ const SECTIONS: Section[] = [
       "Longitudinal data collection and interviews done.",
       "Results are presented in an auto-transcribed and auto-translated web presenter, to facilitate sharing and in case a committee or publisher wants to check the original data.",
       "Three care networks were recruited from personal connections; others were recruited online or through recruitment agencies.",
-      "A formal diagnosis proof is not required. Considering how unlikely it is that a person would make up a story of a close relative having a terminal disease in a 30–60 minute interview, only a self-assessed screening questionnaire is required.",
+      "A formal diagnosis proof was not required. Considering it is extremely unlikely that a person would make up a story of a close relative (for example, a parent or a spouse) having a terminal disease in a 30–60 minute oral interview, only a self-assessed screening questionnaire is required.",
       "Consent was signed online, and participants were verbally briefed before the interview, following the latest guidelines for remote health research in China.",
     ],
     todo: [
