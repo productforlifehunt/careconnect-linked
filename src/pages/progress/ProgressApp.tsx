@@ -1,4 +1,6 @@
 /** Supervisor report micro site (`/?__site=progress`): progress, to-do, questions and remaining works per study. */
+import ParticipantOverview from "./ParticipantOverview";
+
 type Section = { title: string; progress: string[]; todo: string[]; questions: string[]; remaining: string[] };
 
 const SECTIONS: Section[] = [
@@ -21,10 +23,15 @@ const SECTIONS: Section[] = [
       "Results are presented in an auto-transcribed and auto-translated web presenter, to facilitate sharing and in case a committee or publisher wants to check the original data.",
       "Three care networks were recruited from personal connections; others were recruited online or through recruitment agencies.",
       "A formal diagnosis proof is not required. Considering how unlikely it is that a person would make up a story of a close relative having a terminal disease in a 30–60 minute interview, only a self-assessed screening questionnaire is required.",
+      "Consent was signed online, and participants were verbally briefed before the interview, following the latest guidelines for remote health research in China.",
     ],
-    todo: [],
+    todo: [
+      "Present the web presenter and the ATLAS.ti import to Prof. Cao. Ask whether he is also willing to use ATLAS.ti as a co-coder, and then discuss how to make the workflow work.",
+    ],
     questions: [],
-    remaining: [],
+    remaining: [
+      "It is possible to invite another three care networks. One participant said she could also try to invite her uncle's care network in a rural area. Two care networks living in ‘mega communities’ could also be added. I have not contacted them further because I was busy with treatment for my hand and experiencing associated depression; they can still be added.",
+    ],
   },
 ];
 
@@ -55,6 +62,7 @@ export default function ProgressApp() {
                     ) : (
                       <p className="mt-2 text-muted-foreground">—</p>
                     )}
+                    {s.title === "2. Survey" && p.key === "progress" && <ParticipantOverview />}
                   </div>
                 ))}
               </div>

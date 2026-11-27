@@ -952,3 +952,8 @@
 - [x] 2026-11-21 20条笔记推送复核：补齐每条推送的站内通知类型写入值（CCT185 a55）与本机提醒说明，#10589其他6写清CCT185各列、REL188、REL189/CCT186投递；核对器浏览器复核7条显示一致。
 - [x] 2026-11-25: #10770 写入“Care系列App/Notch系列App，不写本App”和“标题行标色整段同色”；#6840、#10769 去掉“本App”写法；#6840、#10565、#10769 标色补成整句整段；23 条核对器逐字颜色比对 23/23 一致；任务类型自由填写新建/显示/删除实测通过。
 - [ ] #10589（锁定）🏀块内约3061字未上色，等用户确认后补 care.com绿
+
+## Supervisor progress report continuation — 2026-11-27
+- [x] Add possible recruitment of three networks, consent procedure, and Prof. Cao / ATLAS.ti co-coding to-do.
+- [x] Read the participant overview from the same saved interview titles and ordering as the supplied presenter.
+- [x] Verify the report and added text; all 20 live titles/order match the presenter, original recording link opens correctly, mobile 390px has no horizontal overflow, no runtime errors, automatic build OK.
