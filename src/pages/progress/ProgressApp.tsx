@@ -19,7 +19,7 @@ const SECTIONS: Section[] = [
     ],
     todo: [
       "Waiting for Prof. Cao's cooperation to act as co-reviewer. He agreed with the protocol in principle, but we haven't discussed in detail when and how to start.",
-      "Some word polishing may improve the writing quality, as the protocol was written at a time I couldn't see properly. Polishing can be done with me taking some painkillers and reading some inspirational stories on how great writers managed to write with only one hand (joking 😊). But polishing or not is not entirely necessary: the protocol will only be seen in the registry, and I didn't use any AI to write it, so a lack of polish will only be seen as \"lack of polishing\".",
+      "Some word polishing may improve the writing quality, as the protocol was written at a time I couldn't see properly. Polishing can be done with me taking some painkillers and reading some inspirational stories on how some great writers managed to write with only one hand (joking 😊). But polishing or not is not entirely necessary: the protocol will only be seen in the registry, and I didn't use any AI to write it, so a lack of polish will only be seen as \"lack of polishing\".",
     ],
     planned: [
       "Before Monday: see how well I can polish, and consider it done if I see no factual errors.",
