@@ -50,6 +50,7 @@ const EsmApp = lazyRetry(() => import("@/pages/esm/EsmApp"), "EsmApp");
 const ResearcherApp = lazyRetry(() => import("@/pages/researcher/ResearcherApp"), "ResearcherApp");
 const ConsentApp = lazyRetry(() => import("@/pages/consent/ConsentApp"), "ConsentApp");
 const SickApp = lazyRetry(() => import("@/pages/sick/SickApp"), "SickApp");
+const ProgressApp = lazyRetry(() => import("@/pages/progress/ProgressApp"), "ProgressApp");
 
 const FAVICON_BOOTSTRAP = `(function () {
   try {
@@ -65,7 +66,7 @@ const FAVICON_BOOTSTRAP = `(function () {
     try { lang = localStorage.getItem("i18nextLng") || ""; } catch (e) {}
     if (!lang) lang = navigator.language || "en";
     var zh = lang.toLowerCase().indexOf("zh") === 0;
-    if (location.pathname === "/" && slug.indexOf("researcher") !== 0 && slug.indexOf("esm_survey") !== 0 && slug.indexOf("consent") !== 0 && slug.indexOf("sick") !== 0) {
+    if (location.pathname === "/" && slug.indexOf("researcher") !== 0 && slug.indexOf("esm_survey") !== 0 && slug.indexOf("consent") !== 0 && slug.indexOf("sick") !== 0 && slug.indexOf("progress") !== 0) {
       var hero = slug.indexOf("notchsafety") === 0
         ? (zh ? ${JSON.stringify(heroImageCarecnc)} : ${JSON.stringify(heroImage)})
         : slug.indexOf("carecnc") === 0 && zh
@@ -81,7 +82,7 @@ const FAVICON_BOOTSTRAP = `(function () {
       document.head.appendChild(imagePreload);
     }
     var href;
-    if (slug.indexOf("researcher") === 0 || slug.indexOf("esm_survey") === 0 || slug.indexOf("consent") === 0 || slug.indexOf("sick") === 0) href = "/favicon-research.svg";
+    if (slug.indexOf("researcher") === 0 || slug.indexOf("esm_survey") === 0 || slug.indexOf("consent") === 0 || slug.indexOf("sick") === 0 || slug.indexOf("progress") === 0) href = "/favicon-research.svg";
     else if (slug.indexOf("notchsafety") === 0) href = "/favicon-notchsafety.png";
     else if (slug.indexOf("carecnc") === 0) href = zh ? "/favicon-huchang.png" : "/favicon-carecnc-en.png";
     else href = zh ? "/favicon-yichang.png" : "/favicon-challenged.png";
@@ -154,9 +155,9 @@ function SiteRouter() {
   useApplyDisplaySettings();
   const locationSharingEnabled =
     isAuthenticated &&
-    !["researcher", "esm_survey", "consent", "sick"].includes(site.id);
+    !["researcher", "esm_survey", "consent", "sick", "progress"].includes(site.id);
   const inspectorEnabled =
-    isResearcherAccount() && !["consent", "sick"].includes(site.id);
+    isResearcherAccount() && !["consent", "sick", "progress"].includes(site.id);
   const sharedAgents = (
     <>
       {locationSharingEnabled && <ScheduleRemindersAgent />}
@@ -196,6 +197,7 @@ function SiteRouter() {
     );
   if (site.id === "consent") return <ConsentApp />;
   if (site.id === "sick") return <SickApp />;
+  if (site.id === "progress") return <ProgressApp />;
   return (
     <>
       {sharedAgents}
