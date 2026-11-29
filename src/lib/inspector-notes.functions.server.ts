@@ -206,7 +206,7 @@ export async function reorderInspectorPositionNotes(rawData: unknown, request: R
 }
 
 export async function setInspectorNoteCategory(rawData: unknown, request: Request) {
-  const data = z.object({ id: noteId, category: z.enum(["a55", "a56", "a57", "a58"]) }).parse(rawData);
+  const data = z.object({ id: noteId, category: z.enum(["a55", "a56", "a57", "a58", "a59"]) }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied };
   try {

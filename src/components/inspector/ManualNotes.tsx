@@ -1240,6 +1240,7 @@ export function ManualNotes({
           </SelectTrigger>
           <SelectContent data-rw-inspector className="z-[10001]">
             <SelectItem value="a55">总功能逻辑</SelectItem>
+            <SelectItem value="a59">复合总功能逻辑</SelectItem>
             <SelectItem value="a56">数据类型</SelectItem>
             <SelectItem value="a57">页面/元素</SelectItem>
             <SelectItem value="a58">其他</SelectItem>

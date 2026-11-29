@@ -48,12 +48,12 @@ export const WP = {
         "笔记标签顺序": "a64",
         "待完成": "a65",
         "严禁ai编辑": "a66", // User-created Switcher, verified through /afresh GUI 2026-11-10.
-        "笔记类别": "a67", // User-created Radio, GUI 2026-11-29: a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他.
+        "笔记类别": "a67", // User-created Radio, GUI 2026-11-29: a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他 / a59 复合总功能逻辑.
       },
       opt: {
         "NOTE_RELATION_VERIFIED": { "YES": "b55", "NO": "b56" },
         "NOTE_TYPE": { "PAGE_DESCRIPTION": "b55", "PAGE_ASSOCIATION": "b56" },
-        "NOTE_CATEGORY": { "FEATURE_LOGIC": "a55", "DATA_TYPE": "a56", "PAGE_ELEMENT": "a57", "OTHER": "a58" },
+        "NOTE_CATEGORY": { "FEATURE_LOGIC": "a55", "DATA_TYPE": "a56", "PAGE_ELEMENT": "a57", "OTHER": "a58", "COMPOSITE_FEATURE_LOGIC": "a59" },
       },
     },
     /** 140. Product */

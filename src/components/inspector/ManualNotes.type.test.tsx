@@ -86,6 +86,22 @@ it("changes only a note's category without rewriting its content or note type", 
   expect(screen.getByRole("textbox", { name: "注释内容" })).toHaveValue("保留正文");
 });
 
+it("saves composite feature logic as a59 and switches back without rewriting the note", async () => {
+  const note = { key: "page|/dashboard", id: "6413", title: "控制面板", text: "保留正文", noteType: "b55", category: "a57", updatedAt: "2026-11-29" };
+  mocks.load.mockResolvedValue({ notes: [note], positionNotes: [note] });
+  mocks.category.mockImplementation(({ data }: { data: { category: string } }) => ({ note: { ...note, category: data.category } }));
+  render(<ManualNotes noteKey={note.key} scope="page" page="/dashboard" label="控制面板" />);
+  await screen.findByDisplayValue("保留正文");
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记类别" }));
+  fireEvent.click(await screen.findByRole("option", { name: "复合总功能逻辑" }));
+  await waitFor(() => expect(mocks.category).toHaveBeenCalledWith({ data: { id: "6413", category: "a59" } }));
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记类别" }));
+  fireEvent.click(await screen.findByRole("option", { name: "页面/元素" }));
+  await waitFor(() => expect(mocks.category).toHaveBeenLastCalledWith({ data: { id: "6413", category: "a57" } }));
+  expect(mocks.update).not.toHaveBeenCalled();
+  expect(screen.getByRole("textbox", { name: "注释内容" })).toHaveValue("保留正文");
+});
+
 it("copies the selected note ID without saving or changing its title", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
