@@ -11,13 +11,15 @@ import { NoteTextarea } from "./NoteTextarea";
 import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NoteSearchList } from "./NoteSearchList";
+import { NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
+import { filterNoteCategory, NOTE_CATEGORY_CHANGED } from "@/features/inspector/note-category";
 import { duplicateInspectorNoteVersion, linkRelatedNote, listRelatedNotes, unlinkRelatedNote, updateRelatedNote } from "@/lib/inspector-notes.functions";
 import { explainReadWrite } from "@/lib/inspector-ai.functions";
 import type { ConflictReport } from '@/features/inspector/conflict-report';
 import type { CCTNote } from '@/features/inspector/cct-notes';
 import { ConflictReportView } from './ConflictReportView';
 
-type Related = { relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
+type Related = { category?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
 export function RelatedNotes({ noteId, relationType }: { noteId: string; relationType?: "b56" | "b57" | "b58" }) {
@@ -29,6 +31,15 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, category } = (event as CustomEvent<{ id: string; category: string }>).detail;
+      setNotes((items) => items.map((item) => item.id === id ? { ...item, category } : item));
+    };
+    window.addEventListener(NOTE_CATEGORY_CHANGED, changed);
+    return () => window.removeEventListener(NOTE_CATEGORY_CHANGED, changed);
+  }, []);
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);
@@ -87,19 +98,20 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const busy = state.loading || state.busy;
   const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
   const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const matchedNotes = terms.length ? visibleNotes.filter((note) => {
+  const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
+  const matchedNotes = terms.length ? categoryNotes.filter((note) => {
     const content = `#${note.id} ${note.title} ${note.text}`.toLocaleLowerCase();
     return terms.every((term) => content.includes(term));
-  }) : visibleNotes;
+  }) : categoryNotes;
   const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
   const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面元素/数据类型" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
     <div className="space-y-2 rounded-md border p-2" data-rw-inspector>
-      <p className="font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-medium">
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
-      </p>
+      </p><NoteCategoryFilter value={categoryFilter} label={`${relationLabel}类型筛选`} onChange={(value) => { setCategoryFilter(value); setShowAll(false); }} /></div>
       <div className="relative">
         <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -111,15 +123,15 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
           onChange={(event) => { setSearch(event.target.value); setShowAll(false); }}
         />
       </div>
-      {terms.length > 0 && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
+      {(terms.length > 0 || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
       {displayedNotes.map((n) => (
         <div key={`${n.side}-${n.id}`} className="rounded border">
-          <div className="flex items-start gap-1 p-1">
+          <div className="flex flex-wrap items-start gap-1 p-1">
             <Button
               type="button"
               variant="ghost"
               aria-expanded={!!open[n.id]}
-              className="h-auto min-w-0 flex-1 justify-start whitespace-normal rounded-none p-2 text-left"
+              className="h-auto w-full min-w-0 justify-start whitespace-normal rounded-none p-2 text-left"
               onClick={() => setOpen((o) => ({ ...o, [n.id]: !o[n.id] }))}
             >
               {open[n.id] ? (
@@ -142,6 +154,8 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
             <Button size="sm" variant="outline" disabled={busy} onClick={() => { setCopyState(null); setCopyVersion((current) => ({ ...current, [n.id]: current[n.id] || "" })); setCopyState({ sourceId: n.id, version: "" }); }}>
               <Copy className="mr-1 h-3 w-3" />复制版本
             </Button>
+            <div className="flex items-start gap-1">
+            <NoteCategorySelect id={n.id} value={n.category} disabled={busy} />
             <Button
               size="sm"
               variant="outline"
@@ -162,6 +176,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
               <Unlink className="mr-1 h-3 w-3" />
               取消链接
             </Button>
+            </div>
           </div>
           {copyState?.sourceId === n.id && !copyState.note && (
             <div className="flex flex-wrap items-end gap-2 border-t p-2">

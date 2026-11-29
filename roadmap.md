@@ -1,13 +1,18 @@
+## Current request: Inspector note list category controls (2026-11-29)
+- [x] Add five-category filters and inline category switching to both position lists and all three related-note panels; preserve drafts and relations.
+- [x] Return the stored a67 category with related-note reads and share one category control.
+- [x] Signed-in browser: all five global filters and all five filters in each of three relation panels passed; position and related child category saves persisted on fresh reads; test categories restored; no page errors. Regression tests 59/59 passed; automatic build OK.
+
 ## Current request: Care composite feature category (2026-11-29)
 - [x] Add GUI-existing a59 composite feature logic to the category selector and save validation.
 - [x] Categorise five existing Care composite notes: #6413 dashboard, #4015/#10944 briefing, #10595 group homepage, #6855 information card. Fresh readback: a67=a59; every other field unchanged apart from modified timestamp.
 - [x] Regression tests: 11/11 passed; automatic build OK; GUI a59 option visually verified.
-- [ ] Verify actual category switching and persistence: preview serves an older server dispatcher (404 Unknown server action) and older category reads despite current source and repeated HMR-gated fresh requests. No successful frontend persistence claim.
+- [x] 2026-11-29 follow-up: actual signed-in category switching now returns 200 and persists after fresh page reads; original categories restored after testing.
 
 ## Current request: Note categories and cross-feature organisation (2026-11-29)
 - [x] Add GUI-existing CCT324 a67 four-category mapping and researcher selector, independent of a63.
 - [x] Complete and verify existing catalogue backfill: 11351/11351, no failures; titles, body, colours, bindings and existing relations unchanged.
-- [ ] Verify saved category selection through actual signed-in inspector and run category regression test.
+- [x] 2026-11-29 follow-up: signed-in category save/read-back verified and category regression tests passed.
 - [x] Inspect 11351 note titles and relations from 51 feature-note candidates: 32 overlapping names are candidates, not proven shared elements; recommend canonical rules plus cross-links rather than a feature for every page.
 
 ## Current request: Supervisor report co-creation plan and no links (2026-11-27)

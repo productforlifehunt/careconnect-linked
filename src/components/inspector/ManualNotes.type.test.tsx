@@ -72,6 +72,27 @@ it("uses the position list returned with the initial note read", async () => {
   expect(mocks.list).not.toHaveBeenCalled();
 });
 
+it.each(["b55", "b56"])("filters and changes the category of an unselected %s position note without changing the editor draft", async (noteType) => {
+  const first = { key: `page|/category-list-${noteType}`, id: "1001", title: "当前笔记", text: "保留草稿", noteType, category: "a55", updatedAt: "2026-11-29" };
+  const second = { ...first, id: "1002", title: "其他笔记", text: "不改正文", category: "a56" };
+  mocks.load.mockResolvedValue({ notes: [first], positionNotes: [first, second] });
+  mocks.category.mockResolvedValue({ note: { ...second, category: "a59" } });
+  render(<ManualNotes noteKey={first.key} scope="page" page="/category-list" label="类别" />);
+  await screen.findByDisplayValue("保留草稿");
+  fireEvent.change(screen.getByRole("textbox", { name: "注释内容" }), { target: { value: "未保存的原笔记草稿" } });
+  const filterName = `页面${noteType === "b55" ? "说明" : "关联"}注释类型筛选`;
+  fireEvent.click(screen.getByRole("combobox", { name: filterName }));
+  fireEvent.click(await screen.findByRole("option", { name: "数据类型" }));
+  expect(screen.queryByRole("button", { name: /1\. #1001/ })).toBeNull();
+  expect(screen.getByRole("button", { name: /2\. #1002/ })).toBeDefined();
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记 #1002 类型" }));
+  fireEvent.click(await screen.findByRole("option", { name: "复合总功能逻辑" }));
+  await waitFor(() => expect(mocks.category).toHaveBeenCalledWith({ data: { id: "1002", category: "a59" } }));
+  await waitFor(() => expect(screen.queryByRole("button", { name: /2\. #1002/ })).toBeNull());
+  expect(screen.getByRole("textbox", { name: "注释内容" })).toHaveValue("未保存的原笔记草稿");
+  expect(mocks.update).not.toHaveBeenCalled();
+});
+
 it("changes only a note's category without rewriting its content or note type", async () => {
   const note = { key: "page|/category", id: "6858", title: "护理任务", text: "保留正文", noteType: "b56", category: "a55", updatedAt: "2026-11-29" };
   mocks.load.mockResolvedValue({ notes: [note], positionNotes: [note] });

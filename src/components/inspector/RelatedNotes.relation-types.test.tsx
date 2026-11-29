@@ -1,4 +1,4 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 const mocks = vi.hoisted(() => ({
@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   update: vi.fn(),
   duplicate: vi.fn(),
   search: vi.fn(),
+  category: vi.fn(),
 }));
 
 vi.mock("@/lib/inspector-ai.functions", () => ({ explainReadWrite: vi.fn() }));
@@ -18,9 +19,51 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
   updateRelatedNote: mocks.update,
   duplicateInspectorNoteVersion: mocks.duplicate,
   searchInspectorNotes: mocks.search,
+  setInspectorNoteCategory: mocks.category,
 }));
 
 import { RelatedNotes } from "./RelatedNotes";
+
+beforeEach(() => {
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
+});
+
+it.each([
+  ["b56", "优先核对笔记"],
+  ["b57", "引用笔记"],
+  ["b58", "相关页面元素/数据类型"],
+] as const)("filters and recategorises %s child notes by their own ID without changing relations", async (relationType, label) => {
+  const base = { version: "", side: "child" as const, todo: false, verified: false, relationVerified: false, relationDetails: "", relationTypes: [relationType] };
+  const first = { ...base, id: "201", title: "功能", text: "原文", category: "a55" };
+  const second = { ...base, id: "202", title: "数据", text: "不改正文", category: "a56" };
+  mocks.list.mockResolvedValue({ notes: [first, second] });
+  mocks.category.mockResolvedValue({ note: { ...second, category: "a59" } });
+  render(<RelatedNotes noteId="101" relationType={relationType} />);
+  await screen.findByText(`${label} · 2 条`);
+  fireEvent.click(screen.getByRole("combobox", { name: `${label}类型筛选` }));
+  fireEvent.click(await screen.findByRole("option", { name: "数据类型" }));
+  expect(screen.queryByRole("button", { name: /#201 · 功能/ })).toBeNull();
+  expect(screen.getByRole("button", { name: /#202 · 数据/ })).toBeDefined();
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记 #202 类型" }));
+  fireEvent.click(await screen.findByRole("option", { name: "复合总功能逻辑" }));
+  await waitFor(() => expect(mocks.category).toHaveBeenCalledExactlyOnceWith({ data: { id: "202", category: "a59" } }));
+  await waitFor(() => expect(screen.queryByRole("button", { name: /#202 · 数据/ })).toBeNull());
+  expect(mocks.link).not.toHaveBeenCalled();
+  expect(mocks.unlink).not.toHaveBeenCalled();
+  expect(mocks.update).not.toHaveBeenCalled();
+});
+
+it("keeps the prior category when saving fails", async () => {
+  const note = { id: "202", title: "数据", text: "原文", category: "a56", version: "", side: "child" as const, todo: false, verified: false, relationVerified: false, relationDetails: "", relationTypes: ["b58"] };
+  mocks.list.mockResolvedValue({ notes: [note] });
+  mocks.category.mockRejectedValue(new Error("无法保存"));
+  render(<RelatedNotes noteId="101" relationType="b58" />);
+  const control = await screen.findByRole("combobox", { name: "笔记 #202 类型" });
+  fireEvent.click(control);
+  fireEvent.click(await screen.findByRole("option", { name: "其他" }));
+  await screen.findByText("无法保存");
+  expect(control).toHaveTextContent("数据类型");
+});
 
 it.each([
   ["b56", "优先核对笔记"],

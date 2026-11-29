@@ -819,6 +819,7 @@ async function rel(
 }
 export interface RelatedNote {
   id: string;
+  category?: string | undefined;
   title: string;
   version: string;
   text: string;
@@ -906,6 +907,7 @@ export async function readRelatedNotes(
     if (!row) throw new Error("关联注释读取失败，请重试。");
     return {
       id: nid,
+      category: row[NOTE_FIELDS["笔记类别"]] || undefined,
       title: row.a55 || "",
       text: row.a56 || "",
       marks: readNoteMarks(row.a59),
