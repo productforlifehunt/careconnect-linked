@@ -63,3 +63,7 @@ export function updateRelatedNote(args?: { data?: unknown }) {
 export function duplicateInspectorNoteVersion(args?: { data?: unknown }) {
   return invokeServerAction("duplicateInspectorNoteVersion", args?.data);
 }
+
+export function setInspectorNoteCategory(args?: { data?: unknown }) {
+  return invokeServerAction("setInspectorNoteCategory", args?.data);
+}

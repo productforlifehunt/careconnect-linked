@@ -129,6 +129,7 @@ type CCTRow = {
   a64?: string | number | null;
   a65?: string | boolean | number | null;
   a66?: string | boolean | number | null;
+  a67?: string | null;
   cct_modified?: string;
 };
 const NOTE_FIELDS = WP.cct["324"].f;
@@ -183,6 +184,7 @@ function mapRow(row: CCTRow): CCTNote {
         ? "b55"
         : undefined,
     tabOrder: tabOrder !== undefined && Number.isFinite(tabOrder) ? tabOrder : undefined,
+    category: row[NOTE_FIELDS["笔记类别"]] || undefined,
     todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
     aiLocked: noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]),
     verified: row.a58 === "b55",
@@ -1317,4 +1319,14 @@ export async function duplicateNoteVersion(
     );
   }
   return { ...mapRow(fresh), key: `cct|${newId}` };
+}
+
+/** Write CCT324 a67 (note category) for one existing note and read it back. */
+export async function setNoteCategory(id: string, category: string, token?: string) {
+  const field = NOTE_FIELDS["笔记类别"];
+  await wp(`/${id}`, "POST", { [field]: category }, token);
+  const saved = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
+  if (String(saved._ID) !== id || saved[field] !== category)
+    throw new Error(`笔记 #${id} 的类别保存后核对不一致。`);
+  return mapRow(saved);
 }

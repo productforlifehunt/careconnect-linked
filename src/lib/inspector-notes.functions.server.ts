@@ -205,6 +205,18 @@ export async function reorderInspectorPositionNotes(rawData: unknown, request: R
   }
 }
 
+export async function setInspectorNoteCategory(rawData: unknown, request: Request) {
+  const data = z.object({ id: noteId, category: z.enum(["a55", "a56", "a57", "a58"]) }).parse(rawData);
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied };
+  try {
+    const { setNoteCategory } = await import("./inspector-notes.server");
+    return { note: await setNoteCategory(data.id, data.category, wpToken(request)) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "类别保存失败" };
+  }
+}
+
 export async function loadAllInspectorNotes(rawData: unknown, request: Request) {
   const data = rawData as Record<string, any> | undefined;
   const token = wpToken(request);

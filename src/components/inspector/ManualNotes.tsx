@@ -24,6 +24,7 @@ import {
   unlinkInspectorPositionNote,
   deleteInspectorNote,
   reorderInspectorPositionNotes,
+  setInspectorNoteCategory,
   updateBoundInspectorNote,
 } from "@/lib/inspector-notes.functions";
 import { inspectorNotesCache } from "@/features/inspector/notes-cache";
@@ -132,6 +133,8 @@ export function ManualNotes({
   const [activeType, setActiveType] = useState<InspectorNoteType>("b55");
   const [draftNoteType, setDraftNoteType] = useState<InspectorNoteType>("b55");
   const [savedNoteType, setSavedNoteType] = useState<InspectorNoteType>("b55");
+  const [category, setCategory] = useState("a58");
+  const [categoryError, setCategoryError] = useState("");
   const [positionNotes, setPositionNotes] = useState<CCTNote[]>([]);
   const [deleteTarget, setDeleteTarget] = useState<CCTNote | null>(null);
   const [deleteError, setDeleteError] = useState("");
@@ -355,6 +358,7 @@ export function ManualNotes({
       setActiveType(n?.noteType || "b55");
       setDraftNoteType(n?.noteType || "b55");
       setSavedNoteType(n?.noteType || "b55");
+      setCategory((n as CCTNote | undefined)?.category || "a58");
       setTitle(n?.title || label.slice(0, 240));
       setSavedTitle(n?.title || label.slice(0, 240));
       setVersion((n as CCTNote | undefined)?.version || "");
@@ -496,6 +500,7 @@ export function ManualNotes({
     setActiveType(noteType);
     setDraftNoteType(draft?.noteType ?? noteType);
     setSavedNoteType(noteType);
+    setCategory(note.category || "a58");
     setTitle(draft?.title ?? note.title);
     setSavedTitle(note.title);
     setVersion(draft?.version ?? note.version ?? "");
@@ -1210,6 +1215,38 @@ export function ManualNotes({
           />
         </label>
       </div>
+      <label className="block max-w-sm space-y-1">
+        <span className="text-muted-foreground">笔记类别</span>
+        <Select
+          value={category}
+          onValueChange={async (value) => {
+            if (!selected) return;
+            const before = category;
+            setCategory(value);
+            setCategoryError("");
+            const result = (await setInspectorNoteCategory({ data: { id: selected, category: value } })) as { note?: CCTNote; error?: string };
+            if (result.error || !result.note) {
+              setCategory(before);
+              setCategoryError(result.error || "类别保存失败");
+              return;
+            }
+            setPositionNotes((items) => items.map((item) => (item.id === selected ? { ...item, category: value } : item)));
+            oneCache.clear();
+          }}
+          disabled={Boolean(!selected || state.loading || state.saving)}
+        >
+          <SelectTrigger aria-label="笔记类别">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent data-rw-inspector className="z-[10001]">
+            <SelectItem value="a55">总功能逻辑</SelectItem>
+            <SelectItem value="a56">数据类型</SelectItem>
+            <SelectItem value="a57">页面/元素</SelectItem>
+            <SelectItem value="a58">其他</SelectItem>
+          </SelectContent>
+        </Select>
+        {categoryError && <span className="text-xs text-destructive">{categoryError}</span>}
+      </label>
       <label className="block max-w-sm space-y-1">
         <span className="text-muted-foreground">注释分类</span>
         <Select

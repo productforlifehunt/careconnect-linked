@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   load: vi.fn(),
   list: vi.fn(),
   update: vi.fn(),
+  category: vi.fn(),
   session: "test-session-0",
 }));
 
@@ -19,6 +20,7 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
   loadInspectorNotes: mocks.load,
   listInspectorPositionNotes: mocks.list,
   updateBoundInspectorNote: mocks.update,
+  setInspectorNoteCategory: mocks.category,
   saveInspectorNote: vi.fn(),
   selectInspectorNote: vi.fn(),
   duplicateInspectorNoteVersion: vi.fn(),
@@ -68,6 +70,20 @@ it("uses the position list returned with the initial note read", async () => {
 
   await screen.findByDisplayValue("已有内容");
   expect(mocks.list).not.toHaveBeenCalled();
+});
+
+it("changes only a note's category without rewriting its content or note type", async () => {
+  const note = { key: "page|/category", id: "6858", title: "护理任务", text: "保留正文", noteType: "b56", category: "a55", updatedAt: "2026-11-29" };
+  mocks.load.mockResolvedValue({ notes: [note], positionNotes: [note] });
+  mocks.category.mockResolvedValue({ note: { ...note, category: "a56" } });
+  render(<ManualNotes noteKey={note.key} scope="page" page="/category" label="类别" />);
+  await screen.findByDisplayValue("保留正文");
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记类别" }));
+  fireEvent.click(await screen.findByRole("option", { name: "数据类型" }));
+  await waitFor(() => expect(mocks.category).toHaveBeenCalledWith({ data: { id: "6858", category: "a56" } }));
+  expect(mocks.update).not.toHaveBeenCalled();
+  expect(screen.getByRole("combobox", { name: "注释分类" })).toHaveTextContent("B56");
+  expect(screen.getByRole("textbox", { name: "注释内容" })).toHaveValue("保留正文");
 });
 
 it("copies the selected note ID without saving or changing its title", async () => {

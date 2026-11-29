@@ -1,3 +1,9 @@
+## Current request: Note categories and cross-feature organisation (2026-11-29)
+- [x] Add GUI-existing CCT324 a67 four-category mapping and researcher selector, independent of a63.
+- [ ] Complete and verify existing catalogue backfill; preserve titles, body, colours, bindings and existing relations.
+- [ ] Verify saved category selection through actual signed-in inspector and run category regression test.
+- [x] Inspect 11351 note titles and relations from 51 feature-note candidates: 32 overlapping names are candidates, not proven shared elements; recommend canonical rules plus cross-links rather than a feature for every page.
+
 ## Current request: Supervisor report co-creation plan and no links (2026-11-27)
 - [x] Add section 3, Co-creation recruitment and preparation, with the supplied China App Store, prototype presentation and social-media recruitment plan.
 - [x] Remove every clickable link from the progress report while retaining the live participant overview as plain text.

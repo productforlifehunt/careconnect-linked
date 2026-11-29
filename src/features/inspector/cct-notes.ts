@@ -17,6 +17,8 @@ export interface CCTNote extends SourceAnnotation {
   version?: string | undefined;
   noteType?: "b55" | "b56" | undefined;
   tabOrder?: number | undefined;
+  /** CCT324 a67 笔记类别：a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他。 */
+  category?: string | undefined;
   locked?: boolean | undefined;
   /** CCT324 a65: note is still being edited. */
   todo?: boolean | undefined;
@@ -53,6 +55,7 @@ export function replaceCCTNote(notes: Map<string, SourceAnnotation>, updated: CC
         version: updated.version,
         noteType: updated.noteType,
         tabOrder: updated.tabOrder,
+        category: updated.category,
         todo: updated.todo,
         aiLocked: updated.aiLocked,
         updatedAt: updated.updatedAt,
