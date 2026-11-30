@@ -1,3 +1,8 @@
+## Current request: Page-by-page note placement in browser (2026-11-30)
+- [ ] Browser, one page at a time: move page/element and feature notes out of each page column under that page's whole-page note; unlink unrelated ones.
+- [ ] Restore the 6 shared notes removed from home/community (#6593 #6614 #6586 #6634 #6621 #6587); never touch notes shared with Afresh/BeNotch/NotchNote.
+- [ ] Remaining ChallengeD pages, then CareCNC and NotchSafety pages.
+
 ## Current request: Inspector note list category controls (2026-11-29)
 - [x] Add five-category filters and inline category switching to both position lists and all three related-note panels; preserve drafts and relations.
 - [x] Return the stored a67 category with related-note reads and share one category control.
