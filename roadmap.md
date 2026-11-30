@@ -991,4 +991,4 @@
 - [x] Verify the report and added text; all 20 live titles/order match the presenter, original recording link opens correctly, mobile 390px has no horizontal overflow, no runtime errors, automatic build OK.
 
 - [x] 2026-11-30 缺整页说明页面：学习子页72处挂#11481、护理者wp-46挂#11476、加入群组挂#11484；旧签到地址/已删成为护理者页/仅诺驰安全有的助手与地点错位已解除；三站复查无剩余
-- [ ] 各整页说明下"相关页面元素"清单逐条清理不相关笔记
+- [x] 各整页说明下"相关页面元素"清单清理：68条整页说明、3157条元素核查，设置页解除5条他页表单，CopeD整页说明标题改正
