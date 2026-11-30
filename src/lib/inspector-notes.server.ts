@@ -857,17 +857,13 @@ async function readCCTRowsByIds(
   await Promise.all(
     batches.map(async (batch) => {
       const path =
-        batch.length === 1
-          ? `/${batch[0]}`
-          : `?_limit=${batch.length}&_filters=${encodeURIComponent(
+        `?_limit=${batch.length}&_filters=${encodeURIComponent(
               JSON.stringify([
                 { field: "_ID", operator: "IN", value: batch, type: "integer" },
               ]),
             )}`;
       const result = await wp(path, "GET", undefined, token);
-      const rows = Array.isArray(result)
-        ? (result as CCTRow[])
-        : [result as CCTRow];
+      const rows = Array.isArray(result) ? (result as CCTRow[]) : [];
       const allowed = new Set(batch);
       for (const row of rows) {
         const rowId = String(row?._ID ?? "");
@@ -875,8 +871,6 @@ async function readCCTRowsByIds(
           throw new Error("关联注释批量读取返回了无关记录。");
         rowsById.set(rowId, row);
       }
-      if (batch.some((id) => !rowsById.has(id)))
-        throw new Error("关联注释读取失败，请重试。");
     }),
   );
   return rowsById;
@@ -902,9 +896,8 @@ export async function readRelatedNotes(
     entries.map(([nid]) => nid),
     token,
   );
-  return entries.map(([nid, side]) => {
-    const row = rows.get(nid);
-    if (!row) throw new Error("关联注释读取失败，请重试。");
+  return entries.filter(([nid]) => rows.has(nid)).map(([nid, side]) => {
+    const row = rows.get(nid)!;
     return {
       id: nid,
       category: row[NOTE_FIELDS["笔记类别"]] || undefined,
