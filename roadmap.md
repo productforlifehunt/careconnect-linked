@@ -1,7 +1,10 @@
 ## Current request: Page-by-page note placement in browser (2026-11-30)
-- [ ] Browser, one page at a time: move page/element and feature notes out of each page column under that page's whole-page note; unlink unrelated ones.
-- [ ] Restore the 6 shared notes removed from home/community (#6593 #6614 #6586 #6634 #6621 #6587); never touch notes shared with Afresh/BeNotch/NotchNote.
-- [ ] Remaining ChallengeD pages, then CareCNC and NotchSafety pages.
+- [x] Rule saved: check and change only in the browser, one page at a time, never by batch script.
+- [x] Restored the 6 shared notes on ChallengeD home/community; notes shared with Afresh/BeNotch/NotchNote are left untouched.
+- [x] ChallengeD pages done in browser (28): / /dashboard /tasks /cart /bookings /inbox /community /articles /learn /resources /search /settings(/profile) /find /places /onboarding /calendar /medicine(/check-ins /documents) /care-circle/:id /ai /assistant /auth /welcome /favorite-caregiver /search-care-facility /help /how-it-works /trust-safety /appointments /messages /notifications.
+- [ ] ChallengeD remaining: /facilities/new /order-confirmation /share/note /reset-password /delete-after-read /safed /accompanied /awared /cared /coped /chat /xianyu-listings /caregiver-setting /checkin /get-started /ai-companion /companion /search-remote-caregiver and record pages (/cared-ones/:id/*, /caregiver/:id, /facility/:id, /articles/:id, /community/:id, /resources/*).
+- [ ] CareCNC and NotchSafety: all pages.
+- [ ] Review each whole-page note's 相关页面元素 list for unrelated items (only /settings cleaned so far: 12 removed).
 
 ## Current request: Inspector note list category controls (2026-11-29)
 - [x] Add five-category filters and inline category switching to both position lists and all three related-note panels; preserve drafts and relations.
