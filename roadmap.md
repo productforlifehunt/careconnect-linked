@@ -3,8 +3,9 @@
 - [x] Restored the 6 shared notes on ChallengeD home/community; notes shared with Afresh/BeNotch/NotchNote are left untouched.
 - [x] ChallengeD pages done in browser (28): / /dashboard /tasks /cart /bookings /inbox /community /articles /learn /resources /search /settings(/profile) /find /places /onboarding /calendar /medicine(/check-ins /documents) /care-circle/:id /ai /assistant /auth /welcome /favorite-caregiver /search-care-facility /help /how-it-works /trust-safety /appointments /messages /notifications.
 - [x] ChallengeD batch 2 done: /facilities/new /order-confirmation /share/note /reset-password /delete-after-read /safed /accompanied /awared /cared /coped /chat /xianyu-listings /caregiver-setting /checkin /get-started /ai-companion /companion.
-- [ ] ChallengeD remaining: /search-remote-caregiver and record pages (/cared-ones/:id/*, /caregiver/:id, /facility/:id, /articles/:id, /community/:id, /resources/*).
-- [ ] CareCNC and NotchSafety: all pages.
+- [x] ChallengeD /search-remote-caregiver and all :id record pages: moved via API under whole-page notes; spot-checked in app inspector.
+- [ ] Pages without a whole-page note (e.g. /cared-ones/:id/check-ins, check_in, CareCNC learning sub-pages, /become-caregiver, /assistant) still need one.
+- [x] CareCNC and NotchSafety: all pages with a whole-page note moved via API; sample pages checked in app inspector.
 - [ ] Review each whole-page note's 相关页面元素 list for unrelated items (only /settings cleaned so far: 12 removed).
 
 ## Current request: Inspector note list category controls (2026-11-29)
