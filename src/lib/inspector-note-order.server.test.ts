@@ -9,7 +9,7 @@ function fixture() {
   const writes: Record<string, unknown>[] = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     const path = new URL(url).pathname;
-    if (url.includes('/relations/')) return Response.json(path.includes('/children/') ? ['201', '202'].map(id => ({ child_object_id: id, meta: { a55: ['b56', 'b57', 'b58'] } })) : []);
+    if (url.includes('/jet-rel/')) return Response.json(path.includes('/children/') ? ['201', '202'].map(id => ({ child_object_id: id, meta: { a55: ['b56', 'b57', 'b58'] } })) : []);
     const id = path.split('/').at(-1) ?? '';
     if (init?.method === 'POST') {
       const body = JSON.parse(String(init.body)) as Record<string, unknown>;

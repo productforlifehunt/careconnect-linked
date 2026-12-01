@@ -1,6 +1,6 @@
 ## Current request: Inspector drag order (2026-12-01)
 - [x] Add draggable handles to position and all related-note panels; persist scoped order in a59 without changing text, marks or relations.
-- [ ] Run regression tests and signed-in browser save/reload checks.
+- [x] 52/52 relevant regression tests passed; automatic build OK. Researcher mouse-dragged dashboard related notes #4027/#4019 and all-sub-app position notes #6866/#10590; both saved and retained order on reload, screenshots checked, no page errors.
 - Draftbit runtime not yet verified.
 
 ## Current request: Split related data and element note panels (2026-12-01)
