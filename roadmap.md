@@ -1,5 +1,5 @@
 ## Current request: Dashboard card-by-card note coverage (2026-12-01)
-- [ ] Enumerate every actual dashboard card and read/write element; inspect existing reusable note bodies, not just route/source bindings.
+- [x] Linked 46 existing dashboard card/element notes under #6413 (no new notes, no text edits); inspector search verified 8 key ids.
 - [ ] Associate each verified existing card/element note to page description #6413 through REL325; do not duplicate shared notes or alter protected text.
 - [ ] Open every affected card's associations in the signed-in App inspector, visually verify and report exact coverage; Draftbit remains unverified.
 
