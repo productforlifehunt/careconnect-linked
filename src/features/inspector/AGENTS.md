@@ -12,3 +12,5 @@
 - CCT324 a67 note category (Radio a55/a56/a57/a58/a59) is written immediately from its own selector with read-back, separate from manual Save and from a63 note type, because category is catalogue classification, not note content.
 - Position and REL325 note lists share NoteCategorySelect/NoteCategoryFilter; category read-back broadcasts only the ID and a67 value, preserving unsaved editor drafts and updating every visible occurrence without serial refetches.
 - The b58 related list renders a67=a56 data notes above remaining element notes with one shared read and independent panel controls, because category separation must not add or rewrite relations.
+
+- Inspector lists use shared dnd-kit handles for pointer/touch/keyboard sorting; position order lives in each matching a59 inspectorBindings entry, and related order in inspectorRelatedOrder keyed by owner note and panel. Only a59 is written, preserving marks, content and REL325; independent panels never share order.

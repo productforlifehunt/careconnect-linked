@@ -1,3 +1,5 @@
+import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
+import { moveNote, sortRelatedNotes, type NoteOrderGroup } from '@/features/inspector/note-order';
 import { inspectorNotesCache } from "@/features/inspector/notes-cache";
 import { getWPToken } from "@/services/wp-auth";
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
@@ -13,13 +15,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { NoteSearchList } from "./NoteSearchList";
 import { NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
 import { filterNoteCategory, NOTE_CATEGORY_CHANGED } from "@/features/inspector/note-category";
-import { duplicateInspectorNoteVersion, linkRelatedNote, listRelatedNotes, unlinkRelatedNote, updateRelatedNote } from "@/lib/inspector-notes.functions";
+import { reorderInspectorRelatedNotes, duplicateInspectorNoteVersion, linkRelatedNote, listRelatedNotes, unlinkRelatedNote, updateRelatedNote } from "@/lib/inspector-notes.functions";
 import { explainReadWrite } from "@/lib/inspector-ai.functions";
 import type { ConflictReport } from '@/features/inspector/conflict-report';
 import type { CCTNote } from '@/features/inspector/cct-notes';
 import { ConflictReportView } from './ConflictReportView';
 
-type Related = { category?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
+type Related = { order?: Record<string, number>; category?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
 type RelatedNotesProps = { noteId: string; relationType?: "b56" | "b57" | "b58" };
@@ -127,7 +129,8 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
   const relationNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
-  const visibleNotes = section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : note.category !== "a56") : relationNotes;
+  const orderGroup: NoteOrderGroup = section === "data" ? "b58-data" : section === "elements" ? "b58-elements" : relationType === "b56" || relationType === "b57" ? relationType : "all";
+  const visibleNotes = sortRelatedNotes(section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : note.category !== "a56") : relationNotes, noteId, orderGroup);
   const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
   const matchedNotes = terms.length ? categoryNotes.filter((note) => {
@@ -155,9 +158,15 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
         />
       </div>
       {(terms.length > 0 || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
+      <SortableNotes ids={displayedNotes.map(note => note.id)} onMove={(from, to) => {
+        if (busy) return;
+        const reordered = moveNote(visibleNotes, from, to);
+        void run(() => reorderInspectorRelatedNotes({ data: { id: noteId, group: orderGroup, ids: reordered.map(note => note.id) } }), "笔记顺序已保存。", "正在保存笔记顺序…");
+      }}>
       {displayedNotes.map((n) => (
-        <div key={`${n.side}-${n.id}`} className="rounded border">
+        <SortableNote key={`${n.side}-${n.id}`} id={n.id} disabled={!!busy} className="rounded border">
           <div className="flex flex-wrap items-start gap-1 p-1">
+            <NoteDragHandle id={n.id} disabled={!!busy} />
             <Button
               type="button"
               variant="ghost"
@@ -398,8 +407,9 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
               </Button>
             </div>
           )}
-        </div>
+        </SortableNote>
       ))}
+      </SortableNotes>
       {matchedNotes.length > 2 && (
         <Button
           type="button"

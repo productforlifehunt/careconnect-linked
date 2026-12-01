@@ -67,3 +67,7 @@ export function duplicateInspectorNoteVersion(args?: { data?: unknown }) {
 export function setInspectorNoteCategory(args?: { data?: unknown }) {
   return invokeServerAction("setInspectorNoteCategory", args?.data);
 }
+
+export function reorderInspectorRelatedNotes(args?: { data?: unknown }) {
+  return invokeServerAction('reorderInspectorRelatedNotes', args?.data);
+}

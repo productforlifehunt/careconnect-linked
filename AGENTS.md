@@ -91,3 +91,5 @@ These replace the older TanStack-specific architecture notes below as the user's
     
 
 - Hosted production builds enter through `src/worker.ts` (default fetch handler only) with a web-stream `entry.server.tsx` and `scripts/worker-require-shim.ts` replacing `createRequire`, because the Worker host rejects non-handler exports and has no CommonJS require; builds with REACT_ROUTER_BUILD_DIRECTORY keep the standard React Router server build.
+
+- Inspector ordering uses shared sortable handles and scoped a59 configuration, never new business relations, so all note panels persist independent display order without altering content.

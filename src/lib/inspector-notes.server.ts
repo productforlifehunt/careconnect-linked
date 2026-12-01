@@ -1,3 +1,4 @@
+import { relatedNoteOrder, writeRelatedNoteOrder, type NoteOrderGroup } from '@/features/inspector/note-order';
 import { type Mark, readNoteMarks, writeNoteMarks } from "@/features/inspector/note-marks";
 import { createClient } from "@supabase/supabase-js";
 import {
@@ -333,36 +334,16 @@ export async function reorderPositionNotes(
   }
   const linkedRows = await bindingRows(key, token);
   const rows = new Map(linkedRows.map((row) => [String(row._ID), row]));
-  const orderField = NOTE_FIELDS["笔记标签顺序"];
-  const pending: { id: string; tabOrder: string }[] = [];
-  for (const [index, id] of ids.entries()) {
+  await Promise.all(ids.map(async (id, index) => {
     const row = rows.get(id);
-    if (!row) throw new Error(`笔记 #${id} 不存在。`);
-    if (
-      String(row._ID) !== id ||
-      row[NOTE_FIELDS["笔记类型"]] !== noteType ||
-      !positionBindings(row.a59, id).some((binding) =>
-        samePosition(binding.key, key),
-      )
-    )
+    if (!row || row[NOTE_FIELDS["笔记类型"]] !== noteType)
       throw new Error(`笔记 #${id} 已不属于当前分类或位置，请重新读取。`);
-    const tabOrder = String(index + 1);
-    if (String(row[orderField] || "") !== tabOrder)
-      pending.push({ id, tabOrder });
-  }
-  for (let offset = 0; offset < pending.length; offset += 4) {
-    await Promise.all(
-      pending.slice(offset, offset + 4).map(async ({ id, tabOrder }) => {
-        await wp(`/${id}`, "POST", { [orderField]: tabOrder }, token);
-        const fresh = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
-        if (
-          String(fresh._ID) !== id ||
-          String(fresh[orderField] || "") !== tabOrder
-        )
-          throw new Error(`笔记 #${id} 的标签顺序保存后核对不一致。`);
-      }),
-    );
-  }
+    const bindings = positionBindings(row.a59, id);
+    if (!bindings.some(binding => samePosition(binding.key, key)))
+      throw new Error(`笔记 #${id} 已不属于当前位置。`);
+    const updated = bindings.map(binding => samePosition(binding.key, key) ? { ...binding, tabOrder: index + 1 } : binding);
+    if (JSON.stringify(updated) !== JSON.stringify(bindings)) await writeBindingsOnly(row, updated, token);
+  }));
   return readNotesForPosition(key, token);
 }
 /** Picker search uses partial keyword matches (or an exact number): returns at most 60 names, never note bodies. */
@@ -818,6 +799,7 @@ async function rel(
   return response.json();
 }
 export interface RelatedNote {
+  order?: Record<string, number>;
   id: string;
   category?: string | undefined;
   title: string;
@@ -897,8 +879,10 @@ export async function readRelatedNotes(
     token,
   );
   return entries.filter(([nid]) => rows.has(nid)).map(([nid, side]) => {
-    const row = rows.get(nid)!;
+    const row = rows.get(nid);
+    if (!row) throw new Error(`注释 #${nid} 不存在。`);
     return {
+      order: relatedNoteOrder(row.a59),
       id: nid,
       category: row[NOTE_FIELDS["笔记类别"]] || undefined,
       title: row.a55 || "",
@@ -916,6 +900,21 @@ export async function readRelatedNotes(
       version: row[NOTE_FIELDS["版本"]] || "",
     };
   });
+}
+/** Display configuration only: REL325 and note content are never changed. */
+export async function reorderRelatedNotes(id: string, group: NoteOrderGroup, ids: string[], token?: string): Promise<RelatedNote[]> {
+  const related = await readRelatedNotes(id, token);
+  const allowed = related.filter(note => group === 'all' || (group === 'b58-data' ? note.relationTypes?.includes('b58') && note.category === 'a56' : group === 'b58-elements' ? note.relationTypes?.includes('b58') && note.category !== 'a56' : note.relationTypes?.includes(group)));
+  if (new Set(ids).size !== ids.length || ids.some(nid => !allowed.some(note => note.id === nid))) throw new Error('顺序包含不属于当前栏目的笔记。');
+  await Promise.all(ids.map(async (nid, index) => {
+    const row = (await wp(`/${nid}`, 'GET', undefined, token)) as CCTRow;
+    const a59 = writeRelatedNoteOrder(row.a59, id, group, index + 1);
+    if (a59 === row.a59) return;
+    await wp(`/${nid}`, 'POST', { a59 }, token);
+    const saved = (await wp(`/${nid}`, 'GET', undefined, token)) as CCTRow;
+    if (saved.a59 !== a59) throw new Error(`笔记 #${nid} 顺序保存后核对不一致。`);
+  }));
+  return readRelatedNotes(id, token);
 }
 /** Edit a related CCT324 note's a55/a56/a58 in place; never touches element/page bindings. */
 export async function updatePlainNote(

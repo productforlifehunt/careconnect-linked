@@ -2,6 +2,7 @@ import type { SourceAnnotation } from './source-notes';
 
 /** Location bindings are inspector configuration, not WordPress business relations. */
 export interface NoteBinding {
+  tabOrder?: number | undefined;
   key: string;
   id: string;
   scope: 'element' | 'page' | 'site';

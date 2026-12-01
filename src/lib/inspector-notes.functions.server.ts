@@ -408,3 +408,13 @@ export async function duplicateInspectorNoteVersion(rawData: unknown, request: R
     return { error: e instanceof Error ? e.message : "新版本创建失败" };
   }
 }
+
+export async function reorderInspectorRelatedNotes(rawData: unknown, request: Request) {
+  const data = z.object({ id: noteId, group: z.enum(['all', 'b56', 'b57', 'b58-data', 'b58-elements']), ids: z.array(noteId) }).parse(rawData);
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied };
+  try {
+    const { reorderRelatedNotes } = await import('./inspector-notes.server');
+    return { notes: await reorderRelatedNotes(data.id, data.group, data.ids, wpToken(request)) };
+  } catch (error) { return { error: error instanceof Error ? error.message : '顺序保存失败' }; }
+}

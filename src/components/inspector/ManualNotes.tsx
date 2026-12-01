@@ -1,3 +1,4 @@
+import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** Researcher manual notes for the selected element or the whole page, saved privately so they survive refresh/close. */
 import { useEffect, useState } from "react";
@@ -151,7 +152,6 @@ export function ManualNotes({
   const [deleteTarget, setDeleteTarget] = useState<CCTNote | null>(null);
   const [deleteError, setDeleteError] = useState("");
   const [drafts, setDrafts] = useState<Record<string, NoteDraft>>({});
-  const dragIndex = useRef<number | null>(null);
   const [title, setTitle] = useState("");
   const [savedTitle, setSavedTitle] = useState("");
   const [version, setVersion] = useState("");
@@ -1095,22 +1095,13 @@ export function ManualNotes({
         {activePositionNotes.length > 0 && filteredPositionNotes.length === 0 && <p className="text-muted-foreground">没有匹配的笔记</p>}
         {filteredPositionNotes.length > 0 && (
           <div className="flex flex-wrap gap-1 rounded-md border bg-muted/20 p-1" role="group" aria-label={activeType === "b55" ? `${noteScopeLabel}说明注释列表` : `${noteScopeLabel}关联注释列表`}>
+            <SortableNotes ids={filteredPositionNotes.map(note => note.id)} onMove={(from, to) => void persistTabOrder(activePositionNotes.findIndex(note => note.id === from), activePositionNotes.findIndex(note => note.id === to))}>
             {filteredPositionNotes.map((note) => {
               const index = activePositionNotes.findIndex((item) => item.id === note.id);
               return (
-              <div
-                key={note.id}
-                draggable
-                onDragStart={() => { dragIndex.current = index; }}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  if (dragIndex.current !== null) void persistTabOrder(dragIndex.current, index);
-                  dragIndex.current = null;
-                }}
-                onDragEnd={() => { dragIndex.current = null; }}
-                className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded-md border bg-background p-0.5"
-              >
+              <SortableNote key={note.id} id={note.id} disabled={!!state.saving}
+                className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded-md border bg-background p-0.5">
+                <NoteDragHandle id={note.id} disabled={!!state.saving} />
                 <Button
                   type="button"
                   size="sm"
@@ -1147,8 +1138,9 @@ export function ManualNotes({
                 >
                   <Trash2 className="mr-1 h-3 w-3" />删除
                 </Button>
-              </div>
+              </SortableNote>
             ); })}
+            </SortableNotes>
           </div>
         )}
       </div>

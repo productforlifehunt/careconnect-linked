@@ -1,3 +1,8 @@
+## Current request: Inspector drag order (2026-12-01)
+- [x] Add draggable handles to position and all related-note panels; persist scoped order in a59 without changing text, marks or relations.
+- [ ] Run regression tests and signed-in browser save/reload checks.
+- Draftbit runtime not yet verified.
+
 ## Current request: Split related data and element note panels (2026-12-01)
 - [x] Show data-type notes above page/basic-element notes using existing categories and b58 relations; share one read and preserve existing notes/relations.
 - [x] Regression tests 26/26 passed; automatic build OK. Signed-in dashboard inspector visibly renders data above elements, with 0 data notes and 115 element notes; independent search finds #3848 and page errors are zero. No note content/category/relation was changed.
