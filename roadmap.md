@@ -1,3 +1,8 @@
+## Current request: Split related data and element note panels (2026-12-01)
+- [x] Show data-type notes above page/basic-element notes using existing categories and b58 relations; share one read and preserve existing notes/relations.
+- [x] Regression tests 26/26 passed; automatic build OK. Signed-in dashboard inspector visibly renders data above elements, with 0 data notes and 115 element notes; independent search finds #3848 and page errors are zero. No note content/category/relation was changed.
+- Draftbit latest saved revision and runtime are not available in this sandbox; no compatibility claim.
+
 ## Current request: Correct dashboard note references (2026-12-01)
 - [x] Re-read latest #10770 and audited all 135 children of #6413 against the real schema; identified 61 unlocked, uncoloured legacy notes with fabricated CCT references.
 - [x] Replaced only a56 in 61 existing notes with concise references to existing correct notes: #6413, #10762, #6424, #6875, #6858, #7724, #7730 and #5033. No note was created; titles, colours, bindings, locks and other metadata were read back unchanged.

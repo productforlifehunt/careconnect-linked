@@ -31,7 +31,6 @@ beforeEach(() => {
 it.each([
   ["b56", "优先核对笔记"],
   ["b57", "引用笔记"],
-  ["b58", "相关页面元素/数据类型"],
 ] as const)("filters and recategorises %s child notes by their own ID without changing relations", async (relationType, label) => {
   const base = { version: "", side: "child" as const, todo: false, verified: false, relationVerified: false, relationDetails: "", relationTypes: [relationType] };
   const first = { ...base, id: "201", title: "功能", text: "原文", category: "a55" };
@@ -68,7 +67,7 @@ it("keeps the prior category when saving fails", async () => {
 it.each([
   ["b56", "优先核对笔记"],
   ["b57", "引用笔记"],
-  ["b58", "相关页面元素/数据类型"],
+  ["b58", "相关页面／基本元素笔记"],
 ] as const)("filters the full %s list by partial title, ID and case-insensitive body without changing links", async (relationType, label) => {
   const notes = ["201", "202", "203", "204"].map((id, index) => ({
     id, title: `页面 ${index + 1}`, text: index === 2 ? "CCT210 护理计划" : "其他正文",
@@ -118,7 +117,7 @@ it("shows only the first two page/element notes until expanding, then collapses 
   mocks.list.mockResolvedValue({ notes });
   render(<RelatedNotes noteId="101" relationType="b58" />);
 
-  expect(await screen.findByText("相关页面元素/数据类型 · 4 条")).toBeDefined();
+  expect(await screen.findByText("相关页面／基本元素笔记 · 4 条")).toBeDefined();
   expect(screen.getByRole("button", { name: /#201 · 页面元素 1/ })).toBeDefined();
   expect(screen.getByRole("button", { name: /#202 · 页面元素 2/ })).toBeDefined();
   expect(screen.queryByRole("button", { name: /#203 · 页面元素 3/ })).toBeNull();
@@ -136,13 +135,13 @@ it("links and creates b58 page/element notes without mixing relation types", asy
   mocks.search.mockResolvedValue({ notes: [{ id: "202", title: "已有页面说明", version: "1", verified: false }] });
   mocks.link.mockResolvedValue({ notes: [] });
   render(<RelatedNotes noteId="101" relationType="b58" />);
-  await screen.findByText("相关页面元素/数据类型 · 0 条");
+  await screen.findByText("相关页面／基本元素笔记 · 0 条");
 
-  fireEvent.click(screen.getByRole("button", { name: "关联相关页面元素/数据类型" }));
+  fireEvent.click(screen.getByRole("button", { name: "关联相关页面／基本元素笔记" }));
   fireEvent.click(await screen.findByRole("button", { name: /已有页面说明.*#202/ }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", otherId: "202", relationType: "b58" } }));
 
-  fireEvent.click(screen.getByRole("button", { name: "新建相关页面元素/数据类型" }));
+  fireEvent.click(screen.getByRole("button", { name: "新建相关页面／基本元素笔记" }));
   fireEvent.change(screen.getByPlaceholderText("名字"), { target: { value: "新页面说明" } });
   fireEvent.click(screen.getByRole("button", { name: "保存并关联" }));
   await waitFor(() => expect(mocks.link).toHaveBeenCalledWith({ data: { id: "101", relationType: "b58", create: expect.objectContaining({ title: "新页面说明" }) } }));
@@ -173,4 +172,32 @@ it.each(["b56", "b57", "b58"] as const)("saves an expanded %s note to its own ID
     data: expect.objectContaining({ id: "101", otherId: "202", text: "只改子笔记" }),
   }));
   expect(mocks.update.mock.calls[0]?.[0].data.otherId).not.toBe(mocks.update.mock.calls[0]?.[0].data.id);
+});
+
+ it("splits data above elements with one read and moves category changes without rewriting relations", async () => {
+  const base = { version: "", side: "child" as const, todo: false, verified: false, relationVerified: false, relationDetails: "", relationTypes: ["b58"] };
+  const data = { ...base, id: "201", title: "数据笔记", text: "数据原文", category: "a56" };
+  const element = { ...base, id: "202", title: "元素笔记", text: "元素原文", category: "a57" };
+  mocks.list.mockResolvedValue({ notes: [data, element] });
+  mocks.category.mockResolvedValue({ note: { ...data, category: "a57" } });
+  const { container } = render(<RelatedNotes noteId="101" relationType="b58" />);
+  await screen.findByText("相关数据类型笔记 · 1 条");
+  const panels = container.querySelectorAll("[data-note-section]");
+  expect(panels[0]?.getAttribute("data-note-section")).toBe("data");
+  expect(panels[1]?.getAttribute("data-note-section")).toBe("elements");
+  expect(panels[0]?.textContent).toContain("数据笔记");
+  expect(panels[0]?.textContent).not.toContain("元素笔记");
+  expect(panels[1]?.textContent).toContain("元素笔记");
+  expect(panels[1]?.textContent).not.toContain("数据笔记");
+  fireEvent.change(screen.getByRole("searchbox", { name: "搜索相关数据类型笔记" }), { target: { value: "不存在" } });
+  expect(screen.getByRole("button", { name: /#202 · 元素笔记/ })).toBeDefined();
+  fireEvent.change(screen.getByRole("searchbox", { name: "搜索相关数据类型笔记" }), { target: { value: "" } });
+  fireEvent.click(screen.getByRole("combobox", { name: "笔记 #201 类型" }));
+  fireEvent.click(await screen.findByRole("option", { name: "页面/元素" }));
+  await screen.findByText("相关数据类型笔记 · 0 条");
+  expect(panels[1]?.textContent).toContain("数据笔记");
+  expect(mocks.list).toHaveBeenCalledTimes(1);
+  expect(mocks.link).not.toHaveBeenCalled();
+  expect(mocks.unlink).not.toHaveBeenCalled();
+  expect(mocks.update).not.toHaveBeenCalled();
 });

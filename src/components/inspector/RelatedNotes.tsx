@@ -22,7 +22,45 @@ import { ConflictReportView } from './ConflictReportView';
 type Related = { category?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
-export function RelatedNotes({ noteId, relationType }: { noteId: string; relationType?: "b56" | "b57" | "b58" }) {
+type RelatedNotesProps = { noteId: string; relationType?: "b56" | "b57" | "b58" };
+type RelatedSource = { notes: Related[]; loading?: boolean; error?: string | undefined };
+
+export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
+  const [source, setSource] = useState<RelatedSource>({ notes: [], loading: true });
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    const refresh = () => setRevision(value => value + 1);
+    const changed = (event: Event) => {
+      const { id, category } = (event as CustomEvent<{ id: string; category: string }>).detail;
+      setSource(current => ({ ...current, notes: current.notes.map(note => note.id === id ? { ...note, category } : note) }));
+    };
+    window.addEventListener('inspector-note-corrected', refresh);
+    window.addEventListener(NOTE_CATEGORY_CHANGED, changed);
+    return () => {
+      window.removeEventListener('inspector-note-corrected', refresh);
+      window.removeEventListener(NOTE_CATEGORY_CHANGED, changed);
+    };
+  }, []);
+  useEffect(() => {
+    let live = true;
+    setSource({ notes: [], loading: true });
+    listRelatedNotes({ data: { id: noteId } }).then(result => {
+      if (live) setSource({ notes: result.notes, error: result.error });
+    }).catch(error => { if (live) setSource({ notes: [], error: String(error) }); });
+    return () => { live = false; };
+  }, [noteId, revision]);
+  const onNotes = (notes: Related[]) => setSource({ notes });
+  return relationType === "b58" ? <div className="space-y-2">
+    <RelatedNotesPanel key={`${noteId}-data`} noteId={noteId} relationType="b58" section="data" source={source} onNotes={onNotes} />
+    <RelatedNotesPanel key={`${noteId}-elements`} noteId={noteId} relationType="b58" section="elements" source={source} onNotes={onNotes} />
+  </div> : <RelatedNotesPanel key={noteId} noteId={noteId} {...(relationType ? { relationType } : {})} source={source} onNotes={onNotes} />;
+}
+
+function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: RelatedNotesProps & {
+  section?: "data" | "elements";
+  source: RelatedSource;
+  onNotes: (notes: Related[]) => void;
+}) {
   const list = listRelatedNotes; const link = linkRelatedNote;
   const unlink = unlinkRelatedNote; const update = updateRelatedNote;
   const duplicate = duplicateInspectorNoteVersion;
@@ -47,19 +85,10 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   const [copyVersion, setCopyVersion] = useState<Record<string, string>>({});
   const [copyState, setCopyState] = useState<{ sourceId: string; version: string; note?: CCTNote; error?: string; saving?: boolean } | null>(null);
   const active = useRef(noteId); active.current = noteId;
-  const [correctionRevision, setCorrectionRevision] = useState(0);
   useEffect(() => {
-    const refresh = () => setCorrectionRevision(value => value + 1);
-    window.addEventListener('inspector-note-corrected', refresh);
-    return () => window.removeEventListener('inspector-note-corrected', refresh);
-  }, []);
-
-  useEffect(() => {
-    let live = true; setState({ loading: true }); setNotes([]); setOpen({}); setShowAll(false); setSearch(""); setEdits({}); setAi({}); setDraft(null);
-    list({ data: { id: noteId } }).then((r) => { if (!live) return; setNotes(r.notes); setState({ error: r.error }); })
-      .catch((e) => live && setState({ error: String(e) }));
-    return () => { live = false; };
-  }, [noteId, correctionRevision]); // eslint-disable-line react-hooks/exhaustive-deps
+    setNotes(source.notes);
+    setState(current => ({ ...current, loading: !!source.loading, error: source.error }));
+  }, [source]);
 
   const run = async (fn: () => Promise<{ notes?: Related[]; error?: string }>, success = "操作成功", activity = "正在保存修改…"): Promise<boolean> => {
     const id = noteId; setState({ busy: true, activity });
@@ -67,7 +96,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
       const r = await fn(); if (active.current !== id) return false;
       if (r.notes) {
         r.notes.forEach((note) => inspectorNotesCache.put(getWPToken() || "", { ...note, key: `cct|${note.id}`, updatedAt: "" }));
-        setNotes(r.notes); setState({ success }); setAi({}); return true; }
+        setNotes(r.notes); onNotes(r.notes); setState({ success }); setAi({}); return true; }
       setState({ error: r.error || "失败" }); return false;
     } catch (e) { if (active.current === id) setState({ error: String(e) }); return false; }
     finally { if (active.current === id) setState((current) => ({ ...current, busy: false, activity: undefined })); }
@@ -84,6 +113,7 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
       if (refreshed.error) throw new Error(refreshed.error);
       if (active.current !== noteId) return;
       setNotes(refreshed.notes || []);
+      onNotes(refreshed.notes || []);
       setCopyState({ sourceId: note.id, version, note: result.note });
       setCopyVersion((current) => ({ ...current, [note.id]: "" }));
       setState({ success: "新版本已创建，所有原有直接关联已复制。" });
@@ -96,7 +126,8 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
   };
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
-  const visibleNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
+  const relationNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
+  const visibleNotes = section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : note.category !== "a56") : relationNotes;
   const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
   const matchedNotes = terms.length ? categoryNotes.filter((note) => {
@@ -104,10 +135,10 @@ export function RelatedNotes({ noteId, relationType }: { noteId: string; relatio
     return terms.every((term) => content.includes(term));
   }) : categoryNotes;
   const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
-  const relationLabel = relationType === "b56" ? "优先核对笔记" : relationType === "b58" ? "相关页面元素/数据类型" : relationType === "b57" ? "引用笔记" : "关联注释";
+  const relationLabel = section === "data" ? "相关数据类型笔记" : section === "elements" ? "相关页面／基本元素笔记" : relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
-    <div className="space-y-2 rounded-md border p-2" data-rw-inspector>
+    <div className="space-y-2 rounded-md border p-2" data-rw-inspector data-note-section={section}>
       <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-medium">
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
