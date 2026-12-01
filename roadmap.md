@@ -1,3 +1,8 @@
+## Current request: Dashboard card-by-card note coverage (2026-12-01)
+- [ ] Enumerate every actual dashboard card and read/write element; inspect existing reusable note bodies, not just route/source bindings.
+- [ ] Associate each verified existing card/element note to page description #6413 through REL325; do not duplicate shared notes or alter protected text.
+- [ ] Open every affected card's associations in the signed-in App inspector, visually verify and report exact coverage; Draftbit remains unverified.
+
 ## Current request: Page-by-page note placement in browser (2026-11-30)
 - [x] Rule updated (2026-11-30): write note relations via API, then visually verify page by page in the app inspector (not WP admin).
 - [x] Restored the 6 shared notes on ChallengeD home/community; notes shared with Afresh/BeNotch/NotchNote are left untouched.
