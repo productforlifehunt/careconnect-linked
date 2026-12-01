@@ -1,7 +1,11 @@
-## Current request: Dashboard card-by-card note coverage (2026-12-01)
-- [x] Linked 46 existing dashboard card/element notes under #6413 (no new notes, no text edits); inspector search verified 8 key ids.
-- [ ] Associate each verified existing card/element note to page description #6413 through REL325; do not duplicate shared notes or alter protected text.
-- [ ] Open every affected card's associations in the signed-in App inspector, visually verify and report exact coverage; Draftbit remains unverified.
+## Current request: Correct dashboard note references (2026-12-01)
+- [x] Re-read latest #10770 and audited all 135 children of #6413 against the real schema; identified 61 unlocked, uncoloured legacy notes with fabricated CCT references.
+- [x] Replaced only a56 in 61 existing notes with concise references to existing correct notes: #6413, #10762, #6424, #6875, #6858, #7724, #7730 and #5033. No note was created; titles, colours, bindings, locks and other metadata were read back unchanged.
+- [x] Unlinked yellow-marked #4982 and #5023 from #6413 without changing their bodies or marks; retained correct yellow-marked #3819 and #3856.
+- [x] Fresh API audit: 133 child relations remain; no fabricated CCT reference remains in the corrected notes. The remaining CCT051 match in #3819 is explicitly a negative historical reference, not a data source.
+- [x] Signed-in ChallengeD /dashboard inspector: searched, expanded and exact-text compared all 61/61 corrected notes; captured and visually reviewed all 61 body screenshots. Related b58 count is 115; #4982/#5023 are absent, #3819/#3856 remain, and no page errors occurred.
+- [x] Previous coverage: linked 46 existing dashboard card/element notes under #6413 without creating notes; this request corrected their legacy references rather than duplicating content.
+- Draftbit was not opened or runtime-verified; remote CCT324 note content is live data, not app behaviour or schema changes.
 
 ## Current request: Page-by-page note placement in browser (2026-11-30)
 - [x] Rule updated (2026-11-30): write note relations via API, then visually verify page by page in the app inspector (not WP admin).
