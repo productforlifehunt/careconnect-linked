@@ -26,6 +26,8 @@ export async function runServerAction(name: string, data: unknown, request: Requ
       return (await import("@/lib/inspector-notes.functions.server")).deleteInspectorNote(data, request);
     case "reorderInspectorPositionNotes":
       return (await import("@/lib/inspector-notes.functions.server")).reorderInspectorPositionNotes(data, request);
+    case "setInspectorNoteAppScope":
+      return (await import("@/lib/inspector-notes.functions.server")).setInspectorNoteAppScope(data, request);
     case "setInspectorNoteCategory":
       return (await import("@/lib/inspector-notes.functions.server")).setInspectorNoteCategory(data, request);
     case "loadAllInspectorNotes":

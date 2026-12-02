@@ -16,7 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
 import { RelatedNotes } from "./RelatedNotes";
-import { NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
+import { NoteAppScopeSelect, NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
 import { filterNoteCategory, NOTE_CATEGORY_CHANGED } from "@/features/inspector/note-category";
 import {
   loadInspectorNotes,
@@ -1114,6 +1114,7 @@ export function ManualNotes({
                   {index + 1}. #{note.id} · {note.title || `注释 #${note.id}`}
                 </Button>
                 <NoteCategorySelect id={note.id} value={note.category} disabled={state.saving || !ready} />
+                <NoteAppScopeSelect id={note.id} value={note.appScope} disabled={state.saving || !ready} />
                 <Button
                   type="button"
                   size="sm"

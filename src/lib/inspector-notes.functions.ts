@@ -71,3 +71,7 @@ export function setInspectorNoteCategory(args?: { data?: unknown }) {
 export function reorderInspectorRelatedNotes(args?: { data?: unknown }) {
   return invokeServerAction('reorderInspectorRelatedNotes', args?.data);
 }
+
+export function setInspectorNoteAppScope(args?: { data?: unknown }) {
+  return invokeServerAction("setInspectorNoteAppScope", args?.data);
+}

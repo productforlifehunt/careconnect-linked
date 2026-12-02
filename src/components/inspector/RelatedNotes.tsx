@@ -13,7 +13,7 @@ import { NoteTextarea } from "./NoteTextarea";
 import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NoteSearchList } from "./NoteSearchList";
-import { NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
+import { NoteAppScopeSelect, NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
 import { filterNoteCategory, NOTE_CATEGORY_CHANGED } from "@/features/inspector/note-category";
 import { reorderInspectorRelatedNotes, duplicateInspectorNoteVersion, linkRelatedNote, listRelatedNotes, unlinkRelatedNote, updateRelatedNote } from "@/lib/inspector-notes.functions";
 import { explainReadWrite } from "@/lib/inspector-ai.functions";
@@ -21,7 +21,7 @@ import type { ConflictReport } from '@/features/inspector/conflict-report';
 import type { CCTNote } from '@/features/inspector/cct-notes';
 import { ConflictReportView } from './ConflictReportView';
 
-type Related = { order?: Record<string, number>; category?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
+type Related = { order?: Record<string, number>; category?: string | undefined; appScope?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
 type RelatedNotesProps = { noteId: string; relationType?: "b56" | "b57" | "b58" };
@@ -196,6 +196,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
             </Button>
             <div className="flex items-start gap-1">
             <NoteCategorySelect id={n.id} value={n.category} disabled={busy} />
+            <NoteAppScopeSelect id={n.id} value={n.appScope} disabled={busy} />
             <Button
               size="sm"
               variant="outline"

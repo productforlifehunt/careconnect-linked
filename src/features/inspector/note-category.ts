@@ -10,4 +10,10 @@ export function filterNoteCategory<T extends { category?: string | undefined }>(
   return category === "all" ? notes : notes.filter((note) => (note.category || "a58") === category);
 }
 
+export const NOTE_APP_SCOPES = [
+  ["b55", "通用"],
+  ["b56", "Notch系独有"],
+  ["b57", "Care系独有"],
+] as const;
+
 export const NOTE_CATEGORY_CHANGED = "inspector-note-category-changed";

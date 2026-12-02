@@ -20,6 +20,8 @@ export interface CCTNote extends SourceAnnotation {
   tabOrder?: number | undefined;
   /** CCT324 a67 笔记类别：a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他 / a59 复合总功能逻辑。 */
   category?: string | undefined;
+  /** CCT324 a57 App分类：b55 通用 / b56 Notch系独有 / b57 Care系独有。 */
+  appScope?: string | undefined;
   locked?: boolean | undefined;
   /** CCT324 a65: note is still being edited. */
   todo?: boolean | undefined;

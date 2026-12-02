@@ -418,3 +418,15 @@ export async function reorderInspectorRelatedNotes(rawData: unknown, request: Re
     return { notes: await reorderRelatedNotes(data.id, data.group, data.ids, wpToken(request)) };
   } catch (error) { return { error: error instanceof Error ? error.message : '顺序保存失败' }; }
 }
+
+export async function setInspectorNoteAppScope(rawData: unknown, request: Request) {
+  const data = z.object({ id: noteId, appScope: z.enum(["b55", "b56", "b57"]) }).parse(rawData);
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied };
+  try {
+    const { setNoteAppScope } = await import("./inspector-notes.server");
+    return { note: await setNoteAppScope(data.id, data.appScope, wpToken(request)) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "App分类保存失败" };
+  }
+}

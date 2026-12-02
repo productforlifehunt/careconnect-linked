@@ -186,6 +186,7 @@ function mapRow(row: CCTRow): CCTNote {
         : undefined,
     tabOrder: tabOrder !== undefined && Number.isFinite(tabOrder) ? tabOrder : undefined,
     category: row[NOTE_FIELDS["笔记类别"]] || undefined,
+    appScope: row.a57 || undefined,
     todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
     aiLocked: noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]),
     verified: row.a58 === "b55",
@@ -648,7 +649,7 @@ export async function writeNote(
     const result = (await wp("", "POST", {
       a55: note.title || note.label,
       a56: note.text,
-      a57: "ChallengeD",
+      a57: "b55",
       ...(note.marks === undefined ? {} : { a59: writeNoteMarks(undefined, note.marks) }),
       [NOTE_FIELDS["版本"]]: note.version || "",
       [NOTE_FIELDS["笔记类型"]]: note.noteType || WP.cct["324"].opt["NOTE_TYPE"]["PAGE_DESCRIPTION"],
@@ -691,7 +692,7 @@ export async function writeNote(
     row.a55 !== (note.title || note.label) ||
     (note.marks !== undefined && JSON.stringify(readNoteMarks(row.a59)) !== JSON.stringify(note.marks)) ||
     (note.aiLocked !== undefined && noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]) !== note.aiLocked) ||
-    (isNew && row.a57 !== "ChallengeD") ||
+    (isNew && row.a57 !== "b55") ||
     (row[NOTE_FIELDS["版本"]] || "") !== (note.version || "") ||
     (row[NOTE_FIELDS["笔记类型"]] || WP.cct["324"].opt["NOTE_TYPE"]["PAGE_DESCRIPTION"]) !==
       (note.noteType || WP.cct["324"].opt["NOTE_TYPE"]["PAGE_DESCRIPTION"]) ||
@@ -802,6 +803,7 @@ export interface RelatedNote {
   order?: Record<string, number>;
   id: string;
   category?: string | undefined;
+  appScope?: string | undefined;
   title: string;
   version: string;
   text: string;
@@ -885,6 +887,7 @@ export async function readRelatedNotes(
       order: relatedNoteOrder(row.a59),
       id: nid,
       category: row[NOTE_FIELDS["笔记类别"]] || undefined,
+      appScope: row.a57 || undefined,
       title: row.a55 || "",
       text: row.a56 || "",
       marks: readNoteMarks(row.a59),
@@ -1322,5 +1325,14 @@ export async function setNoteCategory(id: string, category: string, token?: stri
   const saved = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
   if (String(saved._ID) !== id || saved[field] !== category)
     throw new Error(`笔记 #${id} 的类别保存后核对不一致。`);
+  return mapRow(saved);
+}
+
+/** Write CCT324 a57 (App分类) for one existing note and read it back. */
+export async function setNoteAppScope(id: string, appScope: string, token?: string) {
+  await wp(`/${id}`, "POST", { a57: appScope }, token);
+  const saved = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
+  if (String(saved._ID) !== id || saved.a57 !== appScope)
+    throw new Error(`笔记 #${id} 的App分类保存后核对不一致。`);
   return mapRow(saved);
 }
