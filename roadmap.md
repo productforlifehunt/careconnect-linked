@@ -1,3 +1,10 @@
+## Current request: Complete four dashboard composite notes (2026-12-02)
+- [ ] Re-read latest #10770 and inspect the real dashboard implementation plus existing reusable notes.
+- [ ] Complete #11585 cared-one overview, #11586 today schedule, #11587 smart briefing and #11588 personal status overview without changing their bindings, categories or locks.
+- [ ] Reuse existing feature, element and data-type notes through REL325 b58; create no duplicate notes and do not rewrite existing note bodies.
+- [ ] Read back every body and relation, then visually inspect all four notes and both related-note panels in the signed-in app inspector.
+- Draftbit runtime is not available in this sandbox; live CCT324 content and relations are not app-code changes.
+
 ## Current request: Inspector drag order (2026-12-01)
 - [x] Add draggable handles to position and all related-note panels; persist scoped order in a59 without changing text, marks or relations.
 - [x] 52/52 relevant regression tests passed; automatic build OK. Researcher mouse-dragged dashboard related notes #4027/#4019 and all-sub-app position notes #6866/#10590; both saved and retained order on reload, screenshots checked, no page errors.
