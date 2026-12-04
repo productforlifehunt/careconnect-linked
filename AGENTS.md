@@ -1,5 +1,6 @@
 
 <!-- LOVABLE:BEGIN -->
+- Inspector catalogue, position, related and picker lists share field-separated note filters; server picker filters intersect before limiting results, because body matches must never contaminate title/ID searches.
 ## Shared-repository preservation rules (user requirement, 2026-11-07)
 
 These replace the older TanStack-specific architecture notes below as the user's requested repository-preservation policy. Higher-priority platform restrictions still apply: disclose conflicts, never silently migrate.

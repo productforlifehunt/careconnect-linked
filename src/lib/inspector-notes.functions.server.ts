@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { normalizeNoteVersion, noteVersionOptions } from "@/features/inspector/note-filters";
+const versionSchema = z.string().trim().refine(value => !value || /^\d+(?:\.\d{1,2})?$/.test(value), "版本须为非负数字，最多两位小数。").transform(normalizeNoteVersion);
 
 /** Researcher-only: read manual notes for an element and its page. */
 /** Researcher-only: read every saved note in one call (the inspector caches them in the browser). */
@@ -242,7 +244,7 @@ export async function loadAllInspectorNotes(rawData: unknown, request: Request) 
 }
 
 export async function searchInspectorNotes(rawData: unknown, request: Request) {
-  const data = z.object({ q: z.string().max(200), status: z.enum(["all", "verified", "unverified"]) }).parse(rawData);
+  const data = z.object({ q: z.string().max(200), body: z.string().max(200).default(""), version: z.string().default(""), status: z.enum(["all", "verified", "unverified"]) }).parse(rawData);
   const token = wpToken(request);
   const { verifyResearcher } = await import("./inspector-ai.server");
   try {
@@ -252,14 +254,14 @@ export async function searchInspectorNotes(rawData: unknown, request: Request) {
   }
   try {
     const { searchNotes } = await import("./inspector-notes.server");
-    return { notes: await searchNotes(data.q, data.status, token) };
+    return { notes: await searchNotes(data.q, data.status, token, data.body, data.version) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "搜索失败", notes: [] };
   }
 }
 
 export async function saveInspectorNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ key: z.string().min(1).max(600), scope: z.enum(["element", "page", "site"]), page: z.string().max(400), label: z.string().max(400), title: z.string().min(1).max(240), marks: marksSchema, version: z.string().max(80).optional(), noteType: z.enum(["b55", "b56"]).optional(), tabOrder: z.number().int().positive().optional(), id: z.string().regex(/^\d+$/).optional(), create: z.boolean().optional(), verified: z.boolean().optional(), aiLocked: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional(), text: z.string().max(100_000), source: z.object({ file: z.string().min(1).max(300), line: z.number().int().positive(), endLine: z.number().int().positive(), tag: z.string().min(1).max(60), digest: z.string().regex(/^[0-9a-f]{64}$/) }).optional(), alias: z.string().max(600).optional() }).parse(input));
+  const validate = ((input: unknown) => z.object({ key: z.string().min(1).max(600), scope: z.enum(["element", "page", "site"]), page: z.string().max(400), label: z.string().max(400), title: z.string().min(1).max(240), marks: marksSchema, version: versionSchema.optional(), noteType: z.enum(["b55", "b56"]).optional(), tabOrder: z.number().int().positive().optional(), id: z.string().regex(/^\d+$/).optional(), create: z.boolean().optional(), verified: z.boolean().optional(), aiLocked: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional(), text: z.string().max(100_000), source: z.object({ file: z.string().min(1).max(300), line: z.number().int().positive(), endLine: z.number().int().positive(), tag: z.string().min(1).max(60), digest: z.string().regex(/^[0-9a-f]{64}$/) }).optional(), alias: z.string().max(600).optional() }).parse(input));
   const data = validate(rawData);
 
     const { verifyResearcher } = await import("./inspector-ai.server");
@@ -276,7 +278,7 @@ export async function updateBoundInspectorNote(rawData: unknown, request: Reques
     id: noteId,
     title: z.string().min(1).max(240),
     text: z.string().max(100_000),
-    version: z.string().max(80),
+    version: versionSchema,
     noteType: z.enum(["b55", "b56"]),
     tabOrder: z.number().int().positive(),
     verified: z.boolean(),
@@ -344,7 +346,7 @@ export async function listRelatedNotes(rawData: unknown, request: Request) {
 }
 
 export async function linkRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57", "b58"]).optional(), otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, relationType: z.enum(["b56", "b57", "b58"]).optional(), otherId: noteId.optional(), create: z.object({ marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: versionSchema.optional(), todo: z.boolean().optional(), relationVerified: z.boolean().optional(), relationDetails: z.string().max(100_000).optional() }).optional() }).refine(v => !!v.otherId !== !!v.create).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };
@@ -398,7 +400,7 @@ export async function unlinkRelatedNote(rawData: unknown, request: Request) {
 }
 
 export async function updateRelatedNote(rawData: unknown, request: Request) {
-  const validate = ((input: unknown) => z.object({ id: noteId, otherId: noteId, marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: z.string().max(80).optional(), todo: z.boolean().optional(), aiLocked: z.boolean().optional(), verified: z.boolean(), relationVerified: z.boolean(), relationDetails: z.string().max(100_000) }).parse(input));
+  const validate = ((input: unknown) => z.object({ id: noteId, otherId: noteId, marks: marksSchema, title: z.string().min(1).max(240), text: z.string().max(100_000), version: versionSchema.optional(), todo: z.boolean().optional(), aiLocked: z.boolean().optional(), verified: z.boolean(), relationVerified: z.boolean(), relationDetails: z.string().max(100_000) }).parse(input));
   const data = validate(rawData);
 
     const denied = await researcherOnly(request); if (denied) return { error: denied };
@@ -409,7 +411,7 @@ export async function updateRelatedNote(rawData: unknown, request: Request) {
 }
 
 export async function duplicateInspectorNoteVersion(rawData: unknown, request: Request) {
-  const data = z.object({ id: noteId, version: z.string().trim().min(1).max(80) }).parse(rawData);
+  const data = z.object({ id: noteId, version: versionSchema.refine(value => !!value, "请填写新版本号。") }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied };
   const token = wpToken(request);
@@ -441,4 +443,13 @@ export async function setInspectorNoteAppScope(rawData: unknown, request: Reques
   } catch (error) {
     return { error: error instanceof Error ? error.message : "App分类保存失败" };
   }
+}
+
+export async function listInspectorNoteVersions(_rawData: unknown, request: Request) {
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied, versions: [] };
+  try {
+    const { readNoteVersions } = await import("./inspector-notes.server");
+    return { versions: noteVersionOptions((await readNoteVersions(wpToken(request))).map(version => ({ version }))) };
+  } catch (error) { return { error: error instanceof Error ? error.message : "版本读取失败", versions: [] }; }
 }

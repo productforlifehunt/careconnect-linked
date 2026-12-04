@@ -36,6 +36,10 @@ export function searchInspectorNotes(args?: { data?: unknown }) {
   return invokeServerAction("searchInspectorNotes", args?.data);
 }
 
+export function listInspectorNoteVersions() {
+  return invokeServerAction<{ versions: string[]; error?: string }>('listInspectorNoteVersions');
+}
+
 export function saveInspectorNote(args?: { data?: unknown }) {
   return invokeServerAction("saveInspectorNote", args?.data);
 }

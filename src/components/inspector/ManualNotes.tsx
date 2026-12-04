@@ -16,6 +16,9 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
 import { RelatedNotes } from "./RelatedNotes";
+import { NoteFilters } from './NoteFilters';
+import { NoteVersionInput } from './NoteVersionInput';
+import { emptyNoteFilters, filterNotes, noteVersionOptions, displayNoteVersion } from '@/features/inspector/note-filters';
 import { NoteAppScopeSelect, NoteCategoryFilter, NoteCategorySelect } from "./NoteCategorySelect";
 import { filterNoteCategory, NOTE_CATEGORY_CHANGED } from "@/features/inspector/note-category";
 import {
@@ -137,6 +140,7 @@ export function ManualNotes({
   const [savedNoteType, setSavedNoteType] = useState<InspectorNoteType>("b55");
   const [category, setCategory] = useState("a58");
   const [categoryFilters, setCategoryFilters] = useState<Record<InspectorNoteType, string>>({ b55: "all", b56: "all" });
+  const [searchFilters, setSearchFilters] = useState({ b55: emptyNoteFilters, b56: emptyNoteFilters });
   const [positionNotes, setPositionNotes] = useState<CCTNote[]>([]);
   useEffect(() => {
     const changed = (event: Event) => {
@@ -498,7 +502,7 @@ export function ManualNotes({
   const activePositionNotes = positionNotes
     .filter((note) => note.noteType === activeType)
     .sort((a, b) => (a.tabOrder ?? Number.MAX_SAFE_INTEGER) - (b.tabOrder ?? Number.MAX_SAFE_INTEGER) || Number(a.id) - Number(b.id));
-  const filteredPositionNotes = filterNoteCategory(activePositionNotes, categoryFilters[activeType]);
+  const filteredPositionNotes = filterNotes(filterNoteCategory(activePositionNotes, categoryFilters[activeType]), searchFilters[activeType]);
   const stashActiveDraft = () => {
     if (!selected) return;
     setDrafts((current) => ({
@@ -1066,7 +1070,7 @@ export function ManualNotes({
           </PopoverTrigger>
           <PopoverContent
             data-rw-inspector
-            className="z-[10001] w-80 p-0"
+            className="z-[10001] w-[min(36rem,calc(100vw-2rem))] p-0"
             onOpenAutoFocus={(e) => e.preventDefault()}
           >
             <NoteSearchList
@@ -1092,6 +1096,7 @@ export function ManualNotes({
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-muted-foreground">
           {activeType === "b55" ? `${noteScopeLabel}说明注释` : `${noteScopeLabel}关联注释`} · {activePositionNotes.length} 条
         </p><NoteCategoryFilter value={categoryFilters[activeType]} label={`${noteScopeLabel}${activeType === "b55" ? "说明" : "关联"}注释类型筛选`} onChange={(value) => setCategoryFilters((current) => ({ ...current, [activeType]: value }))} /></div>
+        <NoteFilters value={searchFilters[activeType]} label={`${noteScopeLabel}${activeType === 'b55' ? '说明' : '关联'}注释`} versions={noteVersionOptions(activePositionNotes)} onChange={value => setSearchFilters(current => ({ ...current, [activeType]: value }))} />
         {activePositionNotes.length > 0 && filteredPositionNotes.length === 0 && <p className="text-muted-foreground">没有匹配的笔记</p>}
         {filteredPositionNotes.length > 0 && (
           <div className="flex flex-wrap gap-1 rounded-md border bg-muted/20 p-1" role="group" aria-label={activeType === "b55" ? `${noteScopeLabel}说明注释列表` : `${noteScopeLabel}关联注释列表`}>
@@ -1215,12 +1220,10 @@ export function ManualNotes({
         </div>
         <label className="block space-y-1">
           <span className="text-muted-foreground">版本</span>
-          <Input
+          <NoteVersionInput
             aria-label="注释版本"
             value={version}
-            onChange={(e) => { setVersion(e.target.value); clearSaveNotice(); }}
-            maxLength={80}
-            placeholder="例如 1.0"
+            onChange={value => { setVersion(value); clearSaveNotice(); }}
             disabled={state.loading || state.saving}
           />
         </label>
@@ -1354,12 +1357,10 @@ export function ManualNotes({
             <div className="flex flex-wrap items-end gap-2">
               <label className="space-y-1 text-sm">
                 <span>新版本号</span>
-                <Input
+                <NoteVersionInput
                   aria-label="新版本号"
                   value={copyVersion}
-                  onChange={(event) => setCopyVersion(event.target.value)}
-                  maxLength={80}
-                  placeholder="例如 2.0"
+                  onChange={setCopyVersion}
                 />
               </label>
               <Button size="sm" disabled={versionCopy.saving || !copyVersion.trim()} onClick={createVersionCopy}>

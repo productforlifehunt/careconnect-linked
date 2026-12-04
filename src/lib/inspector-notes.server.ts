@@ -13,6 +13,7 @@ import {
   updatePositionBindings,
 } from "@/features/inspector/position-bindings";
 import { WP } from "@/integrations/wp-schema";
+import { displayNoteVersion, noteVersionOptions, searchTerms } from '@/features/inspector/note-filters';
 
 /** Legacy Cloud archives are inactive backups; active position bindings live only in CCT324 a59. */
 const BUCKET = "inspector-notes";
@@ -347,40 +348,37 @@ export async function reorderPositionNotes(
   }));
   return readNotesForPosition(key, token);
 }
-/** Picker search uses partial keyword matches (or an exact number): returns at most 60 names, never note bodies. */
+export async function readNoteVersions(token?: string): Promise<string[]> {
+  const filters = [{ field: NOTE_FIELDS['版本'], operator: '!=', value: '' }];
+  const rows = await wp(`?_limit=-1&_filters=${encodeURIComponent(JSON.stringify(filters))}`, 'GET', undefined, token) as CCTRow[];
+  if (!Array.isArray(rows)) throw new Error('版本列表读取失败。');
+  return [...new Set(rows.map(row => row[NOTE_FIELDS['版本']] || '').filter(Boolean))];
+}
+/** Separate title/ID and body queries intersect in WordPress before the result limit. */
 export async function searchNotes(
   q: string,
   status: "all" | "verified" | "unverified",
   token?: string,
+  body = '',
+  version = '',
 ): Promise<
   { id: string; title: string; version: string; verified: boolean }[]
 > {
-  const words = q
-    .trim()
-    .replace(/^#/, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 6);
-  const statusFilter:
-    { field: string; operator: string; value: string } | undefined =
-    status === "all"
-      ? undefined
-      : {
-          field: "a58",
-          operator: "=",
-          value: status === "verified" ? "b55" : "b56",
-        };
-  const firstWord = words[0];
-  const exactId = words.length === 1 && !!firstWord && /^\d+$/.test(firstWord);
-  const searchWords = exactId && firstWord ? [firstWord] : words;
+  const words = searchTerms(q);
+  const shared: { field: string; operator: string; value: string | string[] }[] = searchTerms(body).map(value => ({ field: 'a56', operator: 'LIKE', value }));
+  if (status !== 'all') shared.push({ field: 'a58', operator: '=', value: status === 'verified' ? 'b55' : 'b56' });
+  if (version === 'unversioned') shared.push({ field: NOTE_FIELDS['版本'], operator: '=', value: '' });
+  else if (version) {
+    const versions = (await readNoteVersions(token)).filter(raw => displayNoteVersion(raw) === displayNoteVersion(version));
+    if (!versions.length) return [];
+    shared.push({ field: NOTE_FIELDS['版本'], operator: 'IN', value: versions });
+  }
+  const titleFilters = words.map(value => ({ field: 'a55', operator: 'LIKE', value }));
+  const numeric = words.length === 1 ? words[0]?.replace(/^#/, '') : undefined;
+  const branches = numeric && /^\d+$/.test(numeric) ? [titleFilters, [{ field: '_ID', operator: 'LIKE', value: numeric }]] : [titleFilters];
   const queryRows = await Promise.all(
-    (searchWords.length ? searchWords : [""]).map(async (word) => {
-      const filters: { field: string; operator: string; value: string }[] = [];
-      if (exactId && word)
-        filters.push({ field: "_ID", operator: "=", value: word });
-      else if (word)
-        filters.push({ field: "a55", operator: "LIKE", value: word });
-      if (statusFilter) filters.push(statusFilter);
+    branches.map(async branch => {
+      const filters = [...shared, ...branch];
       const qs = `?_limit=60&_orderby=_ID&_order=desc${filters.length ? `&_filters=${encodeURIComponent(JSON.stringify(filters))}` : ""}`;
       const rows = (await wp(qs, "GET", undefined, token)) as CCTRow[];
       return Array.isArray(rows) ? rows : [];
@@ -390,7 +388,7 @@ export async function searchNotes(
   for (const rows of queryRows)
     for (const row of rows) rowsById.set(String(row._ID), row);
   const rows = [...rowsById.values()];
-  const normalizedWords = words.map((word) => word.toLocaleLowerCase());
+  const normalizedWords = words;
   rows.sort((a, b) => {
     const titleA = String(a.a55 || "").toLocaleLowerCase();
     const titleB = String(b.a55 || "").toLocaleLowerCase();

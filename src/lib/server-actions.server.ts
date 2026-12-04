@@ -36,6 +36,8 @@ export async function runServerAction(name: string, data: unknown, request: Requ
       return (await import("@/lib/inspector-notes.functions.server")).loadAllInspectorNotes(data, request);
     case "searchInspectorNotes":
       return (await import("@/lib/inspector-notes.functions.server")).searchInspectorNotes(data, request);
+    case "listInspectorNoteVersions":
+      return (await import("@/lib/inspector-notes.functions.server")).listInspectorNoteVersions(data, request);
     case "saveInspectorNote":
       return (await import("@/lib/inspector-notes.functions.server")).saveInspectorNote(data, request);
     case "updateBoundInspectorNote":

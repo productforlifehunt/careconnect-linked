@@ -8,6 +8,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { NoteFilters } from './NoteFilters';
+import { NoteVersionInput } from './NoteVersionInput';
+import { emptyNoteFilters, filterNotes, noteVersionOptions, displayNoteVersion } from '@/features/inspector/note-filters';
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
 import { Switch } from "@/components/ui/switch";
@@ -70,7 +73,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const [notes, setNotes] = useState<Related[]>([]);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [showAll, setShowAll] = useState(false);
-  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(emptyNoteFilters);
   const [categoryFilter, setCategoryFilter] = useState("all");
   useEffect(() => {
     const changed = (event: Event) => {
@@ -131,12 +134,8 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const relationNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
   const orderGroup: NoteOrderGroup = section === "data" ? "b58-data" : section === "elements" ? "b58-elements" : relationType === "b56" || relationType === "b57" ? relationType : "all";
   const visibleNotes = sortRelatedNotes(section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : note.category !== "a56") : relationNotes, noteId, orderGroup);
-  const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
-  const matchedNotes = terms.length ? categoryNotes.filter((note) => {
-    const content = `#${note.id} ${note.title} ${note.text}`.toLocaleLowerCase();
-    return terms.every((term) => content.includes(term));
-  }) : categoryNotes;
+  const matchedNotes = filterNotes(categoryNotes, filters);
   const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
   const relationLabel = section === "data" ? "相关数据类型笔记" : section === "elements" ? "相关页面／基本元素笔记" : relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
 
@@ -146,18 +145,8 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
       </p><NoteCategoryFilter value={categoryFilter} label={`${relationLabel}类型筛选`} onChange={(value) => { setCategoryFilter(value); setShowAll(false); }} /></div>
-      <div className="relative">
-        <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          type="search"
-          aria-label={`搜索${relationLabel}`}
-          placeholder="搜索标题、编号或正文"
-          className="pl-9"
-          value={search}
-          onChange={(event) => { setSearch(event.target.value); setShowAll(false); }}
-        />
-      </div>
-      {(terms.length > 0 || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
+      <NoteFilters value={filters} label={relationLabel} versions={noteVersionOptions(visibleNotes)} onChange={value => { setFilters(value); setShowAll(false); }} />
+      {(filters.title || filters.body || filters.version || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
       <SortableNotes ids={displayedNotes.map(note => note.id)} onMove={(from, to) => {
         if (busy) return;
         const reordered = moveNote(visibleNotes, from, to);
@@ -182,7 +171,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
               <span>
                 <span className="text-muted-foreground">#{n.id} · </span>
                 {n.title}
-                <span className="font-medium text-primary"> · {n.version ? `v${n.version}` : "未设置版本"}</span>
+                <span className="font-medium text-primary"> · {n.version ? `v${displayNoteVersion(n.version)}` : "未设置版本"}</span>
                 {n.todo && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">待完成</span>}
                 <span className="text-muted-foreground">
                   {" "}
@@ -223,7 +212,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
             <div className="flex flex-wrap items-end gap-2 border-t p-2">
               <label className="space-y-1 text-sm">
                 <span>新版本号</span>
-                <Input aria-label={`关联注释 ${n.id} 新版本号`} value={copyVersion[n.id] || ""} maxLength={80} placeholder="例如 2.0" onChange={(event) => setCopyVersion((current) => ({ ...current, [n.id]: event.target.value }))} />
+                <NoteVersionInput aria-label={`关联注释 ${n.id} 新版本号`} value={copyVersion[n.id] || ""} onChange={value => setCopyVersion((current) => ({ ...current, [n.id]: value }))} />
               </label>
               <Button size="sm" disabled={copyState.saving || !(copyVersion[n.id] || "").trim()} onClick={() => void createVersion(n)}>
                 {copyState.saving ? "创建中…" : "创建新版本"}
@@ -279,7 +268,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                         <Input aria-label="关联注释名字" value={e.title} maxLength={240} disabled={busy} onChange={(ev) => set({ title: ev.target.value })} />
                       </label>
                       <label className="block space-y-1 text-sm"><span>版本</span>
-                        <Input aria-label="关联注释版本" value={e.version} maxLength={80} placeholder="例如 1.0" disabled={busy} onChange={(ev) => set({ version: ev.target.value })} />
+                        <NoteVersionInput aria-label="关联注释版本" value={e.version} disabled={busy} onChange={version => set({ version })} />
                       </label>
                     </div>
                     <NoteTextarea
@@ -509,7 +498,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           />
           <label className="block space-y-1 text-sm"><span>版本</span>
-            <Input aria-label="新关联注释版本" value={draft.version} maxLength={80} placeholder="例如 1.0" onChange={(e) => setDraft({ ...draft, version: e.target.value })} />
+            <NoteVersionInput aria-label="新关联注释版本" value={draft.version} onChange={version => setDraft({ ...draft, version })} />
           </label>
           <NoteTextarea
             marks={draft.marks}

@@ -1,0 +1,48 @@
+import { useId, useState } from 'react';
+import { ChevronDown, Search, X } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { displayNoteVersion, type NoteFilters as Filters } from '@/features/inspector/note-filters';
+
+function SearchField({ value, onChange, label, placeholder }: { value: string; onChange: (value: string) => void; label: string; placeholder: string }) {
+  const [composing, setComposing] = useState(false);
+  const [draft, setDraft] = useState(value);
+  return <div className="relative min-w-0">
+    <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+    <Input type="search" aria-label={label} placeholder={placeholder} value={composing ? draft : value} className="min-w-0 pl-9"
+      onChange={event => { setDraft(event.target.value); if (!composing) onChange(event.target.value); }}
+      onCompositionStart={() => { setDraft(value); setComposing(true); }}
+      onCompositionEnd={event => { setComposing(false); onChange(event.currentTarget.value); }} />
+  </div>;
+}
+
+export function NoteFilters({ value, onChange, versions, label }: { value: Filters; onChange: (value: Filters) => void; versions: string[]; label: string }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return <div className="grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start gap-2" data-testid="note-search-filters">
+    <div className="min-w-0 space-y-2">
+      <SearchField label={`搜索${label}`} placeholder="搜索标题或编号" value={value.title} onChange={title => onChange({ ...value, title })} />
+      <SearchField label={`搜索${label}正文`} placeholder="搜索正文" value={value.body} onChange={body => onChange({ ...value, body })} />
+    </div>
+    <div className="min-w-0 space-y-1">
+      <label htmlFor={id} className="text-xs text-muted-foreground">版本</label>
+      <div className="relative min-w-0">
+        <Input id={id} aria-label={`${label}版本筛选`} inputMode="decimal" placeholder="全部" className="min-w-0 pl-2 pr-7"
+          value={value.version === 'unversioned' ? '未设置' : value.version}
+          onChange={event => onChange({ ...value, version: event.target.value })}
+          onBlur={() => { if (value.version && value.version !== 'unversioned') onChange({ ...value, version: displayNoteVersion(value.version) }); }} />
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label={`${label}选择版本`} className="absolute right-0 top-0 h-10 w-7"><ChevronDown className="h-3 w-3" /></Button></PopoverTrigger>
+          <PopoverContent data-rw-inspector className="z-[10002] w-40 p-1" align="end">
+            <div className="max-h-60 overflow-y-auto">
+              {[['', '全部'], ['unversioned', '未设置版本'], ...versions.map(version => [version, version])].map(([version = '', text]) =>
+                <Button key={version} variant={value.version === version ? 'secondary' : 'ghost'} className="w-full justify-start" onClick={() => { onChange({ ...value, version }); setOpen(false); }}>{text}</Button>)}
+            </div>
+          </PopoverContent>
+        </Popover>
+      </div>
+      {value.version && <Button variant="ghost" size="icon" aria-label={`${label}清除版本筛选`} title="全部版本" className="h-6 w-6" onClick={() => onChange({ ...value, version: '' })}><X className="h-3 w-3" /></Button>}
+    </div>
+  </div>;
+}
