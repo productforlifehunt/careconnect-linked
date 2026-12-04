@@ -10,10 +10,10 @@ describe("NoteSearchList", () => {
     render(<NoteSearchList search={search} onPick={vi.fn()} />);
     const box = screen.getByPlaceholderText("搜索标题或编号");
     await act(async () => { fireEvent.change(box, { target: { value: "设置" } }); });
-    await waitFor(() => expect(search).toHaveBeenLastCalledWith("设置", "all", "", ""));
+    await waitFor(() => expect(search).toHaveBeenLastCalledWith("设置", "all", "", "", ""));
     await screen.findByText(/#10564/);
     fireEvent.click(screen.getByRole("button", { name: "已核对" }));
-    await waitFor(() => expect(search).toHaveBeenLastCalledWith("设置", "verified", "", ""));
+    await waitFor(() => expect(search).toHaveBeenLastCalledWith("设置", "verified", "", "", ""));
   });
   it("hides excluded notes and picks the first on Enter", async () => {
     const onPick = vi.fn();

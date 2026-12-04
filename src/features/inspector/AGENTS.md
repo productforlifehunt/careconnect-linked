@@ -15,3 +15,5 @@
 
 - Inspector lists use shared dnd-kit handles for pointer/touch/keyboard sorting; position order lives in each matching a59 inspectorBindings entry, and related order in inspectorRelatedOrder keyed by owner note and panel. Only a59 is written, preserving marks, content and REL325; independent panels never share order.
 - Category catalogues query CCT324 a67 directly through the researcher-only action and keep one row per note ID, independent of App/position bindings; independent title/ID and body filters intersect with the version filter before display pagination so late rows remain searchable.
+
+- Inspector category creation uses the existing researcher-only plain-note writer with category/scope in the initial payload and no position bindings or REL325 links, because catalogue membership is classification rather than association.

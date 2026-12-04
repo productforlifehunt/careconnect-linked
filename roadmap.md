@@ -1,3 +1,8 @@
+## Current request: Catalogue scope, creation and deletion
+- [x] Shared title/body searches intersect with App scope and version; scope sits top-right, version bottom-right.
+- [x] Category 5/6 show editable App scope and delete; top/bottom create controls create category notes without bindings or relations.
+- [x] 67 regression tests passed; researcher browser verified category 5/6 creation, scope changes, App/version intersections and deletion; temporary notes removed, no page errors. 790×669 and 390×844 layouts checked. Draftbit not inspected.
+
 ## Current request: Two category catalogue tabs (2026-12-04)
 - [x] Added tabs 5/6 using direct CCT324 a67=a56/a57 queries, independent of position/App bindings; one row per note ID, no note or relationship writes.
 - [x] Complete-category partial search covers titles, IDs, full bodies and versions, with multiple keywords, case/full-width normalization and Chinese composition support; display batches do not restrict searches.

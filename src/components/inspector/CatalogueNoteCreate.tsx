@@ -34,7 +34,7 @@ export function CatalogueNoteCreate({ category, onCreated, onClose }: { category
         <SelectTrigger aria-label={`${label}App分类`} className="w-36"><SelectValue /></SelectTrigger>
         <SelectContent data-rw-inspector className="z-[10002]">{NOTE_APP_SCOPES.map(([code, name]) => <SelectItem key={code} value={code}>{name}</SelectItem>)}</SelectContent>
       </Select>
-      <NoteVersionInput aria-label={`${label}版本`} placeholder="版本" className="w-28" value={version} onChange={event => setVersion(event.target.value)} disabled={busy} />
+      <NoteVersionInput aria-label={`${label}版本`} placeholder="版本" className="w-28" value={version} onChange={setVersion} disabled={busy} />
     </div>
     <NoteTextarea aria-label={`${label}正文`} value={text} onChange={event => setText(event.target.value)} marks={marks} onMarksChange={setMarks} disabled={busy} rows={10} />
     {error && <p role="alert" className="text-destructive">{error}</p>}

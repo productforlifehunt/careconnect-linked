@@ -144,6 +144,15 @@ export function ManualNotes({
   const [positionNotes, setPositionNotes] = useState<CCTNote[]>([]);
   useEffect(() => {
     const changed = (event: Event) => {
+      const { id, appScope } = (event as CustomEvent<{ id: string; appScope: string }>).detail;
+      setPositionNotes(items => items.map(item => item.id === id ? { ...item, appScope } : item));
+      oneCache.clear(); inspectorNotesCache.reset();
+    };
+    window.addEventListener('inspector-note-app-scope-changed', changed);
+    return () => window.removeEventListener('inspector-note-app-scope-changed', changed);
+  }, []);
+  useEffect(() => {
+    const changed = (event: Event) => {
       const { id, category: nextCategory } = (event as CustomEvent<{ id: string; category: string }>).detail;
       setPositionNotes((items) => items.map((item) => item.id === id ? { ...item, category: nextCategory } : item));
       if (selected === id) setCategory(nextCategory);

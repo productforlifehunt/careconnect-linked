@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { NoteFilters } from './NoteFilters';
@@ -16,6 +16,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, A
 import type { CCTNote } from '@/features/inspector/cct-notes';
 
 export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
+  const queryClient = useQueryClient();
   const label = category === 'a56' ? '所有数据类型' : '所有页面/元素';
   const [filters, setFilters] = useState(emptyNoteFilters);
   const [visible, setVisible] = useState(50);

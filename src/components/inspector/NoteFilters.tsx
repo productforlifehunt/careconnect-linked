@@ -29,14 +29,14 @@ export function NoteFilters({ value, onChange, versions, label }: { value: Filte
     </div>
     <div className="min-w-0 space-y-2">
       <Select value={value.appScope || 'all'} onValueChange={appScope => onChange({ ...value, appScope: appScope === 'all' ? '' : appScope })}>
-        <SelectTrigger aria-label={`${label}App分类筛选`} title="App分类" className="h-10 w-full min-w-0 gap-1 px-2 text-xs"><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label={`${label}App分类筛选`} title="App分类" className="h-10 w-full min-w-0 gap-0 px-1 text-[10px] [&>svg]:h-3 [&>svg]:w-3"><SelectValue>{value.appScope === "b55" ? "通用" : value.appScope === "b56" ? "Notch系" : value.appScope === "b57" ? "Care系" : "全部App"}</SelectValue></SelectTrigger>
         <SelectContent data-rw-inspector className="z-[10002]">
           <SelectItem value="all">全部App</SelectItem>
           {NOTE_APP_SCOPES.map(([code, title]) => <SelectItem key={code} value={code}>{title}</SelectItem>)}
         </SelectContent>
       </Select>
       <div className="relative min-w-0">
-        <Input aria-label={`${label}版本筛选`} title="版本" inputMode="decimal" placeholder="全部版本" className="min-w-0 pl-2 pr-7 text-xs"
+        <Input aria-label={`${label}版本筛选`} title="版本" inputMode="decimal" placeholder="版本" className="min-w-0 pl-2 pr-7 text-xs"
           value={value.version === 'unversioned' ? '未设置' : value.version}
           onChange={event => onChange({ ...value, version: event.target.value })}
           onBlur={() => { if (value.version && value.version !== 'unversioned') onChange({ ...value, version: displayNoteVersion(value.version) }); }} />

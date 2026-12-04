@@ -32,6 +32,14 @@ type RelatedSource = { notes: Related[]; loading?: boolean; error?: string | und
 
 export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
   const [source, setSource] = useState<RelatedSource>({ notes: [], loading: true });
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, appScope } = (event as CustomEvent<{ id: string; appScope: string }>).detail;
+      setSource(current => ({ ...current, notes: current.notes.map(note => note.id === id ? { ...note, appScope } : note) }));
+    };
+    window.addEventListener('inspector-note-app-scope-changed', changed);
+    return () => window.removeEventListener('inspector-note-app-scope-changed', changed);
+  }, []);
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     const refresh = () => setRevision(value => value + 1);
@@ -146,7 +154,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
       </p><NoteCategoryFilter value={categoryFilter} label={`${relationLabel}类型筛选`} onChange={(value) => { setCategoryFilter(value); setShowAll(false); }} /></div>
       <NoteFilters value={filters} label={relationLabel} versions={noteVersionOptions(visibleNotes)} onChange={value => { setFilters(value); setShowAll(false); }} />
-      {(filters.title || filters.body || filters.version || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
+      {(filters.title || filters.body || filters.version || filters.appScope || categoryFilter !== "all") && !state.loading && <p className="text-sm text-muted-foreground" role="status">{matchedNotes.length ? `找到 ${matchedNotes.length} 条` : "没有匹配的笔记"}</p>}
       <SortableNotes ids={displayedNotes.map(note => note.id)} onMove={(from, to) => {
         if (busy) return;
         const reordered = moveNote(visibleNotes, from, to);
