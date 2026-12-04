@@ -6,7 +6,7 @@ import { NoteFilters } from './NoteFilters';
 import { emptyNoteFilters, noteVersionOptions, displayNoteVersion } from '@/features/inspector/note-filters';
 
 export type NotePick = { id: string; title: string; version?: string | undefined; verified: boolean };
-export type NoteSearch = (q: string, status: "all" | "verified" | "unverified", body: string, version: string) => Promise<NotePick[]>;
+export type NoteSearch = (q: string, status: "all" | "verified" | "unverified", body: string, version: string, appScope?: string) => Promise<NotePick[]>;
 
 /**
  * Note picker: WordPress itself searches the names (or exact number) and returns at most 60 rows,
@@ -14,7 +14,7 @@ export type NoteSearch = (q: string, status: "all" | "verified" | "unverified", 
  */
 export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (n: NotePick) => void; exclude?: Set<string>; search?: NoteSearch; onClose?: () => void }) {
   const remote = searchInspectorNotes;
-  const run: NoteSearch = search ?? (async (q, status, body, version) => { const r = await remote({ data: { q, status, body, version } }); if ("error" in r && r.error) throw new Error(r.error); return r.notes; });
+  const run: NoteSearch = search ?? (async (q, status, body, version, appScope) => { const r = await remote({ data: { q, status, body, version, appScope } }); if ("error" in r && r.error) throw new Error(r.error); return r.notes; });
   const [filters, setFilters] = useState(emptyNoteFilters);
   const [versions, setVersions] = useState<string[]>([]);
   const [status, setStatus] = useState<"all" | "verified" | "unverified">("all");
@@ -29,9 +29,9 @@ export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (
   useEffect(() => {
     let live = true;
     setFound((f) => ({ ...f, loading: true }));
-    const t = setTimeout(() => { run(query, status, filters.body, filters.version).then((rows) => live && setFound({ loading: false, rows })).catch((e) => live && setFound({ loading: false, rows: [], error: String(e) })); }, query || filters.body ? 300 : 0);
+    const t = setTimeout(() => { run(query, status, filters.body, filters.version, filters.appScope || "").then((rows) => live && setFound({ loading: false, rows })).catch((e) => live && setFound({ loading: false, rows: [], error: String(e) })); }, query || filters.body ? 300 : 0);
     return () => { live = false; clearTimeout(t); };
-  }, [query, status, filters.body, filters.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query, status, filters.body, filters.version, filters.appScope]); // eslint-disable-line react-hooks/exhaustive-deps
   const results = found.rows.filter((n) => !exclude?.has(n.id));
   return (
     <div className="flex flex-col">

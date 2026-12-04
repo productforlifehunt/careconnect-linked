@@ -361,12 +361,14 @@ export async function searchNotes(
   token?: string,
   body = '',
   version = '',
+  appScope = '',
 ): Promise<
   { id: string; title: string; version: string; verified: boolean }[]
 > {
   const words = searchTerms(q);
   const shared: { field: string; operator: string; value: string | string[] }[] = searchTerms(body).map(value => ({ field: 'a56', operator: 'LIKE', value }));
   if (status !== 'all') shared.push({ field: 'a58', operator: '=', value: status === 'verified' ? 'b55' : 'b56' });
+  if (appScope) shared.push({ field: 'a57', operator: '=', value: appScope });
   if (version === 'unversioned') shared.push({ field: NOTE_FIELDS['版本'], operator: '=', value: '' });
   else if (version) {
     const versions = (await readNoteVersions(token)).filter(raw => displayNoteVersion(raw) === displayNoteVersion(version));
@@ -1142,7 +1144,7 @@ export async function noteTitle(id: string, token?: string): Promise<string> {
   return (await readNoteById(id, token)).title;
 }
 export async function createPlainNote(
-  note: { marks?: Mark[] | undefined; title: string; text: string; relationVerified: boolean; relationDetails: string; version?: string | undefined; todo?: boolean | undefined },
+  note: { marks?: Mark[] | undefined; title: string; text: string; relationVerified: boolean; relationDetails: string; version?: string | undefined; todo?: boolean | undefined; category?: string | undefined; appScope?: string | undefined },
   token?: string,
 ): Promise<string> {
   const result = (await wp(
@@ -1150,6 +1152,8 @@ export async function createPlainNote(
     "POST",
     {
       a55: note.title,
+      ...(note.category === undefined ? {} : { [NOTE_FIELDS['笔记类别']]: note.category }),
+      ...(note.appScope === undefined ? {} : { a57: note.appScope }),
       ...(note.marks === undefined ? {} : { a59: writeNoteMarks(undefined, note.marks) }),
       a56: note.text,
       [NOTE_FIELDS["版本"]]: note.version || "",
@@ -1173,6 +1177,8 @@ export async function createPlainNote(
   const row = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
   if (
     row.a55 !== note.title ||
+    (note.category !== undefined && row[NOTE_FIELDS['笔记类别']] !== note.category) ||
+    (note.appScope !== undefined && row.a57 !== note.appScope) ||
     (note.marks !== undefined && JSON.stringify(readNoteMarks(row.a59)) !== JSON.stringify(note.marks)) ||
     row.a56 !== note.text ||
     (row[NOTE_FIELDS["版本"]] || "") !== (note.version || "") ||

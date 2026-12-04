@@ -49,6 +49,7 @@ export function NoteAppScopeSelect({ id, value, disabled }: { id: string; value?
       try {
         const result = await setInspectorNoteAppScope({ data: { id, appScope } }) as { note?: CCTNote; error?: string };
         if (result.error || !result.note) throw new Error(result.error || "App分类保存失败");
+        window.dispatchEvent(new CustomEvent("inspector-note-app-scope-changed", { detail: { id, appScope: result.note.appScope || appScope } }));
       } catch (cause) {
         setCurrent(previous);
         setError(cause instanceof Error ? cause.message : String(cause));

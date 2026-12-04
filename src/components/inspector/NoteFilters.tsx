@@ -1,9 +1,12 @@
-import { useId, useState } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { displayNoteVersion, type NoteFilters as Filters } from '@/features/inspector/note-filters';
+
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { NOTE_APP_SCOPES } from '@/features/inspector/note-category';
 
 function SearchField({ value, onChange, label, placeholder }: { value: string; onChange: (value: string) => void; label: string; placeholder: string }) {
   const [composing, setComposing] = useState(false);
@@ -18,17 +21,22 @@ function SearchField({ value, onChange, label, placeholder }: { value: string; o
 }
 
 export function NoteFilters({ value, onChange, versions, label }: { value: Filters; onChange: (value: Filters) => void; versions: string[]; label: string }) {
-  const id = useId();
   const [open, setOpen] = useState(false);
   return <div className="grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start gap-2" data-testid="note-search-filters">
     <div className="min-w-0 space-y-2">
       <SearchField label={`搜索${label}`} placeholder="搜索标题或编号" value={value.title} onChange={title => onChange({ ...value, title })} />
       <SearchField label={`搜索${label}正文`} placeholder="搜索正文" value={value.body} onChange={body => onChange({ ...value, body })} />
     </div>
-    <div className="min-w-0 space-y-1">
-      <label htmlFor={id} className="text-xs text-muted-foreground">版本</label>
+    <div className="min-w-0 space-y-2">
+      <Select value={value.appScope || 'all'} onValueChange={appScope => onChange({ ...value, appScope: appScope === 'all' ? '' : appScope })}>
+        <SelectTrigger aria-label={`${label}App分类筛选`} title="App分类" className="h-10 w-full min-w-0 gap-1 px-2 text-xs"><SelectValue /></SelectTrigger>
+        <SelectContent data-rw-inspector className="z-[10002]">
+          <SelectItem value="all">全部App</SelectItem>
+          {NOTE_APP_SCOPES.map(([code, title]) => <SelectItem key={code} value={code}>{title}</SelectItem>)}
+        </SelectContent>
+      </Select>
       <div className="relative min-w-0">
-        <Input id={id} aria-label={`${label}版本筛选`} inputMode="decimal" placeholder="全部" className="min-w-0 pl-2 pr-7"
+        <Input aria-label={`${label}版本筛选`} title="版本" inputMode="decimal" placeholder="全部版本" className="min-w-0 pl-2 pr-7 text-xs"
           value={value.version === 'unversioned' ? '未设置' : value.version}
           onChange={event => onChange({ ...value, version: event.target.value })}
           onBlur={() => { if (value.version && value.version !== 'unversioned') onChange({ ...value, version: displayNoteVersion(value.version) }); }} />
@@ -42,7 +50,6 @@ export function NoteFilters({ value, onChange, versions, label }: { value: Filte
           </PopoverContent>
         </Popover>
       </div>
-      {value.version && <Button variant="ghost" size="icon" aria-label={`${label}清除版本筛选`} title="全部版本" className="h-6 w-6" onClick={() => onChange({ ...value, version: '' })}><X className="h-3 w-3" /></Button>}
     </div>
   </div>;
 }

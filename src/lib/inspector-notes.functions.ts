@@ -83,3 +83,7 @@ export function reorderInspectorRelatedNotes(args?: { data?: unknown }) {
 export function setInspectorNoteAppScope(args?: { data?: unknown }) {
   return invokeServerAction("setInspectorNoteAppScope", args?.data);
 }
+
+export function createInspectorCatalogueNote(args: { data: { category: 'a56' | 'a57'; appScope: string; title: string; text: string; version: string; marks?: import('@/features/inspector/note-marks').Mark[] | undefined } }) {
+  return invokeServerAction<{ id?: string; error?: string }>('createInspectorCatalogueNote', args.data);
+}

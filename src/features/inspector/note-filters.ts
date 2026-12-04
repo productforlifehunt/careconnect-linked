@@ -1,6 +1,6 @@
-export type NoteFilters = { title: string; body: string; version: string };
-export const emptyNoteFilters: NoteFilters = { title: '', body: '', version: '' };
-export type SearchableNote = { id: string; title: string; text?: string | undefined; version?: string | undefined };
+export type NoteFilters = { title: string; body: string; version: string; appScope?: string | undefined };
+export const emptyNoteFilters: NoteFilters = { title: '', body: '', version: '', appScope: '' };
+export type SearchableNote = { id: string; title: string; text?: string | undefined; version?: string | undefined; appScope?: string | undefined };
 
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase();
 export function searchTerms(value: string): string[] {
@@ -28,6 +28,7 @@ export function filterNotes<T extends SearchableNote>(notes: T[], filters: NoteF
     const title = normalize(`${note.title} #${note.id}`);
     const body = normalize(note.text || '');
     return titles.every(term => title.includes(term)) && bodies.every(term => body.includes(term))
-      && (!version || (version === 'unversioned' ? !note.version : displayNoteVersion(note.version) === version));
+      && (!version || (version === 'unversioned' ? !note.version : displayNoteVersion(note.version) === version))
+      && (!filters.appScope || (note.appScope || 'b55') === filters.appScope);
   });
 }

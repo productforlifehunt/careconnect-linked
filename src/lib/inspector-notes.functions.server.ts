@@ -244,7 +244,7 @@ export async function loadAllInspectorNotes(rawData: unknown, request: Request) 
 }
 
 export async function searchInspectorNotes(rawData: unknown, request: Request) {
-  const data = z.object({ q: z.string().max(200), body: z.string().max(200).default(""), version: z.string().default(""), status: z.enum(["all", "verified", "unverified"]) }).parse(rawData);
+  const data = z.object({ q: z.string().max(200), body: z.string().max(200).default(""), version: z.string().default(""), appScope: z.enum(["", "b55", "b56", "b57"]).default(""), status: z.enum(["all", "verified", "unverified"]) }).parse(rawData);
   const token = wpToken(request);
   const { verifyResearcher } = await import("./inspector-ai.server");
   try {
@@ -254,7 +254,7 @@ export async function searchInspectorNotes(rawData: unknown, request: Request) {
   }
   try {
     const { searchNotes } = await import("./inspector-notes.server");
-    return { notes: await searchNotes(data.q, data.status, token, data.body, data.version) };
+    return { notes: await searchNotes(data.q, data.status, token, data.body, data.version, data.appScope) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "搜索失败", notes: [] };
   }
@@ -452,4 +452,15 @@ export async function listInspectorNoteVersions(_rawData: unknown, request: Requ
     const { readNoteVersions } = await import("./inspector-notes.server");
     return { versions: noteVersionOptions((await readNoteVersions(wpToken(request))).map(version => ({ version }))) };
   } catch (error) { return { error: error instanceof Error ? error.message : "版本读取失败", versions: [] }; }
+}
+
+/** Category creation deliberately has no position binding or note relation. */
+export async function createInspectorCatalogueNote(rawData: unknown, request: Request) {
+  const data = z.object({ category: z.enum(['a56', 'a57']), appScope: z.enum(['b55', 'b56', 'b57']), title: z.string().min(1).max(240), text: z.string().max(100_000), version: versionSchema, marks: marksSchema }).parse(rawData);
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied };
+  try {
+    const { createPlainNote } = await import('./inspector-notes.server');
+    return { id: await createPlainNote({ ...data, relationVerified: false, relationDetails: '' }, wpToken(request)) };
+  } catch (error) { return { error: error instanceof Error ? error.message : '新建笔记失败' }; }
 }
