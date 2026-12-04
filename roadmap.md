@@ -1,9 +1,14 @@
 ## Current request: Unique note sources across all Apps (2026-12-04)
 - [x] API-read the complete 11,392-note catalogue and REL325, plus all 69 CCT and 138 REL definitions; scope includes other Apps.
-- [x] Existing 148 data-type notes name 148 distinct current resources: zero duplicate resource IDs; 59 resources lack a data-type note.
-- [ ] Read and resolve same-name/body/position candidates without merging unrelated controls or historical versions.
-- [ ] Merge confirmed duplicates, transfer bindings and relation metadata, and redirect explicit references to the retained note.
-- [ ] API-read back the complete final catalogue, all affected relations and source-of-truth coverage; no browser review requested.
+- [x] Initial 148 data-type notes name 148 distinct current resources. Created and read back the 59 missing resource notes from actual field/option/object definitions, using existing CCT324 only; final 69 CCT + 138 REL resources each have exactly one a56 note. No resource schema or permissions changed.
+- [x] User answered “全部允许，不要再问了” for duplicate-reference replacements and association transfers; preserved unrelated locked-note text, protected red/yellow/orange text and lock state.
+- [x] Three rounds merged 25 confirmed duplicate page/element notes: shared row controls, task/location notifications, information-card/share/group pages, a duplicate description label and three exact-content route aliases. Retained distinct input fields, sound identities, different business actions and protected contradictory rules rather than merging by name alone.
+- [x] Updated 19 retained original notes, transferred 29 relation writes, disconnected 32 obsolete edges and removed 25 duplicate records after readback; copied exact distinct page sections and preserved original colour ranges, bindings and relation types.
+- [x] Final API catalogue: 11,426 rows; all 207 resources exactly once; all merged IDs absent from remaining bodies/relations; every original relation preserved or redirected; 11,348 retained original records completely unchanged apart from allowed timestamps, all other unchanged fields and protected colours verified. Evidence: docs/inspector/note-uniqueness-api-audit-2026-12-04.json.
+- [ ] Full semantic page/element uniqueness remains unproven: 115 same-name candidate groups and 558 overlapping position keys remain, including broad container/whole-page notes versus distinct child controls. These counts are candidates, not confirmed duplicate counts.
+- [ ] Nutrition candidates #11331/#11397, #11332/#11400, #11334/#11402 and #11335/#11409 disagree on matching/storage/deletion details; #11523 includes protected references. A canonical business standard for these conflicting originals is not established by the read-only resource API; do not silently discard rules or rewrite protected spans.
+- [ ] Correct canonical-data-note links for every element of other Apps have not been exhaustively verified. Ten relation object definitions name CCT slugs absent from the current CCT catalogue; noted without changing WordPress structure.
+- API-only audit requested; no browser or Draftbit runtime verification claimed. Overall request remains partial; data-resource cardinality and the 25 confirmed merges are verified.
 
 ## Current request: Logic notes in association tabs (2026-12-04)
 - [x] Read current CCT324 catalogue and explicit REL325 links; preserve note text, colours, locks and relation settings.
