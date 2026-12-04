@@ -30,6 +30,8 @@ export async function runServerAction(name: string, data: unknown, request: Requ
       return (await import("@/lib/inspector-notes.functions.server")).setInspectorNoteAppScope(data, request);
     case "setInspectorNoteCategory":
       return (await import("@/lib/inspector-notes.functions.server")).setInspectorNoteCategory(data, request);
+    case "listInspectorCategoryNotes":
+      return (await import("@/lib/inspector-notes.functions.server")).listInspectorCategoryNotes(data, request);
     case "loadAllInspectorNotes":
       return (await import("@/lib/inspector-notes.functions.server")).loadAllInspectorNotes(data, request);
     case "searchInspectorNotes":

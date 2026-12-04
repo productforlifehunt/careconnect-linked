@@ -546,6 +546,7 @@ const PARALLEL = 3;
 async function readPage(
   offset: number,
   token?: string,
+  category?: 'a56' | 'a57',
 ): Promise<{ rows: CCTRow[]; total: number | null }> {
   const user = process.env["WP_ADMIN_USER"];
   const password = process.env["WP_ADMIN_APP_PASSWORD"];
@@ -554,7 +555,7 @@ async function readPage(
     headers["Authorization"] = `Basic ${btoa(`${user}:${password}`)}`;
   else if (token) headers["Authorization"] = `Bearer ${token}`;
   const response = await fetch(
-    `${CCT_BASE}?_limit=${PAGE}&_offset=${offset}&_orderby=_ID&_order=asc`,
+    `${CCT_BASE}?_limit=${PAGE}&_offset=${offset}&_orderby=_ID&_order=asc${category ? `&_filters=${encodeURIComponent(JSON.stringify([{ field: NOTE_FIELDS['笔记类别'], operator: '=', value: category }]))}` : ''}`,
     { headers },
   );
   if (!response.ok)
@@ -567,8 +568,8 @@ async function readPage(
     total: Number.isFinite(header) && header > 0 ? header : null,
   };
 }
-async function readAllRows(token?: string): Promise<CCTRow[]> {
-  const first = await readPage(0, token);
+async function readAllRows(token?: string, category?: 'a56' | 'a57'): Promise<CCTRow[]> {
+  const first = await readPage(0, token, category);
   if (first.rows.length < PAGE) return first.rows;
   const rows: CCTRow[] = [...first.rows];
   if (first.total) {
@@ -576,24 +577,28 @@ async function readAllRows(token?: string): Promise<CCTRow[]> {
     for (let o = PAGE; o < first.total; o += PAGE) offsets.push(o);
     for (let i = 0; i < offsets.length; i += PARALLEL) {
       const pages = await Promise.all(
-        offsets.slice(i, i + PARALLEL).map((offset) => readPage(offset, token)),
+        offsets.slice(i, i + PARALLEL).map((offset) => readPage(offset, token, category)),
       );
       for (const p of pages) rows.push(...p.rows);
     }
     // Rows added while reading land past the counted total; pick them up so nothing is missed.
     for (let o = Math.ceil(first.total / PAGE) * PAGE; ; o += PAGE) {
-      const tail = await readPage(o, token);
+      const tail = await readPage(o, token, category);
       rows.push(...tail.rows);
       if (tail.rows.length < PAGE) break;
     }
   } else {
     for (let o = PAGE; ; o += PAGE) {
-      const page = await readPage(o, token);
+      const page = await readPage(o, token, category);
       rows.push(...page.rows);
       if (page.rows.length < PAGE) break;
     }
   }
   return [...new Map(rows.map((r) => [String(r._ID), r])).values()];
+}
+
+export async function readCategoryNotes(category: 'a56' | 'a57', token?: string): Promise<CCTNote[]> {
+  return (await readAllRows(token, category)).map(mapRow);
 }
 
 export async function readAllNotes(token?: string): Promise<InspectorNote[]> {

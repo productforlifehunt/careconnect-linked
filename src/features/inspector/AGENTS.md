@@ -14,3 +14,4 @@
 - The b58 related list renders a67=a56 data notes above remaining element notes with one shared read and independent panel controls, because category separation must not add or rewrite relations.
 
 - Inspector lists use shared dnd-kit handles for pointer/touch/keyboard sorting; position order lives in each matching a59 inspectorBindings entry, and related order in inspectorRelatedOrder keyed by owner note and panel. Only a59 is written, preserving marks, content and REL325; independent panels never share order.
+- Category catalogues query CCT324 a67 directly through the researcher-only action and keep one row per note ID, independent of App/position bindings; full-category title/body/ID/version search precedes display pagination so late rows remain searchable.

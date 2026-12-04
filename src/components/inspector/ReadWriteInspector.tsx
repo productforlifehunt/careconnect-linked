@@ -39,6 +39,7 @@ import {
 } from "@/features/inspector/decode";
 import { ReadWriteNarrative } from "./ReadWriteNarrative";
 import { ManualNotes } from "./ManualNotes";
+import { NoteCatalogue } from './NoteCatalogue';
 import { ALL_SUB_APPS, elementAlias, pageDisplayPath, pagePositionKey } from "@/features/inspector/route-key";
 import {
   inspectElement,
@@ -80,7 +81,7 @@ function accountMatches(text: string): string[] {
     .map(([k, v]) => `${k} = “${String(v).slice(0, 60)}”`);
 }
 
-type Tab = "element" | "page" | "site" | "allSites";
+type Tab = "element" | "page" | "site" | "allSites" | "dataTypes" | "pageElements";
 type Sub = "rw" | "ai" | "notes";
 
 function useRecorded(): RecordedRequest[] {
@@ -397,6 +398,7 @@ export default function ReadWriteInspector() {
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<Tab>("element");
   const [sub, setSub] = useState<Sub>("rw");
+  const catalogueTab = tab === 'dataTypes' || tab === 'pageElements';
   const [notes, setNotes] = useState<{ element: string; page: string; site: string; allSites: string }>({
     element: "",
     page: "",
@@ -1298,7 +1300,7 @@ export default function ReadWriteInspector() {
           </div>
           {toolStatus && <p role="status" className="px-3 py-1 text-xs text-muted-foreground">{toolStatus}</p>}
           <div className="grid grid-cols-2 gap-1 border-b border-border p-2 text-xs">
-            {(["element", "page", "site", "allSites"] as Tab[]).map((t) => (
+            {(["element", "page", "site", "allSites", "dataTypes", "pageElements"] as Tab[]).map((t) => (
               <Button
                 key={t}
                 size="sm"
@@ -1309,11 +1311,11 @@ export default function ReadWriteInspector() {
                   ? "元素 / Element"
                   : t === "page"
                     ? "整页 / Page"
-                    : t === "site" ? "全子App" : "所有子App"}
+                    : t === "site" ? "全子App" : t === "allSites" ? "所有子App" : t === 'dataTypes' ? '5. 所有数据类型' : '6. 所有页面/元素'}
               </Button>
             ))}
           </div>
-          <div className="flex gap-1 border-b border-border p-2 text-xs">
+          {!catalogueTab && <div className="flex gap-1 border-b border-border p-2 text-xs">
             {(tab === "site" || tab === "allSites" ? (["rw", "notes"] as Sub[]) : (["rw", "ai", "notes"] as Sub[])).map((t) => (
               <button
                 key={t}
@@ -1325,14 +1327,16 @@ export default function ReadWriteInspector() {
                   ? tab === "site" ? "全子App AI 分析" : tab === "allSites" ? "所有子App AI 分析" : "读写分析"
                   : t === "ai"
                     ? "AI 分析"
-                    : `手动注释${notes[tab] ? " ●" : ""}`}
+                    : `手动注释${notes[tab as keyof typeof notes] ? " ●" : ""}`}
               </button>
             ))}
-          </div>
+          </div>}
           <div
             className="flex-1 space-y-4 overflow-y-auto p-3 text-sm"
             style={{ zoom: scale }}
           >
+            {tab === 'dataTypes' && <NoteCatalogue key="dataTypes" category="a56" />}
+            {tab === 'pageElements' && <NoteCatalogue key="pageElements" category="a57" />}
             <div className={tab === "site" && sub === "rw" ? "" : "hidden"}>
               <SiteAnalysis siteId={inspectorSiteId} siteName={inspectorSiteName} />
             </div>
@@ -1363,7 +1367,7 @@ export default function ReadWriteInspector() {
                 />
               </div>
             )}
-            {interact && (
+            {interact && !catalogueTab && (
               <p className="rounded-md bg-muted p-2 text-xs">
                 浏览模式：可以正常点击和跳转。要查看某个元素，切回「选择」。 /
                 Browse mode: navigate freely.

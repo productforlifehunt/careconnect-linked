@@ -24,6 +24,10 @@ export function updateBoundInspectorNote(args?: { data?: unknown }) {
   return invokeServerAction("updateBoundInspectorNote", args?.data);
 }
 
+export function listInspectorCategoryNotes(args: { data: { category: 'a56' | 'a57' } }) {
+  return invokeServerAction<{ notes: import('@/features/inspector/cct-notes').CCTNote[]; error?: string }>('listInspectorCategoryNotes', args.data);
+}
+
 export function loadAllInspectorNotes(args?: { data?: unknown }) {
   return invokeServerAction("loadAllInspectorNotes", args?.data);
 }

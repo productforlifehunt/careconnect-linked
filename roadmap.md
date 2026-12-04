@@ -1,3 +1,8 @@
+## Current request: Two category catalogue tabs (2026-12-04)
+- [x] Added tabs 5/6 using direct CCT324 a67=a56/a57 queries, independent of position/App bindings; one row per note ID, no note or relationship writes.
+- [x] Complete-category partial search covers titles, IDs, full bodies and versions, with multiple keywords, case/full-width normalization and Chinese composition support; display batches do not restrict searches.
+- [x] 14/14 category/query/search regression tests passed; automatic build OK. Signed-in researcher verified 207 data-type and 10,405 page/element notes, title/body/ID searches, #10828/#10885 expansion and empty results; zero page errors. Desktop and 390×844 screenshots reviewed; six tabs fit on mobile. Draftbit latest version/runtime not inspected; no compatibility claim.
+
 ## Current request: Resolve all remaining duplicate candidates (2026-12-04)
 - [x] API-reviewed 115/115 same-name groups and 558/558 overlapping positions; merged 254 true duplicate records, distinguished different controls by actual names, corrected 421 logic/composition categories and 299 ambiguous bindings using their existing exact element identities.
 - [x] Saved and independently read back 1,032 retained-note corrections; transferred 159 REL325 links, disconnected 164 old links, and verified all original relationships survive or point to canonical IDs. No removed ID remains in bodies, association metadata or relation endpoints; 10,140 retained records were untouched.
