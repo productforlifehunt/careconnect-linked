@@ -1,3 +1,10 @@
+## Current request: Unique note sources across all Apps (2026-12-04)
+- [x] API-read the complete 11,392-note catalogue and REL325, plus all 69 CCT and 138 REL definitions; scope includes other Apps.
+- [x] Existing 148 data-type notes name 148 distinct current resources: zero duplicate resource IDs; 59 resources lack a data-type note.
+- [ ] Read and resolve same-name/body/position candidates without merging unrelated controls or historical versions.
+- [ ] Merge confirmed duplicates, transfer bindings and relation metadata, and redirect explicit references to the retained note.
+- [ ] API-read back the complete final catalogue, all affected relations and source-of-truth coverage; no browser review requested.
+
 ## Current request: Logic notes in association tabs (2026-12-04)
 - [x] Read current CCT324 catalogue and explicit REL325 links; preserve note text, colours, locks and relation settings.
 - [x] Saved and read back 749/749 records: 726 a63 tab corrections and 8,359 additional position bindings across 28 existing logic notes. No new notes or body changes.
