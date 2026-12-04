@@ -23,7 +23,7 @@ export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (
   useEffect(() => {
     if (search) return;
     let live = true;
-    listInspectorNoteVersions().then(result => { if (live) { if (result.error) setFound(current => ({ ...current, error: result.error })); else setVersions(result.versions); } }).catch(error => { if (live) setFound(current => ({ ...current, error: String(error) })); });
+    listInspectorNoteVersions().then(result => { if (live) { if (result.error) { const error = result.error; setFound(current => ({ ...current, error })); } else setVersions(result.versions); } }).catch(error => { if (live) setFound(current => ({ ...current, error: String(error) })); });
     return () => { live = false; };
   }, [search]);
   useEffect(() => {

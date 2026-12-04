@@ -5,7 +5,7 @@ import { getWPToken } from "@/services/wp-auth";
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** REL325 related manual notes for the current CCT324 note: collapsed list, link/unlink/create, and an AI conflict check. */
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy, Search } from "lucide-react";
+import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NoteFilters } from './NoteFilters';
@@ -107,7 +107,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
     finally { if (active.current === id) setState((current) => ({ ...current, busy: false, activity: undefined })); }
   };
   const createVersion = async (note: Related) => {
-    const version = (copyVersion[note.id] || "").trim();
+    const version = displayNoteVersion(copyVersion[note.id] || "");
     if (!version) return;
     setCopyState({ sourceId: note.id, version, saving: true });
     setState({ busy: true, activity: `正在创建 v${version} 并更新关联列表…` });
@@ -344,7 +344,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                                   otherId: n.id,
                                   marks: e.marks ?? legacyNoteMarks(n.id),
                                   title: e.title.trim(),
-                                  version: e.version,
+                                  version: displayNoteVersion(e.version),
                                   text: e.text,
                                   todo: e.todo,
                                   aiLocked: !!e.aiLocked,
@@ -562,7 +562,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                         create: {
                           title: d.title.trim(),
                           marks: d.marks,
-                          version: d.version,
+                          version: displayNoteVersion(d.version),
                           text: d.text,
                           todo: d.todo,
                           relationVerified: d.relationVerified,

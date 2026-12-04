@@ -26,6 +26,7 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
   listInspectorPositionNotes: mocks.list,
   selectInspectorNote: mocks.select,
   searchInspectorNotes: mocks.search,
+  listInspectorNoteVersions: vi.fn(async () => ({ versions: [] })),
   saveInspectorNote: vi.fn(),
   duplicateInspectorNoteVersion: vi.fn(),
   unlinkInspectorPositionNote: mocks.unlink,

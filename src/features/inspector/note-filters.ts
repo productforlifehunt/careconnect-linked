@@ -1,6 +1,6 @@
 export type NoteFilters = { title: string; body: string; version: string };
 export const emptyNoteFilters: NoteFilters = { title: '', body: '', version: '' };
-export type SearchableNote = { id: string; title: string; text?: string; version?: string };
+export type SearchableNote = { id: string; title: string; text?: string | undefined; version?: string | undefined };
 
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase();
 export function searchTerms(value: string): string[] {
@@ -17,7 +17,7 @@ export function normalizeNoteVersion(value: string): string {
 export function displayNoteVersion(value?: string): string {
   try { return normalizeNoteVersion(value || ''); } catch { return value || ''; }
 }
-export function noteVersionOptions(notes: { version?: string }[]): string[] {
+export function noteVersionOptions(notes: { version?: string | undefined }[]): string[] {
   return [...new Set(notes.map(note => displayNoteVersion(note.version)).filter(Boolean))].sort((a, b) => Number(a) - Number(b));
 }
 export function filterNotes<T extends SearchableNote>(notes: T[], filters: NoteFilters): T[] {

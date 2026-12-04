@@ -23,6 +23,7 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
   updateRelatedNote: mocks.update,
   duplicateInspectorNoteVersion: mocks.duplicate,
   searchInspectorNotes: mocks.search,
+  listInspectorNoteVersions: vi.fn(async () => ({ versions: [] })),
 }));
 import { RelatedNotes } from "./RelatedNotes";
 
@@ -213,19 +214,19 @@ it("shows and saves a related note's to-do status", async () => {
 
 it("copies a related note with its version and opens the copy for editing on Yes", async () => {
   const original = { id: "202", title: "关联说明", version: "1.0", text: "正文", side: "child" as const, todo: false, verified: true, relationVerified: true, relationDetails: "依据" };
-  const copied = { id: "303", title: "关联说明", version: "2.0", text: "正文", todo: false, verified: true, relationVerified: true, relationDetails: "依据", key: "cct|303" };
-  mocks.list.mockResolvedValueOnce({ notes: [original] }).mockResolvedValueOnce({ notes: [original, { ...original, id: "303", version: "2.0" }] });
+  const copied = { id: "303", title: "关联说明", version: "2.00", text: "正文", todo: false, verified: true, relationVerified: true, relationDetails: "依据", key: "cct|303" };
+  mocks.list.mockResolvedValueOnce({ notes: [original] }).mockResolvedValueOnce({ notes: [original, { ...original, id: "303", version: "2.00" }] });
   mocks.duplicate.mockResolvedValue({ note: copied });
   render(<RelatedNotes noteId="101" />);
   await screen.findByRole("button", { name: /#202 · 关联说明/ });
   fireEvent.click(screen.getByRole("button", { name: "复制版本" }));
-  fireEvent.change(screen.getByRole("textbox", { name: "关联注释 202 新版本号" }), { target: { value: "2.0" } });
+  fireEvent.change(screen.getByRole("spinbutton", { name: "关联注释 202 新版本号" }), { target: { value: "2.0" } });
   fireEvent.click(screen.getByRole("button", { name: "创建新版本" }));
   await screen.findByText(/是否打开新版本继续编辑/);
-  expect(mocks.duplicate).toHaveBeenCalledWith({ data: { id: "202", version: "2.0" } });
+  expect(mocks.duplicate).toHaveBeenCalledWith({ data: { id: "202", version: "2.00" } });
   fireEvent.click(screen.getByRole("button", { name: "是，打开新版本" }));
   expect(screen.getByRole("button", { name: /#303 · 关联说明/ }).getAttribute("aria-expanded")).toBe("true");
-  expect(await screen.findByRole("textbox", { name: "关联注释版本" })).toHaveValue("2.0");
+  expect(await screen.findByRole("spinbutton", { name: "关联注释版本" })).toHaveValue(2);
 });
 
 it("color-only edits save exact ranges and reload from the note", async () => {

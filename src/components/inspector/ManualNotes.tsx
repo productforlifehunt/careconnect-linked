@@ -847,7 +847,7 @@ export function ManualNotes({
           id: selected,
           marks: marks ?? legacyNoteMarks(selected),
           title,
-          version,
+          version: displayNoteVersion(version),
           noteType: draftNoteType,
           tabOrder:
             savedNoteType === draftNoteType
@@ -942,7 +942,7 @@ export function ManualNotes({
     setState((current) => ({ ...current, saving: true, activity: `正在创建 v${copyVersion.trim()}…`, successMessage: undefined, error: undefined }));
     try {
       const result = await duplicate({
-        data: { id: selected, version: copyVersion.trim() },
+        data: { id: selected, version: displayNoteVersion(copyVersion) },
       });
       if (!result.note) throw new Error(result.error || "新版本创建失败。");
       setVersionCopy({ version: copyVersion.trim(), note: result.note });

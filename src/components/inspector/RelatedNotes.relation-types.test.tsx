@@ -19,6 +19,7 @@ vi.mock("@/lib/inspector-notes.functions", () => ({
   updateRelatedNote: mocks.update,
   duplicateInspectorNoteVersion: mocks.duplicate,
   searchInspectorNotes: mocks.search,
+  listInspectorNoteVersions: vi.fn(async () => ({ versions: [] })),
   setInspectorNoteCategory: mocks.category,
 }));
 
@@ -78,9 +79,13 @@ it.each([
   render(<RelatedNotes noteId="101" relationType={relationType} />);
   await screen.findByText(`${label} · 4 条`);
   const input = screen.getByRole("searchbox", { name: `搜索${label}` });
-  fireEvent.change(input, { target: { value: "cct21 护理" } });
+  fireEvent.change(screen.getByRole("searchbox", { name: `搜索${label}正文` }), { target: { value: "cct21 护理" } });
+  fireEvent.change(input, { target: { value: "cct21" } });
+  expect(screen.getByText("没有匹配的笔记")).toBeDefined();
+  fireEvent.change(input, { target: { value: "" } });
   expect(screen.getByRole("button", { name: /#203 · 页面 3/ })).toBeDefined();
   expect(screen.queryByRole("button", { name: /#201 · 页面 1/ })).toBeNull();
+  fireEvent.change(screen.getByRole("searchbox", { name: `搜索${label}正文` }), { target: { value: "" } });
   fireEvent.change(input, { target: { value: "#204" } });
   expect(screen.getByRole("button", { name: /#204 · 页面 4/ })).toBeDefined();
   fireEvent.change(input, { target: { value: "面 2" } });

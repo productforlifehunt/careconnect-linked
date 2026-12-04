@@ -97,7 +97,7 @@ it("loads and saves the relation review fields when editing a page note", async 
   expect(mocks.save).toHaveBeenCalledWith({
     data: expect.objectContaining({
       id: "101",
-      version: "1.0",
+      version: "1.00",
       relationVerified: true,
       relationDetails: "保存后的核对依据",
       text: "已有内容",
@@ -120,7 +120,7 @@ it("enables save after one character in the note body and reports failures", asy
 });
 
 it("copies a new version and switches the current position only after Yes", async () => {
-  const copied = { ...original, key: "cct|102", id: "102", version: "2.0" };
+  const copied = { ...original, key: "cct|102", id: "102", version: "2.00" };
   mocks.load.mockResolvedValue({ notes: [original] });
   mocks.list.mockResolvedValue({ notes: [original] });
   mocks.duplicate.mockResolvedValue({ note: copied });
@@ -128,12 +128,12 @@ it("copies a new version and switches the current position only after Yes", asyn
   render(<ManualNotes noteKey="page|/care-circle" scope="page" page="/care-circle" label="群组" />);
   await screen.findByDisplayValue("已有内容");
   fireEvent.click(screen.getByRole("button", { name: /复制为新版本/ }));
-  fireEvent.change(screen.getByRole("textbox", { name: "新版本号" }), { target: { value: "2.0" } });
+  fireEvent.change(screen.getByRole("spinbutton", { name: "新版本号" }), { target: { value: "2.0" } });
   fireEvent.click(screen.getByRole("button", { name: "创建新版本" }));
   await screen.findByText(/是否切换到新版本继续编辑/);
-  expect(mocks.duplicate).toHaveBeenCalledWith({ data: { id: "101", version: "2.0" } });
+  expect(mocks.duplicate).toHaveBeenCalledWith({ data: { id: "101", version: "2.00" } });
   fireEvent.click(screen.getByRole("button", { name: "是，切换" }));
-  await waitFor(() => expect(screen.getByDisplayValue("2.0")).toBeDefined());
+  await waitFor(() => expect(screen.getByDisplayValue("2.00")).toBeDefined());
   expect(mocks.select).toHaveBeenCalledWith({ data: expect.objectContaining({ key: original.key, id: "102", scope: "page", page: "/care-circle" }) });
 });
 it.each(['b55', 'b56'] as const)('saves the AI lock without altering the %s note text', async (noteType) => {
