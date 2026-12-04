@@ -1,3 +1,9 @@
+## Current request: Resolve all remaining duplicate candidates (2026-12-04)
+- [ ] Review all 115 same-name groups and 558 overlapping positions using fresh API records, exact bindings, existing authoritative rules and preserved colour spans.
+- [ ] Merge true duplicates, retain distinguishable controls under precise names, move broad logic notes out of description tabs, and redirect references and REL325 links to canonical IDs.
+- [ ] Resolve nutrition rule contradictions without changing protected text or unrelated app behaviour; verify all writes and remaining cardinality through API only.
+- [ ] Save itemised evidence and report any protected/locked or external blockers accurately; Draftbit not runtime-verified.
+
 ## Current request: Unique note sources across all Apps (2026-12-04)
 - [x] API-read the complete 11,392-note catalogue and REL325, plus all 69 CCT and 138 REL definitions; scope includes other Apps.
 - [x] Initial 148 data-type notes name 148 distinct current resources. Created and read back the 59 missing resource notes from actual field/option/object definitions, using existing CCT324 only; final 69 CCT + 138 REL resources each have exactly one a56 note. No resource schema or permissions changed.
