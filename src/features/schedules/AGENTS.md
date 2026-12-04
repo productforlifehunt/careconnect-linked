@@ -1,0 +1,1 @@
+- CCT 187 medicine and health check-in create/update paths share `scheduleTimeColumns` for a57/a58/a66, preserve a68/a69 on ordinary time edits, and read recurrence through `src/features/schedules/recurrence.ts`; never read/write a90, because shared dictionary-backed serialization prevents time-storage drift.

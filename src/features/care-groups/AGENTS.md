@@ -1,0 +1,1 @@
+- Each care group has one link, /care-circle/<id> (NotchSafety: /circle/<id>), built only by `src/features/care-groups/join-link.ts`; old /group, ?group, /join/<token> only forward to it. Join codes are CCT200 rows (a64/a65, REL222) and never enter a URL; pending REL223 rows are admin invites only, so only accepted rows count as membership.

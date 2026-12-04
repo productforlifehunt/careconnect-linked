@@ -1,4 +1,3 @@
-
 <!-- LOVABLE:BEGIN -->
 - All inspector note lists share the manual uniqueness selector backed only by CCT324 a68 with read-back and ID-scoped UI events, because content/relationship review and uniqueness review are separate.
 - Inspector catalogue, position, related and picker lists share field-separated note filters; server picker filters intersect before limiting results, because body matches must never contaminate title/ID searches.
@@ -38,8 +37,6 @@ These replace the older TanStack-specific architecture notes below as the user's
 - The shared AI message renderer loads the Mermaid engine only when a diagram renders, so diagram dependency initialization cannot blank every sub-app at startup.
 - The root route mounts site/auth providers only after the browser mounts, because brand and language come from the browser tab and must not mismatch the server render.
 - Standalone sub-apps are lazy-loaded only when their site is selected, so unrelated research, survey and safety pages cannot delay care-homepage initialization.
-- Care-app location views and information-card location panels all render `src/components/care/LocationCard.tsx`; information cards use its read-only mode for their REL220-associated person, without management queries or viewer-position fallback, so map rendering cannot drift or show the wrong person. Live/emergency sharing permission is read from CCT 258 via `src/features/location/sharing-flags.ts`.
-- Live sharing and emergency answers are written by `LocationSharingAgent` on the shared person's own device while the app is open, because a web app cannot read someone's position remotely.
 - All runtime brand icons render through BrandIcon using one shared square silhouette; favicon artwork derives from that renderer, preventing shape and language drift across surfaces.
 
 - Information-card links use the existing card item ID and the shared viewer checks current visibility; sharing only copies/sends the URL, avoiding duplicate token/expiry/revocation state.
@@ -54,7 +51,6 @@ These replace the older TanStack-specific architecture notes below as the user's
 - The `sick` site (`/?__site=sick`) is a standalone one-picture sick-leave notice (`src/pages/sick/SickApp.tsx`) with no words, no app shell and no brand; it stays link-only (noindex) and its right-click, drag and long-press save paths are blocked only as a deterrent, because a browser that can display a picture can always have it captured.
 - `src/integrations/wp-schema.ts` carries live-GUI-verified corrections that `scripts/build-truth.mjs`/`gen-wp-constants.mjs` do not reproduce; patch it in place and never regenerate it wholesale, because regeneration silently drops verified fields and relation numbers.
 - Comments and votes are addressed by dictionary relation number (`R.*`: comments 150/143/229/236 with replies 142; votes 166 post / 167 comment), never by entity-name strings, so a caller cannot route a write to the wrong relation.
-- CCT 187 medicine and health check-in create/update paths share `scheduleTimeColumns` for a57/a58/a66, preserve a68/a69 on ordinary time edits, and read recurrence through `src/features/schedules/recurrence.ts`; never read/write a90, because shared dictionary-backed serialization prevents time-storage drift.
 - A CCT 161 dose log names the dose it answers in a88 Scheduled date and links to its plan only through REL191, so per-dose status is derived, never written onto the plan.
 - Inbox, care navigation and dashboard derive unread totals through useInboxCounts (unread notifications plus unread conversations); read marks are account-scoped device state, and total/read counters are explicitly separated so badges cannot drift or misrepresent message volume.
 - Community ownership compares normalized existing WordPress author/session identities; profile loading cannot determine ownership, and no new relationship or account name is created by this comparison.
@@ -64,11 +60,6 @@ These replace the older TanStack-specific architecture notes below as the user's
 - Family voice previews, original playback and AI-call playback explicitly use constant full HTML audio volume without gain ramps or sentence-level replays, preserving the provider's complete returned audio.
 - Cared-one tool views remount when the selected person or tool changes, because in-progress recordings and transient playback state must not carry across people.
 - Dashboard, person badges, summaries and care-task lists share the dictionary-backed pending-task selector; count links open the first matching person's task tool so totals remain traceable without new relations.
-- Zone path editing uses a browser-only Leaflet overlay and sampled curve boundaries in the existing polygon field; no new CCT/REL or hidden control-point storage is introduced, so saved containment checks follow the visible boundary.
-- Each care group has one link, /care-circle/<id> (NotchSafety: /circle/<id>), built only by `src/features/care-groups/join-link.ts`; old /group, ?group, /join/<token> only forward to it. Join codes are CCT200 rows (a64/a65, REL222) and never enter a URL; pending REL223 rows are admin invites only, so only accepted rows count as membership.
-- The researcher read-write inspector (src/components/inspector, src/features/inspector) only observes: it records requests in wordpress-client (holding back every non-GET there in Select mode; Browse mode saves normally) and only observes other fetches (store operations, app server functions by export/action), and its AI explanation server function re-verifies the researcher WP token; code references are re-read from current source on every click (no stored index), because a saved map drifts from the code.
-- Inspector notes: CCT324 a55/a56 store the title and body; a57 identifies the app (new ChallengeD notes use `ChallengeD`); a59 `inspectorBindings` stores site/page/element positions while preserving other metadata, and a63/a64 store the note type and tab order. One note can have multiple position bindings; REL325 stores related-note links and note-version links. Researcher-gated.
-- Emergency toggle uses shared flags to prevent permission drift.
 
 ## Lovable ↔ Draftbit sync compatibility (must keep)
 
@@ -89,8 +80,9 @@ These replace the older TanStack-specific architecture notes below as the user's
     - Never claim the other editor is compatible without its real install/build/runtime evidence. If a host reports a missing output directory, inspect its actual job logs and supported deployment adapters; never fabricate output, remove SSR or silently migrate frameworks.
     - Edit in one environment at a time. Pause writes during concurrent editing or repository-replacement prompts; preserve the intended latest repository version, never automatically restore old work or force-push. Report tested items, failures and unverified environments separately.
 - 严禁画蛇添足，严禁添加没有明确要求的功能，严禁添加没有明确要求的限制性代码和指令，严禁把声明性文字，比如我已100%完成，100%显示真实数据，没有mock这种开发会话写入前端UI，前端UI是对普通用户使用的，不是给开发者交流的，严禁画蛇添足，任何没有100%必要的限制，类型检测，逻辑，fallback等都不要加，只做100%有必要且我明确要求做的
-- App测试账号，researcher 密码：superstrongpassword 一切开发务必使用前端页面显示最快的方式，严禁偷懒做成序列读取，务必用前端用户显示最快的速度读写显示数据和元件
+- App测试账号，researcher 密码：[REDACTED] 一切开发务必使用前端页面显示最快的方式，严禁偷懒做成序列读取，务必用前端用户显示最快的速度读写显示数据和元件
     
 
 - Hosted production builds enter through `src/worker.ts` (default fetch handler only) with a web-stream `entry.server.tsx` and `scripts/worker-require-shim.ts` replacing `createRequire`, because the Worker host rejects non-handler exports and has no CommonJS require; builds with REACT_ROUTER_BUILD_DIRECTORY keep the standard React Router server build.
 
+- Rules for inspector notes and the researcher inspector are in `src/features/inspector/AGENTS.md`, location and zone rules in `src/features/location/AGENTS.md`, care-group link rules in `src/features/care-groups/AGENTS.md`, and schedule time-storage rules in `src/features/schedules/AGENTS.md`.
