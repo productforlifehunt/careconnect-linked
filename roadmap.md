@@ -1,3 +1,12 @@
+## Current request: Logic notes in association tabs (2026-12-04)
+- [x] Read current CCT324 catalogue and explicit REL325 links; preserve note text, colours, locks and relation settings.
+- [x] Saved and read back 749/749 records: 726 a63 tab corrections and 8,359 additional position bindings across 28 existing logic notes. No new notes or body changes.
+- [x] Read back 27/27 precise-association corrections: added 1,550 bindings and removed 1,464 over-broad shared-page element bindings; preserved bodies, marks, locks and REL325.
+- [x] Reused research/ESM and dashboard-settings logic (5/5 saves, 429 bindings), plus cart/favorites/facility search (2/2 saves, 280 bindings). Corrected remaining 9/9 research page/element notes to description tab.
+- [x] Signed-in researcher dashboard check: #11585/#11586/#11587/#11588 are in association tab, absent from description tab; screenshot reviewed, zero page errors. No whole-site visual-review claim.
+- [ ] Remaining association coverage: 202/224 page positions and 5,693/6,496 element positions have directly bound logic; 22 page and 803 element positions have no confirmed corresponding existing logic in this pass. Full list: docs/inspector/note-placement-remaining-2026-12-04.json. Do not attach unrelated notes just to increase coverage.
+- Full browser review remains deferred by the user's preceding instruction; Draftbit not inspected. No application-code or WordPress-schema changes.
+
 ## Current request: Reusable names across our App notes (2026-12-04)
 - [x] Read current #10770 and resolve our notes through existing bindings and REL325 links; do not modify other apps' unrelated notes.
 - [x] User separately authorized reference-only edits in locked #10658/#10590/#10589/#6866/#6861/#6859/#6858/#6856; preserve red/yellow/orange text and lock state.
