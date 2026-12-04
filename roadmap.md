@@ -1,3 +1,10 @@
+## Current request: Reusable names across our App notes (2026-12-04)
+- [x] Read current #10770 and resolve our notes through existing bindings and REL325 links; do not modify other apps' unrelated notes.
+- [x] User separately authorized reference-only edits in locked #10658/#10590/#10589/#6866/#6861/#6859/#6858/#6856; preserve red/yellow/orange text and lock state.
+- [x] Saved 293 additional notes (215 titles, 292 bodies), including notification/other names, authorized locked-note references and #10777 rich text; all 293 writes returned success. #10777 title additionally simplified to its actual page name.
+- [x] Preserved all protected red/yellow/orange text, other metadata, locks and relations. Existing IDs identify uniquely resolved references; 21 internal headings/ambiguous mentions had their obsolete qualifiers removed without inventing standalone IDs.
+- Browser review and post-save readback intentionally deferred by user; write success is not verified rendering. Draftbit not inspected.
+
 ## Current request: Complete four dashboard composite notes (2026-12-02)
 - [x] Re-read latest #10770 and inspect the real dashboard implementation plus existing reusable notes.
 - [x] Complete #11585 cared-one overview, #11586 today schedule, #11587 smart briefing and #11588 personal status overview without changing their bindings, categories or locks.
