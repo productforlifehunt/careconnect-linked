@@ -49,6 +49,7 @@ export const WP = {
         "待完成": "a65",
         "严禁ai编辑": "a66", // User-created Switcher, verified through /afresh GUI 2026-11-10.
         "App分类": "a57", // Radio, GUI 2026-12-02: b55 通用 / b56 Notch系独有 / b57 Care系独有.
+        "唯一性核对": "a68", // User screenshot 2026-12-05: b55 已核对 / b56 未核对.
         "笔记类别": "a67", // User-created Radio, GUI 2026-11-29: a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他 / a59 复合总功能逻辑.
       },
       opt: {

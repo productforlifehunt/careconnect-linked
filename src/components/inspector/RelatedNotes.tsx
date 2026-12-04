@@ -1,3 +1,4 @@
+import { NoteUniquenessSelect } from './NoteUniquenessSelect';
 import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
 import { moveNote, sortRelatedNotes, type NoteOrderGroup } from '@/features/inspector/note-order';
 import { inspectorNotesCache } from "@/features/inspector/notes-cache";
@@ -24,7 +25,7 @@ import type { ConflictReport } from '@/features/inspector/conflict-report';
 import type { CCTNote } from '@/features/inspector/cct-notes';
 import { ConflictReportView } from './ConflictReportView';
 
-type Related = { order?: Record<string, number>; category?: string | undefined; appScope?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
+type Related = { order?: Record<string, number>; category?: string | undefined; appScope?: string | undefined; uniqueness?: string | undefined; relationTypes?: string[] | undefined; marks?: Mark[] | undefined; id: string; title: string; version: string; text: string; side: "parent" | "child"; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 type Edit = { marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; aiLocked?: boolean | undefined; verified: boolean; relationVerified: boolean; relationDetails: string };
 
 type RelatedNotesProps = { noteId: string; relationType?: "b56" | "b57" | "b58" };
@@ -32,6 +33,15 @@ type RelatedSource = { notes: Related[]; loading?: boolean; error?: string | und
 
 export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
   const [source, setSource] = useState<RelatedSource>({ notes: [], loading: true });
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, uniqueness } = (event as CustomEvent<{ id: string; uniqueness: string }>).detail;
+      setSource(current => ({ ...current, notes: current.notes.map(note => note.id === id ? { ...note, uniqueness } : note) }));
+    };
+    window.addEventListener('inspector-note-uniqueness-changed', changed);
+    return () => window.removeEventListener('inspector-note-uniqueness-changed', changed);
+  }, []);
+
   useEffect(() => {
     const changed = (event: Event) => {
       const { id, appScope } = (event as CustomEvent<{ id: string; appScope: string }>).detail;
@@ -194,6 +204,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
             <div className="flex items-start gap-1">
             <NoteCategorySelect id={n.id} value={n.category} disabled={busy} />
             <NoteAppScopeSelect id={n.id} value={n.appScope} disabled={busy} />
+                <NoteUniquenessSelect id={n.id} value={n.uniqueness} disabled={busy} />
             <Button
               size="sm"
               variant="outline"

@@ -1,3 +1,4 @@
+import { NoteUniquenessSelect } from './NoteUniquenessSelect';
 import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** Researcher manual notes for the selected element or the whole page, saved privately so they survive refresh/close. */
@@ -142,6 +143,16 @@ export function ManualNotes({
   const [categoryFilters, setCategoryFilters] = useState<Record<InspectorNoteType, string>>({ b55: "all", b56: "all" });
   const [searchFilters, setSearchFilters] = useState({ b55: emptyNoteFilters, b56: emptyNoteFilters });
   const [positionNotes, setPositionNotes] = useState<CCTNote[]>([]);
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, uniqueness } = (event as CustomEvent<{ id: string; uniqueness: string }>).detail;
+      setPositionNotes(items => items.map(item => item.id === id ? { ...item, uniqueness } : item));
+      oneCache.clear(); inspectorNotesCache.reset();
+    };
+    window.addEventListener('inspector-note-uniqueness-changed', changed);
+    return () => window.removeEventListener('inspector-note-uniqueness-changed', changed);
+  }, []);
+
   useEffect(() => {
     const changed = (event: Event) => {
       const { id, appScope } = (event as CustomEvent<{ id: string; appScope: string }>).detail;
@@ -1129,6 +1140,7 @@ export function ManualNotes({
                 </Button>
                 <NoteCategorySelect id={note.id} value={note.category} disabled={state.saving || !ready} />
                 <NoteAppScopeSelect id={note.id} value={note.appScope} disabled={state.saving || !ready} />
+                <NoteUniquenessSelect id={note.id} value={note.uniqueness} disabled={state.saving || !ready} />
                 <Button
                   type="button"
                   size="sm"

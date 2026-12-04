@@ -464,3 +464,13 @@ export async function createInspectorCatalogueNote(rawData: unknown, request: Re
     return { id: await createPlainNote({ ...data, relationVerified: false, relationDetails: '' }, wpToken(request)) };
   } catch (error) { return { error: error instanceof Error ? error.message : '新建笔记失败' }; }
 }
+
+export async function setInspectorNoteUniqueness(rawData: unknown, request: Request) {
+  const data = z.object({ id: noteId, uniqueness: z.enum(["b55", "b56"]) }).parse(rawData);
+  const denied = await researcherOnly(request);
+  if (denied) return { error: denied };
+  try {
+    const { setNoteUniqueness } = await import("./inspector-notes.server");
+    return { note: await setNoteUniqueness(data.id, data.uniqueness, wpToken(request)) };
+  } catch (error) { return { error: error instanceof Error ? error.message : "唯一性核对保存失败" }; }
+}

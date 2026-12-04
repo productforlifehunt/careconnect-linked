@@ -1,3 +1,4 @@
+import { NoteUniquenessSelect } from './NoteUniquenessSelect';
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
@@ -5,7 +6,7 @@ import { searchInspectorNotes, listInspectorNoteVersions } from "@/lib/inspector
 import { NoteFilters } from './NoteFilters';
 import { emptyNoteFilters, noteVersionOptions, displayNoteVersion } from '@/features/inspector/note-filters';
 
-export type NotePick = { id: string; title: string; version?: string | undefined; verified: boolean };
+export type NotePick = { uniqueness?: string | undefined; id: string; title: string; version?: string | undefined; verified: boolean };
 export type NoteSearch = (q: string, status: "all" | "verified" | "unverified", body: string, version: string, appScope?: string) => Promise<NotePick[]>;
 
 /**
@@ -19,6 +20,14 @@ export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (
   const [versions, setVersions] = useState<string[]>([]);
   const [status, setStatus] = useState<"all" | "verified" | "unverified">("all");
   const [found, setFound] = useState<{ loading: boolean; rows: NotePick[]; error?: string }>({ loading: true, rows: [] });
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, uniqueness } = (event as CustomEvent<{ id: string; uniqueness: string }>).detail;
+      setFound(current => ({ ...current, rows: current.rows.map(note => note.id === id ? { ...note, uniqueness } : note) }));
+    };
+    window.addEventListener('inspector-note-uniqueness-changed', changed);
+    return () => window.removeEventListener('inspector-note-uniqueness-changed', changed);
+  }, []);
   const query = filters.title;
   useEffect(() => {
     if (search) return;
@@ -54,10 +63,13 @@ export function NoteSearchList({ onPick, exclude, search, onClose }: { onPick: (
       <div className="h-72 resize-y overflow-y-auto overscroll-contain p-1">
         {found.loading && results.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">搜索中…</p> : found.error ? <p className="py-6 text-center text-sm text-destructive">{found.error}</p> : results.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">没有找到注释</p> :
           results.map((n) => (
-            <Button key={n.id} type="button" variant="ghost" onClick={() => onPick(n)} className="flex h-auto w-full justify-start gap-2 rounded-sm px-2 py-1.5 text-left text-sm font-normal">
+            <div key={n.id} className="flex flex-wrap items-center gap-1">
+            <Button type="button" variant="ghost" onClick={() => onPick(n)} className="flex h-auto w-full justify-start gap-2 rounded-sm px-2 py-1.5 text-left text-sm font-normal">
               <span className="min-w-0 truncate">{n.title}{n.version ? ` · v${displayNoteVersion(n.version)}` : " · 未设置版本"} · #{n.id}</span>
               <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground">{n.verified ? "已手动核对" : "未手动核对"}</span>
             </Button>
+            <NoteUniquenessSelect id={n.id} value={n.uniqueness} />
+            </div>
           ))}
         {results.length >= 60 && <p className="px-2 py-1 text-xs text-muted-foreground">只显示最新 60 条，请输入更多字缩小范围</p>}
       </div>

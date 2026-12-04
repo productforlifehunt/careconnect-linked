@@ -87,3 +87,7 @@ export function setInspectorNoteAppScope(args?: { data?: unknown }) {
 export function createInspectorCatalogueNote(args: { data: { category: 'a56' | 'a57'; appScope: string; title: string; text: string; version: string; marks?: import('@/features/inspector/note-marks').Mark[] | undefined } }) {
   return invokeServerAction<{ id?: string; error?: string }>('createInspectorCatalogueNote', args.data);
 }
+
+export function setInspectorNoteUniqueness(args: { data: { id: string; uniqueness: string } }) {
+  return invokeServerAction<{ note?: import('@/features/inspector/cct-notes').CCTNote; error?: string }>('setInspectorNoteUniqueness', args.data);
+}

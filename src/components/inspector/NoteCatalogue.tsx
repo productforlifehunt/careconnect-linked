@@ -1,3 +1,4 @@
+import { NoteUniquenessSelect } from './NoteUniquenessSelect';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react';
@@ -52,6 +53,14 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
     window.addEventListener('inspector-note-app-scope-changed', changed);
     return () => window.removeEventListener('inspector-note-app-scope-changed', changed);
   }, [category, queryClient]);
+  useEffect(() => {
+    const changed = (event: Event) => {
+      const { id, uniqueness } = (event as CustomEvent<{ id: string; uniqueness: string }>).detail;
+      queryClient.setQueryData<CCTNote[]>(['inspector-category-notes', getWPToken(), category], current => current?.map(note => note.id === id ? { ...note, uniqueness } : note));
+    };
+    window.addEventListener('inspector-note-uniqueness-changed', changed);
+    return () => window.removeEventListener('inspector-note-uniqueness-changed', changed);
+  }, [category, queryClient]);
   const matches = useMemo(() => searchNoteCatalogue(query.data || [], filters), [query.data, filters]);
   const versions = useMemo(() => noteVersionOptions(query.data || []), [query.data]);
   return <section className="space-y-3" aria-label={label} data-testid={`note-catalogue-${category}`}>
@@ -65,8 +74,9 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
           {open[note.id] ? <ChevronDown className="mt-0.5 h-4 w-4 shrink-0" /> : <ChevronRight className="mt-0.5 h-4 w-4 shrink-0" />}
           <span className="min-w-0 break-words">{note.title}<span className="block text-xs font-normal text-muted-foreground">#{note.id}{note.version ? ` · v${displayNoteVersion(note.version)}` : ''} · {note.verified ? '已手动核对' : '未手动核对'}</span></span>
         </Button>
-        <div className="flex items-center justify-between gap-2 px-3 pb-3">
+        <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
           <NoteAppScopeSelect id={note.id} value={note.appScope} />
+                <NoteUniquenessSelect id={note.id} value={note.uniqueness} />
           <Button variant="ghost" size="icon" aria-label={`删除笔记 #${note.id}`} title="删除笔记" onClick={() => { setDeleteError(''); setDeleteTarget(note); }}><Trash2 className="h-4 w-4" /></Button>
         </div>
         {open[note.id] && <div className="space-y-3 border-t border-border p-2">

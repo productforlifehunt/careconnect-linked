@@ -22,6 +22,8 @@ export interface CCTNote extends SourceAnnotation {
   category?: string | undefined;
   /** CCT324 a57 App分类：b55 通用 / b56 Notch系独有 / b57 Care系独有。 */
   appScope?: string | undefined;
+  /** CCT324 a68: b55 已核对 / b56 未核对; independent of content/relation checks. */
+  uniqueness?: string | undefined;
   locked?: boolean | undefined;
   /** CCT324 a65: note is still being edited. */
   todo?: boolean | undefined;
@@ -59,6 +61,7 @@ export function replaceCCTNote(notes: Map<string, SourceAnnotation>, updated: CC
         noteType: updated.noteType,
         tabOrder: updated.tabOrder,
         category: updated.category,
+        uniqueness: updated.uniqueness,
         todo: updated.todo,
         aiLocked: updated.aiLocked,
         updatedAt: updated.updatedAt,

@@ -132,6 +132,7 @@ type CCTRow = {
   a65?: string | boolean | number | null;
   a66?: string | boolean | number | null;
   a67?: string | null;
+  a68?: string | null;
   cct_modified?: string;
 };
 const NOTE_FIELDS = WP.cct["324"].f;
@@ -188,6 +189,7 @@ function mapRow(row: CCTRow): CCTNote {
     tabOrder: tabOrder !== undefined && Number.isFinite(tabOrder) ? tabOrder : undefined,
     category: row[NOTE_FIELDS["笔记类别"]] || undefined,
     appScope: row.a57 || undefined,
+    uniqueness: row.a68 || "b56",
     todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
     aiLocked: noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]),
     verified: row.a58 === "b55",
@@ -363,7 +365,7 @@ export async function searchNotes(
   version = '',
   appScope = '',
 ): Promise<
-  { id: string; title: string; version: string; verified: boolean }[]
+  { id: string; title: string; version: string; verified: boolean; uniqueness: string }[]
 > {
   const words = searchTerms(q);
   const shared: { field: string; operator: string; value: string | string[] }[] = searchTerms(body).map(value => ({ field: 'a56', operator: 'LIKE', value }));
@@ -405,6 +407,7 @@ export async function searchNotes(
   return rows.slice(0, 60).map((r) => ({
     id: String(r._ID),
     title: r.a55 || "",
+    uniqueness: r.a68 || "b56",
     version: r[NOTE_FIELDS["版本"]] || "",
     verified: r.a58 === "b55",
   }));
@@ -809,6 +812,7 @@ export interface RelatedNote {
   id: string;
   category?: string | undefined;
   appScope?: string | undefined;
+  uniqueness?: string | undefined;
   title: string;
   version: string;
   text: string;
@@ -893,6 +897,7 @@ export async function readRelatedNotes(
       id: nid,
       category: row[NOTE_FIELDS["笔记类别"]] || undefined,
       appScope: row.a57 || undefined,
+    uniqueness: row.a68 || "b56",
       title: row.a55 || "",
       text: row.a56 || "",
       marks: readNoteMarks(row.a59),
@@ -1343,5 +1348,15 @@ export async function setNoteAppScope(id: string, appScope: string, token?: stri
   const saved = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
   if (String(saved._ID) !== id || saved.a57 !== appScope)
     throw new Error(`笔记 #${id} 的App分类保存后核对不一致。`);
+  return mapRow(saved);
+}
+
+/** Only manual uniqueness classification changes; no content, locks or relations are written. */
+export async function setNoteUniqueness(id: string, uniqueness: string, token?: string) {
+  const field = NOTE_FIELDS["唯一性核对"];
+  await wp(`/${id}`, "POST", { [field]: uniqueness }, token);
+  const saved = (await wp(`/${id}`, "GET", undefined, token)) as CCTRow;
+  if (String(saved._ID) !== id || saved[field] !== uniqueness)
+    throw new Error(`笔记 #${id} 的唯一性核对保存后核对不一致。`);
   return mapRow(saved);
 }
