@@ -1311,7 +1311,7 @@ export default function ReadWriteInspector() {
                   ? "元素 / Element"
                   : t === "page"
                     ? "整页 / Page"
-                    : t === "site" ? "全子App" : t === "allSites" ? "所有子App" : t === 'dataTypes' ? '5. 所有数据类型' : t === 'pageElements' ? '6. 所有动态读写元素' : '7. 所有页面'}
+                    : t === "site" ? "全子App" : t === "allSites" ? "所有子App" : t === 'dataTypes' ? '所有数据类型' : t === 'pageElements' ? '所有动态读写元素' : '所有页面'}
               </Button>
             ))}
           </div>
