@@ -1,3 +1,8 @@
+## Current request: All list-card notes (2026-12-05)
+- [ ] Audit every list-card source across the App against current CCT324 notes and REL325 links.
+- [ ] Reuse independent page/element notes and repair confirmed missing card-to-logic links; preserve locked text and colours. User explicitly authorised REL325 additions to locked logic notes only (2026-12-05 01:10 UTC).
+- [ ] Visually verify changed notes and card positions in the signed-in App; report exact coverage and blockers.
+
 ## Current request: Catalogue scope, creation and deletion
 - [x] Shared title/body searches intersect with App scope and version; scope sits top-right, version bottom-right.
 - [x] Category 5/6 show editable App scope and delete; top/bottom create controls create category notes without bindings or relations.
