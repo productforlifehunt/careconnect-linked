@@ -1,3 +1,10 @@
+## Current request: Finish page/element note separation (2026-12-05)
+- [x] Exclude unrelated sleep/exercise notes and retain their original afresh-all bindings; user explicitly rejected cross-App association.
+- [x] Replace deleted reference IDs #10901 and #10890 in #6864/#6865 with existing canonical #10885 after specific second confirmation; API readback preserves bindings and locks.
+- [ ] Browser-check all converted page/element note text, colours and related lists, including the two corrected references.
+- [ ] Audit remaining current-App logic references and missing #6413 replacements against actual canonical evidence.
+- [ ] Draftbit v2 runtime/revision and inaccessible Remix workspace remain unverified; do not claim compatibility.
+
 ## Current request: All list-card notes (2026-12-05)
 - [x] Inventoried 330 repeated JSX roots outside inspector; 165 broad card/control candidates audited against 11,175 notes. 137 have exact source-bound descriptions and logic; 28 need scope/identity review (includes navigation/selectors).
 - [x] Checked 71 first-pass relations, reused 20 existing card notes and created only three independent care-tip card notes (#11707–#11709). All existing text/colours/locks retained. User specifically authorised locked logic REL325 additions.
