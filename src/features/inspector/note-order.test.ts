@@ -7,7 +7,7 @@ it('stores ordering in a59 without losing bindings, colours or other panels', ()
   expect(saved).toEqual({ ...original, inspectorRelatedOrder: { ...original.inspectorRelatedOrder, '6413|b58-data': 1 } });
   expect(relatedNoteOrder(JSON.stringify(saved))['6413|b58-data']).toBe(1);
 });
-it.each(['all', 'b56', 'b57', 'b58-data', 'b58-elements'] as const)('reads back independent %s ordering', group => {
+it.each(['all', 'b56', 'b57', 'b58-data', 'b58-pages', 'b58-elements'] as const)('reads back independent %s ordering', group => {
   const notes = [{ id: '201', order: { [`6413|${group}`]: 2 } }, { id: '202', order: { [`6413|${group}`]: 1 } }, { id: '203' }];
   expect(sortRelatedNotes(notes, '6413', group).map(note => note.id)).toEqual(['202', '201', '203']);
   expect(sortRelatedNotes(notes, '999', group).map(note => note.id)).toEqual(['201', '202', '203']);

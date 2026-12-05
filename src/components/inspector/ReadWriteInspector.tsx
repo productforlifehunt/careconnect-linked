@@ -81,7 +81,7 @@ function accountMatches(text: string): string[] {
     .map(([k, v]) => `${k} = “${String(v).slice(0, 60)}”`);
 }
 
-type Tab = "element" | "page" | "site" | "allSites" | "dataTypes" | "pageElements";
+type Tab = "element" | "page" | "site" | "allSites" | "dataTypes" | "pageElements" | "pages";
 type Sub = "rw" | "ai" | "notes";
 
 function useRecorded(): RecordedRequest[] {
@@ -398,7 +398,7 @@ export default function ReadWriteInspector() {
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<Tab>("element");
   const [sub, setSub] = useState<Sub>("rw");
-  const catalogueTab = tab === 'dataTypes' || tab === 'pageElements';
+  const catalogueTab = tab === 'dataTypes' || tab === 'pageElements' || tab === 'pages';
   const [notes, setNotes] = useState<{ element: string; page: string; site: string; allSites: string }>({
     element: "",
     page: "",
@@ -1300,7 +1300,7 @@ export default function ReadWriteInspector() {
           </div>
           {toolStatus && <p role="status" className="px-3 py-1 text-xs text-muted-foreground">{toolStatus}</p>}
           <div className="grid grid-cols-2 gap-1 border-b border-border p-2 text-xs">
-            {(["element", "page", "site", "allSites", "dataTypes", "pageElements"] as Tab[]).map((t) => (
+            {(["element", "page", "site", "allSites", "dataTypes", "pageElements", "pages"] as Tab[]).map((t) => (
               <Button
                 key={t}
                 size="sm"
@@ -1311,7 +1311,7 @@ export default function ReadWriteInspector() {
                   ? "元素 / Element"
                   : t === "page"
                     ? "整页 / Page"
-                    : t === "site" ? "全子App" : t === "allSites" ? "所有子App" : t === 'dataTypes' ? '5. 所有数据类型' : '6. 所有页面/元素'}
+                    : t === "site" ? "全子App" : t === "allSites" ? "所有子App" : t === 'dataTypes' ? '5. 所有数据类型' : t === 'pageElements' ? '6. 所有动态读写元素' : '7. 所有页面'}
               </Button>
             ))}
           </div>
@@ -1337,6 +1337,7 @@ export default function ReadWriteInspector() {
           >
             {tab === 'dataTypes' && <NoteCatalogue key="dataTypes" category="a56" />}
             {tab === 'pageElements' && <NoteCatalogue key="pageElements" category="a57" />}
+            {tab === 'pages' && <NoteCatalogue key="pages" category="a60" />}
             <div className={tab === "site" && sub === "rw" ? "" : "hidden"}>
               <SiteAnalysis siteId={inspectorSiteId} siteName={inspectorSiteName} />
             </div>

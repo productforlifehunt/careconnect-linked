@@ -11,7 +11,7 @@ import { NoteVersionInput } from './NoteVersionInput';
 import type { CatalogueCategory } from '@/features/inspector/note-catalogue';
 
 export function CatalogueNoteCreate({ category, onCreated, onClose }: { category: CatalogueCategory; onCreated: (id: string) => void; onClose: () => void }) {
-  const label = category === 'a56' ? '新建数据类型' : '新建页面元素';
+  const label = category === 'a56' ? '新建数据类型' : category === 'a60' ? '新建页面' : '新建动态读写元素';
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
   const [version, setVersion] = useState('');

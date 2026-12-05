@@ -75,12 +75,13 @@ export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
   const onNotes = (notes: Related[]) => setSource({ notes });
   return relationType === "b58" ? <div className="space-y-2">
     <RelatedNotesPanel key={`${noteId}-data`} noteId={noteId} relationType="b58" section="data" source={source} onNotes={onNotes} />
+    <RelatedNotesPanel key={`${noteId}-pages`} noteId={noteId} relationType="b58" section="pages" source={source} onNotes={onNotes} />
     <RelatedNotesPanel key={`${noteId}-elements`} noteId={noteId} relationType="b58" section="elements" source={source} onNotes={onNotes} />
   </div> : <RelatedNotesPanel key={noteId} noteId={noteId} {...(relationType ? { relationType } : {})} source={source} onNotes={onNotes} />;
 }
 
 function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: RelatedNotesProps & {
-  section?: "data" | "elements";
+  section?: "data" | "pages" | "elements";
   source: RelatedSource;
   onNotes: (notes: Related[]) => void;
 }) {
@@ -150,12 +151,12 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const linked = new Set([noteId, ...notes.map((n) => n.id)]);
   const busy = state.loading || state.busy;
   const relationNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
-  const orderGroup: NoteOrderGroup = section === "data" ? "b58-data" : section === "elements" ? "b58-elements" : relationType === "b56" || relationType === "b57" ? relationType : "all";
-  const visibleNotes = sortRelatedNotes(section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : note.category !== "a56") : relationNotes, noteId, orderGroup);
+  const orderGroup: NoteOrderGroup = section === "data" ? "b58-data" : section === "pages" ? "b58-pages" : section === "elements" ? "b58-elements" : relationType === "b56" || relationType === "b57" ? relationType : "all";
+  const visibleNotes = sortRelatedNotes(section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : section === "pages" ? note.category === "a60" : note.category !== "a56" && note.category !== "a60") : relationNotes, noteId, orderGroup);
   const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
   const matchedNotes = filterNotes(categoryNotes, filters);
   const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
-  const relationLabel = section === "data" ? "相关数据类型笔记" : section === "elements" ? "相关页面／基本元素笔记" : relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
+  const relationLabel = section === "data" ? "相关数据类型笔记" : section === "pages" ? "相关页面笔记" : section === "elements" ? "相关动态读写元素笔记" : relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
     <div className="space-y-2 rounded-md border p-2" data-rw-inspector data-note-section={section}>

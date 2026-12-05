@@ -117,7 +117,7 @@ it("saves composite feature logic as a59 and switches back without rewriting the
   fireEvent.click(await screen.findByRole("option", { name: "复合总功能逻辑" }));
   await waitFor(() => expect(mocks.category).toHaveBeenCalledWith({ data: { id: "6413", category: "a59" } }));
   fireEvent.click(screen.getByRole("combobox", { name: "笔记类别" }));
-  fireEvent.click(await screen.findByRole("option", { name: "页面/元素" }));
+  fireEvent.click(await screen.findByRole("option", { name: "动态读写元素" }));
   await waitFor(() => expect(mocks.category).toHaveBeenLastCalledWith({ data: { id: "6413", category: "a57" } }));
   expect(mocks.update).not.toHaveBeenCalled();
   expect(screen.getByRole("textbox", { name: "注释内容" })).toHaveValue("保留正文");

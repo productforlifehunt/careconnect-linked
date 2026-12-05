@@ -24,7 +24,7 @@ export function updateBoundInspectorNote(args?: { data?: unknown }) {
   return invokeServerAction("updateBoundInspectorNote", args?.data);
 }
 
-export function listInspectorCategoryNotes(args: { data: { category: 'a56' | 'a57' } }) {
+export function listInspectorCategoryNotes(args: { data: { category: import('@/features/inspector/note-catalogue').CatalogueCategory } }) {
   return invokeServerAction<{ notes: import('@/features/inspector/cct-notes').CCTNote[]; error?: string }>('listInspectorCategoryNotes', args.data);
 }
 
@@ -84,7 +84,7 @@ export function setInspectorNoteAppScope(args?: { data?: unknown }) {
   return invokeServerAction("setInspectorNoteAppScope", args?.data);
 }
 
-export function createInspectorCatalogueNote(args: { data: { category: 'a56' | 'a57'; appScope: string; title: string; text: string; version: string; marks?: import('@/features/inspector/note-marks').Mark[] | undefined } }) {
+export function createInspectorCatalogueNote(args: { data: { category: import('@/features/inspector/note-catalogue').CatalogueCategory; appScope: string; title: string; text: string; version: string; marks?: import('@/features/inspector/note-marks').Mark[] | undefined } }) {
   return invokeServerAction<{ id?: string; error?: string }>('createInspectorCatalogueNote', args.data);
 }
 
