@@ -121,7 +121,7 @@ def apply(only_pages=False):
   ex_=[n['_ID'] for n in R.values() if n.get('a67')=='a60' and (n.get('a55')=='-'+p['name'] or (n.get('a55') or '').startswith(f"-{p['name']}（{p['name']} 页面）"))]
   if ex_: i=sorted(ex_,key=int)[0]
   else:
-   r=api('/jet-cct/manual_notes','POST',{'a55':'-'+p['name'],'a56':'','a57':p['app'],'a58':'b56','a60':'b56','a63':'b56','a65':'false','a66':'false','a67':'a60','cct_status':'publish'})
+   r=api('/jet-cct/manual_notes','POST',{'a55':'-'+p['name'],'a56':'','a57':p['app'],'a58':'b56','a60':'b56','a63':'b55','a65':'false','a66':'false','a67':'a60','cct_status':'publish'})
    i=str(r.get('item_id') or r.get('_ID') or r.get('id'));assert i.isdigit(),r
   doc={'inspectorBindings':[binding(k,i) for k in p['keys']],'inspectorMarks':[]}
   api(f'/jet-cct/manual_notes/{i}','POST',{'a55':f"-{p['name']}（{p['name']} 页面） #{i}",'a56':body(p,R),'a59':json.dumps(doc,ensure_ascii=False),'a64':i})
