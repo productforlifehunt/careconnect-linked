@@ -1,0 +1,340 @@
+[
+ {
+  "keep": "6401",
+  "merged": [
+   "3821"
+  ],
+  "keepTitle": "首页 · 日程或群组名称",
+  "mergedTitles": [
+   "今日事项页 · 事项名称显示"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#10762《今日日程读写元素》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6427",
+  "merged": [
+   "3825"
+  ],
+  "keepTitle": "控制面板 · 日程事件开始时间",
+  "mergedTitles": [
+   "今日事项页 · 事项执行时间点"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#10762《今日日程读写元素》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6339",
+  "merged": [
+   "3845"
+  ],
+  "keepTitle": "首页 · 签到模块标题",
+  "mergedTitles": [
+   "患者总结卡 · 签到文字标题"
+  ],
+  "mergedBodies": [
+   "本笔记按用户 2026-11-09 最新用药／查看探望说明修订，描述应遵循的功能和数据结构，不表示当前 App 已实现或已通过测试。\r\n\r\n《本项功能》\r\n患者总结卡 · 签到文字标题。\r\n本项为对应页面的展示或操作入口；返回、取消、关闭、装饰和空状态本身不创建计划或日志。只有明确的保存／记录操作才提交对应数据。\r\n\r\n《查看／探望安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\r\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次签到记录》\r\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n"
+  ]
+ },
+ {
+  "keep": "6425",
+  "merged": [
+   "3847"
+  ],
+  "keepTitle": "控制面板 · 待处理状态标签",
+  "mergedTitles": [
+   "患者总结卡 · 今日打卡进度文字"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6413《控制面板 · 页面》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6261",
+  "merged": [
+   "3851"
+  ],
+  "keepTitle": "首页 · 位置卡片标题",
+  "mergedTitles": [
+   "患者总结卡 · 位置文字标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字“patientSummary.location”。"
+  ]
+ },
+ {
+  "keep": "6497",
+  "merged": [
+   "3852"
+  ],
+  "keepTitle": "首页 · 无数据缺省提示",
+  "mergedTitles": [
+   "患者总结卡 · 地理位置更新时长"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6413《控制面板 · 页面》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6384",
+  "merged": [
+   "3855"
+  ],
+  "keepTitle": "首页 · 药物卡片标题",
+  "mergedTitles": [
+   "患者总结卡 · 药物清单文字标题"
+  ],
+  "mergedBodies": [
+   "本笔记按用户 2026-11-09 最新用药／查看探望说明修订，描述应遵循的功能和数据结构，不表示当前 App 已实现或已通过测试。\r\n\r\n《本项功能》\r\n患者总结卡 · 药物清单文字标题。\r\n本项为对应页面的展示或操作入口；返回、取消、关闭、装饰和空状态本身不创建计划或日志。只有明确的保存／记录操作才提交对应数据。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
+  ]
+ },
+ {
+  "keep": "6362",
+  "merged": [
+   "3856"
+  ],
+  "keepTitle": "首页 · 已排期日程数量",
+  "mergedTitles": [
+   "患者总结卡 · 活跃药物总数"
+  ],
+  "mergedBodies": [
+   "本笔记按用户 2026-11-09 最新用药／查看探望说明修订，描述应遵循的功能和数据结构，不表示当前 App 已实现或已通过测试。\r\n\r\n《本项功能》\r\n患者总结卡 · 活跃药物总数。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
+  ]
+ },
+ {
+  "keep": "6456",
+  "merged": [
+   "3860"
+  ],
+  "keepTitle": "首页 · 待办任务总数",
+  "mergedTitles": [
+   "患者总结卡 · 任务文字标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字“patientSummary.tasks”。"
+  ]
+ },
+ {
+  "keep": "6484",
+  "merged": [
+   "3862"
+  ],
+  "keepTitle": "首页 · 待处理任务数量",
+  "mergedTitles": [
+   "患者总结卡 · 待办任务数量"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6875《重复记录（未绑定任何元素）· 首页 · 剩余任务数量》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6180",
+  "merged": [
+   "4005"
+  ],
+  "keepTitle": "控制面板 · 今日智能简报标题",
+  "mergedTitles": [
+   "今日智能简报 · 模块标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字“今日智能简报” (Today's Smart Briefing)。"
+  ]
+ },
+ {
+  "keep": "6189",
+  "merged": [
+   "4007"
+  ],
+  "keepTitle": "控制面板 · 今日用药与签到提醒信息",
+  "mergedTitles": [
+   "AI智能简报 · 建议详细文本"
+  ],
+  "mergedBodies": [
+   "显示：AI 建议的详细文本，来自 AI 实时生成的 JSON 字段「text」（字符串）。\n数据链：invokeAI 接口返回的原始文本 → parseAIJson 解析后的 alerts 数组项。\n计算：将 AI 接口返回的 JSON 字符串解析后，读取 alerts 数组中当前项的 text 字段。\n备用：解析失败时将 AI 完整回复作为 summary 显示。"
+  ]
+ },
+ {
+  "keep": "6400",
+  "merged": [
+   "4009"
+  ],
+  "keepTitle": "首页 · 今日任务总结摘要",
+  "mergedTitles": [
+   "AI智能简报 · 内容摘要"
+  ],
+  "mergedBodies": [
+   "显示：AI 生成的简报内容。\n数据链：直接读取调用 invokeAI (OpenAI/Anthropic API) 返回的 JSON 数据流中的 summary 字段。\n计算：调用 resolveBriefingFacts 提取事实原文，经 buildBriefingRequest 拼装 Prompt，若 parseAIJson 解析失败则直接显示完整原始回复。\n备用：加载中显示骨架屏，解析异常且 state.failed 为 true 时显示失败提示。"
+  ]
+ },
+ {
+  "keep": "6446",
+  "merged": [
+   "4010"
+  ],
+  "keepTitle": "首页 · 对话总数统计",
+  "mergedTitles": [
+   "今日智能简报 · 当前日期显示"
+  ],
+  "mergedBodies": [
+   "显示：当前日期。\n计算：使用 `formatDate` 函数处理当前本地系统时间 `new Date()`。"
+  ]
+ },
+ {
+  "keep": "6150",
+  "merged": [
+   "4014"
+  ],
+  "keepTitle": "控制面板 · AI护理建议详情",
+  "mergedTitles": [
+   "AI智能简报 · 建议详情内容"
+  ],
+  "mergedBodies": [
+   "显示：AI 建议的详情内容，来自 AI 接口返回的 suggestions 数组中 detail 字段（string）。\n数据链：直接读取 invokeAI 接口返回并经 parseAIJson 解析后的 suggestions 列表。\n计算：invokeAI 接口返回的 JSON 中 suggestions 数组内各对象的 detail 字段值。\n备用：解析失败时，该区域可能显示 AI 的完整原始回复 summary。"
+  ]
+ },
+ {
+  "keep": "6260",
+  "merged": [
+   "4017"
+  ],
+  "keepTitle": "首页 · 用药确认与签到记录文本",
+  "mergedTitles": [
+   "AI智能简报 · 建议标题"
+  ],
+  "mergedBodies": [
+   "显示：AI 建议标题，来自 AI 解析结果字段「s.title」。\n数据链：解析 AI 接口返回的 JSON 字符串 → 数组 suggestions 的元素 s。\n计算：通过 invokeAI 接口获取回复，经 parseAIJson 函数解析提取 title。"
+  ]
+ },
+ {
+  "keep": "6232",
+  "merged": [
+   "4976"
+  ],
+  "keepTitle": "首页 · 被护理者栏目标题",
+  "mergedTitles": [
+   "仪表板 · 被护理者列表标题"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6413《控制面板 · 页面》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6218",
+  "merged": [
+   "4985"
+  ],
+  "keepTitle": "首页 · 订单总数与关联用户数",
+  "mergedTitles": [
+   "仪表板 · 预约与护理任务数量统计"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6424《控制面板 · 待办与消息统计卡片》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6424",
+  "merged": [
+   "4987"
+  ],
+  "keepTitle": "控制面板 · 待办与消息统计卡片",
+  "mergedTitles": [
+   "仪表板 · 布局组件标签"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#5033《首页·小组件配置面板》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6426",
+  "merged": [
+   "4989"
+  ],
+  "keepTitle": "控制面板 · 即将到来的预约标题",
+  "mergedTitles": [
+   "仪表板 · 近期预约标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字“dashboard.upcomingBookings”。"
+  ]
+ },
+ {
+  "keep": "6132",
+  "merged": [
+   "4999"
+  ],
+  "keepTitle": "控制面板 · 查看全部按钮",
+  "mergedTitles": [
+   "仪表板 · 查看全部按钮"
+  ],
+  "mergedBodies": [
+   "显示：固定文字 \"common.viewAll\"。"
+  ]
+ },
+ {
+  "keep": "6274",
+  "merged": [
+   "5002"
+  ],
+  "keepTitle": "首页 · 无即将预订提示",
+  "mergedTitles": [
+   "首页 · 无即将开始预约提示"
+  ],
+  "mergedBodies": [
+   "显示：界面文字 \"dashboard.noUpcomingBookings\"。\n条件：booking 状态为 pending 或 confirmed，日期在今日零点后，列表数据量为 0。"
+  ]
+ },
+ {
+  "keep": "6466",
+  "merged": [
+   "5006"
+  ],
+  "keepTitle": "首页 · 护理任务区域标题",
+  "mergedTitles": [
+   "首页 · 护理任务标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字 \"dashboard.careTasks\"。"
+  ]
+ },
+ {
+  "keep": "6346",
+  "merged": [
+   "5016"
+  ],
+  "keepTitle": "首页 · 今日事件标题",
+  "mergedTitles": [
+   "首页 · 今日日程标题"
+  ],
+  "mergedBodies": [
+   "显示：固定文字 \"Today's Events\"。"
+  ]
+ },
+ {
+  "keep": "6453",
+  "merged": [
+   "5034"
+  ],
+  "keepTitle": "首页 · 用户欢迎语及姓名",
+  "mergedTitles": [
+   "首页 · 欢迎用户标语"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6413《控制面板 · 页面》，不重复展开。"
+  ]
+ },
+ {
+  "keep": "6196",
+  "merged": [
+   "5036"
+  ],
+  "keepTitle": "控制面板 · 失智症护理概览描述",
+  "mergedTitles": [
+   "首页 · 站点标语副标题"
+  ],
+  "mergedBodies": [
+   "本项显示、读取与写入规则见笔记#6413《控制面板 · 页面》，不重复展开。"
+  ]
+ }
+]
