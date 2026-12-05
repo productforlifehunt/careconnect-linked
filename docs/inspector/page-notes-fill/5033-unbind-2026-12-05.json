@@ -1,0 +1,12 @@
+{
+ "removed": [
+  {
+   "key": "page|/dashboard?__site=challenged",
+   "id": "5033",
+   "scope": "page",
+   "page": "/dashboard?__site=challenged",
+   "label": "/dashboard",
+   "locked": true
+  }
+ ]
+}
