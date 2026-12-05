@@ -3,7 +3,7 @@ import { readCategoryNotes } from '@/lib/inspector-notes.server';
 
 afterEach(() => vi.unstubAllGlobals());
 
-it.each(['a56', 'a57', 'a60'] as const)('queries all notes with category %s without App or position restrictions', async category => {
+it.each(['a56', 'a57', 'a61', 'a60'] as const)('queries all notes with category %s without App or position restrictions', async category => {
   const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([
     { _ID: 10828, a55: '一条权威笔记', a56: '完整正文', a67: category, a59: JSON.stringify({ inspectorBindings: [{ key: 'site|other-app', id: '10828', scope: 'site', page: '/', label: '其他App' }] }) },
     { _ID: 10856, a55: '无位置绑定笔记', a56: '第二条完整正文', a67: category },

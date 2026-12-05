@@ -208,7 +208,7 @@ export async function reorderInspectorPositionNotes(rawData: unknown, request: R
 }
 
 export async function setInspectorNoteCategory(rawData: unknown, request: Request) {
-  const data = z.object({ id: noteId, category: z.enum(["a55", "a56", "a57", "a58", "a59", "a60"]) }).parse(rawData);
+  const data = z.object({ id: noteId, category: z.enum(["a55", "a56", "a57", "a58", "a59", "a60", "a61"]) }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied };
   try {
@@ -220,7 +220,7 @@ export async function setInspectorNoteCategory(rawData: unknown, request: Reques
 }
 
 export async function listInspectorCategoryNotes(rawData: unknown, request: Request) {
-  const data = z.object({ category: z.enum(['a56', 'a57', 'a60']) }).parse(rawData);
+  const data = z.object({ category: z.enum(['a56', 'a57', 'a61', 'a60']) }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied, notes: [] };
   try {
@@ -424,7 +424,7 @@ export async function duplicateInspectorNoteVersion(rawData: unknown, request: R
 }
 
 export async function reorderInspectorRelatedNotes(rawData: unknown, request: Request) {
-  const data = z.object({ id: noteId, group: z.enum(['all', 'b56', 'b57', 'b58-data', 'b58-pages', 'b58-elements']), ids: z.array(noteId) }).parse(rawData);
+  const data = z.object({ id: noteId, group: z.enum(['all', 'b56', 'b57', 'b58-data', 'b58-pages', 'b58-elements', 'b58-static']), ids: z.array(noteId) }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied };
   try {
@@ -456,7 +456,7 @@ export async function listInspectorNoteVersions(_rawData: unknown, request: Requ
 
 /** Category creation deliberately has no position binding or note relation. */
 export async function createInspectorCatalogueNote(rawData: unknown, request: Request) {
-  const data = z.object({ category: z.enum(['a56', 'a57', 'a60']), appScope: z.enum(['b55', 'b56', 'b57']), title: z.string().min(1).max(240), text: z.string().max(100_000), version: versionSchema, marks: marksSchema }).parse(rawData);
+  const data = z.object({ category: z.enum(['a56', 'a57', 'a61', 'a60']), appScope: z.enum(['b55', 'b56', 'b57']), title: z.string().min(1).max(240), text: z.string().max(100_000), version: versionSchema, marks: marksSchema }).parse(rawData);
   const denied = await researcherOnly(request);
   if (denied) return { error: denied };
   try {

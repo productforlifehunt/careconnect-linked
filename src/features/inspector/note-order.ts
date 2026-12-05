@@ -1,5 +1,5 @@
 import { bindingDocument } from './position-bindings';
-export type NoteOrderGroup = 'all' | 'b56' | 'b57' | 'b58-data' | 'b58-pages' | 'b58-elements';
+export type NoteOrderGroup = 'all' | 'b56' | 'b57' | 'b58-data' | 'b58-pages' | 'b58-elements' | 'b58-static';
 export function relatedNoteOrder(raw: unknown): Record<string, number> {
   return (bindingDocument(raw)['inspectorRelatedOrder'] ?? {}) as Record<string, number>;
 }

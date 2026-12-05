@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { filterNoteCategory } from "./note-category";
 
-const notes = ["a55", "a56", "a57", "a58", "a59", "a60"].map((category, index) => ({ id: String(index + 1), category }));
-it.each(["a55", "a56", "a57", "a58", "a59", "a60"])("filters category %s without including any other category", (category) => {
+const notes = ["a55", "a56", "a57", "a58", "a59", "a60", "a61"].map((category, index) => ({ id: String(index + 1), category }));
+it.each(["a55", "a56", "a57", "a58", "a59", "a60", "a61"])("filters category %s without including any other category", (category) => {
   expect(filterNoteCategory(notes, category)).toEqual(notes.filter((note) => note.category === category));
 });
 it("includes unclassified notes only under other, and all returns every note", () => {

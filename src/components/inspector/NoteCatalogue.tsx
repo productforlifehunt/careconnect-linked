@@ -18,7 +18,7 @@ import type { CCTNote } from '@/features/inspector/cct-notes';
 
 export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
   const queryClient = useQueryClient();
-  const label = category === 'a56' ? '所有数据类型' : category === 'a60' ? '所有页面' : '所有动态读写元素';
+  const label = category === 'a56' ? '所有数据类型' : category === 'a60' ? '所有页面' : category === 'a61' ? '所有静态读写元素' : '所有动态读写元素';
   const [filters, setFilters] = useState(emptyNoteFilters);
   const [visible, setVisible] = useState(50);
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -26,7 +26,7 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
   const [deleteTarget, setDeleteTarget] = useState<CCTNote | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const createLabel = category === 'a56' ? '新建数据类型' : category === 'a60' ? '新建页面' : '新建动态读写元素';
+  const createLabel = category === 'a56' ? '新建数据类型' : category === 'a60' ? '新建页面' : category === 'a61' ? '新建静态读写元素' : '新建动态读写元素';
   const query = useQuery({
     queryKey: ['inspector-category-notes', getWPToken(), category],
     queryFn: async () => {

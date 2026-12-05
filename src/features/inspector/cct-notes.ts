@@ -18,7 +18,7 @@ export interface CCTNote extends SourceAnnotation {
   version?: string | undefined;
   noteType?: "b55" | "b56" | undefined;
   tabOrder?: number | undefined;
-  /** CCT324 a67 笔记类别：a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他 / a59 复合总功能逻辑。 */
+  /** CCT324 a67 笔记类别：a55 总功能逻辑 / a56 数据类型 / a57 动态读写元素 / a58 其他 / a59 复合总功能逻辑 / a60 页面 / a61 静态读写元素。 */
   category?: string | undefined;
   /** CCT324 a57 App分类：b55 通用 / b56 Notch系独有 / b57 Care系独有。 */
   appScope?: string | undefined;

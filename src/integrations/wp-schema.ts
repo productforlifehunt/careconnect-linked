@@ -50,12 +50,12 @@ export const WP = {
         "严禁ai编辑": "a66", // User-created Switcher, verified through /afresh GUI 2026-11-10.
         "App分类": "a57", // Radio, GUI 2026-12-02: b55 通用 / b56 Notch系独有 / b57 Care系独有.
         "唯一性核对": "a68", // User screenshot 2026-12-05: b55 已核对 / b56 未核对.
-        "笔记类别": "a67", // User-created Radio, GUI 2026-11-29: a55 总功能逻辑 / a56 数据类型 / a57 页面/元素 / a58 其他 / a59 复合总功能逻辑.
+        "笔记类别": "a67", // User-created Radio, GUI 2026-11-29: a55 总功能逻辑 / a56 数据类型 / a57 动态读写元素 / a58 其他 / a59 复合总功能逻辑 / a60 页面; user GUI 2026-12-05: a61 静态读写元素.
       },
       opt: {
         "NOTE_RELATION_VERIFIED": { "YES": "b55", "NO": "b56" },
         "NOTE_TYPE": { "PAGE_DESCRIPTION": "b55", "PAGE_ASSOCIATION": "b56" },
-        "NOTE_CATEGORY": { "FEATURE_LOGIC": "a55", "DATA_TYPE": "a56", "PAGE_ELEMENT": "a57", "OTHER": "a58", "COMPOSITE_FEATURE_LOGIC": "a59" },
+        "NOTE_CATEGORY": { "FEATURE_LOGIC": "a55", "DATA_TYPE": "a56", "PAGE_ELEMENT": "a57", "OTHER": "a58", "COMPOSITE_FEATURE_LOGIC": "a59", "PAGE": "a60", "STATIC_ELEMENT": "a61" },
       },
     },
     /** 140. Product */

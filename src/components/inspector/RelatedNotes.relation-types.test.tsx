@@ -207,3 +207,17 @@ it.each(["b56", "b57", "b58"] as const)("saves an expanded %s note to its own ID
   expect(mocks.unlink).not.toHaveBeenCalled();
   expect(mocks.update).not.toHaveBeenCalled();
 });
+
+it("lists static read-write element notes only in their own panel, apart from dynamic ones", async () => {
+  const base = { version: "", side: "child" as const, todo: false, verified: false, relationVerified: false, relationDetails: "", relationTypes: ["b58"] };
+  const dynamic = { ...base, id: "301", title: "动态元素", text: "读取 CCT", category: "a57" };
+  const fixed = { ...base, id: "302", title: "静态元素", text: "固定文字", category: "a61" };
+  mocks.list.mockResolvedValue({ notes: [dynamic, fixed] });
+  const { container } = render(<RelatedNotes noteId="101" relationType="b58" />);
+  await screen.findByText("相关静态读写元素笔记 · 1 条");
+  await screen.findByText("相关动态读写元素笔记 · 1 条");
+  const panels = container.querySelectorAll("[data-note-section]");
+  expect(panels[3]?.getAttribute("data-note-section")).toBe("static");
+  expect(panels[3]?.textContent).toContain("静态元素");
+  expect(panels[2]?.textContent).not.toContain("静态元素");
+});
