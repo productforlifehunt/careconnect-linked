@@ -1,0 +1,827 @@
+{
+  "results": [
+    {
+      "id": "105",
+      "logicsVisible": [
+        "10565"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "11707",
+      "logicsVisible": [
+        "6862"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "11708",
+      "logicsVisible": [
+        "6862"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "11709",
+      "logicsVisible": [
+        "6862"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "188",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "223",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "247",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "275",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "289",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "305",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "326",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "328",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "371",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "384",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "402",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "448",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "543",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "625",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3242",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "966",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "976",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1010",
+      "logicsVisible": [
+        "10590",
+        "6854"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1114",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1402",
+      "logicsVisible": [
+        "10590",
+        "10595"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1447",
+      "logicsVisible": [
+        "10590",
+        "10595"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1642",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1631",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1742",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1786",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1878",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2216",
+      "logicsVisible": [
+        "10590",
+        "6858"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2269",
+      "logicsVisible": [
+        "10590"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2333",
+      "logicsVisible": [
+        "6863"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2618",
+      "logicsVisible": [
+        "6860"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2709",
+      "logicsVisible": [
+        "6860"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2872",
+      "logicsVisible": [
+        "6865"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3063",
+      "logicsVisible": [
+        "6864"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3153",
+      "logicsVisible": [
+        "10488"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3275",
+      "logicsVisible": [
+        "6855"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3618",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3623",
+      "logicsVisible": [
+        "6859"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3636",
+      "logicsVisible": [
+        "6859"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3658",
+      "logicsVisible": [
+        "6861"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3708",
+      "logicsVisible": [
+        "6862"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3757",
+      "logicsVisible": [
+        "6860"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3792",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3795",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3802",
+      "logicsVisible": [
+        "6868"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3876",
+      "logicsVisible": [
+        "6868"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3926",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3936",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3966",
+      "logicsVisible": [
+        "11641"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4008",
+      "logicsVisible": [
+        "10565"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4034",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "887",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "1382",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1573",
+      "logicsVisible": [
+        "6840"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1657",
+      "logicsVisible": [
+        "6854"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1746",
+      "logicsVisible": [
+        "8894"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2002",
+      "logicsVisible": [
+        "10565"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2000",
+      "logicsVisible": [
+        "10565"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2036",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "2338",
+      "logicsVisible": [
+        "6844"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2738",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2757",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2854",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "3097",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "4391",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "4404",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "4417",
+      "logicsVisible": [
+        "6867"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4540",
+      "logicsVisible": [
+        "6854"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4623",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4706",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "4869",
+      "logicsVisible": [
+        "1",
+        "6844"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "4993",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5008",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5007",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5027",
+      "logicsVisible": [
+        "6844"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5044",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5055",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5074",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5090",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5093",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5105",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5130",
+      "logicsVisible": [
+        "11483",
+        "11636"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5159",
+      "logicsVisible": [
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "723",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "776",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1055",
+      "logicsVisible": [
+        "6866"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1249",
+      "logicsVisible": [
+        "11640"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1387",
+      "logicsVisible": [
+        "10589",
+        "6507"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1477",
+      "logicsVisible": [
+        "6136"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1723",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "1768",
+      "logicsVisible": [
+        "10589"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1820",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "1873",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "1918",
+      "logicsVisible": [
+        "10589"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "1961",
+      "logicsVisible": [
+        "10589"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "2014",
+      "logicsVisible": [
+        "10589"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3033",
+      "logicsVisible": [
+        "6475",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3080",
+      "logicsVisible": [
+        "6475",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3130",
+      "logicsVisible": [
+        "6475",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "3160",
+      "logicsVisible": [
+        "6475",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5239",
+      "logicsVisible": [
+        "6475",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5345",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5372",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5383",
+      "logicsVisible": [
+        "6868"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5396",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5486",
+      "logicsVisible": [
+        "6422"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5489",
+      "logicsVisible": [
+        "6856",
+        "6867"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5507",
+      "logicsVisible": [
+        "6422",
+        "6856"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5629",
+      "logicsVisible": [
+        "6858"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5642",
+      "logicsVisible": [
+        "6858"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5658",
+      "logicsVisible": [
+        "6858"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5671",
+      "logicsVisible": [
+        "11639",
+        "6365"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5680",
+      "logicsVisible": [
+        "11639",
+        "6365"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5750",
+      "logicsVisible": [
+        "10620"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5837",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5904",
+      "logicsVisible": [
+        "10621"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "5961",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "5983",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    },
+    {
+      "id": "6011",
+      "logicsVisible": [
+        "10620"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "6021",
+      "logicsVisible": [
+        "10620"
+      ],
+      "result": "visible-body-and-links"
+    },
+    {
+      "id": "6053",
+      "result": "failed",
+      "error": "Expected linked logic not visible"
+    }
+  ],
+  "scope": "Signed-in researcher, category 6 note bodies and related logic labels; not all source-page card clicks"
+}

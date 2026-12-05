@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "id": "105",
+      "logic": "10565",
+      "file": "components/ai/AICompanionChatDialog.tsx",
+      "line": 192,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "3876",
+      "logic": "6868",
+      "file": "components/challenged/StudyNotesPanel.tsx",
+      "line": 150,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4869",
+      "logic": "6844",
+      "file": "pages/Community.tsx",
+      "line": 282,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "5159",
+      "logic": "6856",
+      "file": "pages/Favorites.tsx",
+      "line": 41,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "5507",
+      "logic": "6856",
+      "file": "pages/SearchResults.tsx",
+      "line": 362,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "1768",
+      "logic": "10589",
+      "file": "pages/Messages.tsx",
+      "line": 300,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "1387",
+      "logic": "10589",
+      "file": "pages/Inbox.tsx",
+      "line": 251,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4008",
+      "logic": "10565",
+      "file": "components/dashboard/AISmartBriefing.tsx",
+      "line": 87,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "11707",
+      "logic": "6862",
+      "file": "components/ai/CareTipContextPicker.tsx",
+      "line": 581,
+      "result": "created-independent-card; binding-and-relation-read-back"
+    },
+    {
+      "id": "11708",
+      "logic": "6862",
+      "file": "components/ai/CareTipContextPicker.tsx",
+      "line": 710,
+      "result": "created-independent-card; binding-and-relation-read-back"
+    },
+    {
+      "id": "11709",
+      "logic": "6862",
+      "file": "components/ai/CareTipContextPicker.tsx",
+      "line": 781,
+      "result": "created-independent-card; binding-and-relation-read-back"
+    }
+  ],
+  "scope": "CCT324 note data and REL325 existing relation only; no WordPress structure settings",
+  "authorization": "User explicitly authorized adding card links to locked logic notes only; all locked note content untouched"
+}

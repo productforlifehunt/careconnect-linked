@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "id": "2125",
+      "logic": "6858",
+      "file": "components/care-circle/tabs/TasksTab.tsx",
+      "line": 397,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "10569",
+      "logic": "6860",
+      "file": "components/cared-ones/CheckInCard.tsx",
+      "line": 639,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "3597",
+      "logic": "6859",
+      "file": "components/cared-ones/MedicineCard.tsx",
+      "line": 247,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "3627",
+      "logic": "6859",
+      "file": "components/cared-ones/MedicineCard.tsx",
+      "line": 997,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "3812",
+      "logic": "10565",
+      "file": "components/challenged/DailyTimeline.tsx",
+      "line": 272,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4440",
+      "logic": "6867",
+      "file": "pages/CareFacilityProfile.tsx",
+      "line": 423,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4449",
+      "logic": "6867",
+      "file": "pages/CareFacilityProfile.tsx",
+      "line": 448,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4718",
+      "logic": "6856",
+      "file": "pages/CaregiverProfile.tsx",
+      "line": 746,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4739",
+      "logic": "10734",
+      "file": "pages/Cart.tsx",
+      "line": 107,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "4986",
+      "logic": "6856",
+      "file": "pages/Dashboard.tsx",
+      "line": 363,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "954",
+      "logic": "6866",
+      "file": "pages/GPSTracking.tsx",
+      "line": 1004,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    },
+    {
+      "id": "5629",
+      "logic": "6858",
+      "file": "pages/TasksNeedingHelp.tsx",
+      "line": 188,
+      "result": "reused-existing-note; binding-and-relation-read-back; text-colours-locks-unchanged"
+    }
+  ]
+}

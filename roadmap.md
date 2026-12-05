@@ -1,7 +1,7 @@
 ## Current request: All list-card notes (2026-12-05)
-- [ ] Audit every list-card source across the App against current CCT324 notes and REL325 links.
-- [ ] Reuse independent page/element notes and repair confirmed missing card-to-logic links; preserve locked text and colours. User explicitly authorised REL325 additions to locked logic notes only (2026-12-05 01:10 UTC).
-- [ ] Visually verify changed notes and card positions in the signed-in App; report exact coverage and blockers.
+- [x] Inventoried 330 repeated JSX roots outside inspector; 165 broad card/control candidates audited against 11,175 notes. 137 have exact source-bound descriptions and logic; 28 need scope/identity review (includes navigation/selectors).
+- [x] Checked 71 first-pass relations, reused 20 existing card notes and created only three independent care-tip card notes (#11707–#11709). All existing text/colours/locks retained. User specifically authorised locked logic REL325 additions.
+- [ ] Full source-page card-click verification remains incomplete: 90 catalogue note bodies/logic labels read through UI; 23 additional repairs separately checked; only cared-one documents source page opened. Remaining 28 candidate identity/scope cases and whole-App source-page clicks require continued audit; Draftbit unverified.
 
 ## Current request: Catalogue scope, creation and deletion
 - [x] Shared title/body searches intersect with App scope and version; scope sits top-right, version bottom-right.
