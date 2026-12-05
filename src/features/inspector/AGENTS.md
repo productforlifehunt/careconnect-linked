@@ -9,7 +9,7 @@
 - Copying note text writes clipboard HTML with literal hex colors (rich editor rewrites its own copy; plain textarea builds HTML from marks), because Word cannot read the CSS-variable colors the inspector displays.
 - Pasted text colors snap by hue to the nearest note color token (black/grey/white become normal text), because color counts and jumps only recognize those tokens.
 - Note-to-note priority/page-element/reference panels use only REL325 a55 checkbox codes b56/b58/b57 and share one editor; preserve other selected relation types on linking/unlinking, because these links are independent of CCT324 position bindings and version links. Each panel shows two cards until independently expanded, and an expanded card saves its own CCT324 ID rather than the current parent note.
-- CCT324 a67 note category (Radio a55/a56/a57/a58/a59) is written immediately from its own selector with read-back, separate from manual Save and from a63 note type, because category is catalogue classification, not note content.
+- CCT324 a67 note category (Radio a55–a61, incl. a60 page and a61 static element) is written immediately from its own selector with read-back, separate from manual Save and from a63 note type, because category is catalogue classification, not note content.
 - Position and REL325 note lists share NoteCategorySelect/NoteCategoryFilter; category read-back broadcasts only the ID and a67 value, preserving unsaved editor drafts and updating every visible occurrence without serial refetches.
 - The b58 related list renders a67=a56 data notes above remaining element notes with one shared read and independent panel controls, because category separation must not add or rewrite relations.
 
