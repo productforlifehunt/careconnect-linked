@@ -114,19 +114,25 @@ def binding(k,i):
  return {'key':k,'id':str(i),'scope':'page','page':path,'label':label}
 def link(par,ch,t):
  api('/jet-rel/325','POST',{'parent_id':int(par),'child_id':int(ch),'context':'child','store_items_type':'update','meta':{'a55':[t]}})
-def apply():
- R=notes(True);P=finalize(R);log={'created':[],'converted':[],'moved':[],'links':0}
+def apply(only_pages=False):
+ R=notes(True);P=finalize(R);log=json.load(open(LOG)) if os.path.exists(LOG) else {'created':[]}
  import concurrent.futures as cf
  for p in P:
-  r=api('/jet-cct/manual_notes','POST',{'a55':'-'+p['name'],'a56':'','a57':p['app'],'a58':'b56','a60':'b56','a63':'b56','a65':'false','a66':'false','a67':'a60','cct_status':'publish'})
-  i=str(r.get('item_id') or r.get('_ID') or r.get('id'));assert i.isdigit(),r
-  p['id']=i;R2=R
+  ex_=[n['_ID'] for n in R.values() if n.get('a67')=='a60' and (n.get('a55')=='-'+p['name'] or (n.get('a55') or '').startswith(f"-{p['name']}（{p['name']} 页面）"))]
+  if ex_: i=sorted(ex_,key=int)[0]
+  else:
+   r=api('/jet-cct/manual_notes','POST',{'a55':'-'+p['name'],'a56':'','a57':p['app'],'a58':'b56','a60':'b56','a63':'b56','a65':'false','a66':'false','a67':'a60','cct_status':'publish'})
+   i=str(r.get('item_id') or r.get('_ID') or r.get('id'));assert i.isdigit(),r
   doc={'inspectorBindings':[binding(k,i) for k in p['keys']],'inspectorMarks':[]}
   api(f'/jet-cct/manual_notes/{i}','POST',{'a55':f"-{p['name']}（{p['name']} 页面） #{i}",'a56':body(p,R),'a59':json.dumps(doc,ensure_ascii=False),'a64':i})
-  pairs=[(c,'b57') for c in p['logic']]+[(c,'b58') for c in p['elements']]
+  have={str(c['child_object_id']) for c in api(f'/jet-rel/325/children/{i}')}
+  pairs=[(c,'b57') for c in p['logic'] if c not in have]+[(c,'b58') for c in p['elements'] if c not in have]
   with cf.ThreadPoolExecutor(8) as ex: list(ex.map(lambda x:link(i,*x),pairs))
-  log['links']+=len(pairs);log['created'].append({'id':i,'name':p['name'],'keys':len(p['keys']),'logic':p['logic'],'elements':p['elements']})
-  print('created',i,p['name'],len(pairs),flush=True)
+  log['created']=[c for c in log['created'] if c['name']!=p['name']]+[{'id':i,'name':p['name'],'keys':len(p['keys']),'logic':p['logic'],'elements':p['elements']}]
+  json.dump(log,open(LOG,'w'),ensure_ascii=False,indent=1)
+  print('done',i,p['name'],'new links',len(pairs),flush=True)
+ if only_pages: return
+ log['converted']=[]
  for i,name in CONVERT.items():
   api(f'/jet-cct/manual_notes/{i}','POST',{'a55':f"-{name}（{name} 页面） #{i}",'a67':'a60'})
   log['converted'].append({'id':i,'old':R[i]['a55'],'new':f"-{name}（{name} 页面） #{i}"})
@@ -141,8 +147,8 @@ def apply():
  api('/jet-cct/manual_notes/11482','POST',{'a59':json.dumps(m2,ensure_ascii=False)})
  log['moved']={'from11481':moved,'added11482':[k for k in HUBKEYS if k not in have]}
  dash=[c['id'] for c in log['created'] if c['name']=='控制面板页'][0]
- t=R['5026']['a56'];assert t.count('#6413')==1
- api('/jet-cct/manual_notes/5026','POST',{'a56':t.replace('#6413《控制面板 · 页面》',f'#{dash}《控制面板页》')})
+ t=R['5026']['a56']
+ if '#6413' in t: api('/jet-cct/manual_notes/5026','POST',{'a56':t.replace('#6413《控制面板 · 页面》',f'#{dash}《控制面板页》')})
  log['fix5026']=dash
  json.dump(log,open(LOG,'w'),ensure_ascii=False,indent=1)
 if __name__=='__main__' and sys.argv[1:]==['preview']:
@@ -151,3 +157,4 @@ if __name__=='__main__' and sys.argv[1:]==['preview']:
  print(R['5026']['a56'])
  for p in P: print('=====',p['name'],len(p['keys']));print(body(p,R)[:700])
 if __name__=='__main__' and sys.argv[1:]==['apply']: apply()
+if __name__=='__main__' and sys.argv[1:]==['pages']: apply(True)
