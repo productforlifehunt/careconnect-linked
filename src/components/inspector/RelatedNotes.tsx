@@ -109,8 +109,8 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   }, []);
   useEffect(() => {
     const go = (event: Event) => {
-      const detail = (event as CustomEvent<{ id: string; handled?: boolean }>).detail;
-      if (detail.handled || !visibleIds.current.has(detail.id) || !rootRef.current?.getClientRects().length) return;
+      const detail = (event as CustomEvent<{ id: string; ownerId?: string; handled?: boolean }>).detail;
+      if ((detail.ownerId && detail.ownerId !== noteId) || detail.handled || !visibleIds.current.has(detail.id) || !rootRef.current?.getClientRects().length) return;
       detail.handled = true;
       setFilters(emptyNoteFilters); setCategoryFilter("all"); setShowAll(true);
       setOpen((o) => ({ ...o, [detail.id]: true }));
@@ -118,7 +118,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
     };
     window.addEventListener(OPEN_RELATED_NOTE, go);
     return () => window.removeEventListener(OPEN_RELATED_NOTE, go);
-  }, [bodyAnchor]);
+  }, [bodyAnchor, noteId]);
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);
@@ -314,6 +314,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                     <NoteTextarea
                       aria-label="关联注释内容"
                       markKey={String(n.id)}
+                      noteId={n.id}
                       marks={e.marks}
                       onMarksChange={(marks) => set({ marks })}
                       rows={8}

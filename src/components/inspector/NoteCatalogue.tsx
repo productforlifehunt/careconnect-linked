@@ -83,7 +83,7 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
         </div>
         {open[note.id] && <div className="space-y-3 border-t border-border p-2">
           <div id={`catalogue-${category}-body-${note.id}`} className="scroll-mt-2">
-          <NoteTextarea aria-label={`笔记 #${note.id} 正文`} value={note.text} marks={note.marks} markKey={note.id} readOnly rows={16} />
+          <NoteTextarea aria-label={`笔记 #${note.id} 正文`} value={note.text} marks={note.marks} markKey={note.id} noteId={note.id} readOnly rows={16} />
           </div>
           <RelatedNotes noteId={note.id} />
         </div>}

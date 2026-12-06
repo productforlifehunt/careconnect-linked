@@ -1,3 +1,8 @@
+## Current request: Line-aligned reference controls (2026-12-07)
+- [ ] Show reference number, title and both controls on the matching visual line in an 80/20 body/sidebar layout; update on editing, wrapping, scrolling and resizing.
+- [ ] Read actual REL325 membership; missing references show red 未关联 and click links through the existing b57 writer, then refreshes the related list.
+- [ ] Run focused tests and signed-in browser verification; report Draftbit and publishing separately.
+
 ## Current request: Full titles after note reference IDs (2026-12-06)
 - [x] API-read all 11,459 CCT324 records and REL325; scope excludes other Apps using explicit site/source evidence and outgoing related notes.
 - [x] Final independent API audit: 6,186 references in 912 scoped notes have exact current a55 titles in parentheses after the referenced ID; no editable references remain, no missing target IDs. Saved the new rule in #10770 without changing bindings/marks/lock.

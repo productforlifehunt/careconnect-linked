@@ -9,19 +9,19 @@ import type { Mark } from '@/features/inspector/note-marks';
 
 export type RichNoteHandle = { paint: (color: number) => void; jump: (start: number, end: number) => void };
 type Props = {
-  document: JSONContent; disabled?: boolean | undefined; label: string; rows: number;
+  document: JSONContent; disabled?: boolean | undefined; readOnly?: boolean | undefined; label: string; rows: number;
   paste?: { html: string; start: number; end: number } | undefined;
   onChange: (text: string, marks: Mark[]) => void;
 };
 
-export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({ document, disabled, label, rows, paste, onChange }, ref) {
+export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({ document, disabled, readOnly, label, rows, paste, onChange }, ref) {
   const change = React.useRef(onChange); change.current = onChange;
   const [caret, setCaret] = React.useState(1);
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [StarterKit, TextStyleKit, TableKit.configure({ table: { resizable: false } }), TextAlign.configure({ types: ['heading', 'paragraph'] })],
     content: document,
-    editable: !disabled,
+    editable: !disabled && !readOnly,
     editorProps: {
       attributes: { role: 'textbox', 'aria-label': label, 'aria-multiline': 'true', class: 'note-rich-content' },
       transformPastedHTML: clipboardHtml,
@@ -43,7 +43,7 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
     },
     onSelectionUpdate: ({ editor: e }) => setCaret(e.state.doc.textBetween(0, e.state.selection.from, '\n').split('\n').length),
   });
-  React.useEffect(() => { editor?.setEditable(!disabled, false); }, [disabled, editor]);
+  React.useEffect(() => { editor?.setEditable(!disabled && !readOnly, false); }, [disabled, readOnly, editor]);
   React.useEffect(() => {
     if (editor && JSON.stringify(editor.getJSON()) !== JSON.stringify(document)) editor.commands.setContent(document, { emitUpdate: false });
   }, [document, editor]);

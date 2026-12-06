@@ -1,82 +1,141 @@
-import * as React from "react";
-import { Button } from "@/components/ui/button";
-import { readInspectorNoteById } from "@/lib/inspector-notes.functions";
-import type { Mark } from "@/features/inspector/note-marks";
-import { NoteTextarea } from "./NoteTextarea";
-import { openRelatedNote } from "@/features/inspector/note-body-anchor";
+import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverAnchor } from '@/components/ui/popover';
+import { readInspectorNoteById, listRelatedNotes, linkRelatedNote } from '@/lib/inspector-notes.functions';
+import type { Mark } from '@/features/inspector/note-marks';
+import { NoteTextarea } from './NoteTextarea';
+import { openRelatedNote } from '@/features/inspector/note-body-anchor';
+import { referenceOccurrences, referenceIsLinked } from '@/features/inspector/note-references';
+export { referenceAt } from '@/features/inspector/note-references';
 
-type Ref = { id: string; title: string };
+export function noteReferences(text: string) {
+  return [...new Map(referenceOccurrences(text).map(ref => [ref.id, { id: ref.id, title: ref.title }])).values()];
+}
 type Loaded = { id: string; title: string; text: string; marks?: Mark[] | undefined };
-const cache = new Map<string, Promise<Loaded>>();
+type Linked = { id: string; relationTypes?: string[] | undefined };
+type Row = { top: number; height: number; refs: ReturnType<typeof referenceOccurrences> };
 
-/** Every `#编号(标题)` reference in note text, first occurrence order. */
-export function noteReferences(text: string): Ref[] {
-  const out = new Map<string, Ref>();
-  for (const m of text.matchAll(/(?<![A-Za-z0-9_/])#(\d+)(?:\(([^)\n]*)\))?/g)) {
-    const id = m[1]!; if (!out.has(id)) out.set(id, { id, title: m[2] ?? "" });
-  }
-  return [...out.values()];
-}
-
-/** Reference id whose `#编号(标题)` covers the given text position. */
-export function referenceAt(text: string, pos: number): string | undefined {
-  for (const m of text.matchAll(/(?<![A-Za-z0-9_/])#(\d+)(?:\([^)\n]*\))?/g)) {
-    if (m.index! <= pos && pos <= m.index! + m[0].length) return m[1];
-  }
-  return undefined;
-}
-
-function load(id: string) {
-  let p = cache.get(id);
-  if (!p) {
-    p = readInspectorNoteById({ data: { id } }).then((r: { note?: Loaded; error?: string }) => {
-      if (!r?.note) throw new Error(r?.error || "读取失败");
-      return r.note;
-    });
-    p.catch(() => cache.delete(id));
-    cache.set(id, p);
-  }
-  return p;
-}
-
-export function NoteReferences({ text, open, onOpen, depth = 0 }: { text: string; open?: string | undefined; onOpen: (id: string | undefined) => void; depth?: number }) {
-  const refs = React.useMemo(() => noteReferences(text), [text]);
+export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRoot }: {
+  text: string; open?: string | undefined; onOpen: (id: string | undefined) => void;
+  depth?: number; noteId?: string | undefined; editorRoot: React.RefObject<HTMLDivElement | null>;
+}) {
+  const refs = React.useMemo(() => referenceOccurrences(text), [text]);
   const [note, setNote] = React.useState<Loaded | { error: string }>();
-  const [missing, setMissing] = React.useState<string>();
+  const [links, setLinks] = React.useState<Linked[]>();
+  const [error, setError] = React.useState('');
+  const [busy, setBusy] = React.useState<string>();
+  const [rows, setRows] = React.useState<Row[]>([]);
+  const [height, setHeight] = React.useState(0);
   React.useEffect(() => {
     setNote(undefined);
     if (!open) return;
     let live = true;
-    load(open).then(n => live && setNote(n), e => live && setNote({ error: e instanceof Error ? e.message : "读取失败" }));
+    readInspectorNoteById({ data: { id: open } }).then(result => {
+      if (live) setNote(result.note ?? { error: result.error || '读取失败' });
+    }, cause => { if (live) setNote({ error: String(cause) }); });
     return () => { live = false; };
   }, [open]);
+  React.useEffect(() => {
+    if (open && !refs.some(ref => ref.id === open)) onOpen(undefined);
+  }, [refs, open, onOpen]);
+  React.useEffect(() => {
+    setLinks(undefined); setError('');
+    if (!noteId || !refs.length) return;
+    let live = true;
+    const refresh = () => {
+      void listRelatedNotes({ data: { id: noteId } }).then(result => {
+        if (!live) return;
+        if (result.error) { setLinks(undefined); setError(result.error); }
+        else { setLinks(result.notes); setError(''); }
+      }, cause => { if (live) { setLinks(undefined); setError(String(cause)); } });
+    };
+    refresh();
+    window.addEventListener('inspector-note-corrected', refresh);
+    return () => { live = false; window.removeEventListener('inspector-note-corrected', refresh); };
+  }, [noteId, !!refs.length]);
+
+  React.useLayoutEffect(() => {
+    const root = editorRoot.current;
+    if (!root || !refs.length) { setRows([]); return; }
+    let frame = 0;
+    const measure = () => {
+      const input = root.querySelector<HTMLElement>('textarea, [role="textbox"]');
+      const mirror = root.querySelector<HTMLElement>('[data-reference-mirror]') ?? input;
+      if (!input || !mirror) return;
+      const rootBox = root.getBoundingClientRect();
+      const inputBox = input.getBoundingClientRect();
+      setHeight(inputBox.bottom - rootBox.top);
+      const walker = document.createTreeWalker(mirror, NodeFilter.SHOW_TEXT);
+      const nodes: { node: Node; start: number; end: number }[] = [];
+      let combined = ''; let node = walker.nextNode();
+      while (node) {
+        const start = combined.length;
+        combined += node.textContent ?? '';
+        nodes.push({ node, start, end: combined.length }); node = walker.nextNode();
+      }
+      const positions = referenceOccurrences(combined);
+      const next: Row[] = [];
+      const lineHeight = parseFloat(getComputedStyle(input).lineHeight) || 20;
+      for (const position of positions) {
+        const entry = nodes.find(item => item.start <= position.start && position.start < item.end);
+        if (!entry) continue;
+        const range = document.createRange();
+        range.setStart(entry.node, position.start - entry.start);
+        range.setEnd(entry.node, Math.min(position.start - entry.start + 1, entry.end - entry.start));
+        const rect = range.getBoundingClientRect();
+        const top = rect.top - rootBox.top - (mirror === input ? 0 : input.scrollTop - mirror.scrollTop);
+        if (rect.bottom < inputBox.top || rect.top >= inputBox.bottom) continue;
+        const ref = refs.find(item => item.id === position.id && item.title === position.title) ?? position;
+        const row = next.find(item => Math.abs(item.top - top) < 2);
+        if (row) row.refs.push(ref); else next.push({ top, height: lineHeight, refs: [ref] });
+      }
+      setRows(next);
+    };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
+    schedule();
+    const resize = new ResizeObserver(schedule); resize.observe(root);
+    const mutations = new MutationObserver(schedule); mutations.observe(root, { subtree: true, childList: true, characterData: true });
+    root.addEventListener('scroll', schedule, true);
+    return () => { cancelAnimationFrame(frame); resize.disconnect(); mutations.disconnect(); root.removeEventListener('scroll', schedule, true); };
+  }, [text, refs, editorRoot]);
+
+  const associate = async (id: string) => {
+    if (!noteId || !links) return;
+    if (referenceIsLinked(links, id)) {
+      if (!openRelatedNote(id, noteId)) setError('该笔记已关联，但当前没有展开其关联列表。');
+      return;
+    }
+    setBusy(id); setError('');
+    try {
+      const result = await linkRelatedNote({ data: { id: noteId, otherId: id, relationType: 'b57' } });
+      if (result.error || !result.notes) throw new Error(result.error || '关联失败');
+      setLinks(result.notes);
+      window.dispatchEvent(new CustomEvent('inspector-note-corrected', { detail: { id: noteId } }));
+    } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
+    finally { setBusy(undefined); }
+  };
   if (!refs.length) return null;
-  return (
-    <div className="space-y-1" data-inspector-passthrough>
-      <div className="flex flex-wrap items-center gap-1 text-xs">
-        <span className="text-muted-foreground">引用笔记：</span>
-      </div>
-      {refs.map(r => (
-        <div key={r.id} className="flex flex-wrap items-center gap-1 text-xs">
-          <span className="min-w-0 break-words">#{r.id}{r.title ? `(${r.title})` : ""}</span>
-          <Button type="button" size="sm" variant={open === r.id ? "default" : "outline"} className="h-6 px-2 text-xs"
-            onClick={() => onOpen(open === r.id ? undefined : r.id)}>查看内容</Button>
-          <Button type="button" size="sm" variant="outline" className="h-6 px-2 text-xs"
-            onClick={() => setMissing(openRelatedNote(r.id) ? undefined : r.id)}>查看关联笔记</Button>
-          {missing === r.id && <span className="text-muted-foreground">下方关联笔记里没有这条</span>}
+  return <div className="relative min-w-0 border-l border-border" style={{ height }} data-inspector-passthrough data-testid="note-reference-sidebar">
+    {rows.map((row, index) => <div key={index} className="absolute left-0 right-0 flex items-start gap-1 overflow-x-auto whitespace-nowrap pl-1 text-[10px]" style={{ top: row.top, height: row.height }} data-reference-row>
+      {row.refs.map((ref, occurrence) => <React.Fragment key={`${ref.id}-${occurrence}`}>
+        <span className="max-w-24 shrink-0 truncate" title={`#${ref.id}(${ref.title})`}>#{ref.id}{ref.title ? `(${ref.title})` : ''}</span>
+        <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" onClick={() => onOpen(open === ref.id ? undefined : ref.id)}>查看内容</Button>
+        {noteId && <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" disabled={!links || !!busy} onClick={() => void associate(ref.id)}>
+          {busy === ref.id ? '关联中…' : '查看关联笔记'}{links && !referenceIsLinked(links, ref.id) && <span className="text-destructive">(未关联)</span>}
+        </Button>}
+      </React.Fragment>)}
+    </div>)}
+    {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
+    <Popover open={!!open} onOpenChange={value => { if (!value) onOpen(undefined); }}>
+      <PopoverAnchor asChild><span className="absolute left-0 top-0" /></PopoverAnchor>
+      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[70vh] w-[min(56rem,90vw)] overflow-auto p-3" onOpenAutoFocus={event => event.preventDefault()}>
+        <div className="mb-2 flex items-start justify-between gap-2 text-xs font-medium">
+          <span>#{open}{note && 'title' in note ? `(${note.title})` : ''}</span>
+          <Button type="button" size="sm" variant="ghost" onClick={() => onOpen(undefined)}>收起</Button>
         </div>
-      ))}
-      {open && (
-        <div className="rounded-md border border-primary/40 bg-muted/40 p-2" aria-label={`引用笔记 #${open} 正文`}>
-          <div className="mb-1 flex items-start justify-between gap-2 text-xs font-medium">
-            <span>#{open}{note && "title" in note ? `(${note.title})` : ""}</span>
-            <Button type="button" size="sm" variant="ghost" className="h-6 px-2 text-xs" onClick={() => onOpen(undefined)}>收起</Button>
-          </div>
-          {!note ? <p className="text-xs text-muted-foreground">读取中…</p>
-            : "error" in note ? <p className="text-xs text-destructive">{note.error}</p>
-            : <NoteTextarea value={note.text} marks={note.marks} markKey={`ref-${depth}-${note.id}`} readOnly rows={8} aria-label={`引用笔记 #${note.id} 正文`} refDepth={depth + 1} />}
-        </div>
-      )}
-    </div>
-  );
+        {!note ? <p className="text-xs text-muted-foreground">读取中…</p> : 'error' in note ? <p role="alert" className="text-xs text-destructive">{note.error}</p>
+          : <NoteTextarea value={note.text} marks={note.marks} markKey={`ref-${depth}-${note.id}`} noteId={note.id} readOnly rows={8} aria-label={`引用笔记 #${note.id} 正文`} refDepth={depth + 1} />}
+      </PopoverContent>
+    </Popover>
+  </div>;
 }

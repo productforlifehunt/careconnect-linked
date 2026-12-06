@@ -1348,6 +1348,7 @@ export function ManualNotes({
       <NoteTextarea
         aria-label="注释内容"
         markKey={selected || undefined}
+        noteId={selected || undefined}
         marks={marks}
         onMarksChange={(next) => { setMarks(next); clearSaveNotice(); }}
         value={text}

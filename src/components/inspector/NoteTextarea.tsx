@@ -62,14 +62,15 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
 function toRaw(text: string, i: number) { let r = 0; for (let n = 0; r < text.length && n < i; r++) if (!(text[r] === "\r" && text[r + 1] === "\n")) n++; return r; }
 function fromRaw(text: string, r: number) { let n = 0; for (let k = 0; k < r && k < text.length; k++) if (!(text[k] === "\r" && text[k + 1] === "\n")) n++; return n; }
 
-type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined; refDepth?: number | undefined };
+type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; noteId?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined; refDepth?: number | undefined };
 
 export function NoteTextarea(props: NoteTextareaProps) {
   return <NoteTextareaContent key={props.markKey} {...props} />;
 }
 
-function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDepth = 0, ...props }: NoteTextareaProps) {
+function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange, refDepth = 0, ...props }: NoteTextareaProps) {
   const ref = React.useRef<HTMLTextAreaElement>(null);
+  const editorRoot = React.useRef<HTMLDivElement>(null);
   const rich = React.useRef<RichNoteHandle>(null);
   const [paste, setPaste] = React.useState<{ html: string; start: number; end: number }>();
   const back = React.useRef<HTMLDivElement>(null);
@@ -81,6 +82,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDep
   const total = text ? text.split("\n").length : 0;
   const document = richNoteDocument(marks);
   const [openRef, setOpenRef] = React.useState<string>();
+  const hasReferences = refDepth < 3 && /(?<![A-Za-z0-9_/])#\d+/.test(text);
 
   React.useEffect(() => { setPaste(undefined); }, [markKey]);
 
@@ -170,9 +172,11 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDep
           </HoverCard>
         ))}
       </div>
+      <div className={hasReferences ? "grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start" : ""} data-testid="note-body-columns">
+      <div ref={editorRoot} className="min-w-0">
       {document || paste ? <React.Suspense fallback={<p className="text-muted-foreground">读取中…</p>}>
         <RichNoteEditor key={markKey} ref={rich} document={document ?? plainNoteDocument(text, marks)} paste={paste}
-          disabled={props.disabled} label={props['aria-label'] || '注释内容'} rows={props.rows || 8}
+          disabled={props.disabled} readOnly={props.readOnly} label={props['aria-label'] || '注释内容'} rows={props.rows || 8}
           onChange={(value, next) => {
             setMarks(next); onMarksChange?.(next);
             props.onChange?.({ target: { value }, currentTarget: { value } } as React.ChangeEvent<HTMLTextAreaElement>);
@@ -180,6 +184,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDep
       </React.Suspense> : <><div className="relative">
         <div
           ref={back}
+          data-reference-mirror
           aria-hidden
           className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words rounded-md border border-transparent px-3 py-2 text-sm text-foreground"
           style={{ scrollbarGutter: "stable" }}
@@ -223,7 +228,9 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDep
       <p className="text-right text-xs text-muted-foreground">
         第 {view.top}–{Math.min(total, view.top + view.visible - 1) || 0} 行 · 光标第 {view.caret} 行 · 共 {total} 行
       </p></>}
-      {refDepth < 3 && <NoteReferences text={text} open={openRef} onOpen={setOpenRef} depth={refDepth} />}
+      </div>
+      {hasReferences && <NoteReferences text={text} open={openRef} onOpen={setOpenRef} depth={refDepth} noteId={noteId} editorRoot={editorRoot} />}
+      </div>
     </div>
   );
 }
