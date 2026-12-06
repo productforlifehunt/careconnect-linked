@@ -13,6 +13,18 @@ class HierarchyRulesTest(unittest.TestCase):
     def test_locked_note_is_never_changed_by_batch_request(self):
         self.assertIsNone(add_category_prefix({'a67': 'a57', 'a56': '原文', 'a66': 'true'}))
 
+    def test_10658_authorization_adds_only_dynamic_prefix_and_keeps_lock(self):
+        from authorized_10658_prefix import authorized_payload
+        note = {'_ID': '10658', 'a67': 'a57', 'a56': '原文😀红字', 'a66': 'true', 'a59': json.dumps({'inspectorMarks': [{'a': 4, 'b': 6, 'c': 0}], 'inspectorBindings': [{'key': 'site|challenged-all', 'locked': True}]})}
+        result = authorized_payload(note)
+        self.assertEqual(result['a56'], '类别：动态读写元素。\n原文😀红字')
+        self.assertNotIn('a66', result)
+        self.assertEqual(metadata(result)['inspectorBindings'], metadata(note)['inspectorBindings'])
+        mark = metadata(result)['inspectorMarks'][0]
+        self.assertEqual(text_slice(result['a56'], mark['a'], mark['b']), '红字')
+        with self.assertRaises(ValueError):
+            authorized_payload(dict(note, _ID='10659'))
+
     def test_existing_colored_words_survive_prefix_with_utf16_offsets(self):
         before = {'a67': 'a57', 'a56': '😀红字', 'a59': json.dumps({'inspectorMarks': [{'a': 2, 'b': 4, 'c': 0}]})}
         after = add_category_prefix(before)

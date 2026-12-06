@@ -1140,7 +1140,7 @@ export default function ReadWriteInspector() {
   );
 
   return (
-    <div data-rw-inspector style={{ pointerEvents: "auto" }}>
+    <div data-rw-inspector className="pointer-events-none">
       {on && !interact && (
         <style>{`button:disabled:not([data-rw-inspector] button), input:disabled:not([data-rw-inspector] input), textarea:disabled:not([data-rw-inspector] textarea), select:disabled:not([data-rw-inspector] select) { pointer-events: auto !important; }`}</style>
       )}
@@ -1181,7 +1181,8 @@ export default function ReadWriteInspector() {
       {on && (
         <div
           ref={panelRef}
-          className="fixed z-[9999] flex flex-col overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-2xl"
+          className="pointer-events-auto fixed z-[9999] flex max-h-[80vh] flex-col overflow-y-auto rounded-lg border border-border bg-background text-foreground shadow-2xl"
+          data-testid="read-write-inspector-panel"
           style={{
             left: box.x,
             top: box.y,
@@ -1332,7 +1333,8 @@ export default function ReadWriteInspector() {
             ))}
           </div>}
           <div
-            className="flex-1 space-y-4 overflow-y-auto p-3 text-sm"
+            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-sm"
+            data-testid="read-write-inspector-scroll"
             style={{ zoom: scale }}
           >
             {tab === 'dataTypes' && <NoteCatalogue key="dataTypes" category="a56" />}

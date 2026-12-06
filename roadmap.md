@@ -1,8 +1,13 @@
+## Current request: Inspector panel and API handoff (2026-12-06)
+- [ ] Limit the inspector panel to 80vh with working scrolling; preserve existing drag/resize and remove overlapping wrapper pointer interception around note-association controls.
+- [ ] Verify existing-note picker and new-note button hit targets in the actual signed-in inspector on desktop and mobile; run affected tests.
+- [ ] Explain verified read-only note API URLs, authentication configuration and CCT324/REL325 structure without copying private credentials into code or deliverables.
+
 ## Current request: Complete page/element hierarchy across our app (2026-12-06)
 - [ ] Audit all current-source-bound and explicitly app-bound notes, excluding foreign-only bindings; inventory every page and reference.
 - [ ] Restore element-owned details, complete page references from existing relations and exact route bindings, and align category prefixes without changing protected text.
 - [ ] Correct #10770's earlier contradictory instructions and verify saved notes through the actual inspector.
-- [ ] User specifically authorized moving #6866 locked interface details verbatim and correcting #6331 yellow foreign-app source paragraph on 2026-12-06; preserve unrelated text, colors and locks. #10658 locked category prefix still awaits permission.
+- [ ] User specifically authorized moving #6866 locked interface details verbatim, correcting #6331 yellow foreign-app source paragraph, and adding only the dynamic category prefix to locked #10658 on 2026-12-06; preserve unrelated text, colors and locks.
 - [ ] Report source/data checks separately from every-page visual checks and unverified Draftbit runtime.
 
 ## Current request: Finish page/element note separation (2026-12-05)

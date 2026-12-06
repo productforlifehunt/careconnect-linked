@@ -1077,12 +1077,13 @@ export function ManualNotes({
           {noteScopeLabel}关联注释
         </Button>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="pointer-events-none flex flex-wrap gap-2" data-testid="inspector-note-association-actions">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
               size="sm"
+              className="pointer-events-auto disabled:pointer-events-auto"
               disabled={state.loading || state.saving}
             >
               <ChevronsUpDown className="mr-1 h-3 w-3" />
@@ -1106,6 +1107,7 @@ export function ManualNotes({
         <Button
           variant="outline"
           size="sm"
+          className="pointer-events-auto disabled:pointer-events-auto"
           disabled={state.loading || state.saving || !!state.error}
           onClick={() => void createLinkedNote()}
         >
