@@ -2,7 +2,7 @@
 - [ ] Audit all current-source-bound and explicitly app-bound notes, excluding foreign-only bindings; inventory every page and reference.
 - [ ] Restore element-owned details, complete page references from existing relations and exact route bindings, and align category prefixes without changing protected text.
 - [ ] Correct #10770's earlier contradictory instructions and verify saved notes through the actual inspector.
-- [ ] Protected corrections wait for specific permission: #6866 locked details, #6331 yellow foreign-app source paragraph, #10658 locked category prefix.
+- [ ] User specifically authorized moving #6866 locked interface details verbatim and correcting #6331 yellow foreign-app source paragraph on 2026-12-06; preserve unrelated text, colors and locks. #10658 locked category prefix still awaits permission.
 - [ ] Report source/data checks separately from every-page visual checks and unverified Draftbit runtime.
 
 ## Current request: Finish page/element note separation (2026-12-05)
