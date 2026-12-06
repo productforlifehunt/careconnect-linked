@@ -1,0 +1,11 @@
+[
+  {
+    "id": "6331",
+    "result": "incorrect foreign-app source removed; other references retained"
+  },
+  {
+    "id": "6866",
+    "target": "11082",
+    "result": "exact read-mark detail moved; lock remains true"
+  }
+]
