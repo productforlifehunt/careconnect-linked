@@ -16,6 +16,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
+import { NoteBodyAnchor } from "./NoteBodyAnchor";
 import { RelatedNotes } from "./RelatedNotes";
 import { NoteFilters } from './NoteFilters';
 import { NoteVersionInput } from './NoteVersionInput';
@@ -1138,6 +1139,7 @@ export function ManualNotes({
                 >
                   {index + 1}. #{note.id} · {note.title || `注释 #${note.id}`}
                 </Button>
+                <NoteBodyAnchor target="inspector-position-note-body" onOpen={() => activateNote(note)} />
                 <NoteCategorySelect id={note.id} value={note.category} disabled={state.saving || !ready} />
                 <NoteAppScopeSelect id={note.id} value={note.appScope} disabled={state.saving || !ready} />
                 <NoteUniquenessSelect id={note.id} value={note.uniqueness} disabled={state.saving || !ready} />
@@ -1275,6 +1277,7 @@ export function ManualNotes({
           <span className="text-xs text-muted-foreground">保存后切换分类</span>
         )}
       </label>
+      <div id="inspector-position-note-body" className="scroll-mt-2" />
       <NoteTextarea
         aria-label="注释内容"
         markKey={selected || undefined}

@@ -5,7 +5,7 @@ import { inspectorNotesCache } from "@/features/inspector/notes-cache";
 import { getWPToken } from "@/services/wp-auth";
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** REL325 related manual notes for the current CCT324 note: collapsed list, link/unlink/create, and an AI conflict check. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, Link2, Plus, Sparkles, Unlink, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import { NoteVersionInput } from './NoteVersionInput';
 import { emptyNoteFilters, filterNotes, noteVersionOptions, displayNoteVersion } from '@/features/inspector/note-filters';
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
+import { NoteBodyAnchor } from "./NoteBodyAnchor";
 import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NoteSearchList } from "./NoteSearchList";
@@ -92,6 +93,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const [edits, setEdits] = useState<Record<string, Edit>>({}); const compare = explainReadWrite;
   const [notes, setNotes] = useState<Related[]>([]);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const bodyAnchor = useId().replace(/:/g, "");
   const [showAll, setShowAll] = useState(false);
   const [filters, setFilters] = useState(emptyNoteFilters);
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -200,6 +202,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                 </span>
               </span>
             </Button>
+            <NoteBodyAnchor target={`${bodyAnchor}-body-${n.id}`} onOpen={() => setOpen((o) => ({ ...o, [n.id]: true }))} />
             <Button size="sm" variant="outline" disabled={busy} onClick={() => { setCopyState(null); setCopyVersion((current) => ({ ...current, [n.id]: current[n.id] || "" })); setCopyState({ sourceId: n.id, version: "" }); }}>
               <Copy className="mr-1 h-3 w-3" />复制版本
             </Button>
@@ -292,6 +295,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                         <NoteVersionInput aria-label="关联注释版本" value={e.version} disabled={busy} onChange={version => set({ version })} />
                       </label>
                     </div>
+                    <div id={`${bodyAnchor}-body-${n.id}`} className="scroll-mt-2" />
                     <NoteTextarea
                       aria-label="关联注释内容"
                       markKey={String(n.id)}

@@ -10,6 +10,7 @@ import { getWPToken } from '@/services/wp-auth';
 import { NOTE_CATEGORY_CHANGED } from '@/features/inspector/note-category';
 import { searchNoteCatalogue, type CatalogueCategory } from '@/features/inspector/note-catalogue';
 import { NoteTextarea } from './NoteTextarea';
+import { NoteBodyAnchor } from './NoteBodyAnchor';
 import { RelatedNotes } from './RelatedNotes';
 import { NoteAppScopeSelect } from './NoteCategorySelect';
 import { CatalogueNoteCreate } from './CatalogueNoteCreate';
@@ -75,11 +76,13 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
           <span className="min-w-0 break-words">{note.title}<span className="block text-xs font-normal text-muted-foreground">#{note.id}{note.version ? ` · v${displayNoteVersion(note.version)}` : ''} · {note.verified ? '已手动核对' : '未手动核对'}</span></span>
         </Button>
         <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
+          <NoteBodyAnchor target={`catalogue-${category}-body-${note.id}`} onOpen={() => setOpen(current => ({ ...current, [note.id]: true }))} />
           <NoteAppScopeSelect id={note.id} value={note.appScope} />
                 <NoteUniquenessSelect id={note.id} value={note.uniqueness} />
           <Button variant="ghost" size="icon" aria-label={`删除笔记 #${note.id}`} title="删除笔记" onClick={() => { setDeleteError(''); setDeleteTarget(note); }}><Trash2 className="h-4 w-4" /></Button>
         </div>
         {open[note.id] && <div className="space-y-3 border-t border-border p-2">
+          <div id={`catalogue-${category}-body-${note.id}`} className="scroll-mt-2" />
           <NoteTextarea aria-label={`笔记 #${note.id} 正文`} value={note.text} marks={note.marks} markKey={note.id} readOnly rows={16} />
           <RelatedNotes noteId={note.id} />
         </div>}
