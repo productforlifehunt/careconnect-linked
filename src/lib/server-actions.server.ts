@@ -54,6 +54,8 @@ export async function runServerAction(name: string, data: unknown, request: Requ
       return (await import("@/lib/inspector-notes.functions.server")).duplicateInspectorNoteVersion(data, request);
     case "reorderInspectorRelatedNotes":
       return (await import("@/lib/inspector-notes.functions.server")).reorderInspectorRelatedNotes(data, request);
+    case "readInspectorNoteById":
+      return (await import("@/lib/inspector-notes.functions.server")).readInspectorNoteById(data, request);
     case "listRelatedNotes":
       return (await import("@/lib/inspector-notes.functions.server")).listRelatedNotes(data, request);
     case "linkRelatedNote":

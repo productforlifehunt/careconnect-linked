@@ -91,3 +91,7 @@ export function createInspectorCatalogueNote(args: { data: { category: import('@
 export function setInspectorNoteUniqueness(args: { data: { id: string; uniqueness: string } }) {
   return invokeServerAction<{ note?: import('@/features/inspector/cct-notes').CCTNote; error?: string }>('setInspectorNoteUniqueness', args.data);
 }
+
+export function readInspectorNoteById(args?: { data?: unknown }) {
+  return invokeServerAction("readInspectorNoteById", args?.data);
+}

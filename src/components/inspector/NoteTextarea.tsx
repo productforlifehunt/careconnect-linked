@@ -4,6 +4,7 @@ import { legacyNoteMarks, richNoteDocument, type Mark } from "@/features/inspect
 import { markedHtml, plainNoteDocument } from "@/features/inspector/rich-note";
 import type { RichNoteHandle } from './RichNoteEditor';
 import { Textarea, type TextareaProps } from "@/components/ui/textarea";
+import { NoteReferences, referenceAt } from "./NoteReferences";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 const COLORS = [
@@ -61,13 +62,13 @@ export function colorGroups(text: string, parts: Part[]): ColorGroup[] {
 function toRaw(text: string, i: number) { let r = 0; for (let n = 0; r < text.length && n < i; r++) if (!(text[r] === "\r" && text[r + 1] === "\n")) n++; return r; }
 function fromRaw(text: string, r: number) { let n = 0; for (let k = 0; k < r && k < text.length; k++) if (!(text[k] === "\r" && text[k + 1] === "\n")) n++; return n; }
 
-type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined };
+type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined; refDepth?: number | undefined };
 
 export function NoteTextarea(props: NoteTextareaProps) {
   return <NoteTextareaContent key={props.markKey} {...props} />;
 }
 
-function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...props }: NoteTextareaProps) {
+function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, refDepth = 0, ...props }: NoteTextareaProps) {
   const ref = React.useRef<HTMLTextAreaElement>(null);
   const rich = React.useRef<RichNoteHandle>(null);
   const [paste, setPaste] = React.useState<{ html: string; start: number; end: number }>();
@@ -79,6 +80,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
   const groups = React.useMemo(() => colorGroups(text, parts), [parts, text]);
   const total = text ? text.split("\n").length : 0;
   const document = richNoteDocument(marks);
+  const [openRef, setOpenRef] = React.useState<string>();
 
   React.useEffect(() => { setPaste(undefined); }, [markKey]);
 
@@ -200,6 +202,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
           }}
           onScroll={(e) => { measure(); props.onScroll?.(e); }}
           onSelect={(e) => { measure(); props.onSelect?.(e); }}
+          onClick={(e) => { const el = e.currentTarget; if (el.selectionStart === el.selectionEnd) { const id = referenceAt(text, toRaw(text, el.selectionStart)); if (id) setOpenRef(id); } props.onClick?.(e); }}
           onCopy={(event) => {
             const from = toRaw(text, event.currentTarget.selectionStart), to = toRaw(text, event.currentTarget.selectionEnd);
             if (from !== to) {
@@ -220,6 +223,7 @@ function NoteTextareaContent({ markKey, marks: savedMarks, onMarksChange, ...pro
       <p className="text-right text-xs text-muted-foreground">
         第 {view.top}–{Math.min(total, view.top + view.visible - 1) || 0} 行 · 光标第 {view.caret} 行 · 共 {total} 行
       </p></>}
+      {refDepth < 3 && <NoteReferences text={text} open={openRef} onOpen={setOpenRef} depth={refDepth} />}
     </div>
   );
 }
