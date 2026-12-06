@@ -957,7 +957,7 @@ export function ManualNotes({
       setPositionNotes(nextPositionNotes);
       oneCache.set(`${session}|${key}`, { note: linked, positionNotes: nextPositionNotes });
       setFieldsFromPositionNote(linked, false);
-      setState({ at: result.note.updatedAt, successMessage: `已关联 #${result.note.id}「${result.note.title}」到 ${label}，列表已更新。` });
+      setState({ at: result.note.updatedAt, successMessage: `已关联「${result.note.title}」（CCT324 #${result.note.id}）到 ${label}，列表已更新。` });
     } catch (e) {
       if (activeKey.current === key) setState((current) => ({ ...current, activity: undefined, error: e instanceof Error ? e.message : String(e) }));
     } finally {
