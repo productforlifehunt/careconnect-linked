@@ -15,6 +15,7 @@ import { emptyNoteFilters, filterNotes, noteVersionOptions, displayNoteVersion }
 import { Textarea } from "@/components/ui/textarea";
 import { NoteTextarea } from "./NoteTextarea";
 import { NoteBodyAnchor } from "./NoteBodyAnchor";
+import { scrollToNoteBody, OPEN_RELATED_NOTE } from "@/features/inspector/note-body-anchor";
 import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NoteSearchList } from "./NoteSearchList";
@@ -105,6 +106,18 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
     window.addEventListener(NOTE_CATEGORY_CHANGED, changed);
     return () => window.removeEventListener(NOTE_CATEGORY_CHANGED, changed);
   }, []);
+  useEffect(() => {
+    const go = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string; handled?: boolean }>).detail;
+      if (detail.handled || !notes.some((n) => n.id === detail.id)) return;
+      detail.handled = true;
+      setFilters(emptyNoteFilters); setCategoryFilter("all"); setShowAll(true);
+      setOpen((o) => ({ ...o, [detail.id]: true }));
+      scrollToNoteBody(`${bodyAnchor}-body-${detail.id}`);
+    };
+    window.addEventListener(OPEN_RELATED_NOTE, go);
+    return () => window.removeEventListener(OPEN_RELATED_NOTE, go);
+  }, [notes, bodyAnchor]);
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);

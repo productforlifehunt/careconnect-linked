@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { readInspectorNoteById } from "@/lib/inspector-notes.functions";
 import type { Mark } from "@/features/inspector/note-marks";
 import { NoteTextarea } from "./NoteTextarea";
+import { openRelatedNote } from "@/features/inspector/note-body-anchor";
 
 type Ref = { id: string; title: string };
 type Loaded = { id: string; title: string; text: string; marks?: Mark[] | undefined };
@@ -41,6 +42,7 @@ function load(id: string) {
 export function NoteReferences({ text, open, onOpen, depth = 0 }: { text: string; open?: string | undefined; onOpen: (id: string | undefined) => void; depth?: number }) {
   const refs = React.useMemo(() => noteReferences(text), [text]);
   const [note, setNote] = React.useState<Loaded | { error: string }>();
+  const [missing, setMissing] = React.useState<string>();
   React.useEffect(() => {
     setNote(undefined);
     if (!open) return;
@@ -53,13 +55,17 @@ export function NoteReferences({ text, open, onOpen, depth = 0 }: { text: string
     <div className="space-y-1" data-inspector-passthrough>
       <div className="flex flex-wrap items-center gap-1 text-xs">
         <span className="text-muted-foreground">引用笔记：</span>
-        {refs.map(r => (
-          <Button key={r.id} type="button" size="sm" variant={open === r.id ? "default" : "outline"} className="h-auto max-w-full whitespace-normal px-2 py-0.5 text-left text-xs"
-            onClick={() => onOpen(open === r.id ? undefined : r.id)}>
-            查看正文 #{r.id}{r.title ? `(${r.title})` : ""}
-          </Button>
-        ))}
       </div>
+      {refs.map(r => (
+        <div key={r.id} className="flex flex-wrap items-center gap-1 text-xs">
+          <span className="min-w-0 break-words">#{r.id}{r.title ? `(${r.title})` : ""}</span>
+          <Button type="button" size="sm" variant={open === r.id ? "default" : "outline"} className="h-6 px-2 text-xs"
+            onClick={() => onOpen(open === r.id ? undefined : r.id)}>查看内容</Button>
+          <Button type="button" size="sm" variant="outline" className="h-6 px-2 text-xs"
+            onClick={() => setMissing(openRelatedNote(r.id) ? undefined : r.id)}>查看关联笔记</Button>
+          {missing === r.id && <span className="text-muted-foreground">下方关联笔记里没有这条</span>}
+        </div>
+      ))}
       {open && (
         <div className="rounded-md border border-primary/40 bg-muted/40 p-2" aria-label={`引用笔记 #${open} 正文`}>
           <div className="mb-1 flex items-start justify-between gap-2 text-xs font-medium">

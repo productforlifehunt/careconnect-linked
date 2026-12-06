@@ -9,3 +9,11 @@ export function scrollToNoteBody(id: string) {
   };
   requestAnimationFrame(go);
 }
+
+/** Asks the related-notes list below to open and scroll to one related note. */
+export const OPEN_RELATED_NOTE = "inspector-open-related-note";
+export function openRelatedNote(id: string): boolean {
+  const detail: { id: string; handled?: boolean } = { id };
+  window.dispatchEvent(new CustomEvent(OPEN_RELATED_NOTE, { detail }));
+  return !!detail.handled;
+}
