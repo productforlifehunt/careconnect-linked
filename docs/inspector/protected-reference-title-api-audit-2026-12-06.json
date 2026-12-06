@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-06",
+  "authorization": "Only insert full current titles after reference IDs; preserve original text, colours, locks and bindings.",
+  "notesModified": 40,
+  "titleInsertions": 752,
+  "lockedNoteInsertions": 620,
+  "protectedColourNoteInsertions": 132,
+  "remainingIncompleteAuthorizedReferences": 0,
+  "otherRecordsUnchanged": 11419,
+  "apiChecks": [
+    {
+      "id": 6331,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6500,
+      "insertions": 6,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6840,
+      "insertions": 18,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6854,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6855,
+      "insertions": 5,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6856,
+      "insertions": 54,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6858,
+      "insertions": 50,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6859,
+      "insertions": 44,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6860,
+      "insertions": 9,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6861,
+      "insertions": 11,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6862,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6863,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6864,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6865,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6866,
+      "insertions": 96,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6867,
+      "insertions": 11,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 6868,
+      "insertions": 7,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 10488,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 10565,
+      "insertions": 28,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 10589,
+      "insertions": 230,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 10590,
+      "insertions": 135,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 10761,
+      "insertions": 5,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11092,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11105,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11472,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11475,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11476,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11477,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11478,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11479,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11481,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11482,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11484,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11486,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11487,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11489,
+      "insertions": 1,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11490,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11491,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11492,
+      "insertions": 2,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    },
+    {
+      "id": 11493,
+      "insertions": 3,
+      "originalTextPreserved": true,
+      "coloursPreserved": true,
+      "lockAndBindingsPreserved": true
+    }
+  ],
+  "uiOpenedNoteIds": [
+    6840,
+    6854,
+    6855,
+    6856,
+    6858,
+    6859,
+    6860,
+    6861,
+    6862,
+    6863,
+    6864,
+    6865,
+    6866,
+    6867,
+    6868,
+    10488,
+    10565,
+    10589,
+    10590,
+    10761
+  ],
+  "uiCheck": "20/40 saved bodies matched through the signed-in inspector, colour spans rendered and locks matched; top/end screenshots captured. Remaining catalogue checks timed out; whole-body paragraph-by-paragraph visual review incomplete.",
+  "draftbitVerified": false
+}
