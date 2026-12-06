@@ -71,6 +71,20 @@ export default function Auth() {
     }
   };
 
+  // Temporary development shortcut: remove before launch.
+  const handleProofreaderLogin = async () => {
+    setLoading(true);
+    try {
+      await login("researcher", "superstrongpassword");
+      toast({ title: t("auth.welcomeBack") });
+      navigate(nextPath || "/dashboard");
+    } catch (err: any) {
+      toast({ title: t("auth.loginFailed"), description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSignup = async () => {
     if (!signupName || !signupEmail || !signupPassword) {
       toast({ title: t("auth.fillAllFields"), variant: "destructive" });
@@ -144,6 +158,9 @@ export default function Auth() {
                   {loading ? t("auth.signingIn") : t("common.signIn")}
                 </Button>
               </form>
+              <Button type="button" variant="outline" className="w-full" disabled={loading} onClick={() => void handleProofreaderLogin()}>
+                核对者登录 / Proofreader sign in
+              </Button>
               <div className="text-center">
                 <button type="button" className="text-sm text-primary hover:underline" onClick={() => setForgotOpen(true)}>{t("auth.forgotPassword")}</button>
               </div>
