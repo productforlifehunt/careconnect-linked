@@ -1,3 +1,10 @@
+## Current request: Complete page/element hierarchy across our app (2026-12-06)
+- [ ] Audit all current-source-bound and explicitly app-bound notes, excluding foreign-only bindings; inventory every page and reference.
+- [ ] Restore element-owned details, complete page references from existing relations and exact route bindings, and align category prefixes without changing protected text.
+- [ ] Correct #10770's earlier contradictory instructions and verify saved notes through the actual inspector.
+- [ ] Protected corrections wait for specific permission: #6866 locked details, #6331 yellow foreign-app source paragraph, #10658 locked category prefix.
+- [ ] Report source/data checks separately from every-page visual checks and unverified Draftbit runtime.
+
 ## Current request: Finish page/element note separation (2026-12-05)
 - [x] Exclude unrelated sleep/exercise notes and retain their original afresh-all bindings; user explicitly rejected cross-App association.
 - [x] Replace deleted reference IDs #10901 and #10890 in #6864/#6865 with existing canonical #10885 after specific second confirmation; API readback preserves bindings and locks.
