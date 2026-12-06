@@ -144,6 +144,12 @@ export function ManualNotes({
   const [categoryFilters, setCategoryFilters] = useState<Record<InspectorNoteType, string>>({ b55: "all", b56: "all" });
   const [searchFilters, setSearchFilters] = useState({ b55: emptyNoteFilters, b56: emptyNoteFilters });
   const [positionNotes, setPositionNotes] = useState<CCTNote[]>([]);
+  const [confirmUnlink, setConfirmUnlink] = useState<CCTNote | null>(null);
+  useEffect(() => {
+    const resync = () => { oneCache.clear(); inspectorNotesCache.reset(); };
+    window.addEventListener('inspector-resync', resync);
+    return () => window.removeEventListener('inspector-resync', resync);
+  }, []);
   useEffect(() => {
     const changed = (event: Event) => {
       const { id, uniqueness } = (event as CustomEvent<{ id: string; uniqueness: string }>).detail;
@@ -951,7 +957,7 @@ export function ManualNotes({
       setPositionNotes(nextPositionNotes);
       oneCache.set(`${session}|${key}`, { note: linked, positionNotes: nextPositionNotes });
       setFieldsFromPositionNote(linked, false);
-      setState({ at: result.note.updatedAt, successMessage: `已关联「${result.note.title}」（CCT324 #${result.note.id}），列表已更新。` });
+      setState({ at: result.note.updatedAt, successMessage: `已关联 #${result.note.id}「${result.note.title}」到 ${label}，列表已更新。` });
     } catch (e) {
       if (activeKey.current === key) setState((current) => ({ ...current, activity: undefined, error: e instanceof Error ? e.message : String(e) }));
     } finally {
@@ -1078,7 +1084,7 @@ export function ManualNotes({
           {noteScopeLabel}关联注释
         </Button>
       </div>
-      <div className="pointer-events-none flex flex-wrap gap-2" data-testid="inspector-note-association-actions">
+      <div className="pointer-events-none sticky bottom-0 top-0 z-10 flex flex-wrap gap-2 border-y border-border bg-background py-2" data-testid="inspector-note-association-actions">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -1093,6 +1099,8 @@ export function ManualNotes({
           </PopoverTrigger>
           <PopoverContent
             data-rw-inspector
+            side="top"
+            align="start"
             className="z-[10001] w-[min(36rem,calc(100vw-2rem))] p-0"
             onOpenAutoFocus={(e) => e.preventDefault()}
           >
@@ -1115,6 +1123,17 @@ export function ManualNotes({
           <Plus className="mr-1 h-3 w-3" />
           新建新关联注释
         </Button>
+        {(() => { const current = activePositionNotes.find((note) => note.id === selected); return (
+          <Button
+            variant="outline"
+            size="sm"
+            className="pointer-events-auto disabled:pointer-events-auto"
+            disabled={!current || state.loading || !!state.saving || !ready}
+            onClick={() => current && setConfirmUnlink(current)}
+          >
+            解除与当前元素的关联{current ? ` #${current.id}` : ""}
+          </Button>
+        ); })()}
       </div>
       <div className="space-y-1" data-rw-inspector>
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-muted-foreground">
@@ -1176,6 +1195,18 @@ export function ManualNotes({
           </div>
         )}
       </div>
+      <AlertDialog open={confirmUnlink !== null} onOpenChange={(open) => { if (!open) setConfirmUnlink(null); }}>
+        <AlertDialogContent data-rw-inspector>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认解除 #{confirmUnlink?.id} 与 {label} 的关联？</AlertDialogTitle>
+            <AlertDialogDescription>只解除当前位置；笔记正文和其他位置的关联已保留。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <Button type="button" onClick={() => { const note = confirmUnlink; setConfirmUnlink(null); if (note) void unlinkPositionNote(note); }}>解除</Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={confirmCreate} onOpenChange={setConfirmCreate}>
         <AlertDialogContent data-rw-inspector>
           <AlertDialogHeader>

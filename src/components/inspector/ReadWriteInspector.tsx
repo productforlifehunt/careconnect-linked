@@ -396,6 +396,7 @@ export default function ReadWriteInspector() {
   useEffect(() => { setInspectBrowsing(on && interact); return () => setInspectBrowsing(false); }, [on, interact]);
   const [toolStatus, setToolStatus] = useState("");
   const [refreshing, setRefreshing] = useState(false);
+  const [resyncNo, setResyncNo] = useState(0);
   const [tab, setTab] = useState<Tab>("element");
   const [sub, setSub] = useState<Sub>("rw");
   const catalogueTab = tab === 'dataTypes' || tab === 'pageElements' || tab === 'staticElements' || tab === 'pages';
@@ -540,15 +541,20 @@ export default function ReadWriteInspector() {
     if (!on || interact) return;
     const inPanel = (t: EventTarget | null) =>
       t instanceof Element && !!t.closest("[data-rw-inspector]");
+    // Submit and sign-in buttons are selected but still work, so the inspector never blocks signing in.
+    const passThrough = (t: EventTarget | null) =>
+      t instanceof Element && !!t.closest('button[type="submit"], [data-inspector-passthrough]');
     const stop = (e: Event) => {
-      if (inPanel(e.target)) return;
+      if (inPanel(e.target) || passThrough(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
     };
     const click = (e: MouseEvent) => {
       if (inPanel(e.target)) return;
-      e.preventDefault();
-      e.stopPropagation();
+      if (!passThrough(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       const el = inspectorTarget(e.target as Element);
       setSelected(el);
       setClickNo((n) => n + 1);
@@ -1181,7 +1187,7 @@ export default function ReadWriteInspector() {
       {on && (
         <div
           ref={panelRef}
-          className="pointer-events-auto fixed z-[9999] flex max-h-[80vh] flex-col overflow-y-auto rounded-lg border border-border bg-background text-foreground shadow-2xl"
+          className="pointer-events-auto fixed z-[9999] flex max-h-[80vh] flex-col overflow-y-auto overscroll-contain rounded-lg border border-border bg-background text-foreground shadow-2xl"
           data-testid="read-write-inspector-panel"
           style={{
             left: box.x,
@@ -1290,9 +1296,12 @@ export default function ReadWriteInspector() {
               variant="ghost"
               disabled={refreshing}
               onClick={() => {
+                // Re-sync notes only; never reload the page, which drops the sign-in.
                 setRefreshing(true);
-                setToolStatus("正在刷新页面…");
-                window.setTimeout(() => window.location.reload(), 80);
+                window.dispatchEvent(new Event("inspector-resync"));
+                setResyncNo((n) => n + 1);
+                setToolStatus("已重新同步当前位置的注释。");
+                window.setTimeout(() => setRefreshing(false), 300);
               }}
               aria-label="刷新 / Refresh"
             >
@@ -1333,7 +1342,7 @@ export default function ReadWriteInspector() {
             ))}
           </div>}
           <div
-            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 text-sm"
+            className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 text-sm"
             data-testid="read-write-inspector-scroll"
             style={{ zoom: scale }}
           >
@@ -1347,7 +1356,7 @@ export default function ReadWriteInspector() {
             {on && (
               <div className={tab === "site" && sub === "notes" ? "" : "hidden"}>
                 <ManualNotes
-                  key={`site|${inspectorSiteId}`}
+                  key={`site|${inspectorSiteId}|${resyncNo}`}
                   noteKey={`site|${inspectorSiteId}`}
                   scope="site"
                   page="/"
@@ -1362,7 +1371,7 @@ export default function ReadWriteInspector() {
             {on && (
               <div className={tab === "allSites" && sub === "notes" ? "" : "hidden"}>
                 <ManualNotes
-                  key={`site|${ALL_SUB_APPS}`}
+                  key={`site|${ALL_SUB_APPS}|${resyncNo}`}
                   noteKey={`site|${ALL_SUB_APPS}`}
                   scope="site"
                   page="/"
@@ -1394,6 +1403,10 @@ export default function ReadWriteInspector() {
                       </span>
                     )}
                   </div>
+                  <details>
+                    <summary className="cursor-pointer truncate text-muted-foreground">
+                      组件与源文件 / Components & source: {info.components[0] || "未识别"}
+                    </summary>
                   <div>
                     组件 / Components:{" "}
                     {info.components.join(" ← ") || "未识别 / unknown"}
@@ -1403,6 +1416,7 @@ export default function ReadWriteInspector() {
                     {info.sources.join(" ← ") ||
                       "分析时从当前页面代码读取 / Resolved from deployment source during analysis"}
                   </div>
+                  </details>
                   {info.link && (
                     <div>
                       跳转 / Goes to:{" "}
@@ -1426,7 +1440,7 @@ export default function ReadWriteInspector() {
                   data-note-label={elementLabel}
                 >
                   <ManualNotes
-                    key={elementKey}
+                    key={`${elementKey}|${resyncNo}`}
                     noteKey={elementKey}
                     priorKey={uniquePriorKey}
                     legacyKey={legacyKey || undefined}
@@ -1649,7 +1663,7 @@ export default function ReadWriteInspector() {
                 className={tab === "page" && sub === "notes" ? "" : "hidden"}
               >
                 <ManualNotes
-                  key={pageNoteKey}
+                  key={`${pageNoteKey}|${resyncNo}`}
                   noteKey={pageNoteKey}
                   scope="page"
                   page={pageNoteKey.slice(5)}

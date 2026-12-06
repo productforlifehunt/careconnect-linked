@@ -624,6 +624,15 @@ export async function selectNote(
 ): Promise<InspectorNote> {
   let row = (await wp(`/${binding.id}`, "GET", undefined, token)) as CCTRow;
   if (String(row._ID) !== binding.id) throw new Error("所选注释不存在。");
+  // Uniqueness: one description note per position, and one element note per element.
+  if ((binding.noteType || "b55") === "b55" && binding.scope !== "site") {
+    const taken = (await notesBoundToPosition(binding.key, token)).find((note) => note.id !== binding.id && (note.noteType || "b55") === "b55");
+    if (taken) throw new Error(`该位置已有说明注释 #${taken.id}，请先解除。`);
+  }
+  if (binding.scope === "element" && (row.a67 === "a57" || row.a67 === "a61")) {
+    const other = positionBindings(row.a59, binding.id).find((b) => b.scope === "element" && !samePosition(b.key, binding.key) && !isOldFormOf(b, binding));
+    if (other) throw new Error(`元素笔记 #${binding.id} 已关联到另一个元素「${other.label}」，请先在那里解除。`);
+  }
   if (binding.noteType && binding.tabOrder !== undefined) {
     await updatePlainNote(binding.id, {
       title: row.a55 || "",

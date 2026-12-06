@@ -158,7 +158,7 @@ export default function Auth() {
                   {loading ? t("auth.signingIn") : t("common.signIn")}
                 </Button>
               </form>
-              <Button type="button" variant="outline" className="w-full" disabled={loading} onClick={() => void handleProofreaderLogin()}>
+              <Button type="button" variant="outline" className="w-full" data-inspector-passthrough disabled={loading} onClick={() => void handleProofreaderLogin()}>
                 核对者登录 / Proofreader sign in
               </Button>
               <div className="text-center">
