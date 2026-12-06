@@ -96,6 +96,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const bodyAnchor = useId().replace(/:/g, "");
   const [showAll, setShowAll] = useState(false);
+  const visibleIds = useRef(new Set<string>()); const rootRef = useRef<HTMLDivElement>(null);
   const [filters, setFilters] = useState(emptyNoteFilters);
   const [categoryFilter, setCategoryFilter] = useState("all");
   useEffect(() => {
@@ -109,7 +110,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   useEffect(() => {
     const go = (event: Event) => {
       const detail = (event as CustomEvent<{ id: string; handled?: boolean }>).detail;
-      if (detail.handled || !notes.some((n) => n.id === detail.id)) return;
+      if (detail.handled || !visibleIds.current.has(detail.id) || !rootRef.current?.getClientRects().length) return;
       detail.handled = true;
       setFilters(emptyNoteFilters); setCategoryFilter("all"); setShowAll(true);
       setOpen((o) => ({ ...o, [detail.id]: true }));
@@ -117,7 +118,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
     };
     window.addEventListener(OPEN_RELATED_NOTE, go);
     return () => window.removeEventListener(OPEN_RELATED_NOTE, go);
-  }, [notes, bodyAnchor]);
+  }, [bodyAnchor]);
   const [state, setState] = useState<{ loading?: boolean; busy?: boolean; activity?: string | undefined; error?: string | undefined; success?: string | undefined }>({ loading: true });
   const [pick, setPick] = useState(false);
   const [draft, setDraft] = useState<{ marks?: Mark[] | undefined; title: string; version: string; text: string; todo: boolean; relationVerified: boolean; relationDetails: string } | null>(null);
@@ -169,13 +170,14 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
   const relationNotes = relationType ? notes.filter((note) => note.relationTypes?.includes(relationType)) : notes;
   const orderGroup: NoteOrderGroup = section === "data" ? "b58-data" : section === "pages" ? "b58-pages" : section === "elements" ? "b58-elements" : section === "static" ? "b58-static" : relationType === "b56" || relationType === "b57" ? relationType : "all";
   const visibleNotes = sortRelatedNotes(section ? relationNotes.filter(note => section === "data" ? note.category === "a56" : section === "pages" ? note.category === "a60" : section === "static" ? note.category === "a61" : note.category !== "a56" && note.category !== "a60" && note.category !== "a61") : relationNotes, noteId, orderGroup);
+  visibleIds.current = new Set(visibleNotes.map((n) => n.id));
   const categoryNotes = filterNoteCategory(visibleNotes, categoryFilter);
   const matchedNotes = filterNotes(categoryNotes, filters);
   const displayedNotes = showAll ? matchedNotes : matchedNotes.slice(0, 2);
   const relationLabel = section === "data" ? "相关数据类型笔记" : section === "pages" ? "相关页面笔记" : section === "elements" ? "相关动态读写元素笔记" : section === "static" ? "相关静态读写元素笔记" : relationType === "b56" ? "优先核对笔记" : relationType === "b57" ? "引用笔记" : "关联注释";
 
   return (
-    <div className="space-y-2 rounded-md border p-2" data-rw-inspector data-note-section={section}>
+    <div ref={rootRef} className="space-y-2 rounded-md border p-2" data-rw-inspector data-note-section={section}>
       <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-medium">
         {relationLabel} ·{" "}
         {state.loading ? "读取中…" : `${visibleNotes.length} 条`}
