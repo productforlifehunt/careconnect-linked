@@ -137,7 +137,9 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
       const r = await fn(); if (active.current !== id) return false;
       if (r.notes) {
         r.notes.forEach((note) => inspectorNotesCache.put(getWPToken() || "", { ...note, key: `cct|${note.id}`, updatedAt: "" }));
-        setNotes(r.notes); onNotes(r.notes); setState({ success }); setAi({}); return true; }
+        setNotes(r.notes); onNotes(r.notes); setState({ success }); setAi({});
+        window.dispatchEvent(new CustomEvent('inspector-note-corrected', { detail: { id } }));
+        return true; }
       setState({ error: r.error || "失败" }); return false;
     } catch (e) { if (active.current === id) setState({ error: String(e) }); return false; }
     finally { if (active.current === id) setState((current) => ({ ...current, busy: false, activity: undefined })); }

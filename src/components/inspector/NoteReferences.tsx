@@ -75,7 +75,8 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
       if (!input || !mirror) return;
       const rootBox = root.getBoundingClientRect();
       const inputBox = input.getBoundingClientRect();
-      setHeight(inputBox.bottom - rootBox.top);
+      const zoom = root.offsetWidth ? rootBox.width / root.offsetWidth : 1;
+      setHeight((inputBox.bottom - rootBox.top) / zoom);
       const walker = document.createTreeWalker(mirror, NodeFilter.SHOW_TEXT);
       const nodes: { node: Node; start: number; end: number }[] = [];
       let combined = ''; let node = walker.nextNode();
@@ -94,7 +95,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
         range.setStart(entry.node, position.start - entry.start);
         range.setEnd(entry.node, Math.min(position.start - entry.start + 1, entry.end - entry.start));
         const rect = range.getBoundingClientRect();
-        const top = rect.top - rootBox.top - (mirror === input ? 0 : input.scrollTop - mirror.scrollTop);
+        const top = (rect.top - rootBox.top) / zoom - (mirror === input ? 0 : input.scrollTop - mirror.scrollTop);
         if (rect.bottom < inputBox.top || rect.top >= inputBox.bottom) continue;
         const ref = refs.find(item => item.id === position.id && item.title === position.title) ?? position;
         const row = next.find(item => Math.abs(item.top - top) < 2);
