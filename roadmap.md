@@ -1,6 +1,7 @@
 ## Current request: Explicit reference status and association control (2026-12-07)
-- [ ] Linked view control is green; missing state is red with a separate explicit association button.
-- [ ] Reopening reads current REL325 membership; verify tests and signed-in browser flow.
+- [x] Linked view control is green; missing state is red with a separate explicit association button. Signed-in browser DOM measured linked rgb(28,89,64) and missing rgb(239,68,68).
+- [x] Fresh reads on mounting, reference-ID changes and hidden-panel reopening. 10/10 relevant tests passed, including hidden-panel reopening, external refresh and failed writes. Researcher #11586 temporary draft → #11788: explicit association persisted; fresh login showed green; owner-scoped anchor opened the card, UI cancellation succeeded and another fresh login confirmed missing. Original unsaved body restored and never saved.
+- [ ] Screenshot files became unavailable before visual review; browser DOM/interaction results do not constitute screenshot inspection. Previous rich-text/mobile acceptance remains unverified.
 - [ ] Draftbit version/runtime and publishing unverified.
 
 ## Current request: Line-aligned reference controls (2026-12-07)
