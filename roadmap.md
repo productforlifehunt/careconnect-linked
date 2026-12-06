@@ -1,13 +1,13 @@
 ## Current request: Inspector panel and API handoff (2026-12-06)
-- [ ] Limit the inspector panel to 80vh with working scrolling; preserve existing drag/resize and remove overlapping wrapper pointer interception around note-association controls.
-- [ ] Verify existing-note picker and new-note button hit targets in the actual signed-in inspector on desktop and mobile; run affected tests.
-- [ ] Explain verified read-only note API URLs, authentication configuration and CCT324/REL325 structure without copying private credentials into code or deliverables.
+- [x] Limit the inspector panel to 80vh with working scrolling; preserve existing drag/resize and remove overlapping wrapper pointer interception around note-association controls.
+- [x] Signed-in desktop/mobile: existing-note picker opens, both buttons pass hit-target checks, new-note button passes trial click without creating data; 19 affected tests pass.
+- [x] Explain verified read-only note API URLs, authentication configuration and CCT324/REL325 structure without copying private credentials into code or deliverables; docs/inspector/笔记API查询说明.md.
 
 ## Current request: Complete page/element hierarchy across our app (2026-12-06)
-- [ ] Audit all current-source-bound and explicitly app-bound notes, excluding foreign-only bindings; inventory every page and reference.
+- [x] API audit: 6726 scoped notes, 76 page notes, 615 page-address bindings; zero missing IDs/category prefixes/page references/wrong categories/duplicate page or element bindings/reverse stubs. This does not prove every body semantically complete.
 - [ ] Restore element-owned details, complete page references from existing relations and exact route bindings, and align category prefixes without changing protected text.
 - [ ] Correct #10770's earlier contradictory instructions and verify saved notes through the actual inspector.
-- [ ] User specifically authorized moving #6866 locked interface details verbatim, correcting #6331 yellow foreign-app source paragraph, and adding only the dynamic category prefix to locked #10658 on 2026-12-06; preserve unrelated text, colors and locks.
+- [x] Authorized #6866/#6331 corrections saved; #10658 prefix saved and opened in desktop/mobile inspector, original body/colors/lock preserved (WordPress normalizes blank a68 from null to empty string).
 - [ ] Report source/data checks separately from every-page visual checks and unverified Draftbit runtime.
 
 ## Current request: Finish page/element note separation (2026-12-05)
