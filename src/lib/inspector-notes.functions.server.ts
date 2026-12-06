@@ -47,7 +47,6 @@ export async function loadInspectorNotes(rawData: unknown, request: Request) {
     readNoteForKey,
     readNoteForFingerprint,
     readNotesForPosition,
-    rebindRecoveredNote,
   } = notesService;
   try {
     const positionNotesByKey = await Promise.all(
@@ -66,7 +65,6 @@ export async function loadInspectorNotes(rawData: unknown, request: Request) {
       });
     const { matchingLegacyLabel } = await import("@/features/inspector/legacy-match");
     let warning: string | undefined;
-    let bindingsChanged = false;
     const migrationCandidates: Array<{ key: string; id: string; title: string; label: string; reason: string }> = [];
     const seen = new Set<string>();
     const listCandidate = (note: Awaited<ReturnType<typeof readNoteForKey>>, key: string, label: string, reason: string) => {
@@ -76,33 +74,19 @@ export async function loadInspectorNotes(rawData: unknown, request: Request) {
       seen.add(signature);
       migrationCandidates.push({ key, id: note.id, title: note.title || "（无标题）", label, reason });
     };
+    // Old positions are only offered for explicit linking; reading never writes a binding,
+    // so an element cleared elsewhere stays empty and no note is attached without a click.
     const rebind = async (
       note: NonNullable<Awaited<ReturnType<typeof readNoteForKey>>>,
       label: string,
     ) => {
-      const recovered = { ...note, key: data.keys[0]! };
-      try {
-        const rebound = await rebindRecoveredNote(
-          recovered,
-          data.keys[0]!,
-          "element",
-          data.page || "",
-          label,
-          data.alias,
-          token,
-        );
-        bindingsChanged = true;
-        return rebound;
-      } catch (error) {
-        warning = `已读回 CCT324 #${note.id}，但 a59 关联没有写入：${error instanceof Error ? error.message : String(error)}`;
-        return recovered;
-      }
+      listCandidate(note, note.key || data.keys[0]!, label, "旧位置记录，未自动关联；确认后点「关联此条」");
     };
 
     if (!notes.length && data.priorKey && data.page) {
       const previous = await readNoteForKey(data.priorKey, token);
       if (previous?.scope === "element" && data.priorLabel && matchingLegacyLabel(previous.label, data.priorLabel)) {
-        notes.push(await rebind(previous, data.priorLabel));
+        await rebind(previous, data.priorLabel);
       } else if (previous) {
         listCandidate(previous, data.priorKey, data.priorLabel || "", "旧可见位置存在笔记，但标签未能核对一致");
       }
@@ -127,7 +111,7 @@ export async function loadInspectorNotes(rawData: unknown, request: Request) {
       const matchIds = new Set(preferredMatches.map(({ note }) => note.id));
       if (matchIds.size === 1) {
         const match = preferredMatches[0]!;
-        notes.push(await rebind(match.note, match.candidate.label));
+        await rebind(match.note, match.candidate.label);
       } else if (matchIds.size > 1) {
         warning = `发现多个旧元素绑定符合当前标签（${[...matchIds].map((id) => `CCT324 #${id}`).join("、")}），未自动绑定。请在“选择其他注释”中明确选择。`;
         for (const { note, candidate } of preferredMatches) listCandidate(note, candidate.key, candidate.label, "多个旧位置同时符合，未自动猜绑");
@@ -139,11 +123,9 @@ export async function loadInspectorNotes(rawData: unknown, request: Request) {
     if (!notes.length && data.fingerprint && data.tag && data.page) {
       const currentLabel = Array.isArray(data.legacy) ? data.legacy[0]?.label : data.legacy?.label;
       const recovered = await readNoteForFingerprint(data.keys[0]!, data.fingerprint, data.tag, data.page, currentLabel, token);
-      if (recovered) notes.push(await rebind(recovered, recovered.label || ""));
+      if (recovered) await rebind(recovered, recovered.label || "");
     }
-    const currentPositionNotes = bindingsChanged
-      ? await readNotesForPosition(data.keys[0]!, token)
-      : positionNotes;
+    const currentPositionNotes = positionNotes;
     return {
       notes,
       positionNotes: currentPositionNotes,
