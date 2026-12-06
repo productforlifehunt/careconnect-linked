@@ -82,8 +82,9 @@ export function NoteCatalogue({ category }: { category: CatalogueCategory }) {
           <Button variant="ghost" size="icon" aria-label={`删除笔记 #${note.id}`} title="删除笔记" onClick={() => { setDeleteError(''); setDeleteTarget(note); }}><Trash2 className="h-4 w-4" /></Button>
         </div>
         {open[note.id] && <div className="space-y-3 border-t border-border p-2">
-          <div id={`catalogue-${category}-body-${note.id}`} className="scroll-mt-2" />
+          <div id={`catalogue-${category}-body-${note.id}`} className="scroll-mt-2">
           <NoteTextarea aria-label={`笔记 #${note.id} 正文`} value={note.text} marks={note.marks} markKey={note.id} readOnly rows={16} />
+          </div>
           <RelatedNotes noteId={note.id} />
         </div>}
       </article>)}

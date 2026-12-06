@@ -2,7 +2,7 @@ import { NoteUniquenessSelect } from './NoteUniquenessSelect';
 import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** Researcher manual notes for the selected element or the whole page, saved privately so they survive refresh/close. */
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -129,6 +129,7 @@ export function ManualNotes({
   /** Fixed footer of the panel; the active notes area renders its action bar there so it never scrolls away. */
   actionBarTarget?: HTMLElement | null;
 }) {
+  const bodyAnchor = `inspector-position-note-body-${useId()}`;
   const noteScopeLabel = scope === "site" ? noteKey === "site|challenged-all" ? "所有子App" : "全子App" : "页面";
   const loadOne = loadInspectorNotes;
   const save = saveInspectorNote;
@@ -1181,7 +1182,7 @@ export function ManualNotes({
                 >
                   {index + 1}. #{note.id} · {note.title || `注释 #${note.id}`}
                 </Button>
-                <NoteBodyAnchor target="inspector-position-note-body" onOpen={() => activateNote(note)} />
+                <NoteBodyAnchor target={bodyAnchor} onOpen={() => activateNote(note)} />
                 <NoteCategorySelect id={note.id} value={note.category} disabled={state.saving || !ready} />
                 <NoteAppScopeSelect id={note.id} value={note.appScope} disabled={state.saving || !ready} />
                 <NoteUniquenessSelect id={note.id} value={note.uniqueness} disabled={state.saving || !ready} />
@@ -1343,7 +1344,7 @@ export function ManualNotes({
           <span className="text-xs text-muted-foreground">保存后切换分类</span>
         )}
       </label>
-      <div id="inspector-position-note-body" className="scroll-mt-2" />
+      <div id={bodyAnchor} className="scroll-mt-2">
       <NoteTextarea
         aria-label="注释内容"
         markKey={selected || undefined}
@@ -1357,6 +1358,7 @@ export function ManualNotes({
           state.loading ? "读取中…" : "写下这里应该怎么读写、怎么判定…"
         }
       />
+      </div>
       <label className="flex items-center gap-2">
         <Switch
           checked={verified}

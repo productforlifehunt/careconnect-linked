@@ -295,7 +295,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                         <NoteVersionInput aria-label="关联注释版本" value={e.version} disabled={busy} onChange={version => set({ version })} />
                       </label>
                     </div>
-                    <div id={`${bodyAnchor}-body-${n.id}`} className="scroll-mt-2" />
+                    <div id={`${bodyAnchor}-body-${n.id}`} className="scroll-mt-2">
                     <NoteTextarea
                       aria-label="关联注释内容"
                       markKey={String(n.id)}
@@ -306,6 +306,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
                       disabled={busy}
                       onChange={(ev) => set({ text: ev.target.value })}
                     />
+                    </div>
                     <label className="flex items-center gap-2">
                       <Switch
                         checked={e.todo}

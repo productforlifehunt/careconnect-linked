@@ -3,7 +3,8 @@ export function scrollToNoteBody(id: string) {
   let tries = 0;
   const go = () => {
     const el = document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const body = el?.querySelector<HTMLElement>('textarea, [role="textbox"]');
+    if (body) { body.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (tries++ < 20) requestAnimationFrame(go);
   };
   requestAnimationFrame(go);
