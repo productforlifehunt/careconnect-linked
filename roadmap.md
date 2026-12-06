@@ -1,3 +1,7 @@
+## Current request: Complete inspector API handoff (2026-12-06)
+- [ ] Verify creation/update/deletion, a63, position-key selection, REL325 direction/meta and real search parameters against current code and non-destructive live reads.
+- [ ] Deliver a Chinese Markdown document covering inspector data, meanings, operations, authorization, UI flows, safeguards and verification limits; include no credentials.
+
 ## Current request: Inspector panel and API handoff (2026-12-06)
 - [x] Limit the inspector panel to 80vh with working scrolling; preserve existing drag/resize and remove overlapping wrapper pointer interception around note-association controls.
 - [x] Signed-in desktop/mobile: existing-note picker opens, both buttons pass hit-target checks, new-note button passes trial click without creating data; 19 affected tests pass.
