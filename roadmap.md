@@ -1,6 +1,6 @@
 ## Current request: Complete inspector API handoff (2026-12-06)
-- [ ] Verify creation/update/deletion, a63, position-key selection, REL325 direction/meta and real search parameters against current code and non-destructive live reads.
-- [ ] Deliver a Chinese Markdown document covering inspector data, meanings, operations, authorization, UI flows, safeguards and verification limits; include no credentials.
+- [x] Verified current writer contracts and live REST method registry; non-destructive GET confirmed _filters, _cct_search_by, _limit/_offset and Jet-Query-Total. Creation/deletion writes documented from code, not performed on real records.
+- [x] Delivered 12-section Chinese Markdown covering all requested questions, CCT324/REL325, stable bindings, colors/rich text, all note/analysis actions, UI/data flow and safeguards; no credentials included. Existing contract tests: 25/27 passed; stale OR-search and 2.0-vs-2.00 expectations remain reported, not fixed within documentation scope.
 
 ## Current request: Inspector panel and API handoff (2026-12-06)
 - [x] Limit the inspector panel to 80vh with working scrolling; preserve existing drag/resize and remove overlapping wrapper pointer interception around note-association controls.
