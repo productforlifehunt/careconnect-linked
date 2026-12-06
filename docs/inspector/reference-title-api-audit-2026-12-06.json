@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "format": "#ID(full current CCT324 a55 title)",
+  "recordsRead": 11459,
+  "scopedRecords": 7795,
+  "exactTitleReferences": 6186,
+  "notesWithExactTitleReferences": 912,
+  "editableReferencesRemaining": 0,
+  "missingReferenceTargets": 0,
+  "protectedReferencesRemaining": 746,
+  "lockedReferencesRemaining": 617,
+  "lockedNoteIds": [6856, 6858, 6859, 6861, 6866, 10589, 10590],
+  "protectedColourReferencesRemaining": 129,
+  "protectedColourNoteIds": [6331, 6500, 6840, 6854, 6855, 6860, 6862, 6863, 6864, 6865, 6867, 6868, 10488, 10565, 10761, 11092, 11105, 11472, 11475, 11476, 11477, 11478, 11479, 11481, 11482, 11484, 11486, 11487, 11489, 11490, 11491, 11492, 11493],
+  "scope": "Current-repository sites/source bindings and outgoing REL325 children; explicitly foreign-only app notes excluded.",
+  "writes": "Only note body and offset-adjusted inspectorMarks metadata; no title, category, binding, relation, schema or permission writes. #10777 rich document and plain body updated together. #10770 includes the new reference-title rule.",
+  "readbackIssue": "176 first-batch assertions flagged a68 changes; current affected values are empty strings and title changes persisted. No a68 value was included in write payloads. Original temporary snapshots were lost during sandbox reset, so independent full before/after field comparison cannot be reconstructed.",
+  "visualVerification": {"noteId": 11586, "targets": [5033, 3810], "result": "Signed-in App inspector screenshot verified both exact titles after IDs."},
+  "allNoteVisualVerification": false,
+  "draftbitVerified": false,
+  "status": "partial-awaiting-protected-reference-authorization"
+}

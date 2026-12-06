@@ -1,3 +1,9 @@
+## Current request: Full titles after note reference IDs (2026-12-06)
+- [x] API-read all 11,459 CCT324 records and REL325; scope excludes other Apps using explicit site/source evidence and outgoing related notes.
+- [x] Final independent API audit: 6,186 references in 912 scoped notes have exact current a55 titles in parentheses after the referenced ID; no editable references remain, no missing target IDs. Saved the new rule in #10770 without changing bindings/marks/lock.
+- [x] Screenshot note #11586 opened in signed-in inspector: #5033 and #3810 full titles visibly confirmed. First batch reported 176 readback assertions on a68; null-to-empty WordPress normalization is known in this roadmap, and title writes did persist. No a68 write was requested or sent.
+- [ ] 746 references remain protected: 617 in seven locked notes and 129 in 33 red/yellow/orange-protected notes; awaiting the explicit supplementary authorization question. All-note visual checks and Draftbit runtime are unverified; do not report whole-request completion.
+
 ## Current request: Complete inspector API handoff (2026-12-06)
 - [x] Verified current writer contracts and live REST method registry; non-destructive GET confirmed _filters, _cct_search_by, _limit/_offset and Jet-Query-Total. Creation/deletion writes documented from code, not performed on real records.
 - [x] Delivered 12-section Chinese Markdown covering all requested questions, CCT324/REL325, stable bindings, colors/rich text, all note/analysis actions, UI/data flow and safeguards; no credentials included. Existing contract tests: 25/27 passed; stale OR-search and 2.0-vs-2.00 expectations remain reported, not fixed within documentation scope.
