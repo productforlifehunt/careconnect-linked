@@ -3,6 +3,7 @@ import { SortableNotes, SortableNote, NoteDragHandle } from './SortableNotes';
 import { legacyNoteMarks, type Mark } from "@/features/inspector/note-marks";
 /** Researcher manual notes for the selected element or the whole page, saved privately so they survive refresh/close. */
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -108,6 +109,7 @@ export function ManualNotes({
   onChange,
   buildEvidence,
   evidenceReady = false,
+  actionBarTarget,
 }: {
   noteKey: string;
   priorKey?: string | undefined;
@@ -124,6 +126,8 @@ export function ManualNotes({
   onChange?: (text: string) => void;
   buildEvidence?: () => string;
   evidenceReady?: boolean;
+  /** Fixed footer of the panel; the active notes area renders its action bar there so it never scrolls away. */
+  actionBarTarget?: HTMLElement | null;
 }) {
   const noteScopeLabel = scope === "site" ? noteKey === "site|challenged-all" ? "所有子App" : "全子App" : "页面";
   const loadOne = loadInspectorNotes;
@@ -456,15 +460,8 @@ export function ManualNotes({
     // Old scoped positions are equivalent across pages. Source-based recovery requires an exact,
     // unique build fingerprint and never downloads the full catalogue.
     const cacheKey = `${session}|${noteKey}`;
-    const hit = oneCache.get(cacheKey);
-    if (hit !== undefined)
-      void apply(
-        new Map(hit.note ? [[noteKey, hit.note]] : []) as Parameters<
-          typeof apply
-        >[0],
-        hit,
-      );
-    else {
+    // Every selection reads the current bindings from the server; cached lists are never reused here.
+    {
       setText("");
       setSaved("");
     setMarks(undefined); setSavedMarks(undefined);
@@ -1055,7 +1052,11 @@ export function ManualNotes({
             <ul className="list-disc space-y-0.5 pl-4">
               {state.migrationCandidates.map((candidate) => (
                 <li key={`${candidate.id}|${candidate.key}`}>
-                  CCT324 #{candidate.id} · {candidate.title}：{candidate.reason}
+                  CCT324 #{candidate.id} · {candidate.title}：{candidate.reason}{" "}
+                  <Button type="button" size="sm" variant="outline" className="h-6 px-2" disabled={state.loading || !!state.saving || !ready}
+                    onClick={() => void linkPickedNote({ id: candidate.id, title: candidate.title, verified: false })}>
+                    关联此条 #{candidate.id}
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -1084,7 +1085,9 @@ export function ManualNotes({
           {noteScopeLabel}关联注释
         </Button>
       </div>
-      <div className="pointer-events-none sticky bottom-0 top-0 z-10 flex flex-wrap gap-2 border-y border-border bg-background py-2" data-testid="inspector-note-association-actions">
+      {(() => {
+        const bar = (
+      <div className="pointer-events-none flex flex-wrap gap-2 bg-background p-2 text-xs" data-testid="inspector-note-association-actions">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -1134,7 +1137,24 @@ export function ManualNotes({
             解除与当前元素的关联{current ? ` #${current.id}` : ""}
           </Button>
         ); })()}
+              <Button
+          variant="outline"
+          size="sm"
+          className="pointer-events-auto disabled:pointer-events-auto"
+          disabled={state.loading || !!state.saving}
+          onClick={() => {
+            oneCache.forEach((_, cacheKey) => { if (cacheKey.endsWith(`|${noteKey}`)) oneCache.delete(cacheKey); });
+            onePending.delete(`${getWPToken() || ""}|${noteKey}`);
+            inspectorNotesCache.reset();
+            setRetry((n) => n + 1);
+          }}
+        >
+          重新同步当前{scope === "element" ? "元素" : scope === "page" ? "页面" : "位置"}
+        </Button>
       </div>
+        );
+        return actionBarTarget ? createPortal(<div data-rw-inspector>{bar}</div>, actionBarTarget) : bar;
+      })()}
       <div className="space-y-1" data-rw-inspector>
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-muted-foreground">
           {activeType === "b55" ? `${noteScopeLabel}说明注释` : `${noteScopeLabel}关联注释`} · {activePositionNotes.length} 条

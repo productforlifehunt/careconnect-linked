@@ -397,6 +397,7 @@ export default function ReadWriteInspector() {
   const [toolStatus, setToolStatus] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [resyncNo, setResyncNo] = useState(0);
+  const [actionBar, setActionBar] = useState<HTMLDivElement | null>(null);
   const [tab, setTab] = useState<Tab>("element");
   const [sub, setSub] = useState<Sub>("rw");
   const catalogueTab = tab === 'dataTypes' || tab === 'pageElements' || tab === 'staticElements' || tab === 'pages';
@@ -1357,6 +1358,7 @@ export default function ReadWriteInspector() {
               <div className={tab === "site" && sub === "notes" ? "" : "hidden"}>
                 <ManualNotes
                   key={`site|${inspectorSiteId}|${resyncNo}`}
+                  actionBarTarget={tab === "site" && sub === "notes" ? actionBar : null}
                   noteKey={`site|${inspectorSiteId}`}
                   scope="site"
                   page="/"
@@ -1372,6 +1374,7 @@ export default function ReadWriteInspector() {
               <div className={tab === "allSites" && sub === "notes" ? "" : "hidden"}>
                 <ManualNotes
                   key={`site|${ALL_SUB_APPS}|${resyncNo}`}
+                  actionBarTarget={tab === "allSites" && sub === "notes" ? actionBar : null}
                   noteKey={`site|${ALL_SUB_APPS}`}
                   scope="site"
                   page="/"
@@ -1440,7 +1443,8 @@ export default function ReadWriteInspector() {
                   data-note-label={elementLabel}
                 >
                   <ManualNotes
-                    key={`${elementKey}|${resyncNo}`}
+                    key={`${elementKey}|${resyncNo}|${clickNo}`}
+                    actionBarTarget={tab === "element" && sub === "notes" ? actionBar : null}
                     noteKey={elementKey}
                     priorKey={uniquePriorKey}
                     legacyKey={legacyKey || undefined}
@@ -1664,6 +1668,7 @@ export default function ReadWriteInspector() {
               >
                 <ManualNotes
                   key={`${pageNoteKey}|${resyncNo}`}
+                  actionBarTarget={tab === "page" && sub === "notes" ? actionBar : null}
                   noteKey={pageNoteKey}
                   scope="page"
                   page={pageNoteKey.slice(5)}
@@ -1675,6 +1680,13 @@ export default function ReadWriteInspector() {
               </div>
             )}
           </div>
+          <div
+            ref={setActionBar}
+            data-rw-inspector
+            data-testid="read-write-inspector-action-bar"
+            className={sub === "notes" && !catalogueTab && (tab !== "element" || !!info) ? "shrink-0 border-t border-border bg-background" : "hidden"}
+            style={{ zoom: scale }}
+          />
         </div>
       )}
     </div>
