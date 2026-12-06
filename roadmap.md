@@ -1,7 +1,8 @@
 ## Current request: Line-aligned reference controls (2026-12-07)
-- [ ] Show reference number, title and both controls on the matching visual line in an 80/20 body/sidebar layout; update on editing, wrapping, scrolling and resizing.
-- [ ] Read actual REL325 membership; missing references show red 未关联 and click links through the existing b57 writer, then refreshes the related list.
-- [ ] Run focused tests and signed-in browser verification; report Draftbit and publishing separately.
+- [x] Show reference number, title and both controls on the matching visual line in an 80/20 body/sidebar layout. Browser measured ratio 0.8000 and zero-pixel row differences before/after resizing; adding two lines moved controls 40px, deleting references removed them, scrolling revealed the last reference. Narrow rows scroll horizontally and full titles remain available on hover.
+- [x] Actual REL325 membership drives missing status. Researcher #11586 temporary draft citing #11788 showed 未关联; explicit click persisted b57, fresh page read showed linked, owner-scoped anchor opened #11788. Removed only the new test b57 via UI and restored the unsaved draft; no body saved.
+- [x] 36/36 tests passed; researcher #6331 → #11788 content popup/read-only body and related anchor verified. Latest automatic build OK.
+- [ ] Draftbit version/runtime and publishing unverified. Phone-width screenshot after enlarging the existing panel shows its pre-existing offscreen overflow; do not claim mobile acceptance. Rich-text line alignment was implemented but not separately browser-exercised.
 
 ## Current request: Full titles after note reference IDs (2026-12-06)
 - [x] API-read all 11,459 CCT324 records and REL325; scope excludes other Apps using explicit site/source evidence and outgoing related notes.
