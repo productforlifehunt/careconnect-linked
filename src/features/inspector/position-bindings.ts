@@ -76,3 +76,13 @@ export function findPositionBindings(
 ): NoteBinding[] {
   return bindings.filter((binding) => samePosition(binding.key, key));
 }
+
+/** Old line-based keys of the same element (same file, tag and source digest, or same file:line on the same page). */
+export function isOldFormOf(old: NoteBinding, current: NoteBinding): boolean {
+  if (old.key === current.key || old.scope !== "element" || current.scope !== "element") return false;
+  const src = current.source;
+  if (!src) return false;
+  if (old.key.startsWith("source|"))
+    return !!old.source && old.source.file === src.file && old.source.tag === src.tag && old.source.digest === src.digest;
+  return old.key === `el|${current.page}|${src.file}:${src.line}|${src.tag}`;
+}

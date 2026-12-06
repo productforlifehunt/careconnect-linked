@@ -174,6 +174,7 @@ export function ManualNotes({
     window.addEventListener(NOTE_CATEGORY_CHANGED, changed);
     return () => window.removeEventListener(NOTE_CATEGORY_CHANGED, changed);
   }, [selected]);
+  const [confirmCreate, setConfirmCreate] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<CCTNote | null>(null);
   const [deleteError, setDeleteError] = useState("");
   const [drafts, setDrafts] = useState<Record<string, NoteDraft>>({});
@@ -1109,7 +1110,7 @@ export function ManualNotes({
           size="sm"
           className="pointer-events-auto disabled:pointer-events-auto"
           disabled={state.loading || state.saving || !!state.error}
-          onClick={() => void createLinkedNote()}
+          onClick={() => setConfirmCreate(true)}
         >
           <Plus className="mr-1 h-3 w-3" />
           新建新关联注释
@@ -1175,6 +1176,18 @@ export function ManualNotes({
           </div>
         )}
       </div>
+      <AlertDialog open={confirmCreate} onOpenChange={setConfirmCreate}>
+        <AlertDialogContent data-rw-inspector>
+          <AlertDialogHeader>
+            <AlertDialogTitle>新建一条注释？</AlertDialogTitle>
+            <AlertDialogDescription>将新建一条空注释并关联到当前位置。已有笔记请用“新增关联已有注释”。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <Button type="button" onClick={() => { setConfirmCreate(false); void createLinkedNote(); }}>新建</Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog
         open={deleteTarget !== null}
         onOpenChange={(open) => {

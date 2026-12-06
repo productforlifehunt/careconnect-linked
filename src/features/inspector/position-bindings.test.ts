@@ -66,3 +66,13 @@ it("returns every note linked to the same position across record routes", () => 
     otherNote,
   ]);
 });
+
+it("associating an existing note replaces only old keys of the same element", async () => {
+  const { isOldFormOf } = await import("./position-bindings");
+  const src = { file: "components/challenged/PatientSummaryCard.tsx", line: 91, endLine: 91, tag: "p", digest: "d1" };
+  const current = { key: "el|/dashboard|visible-slot|@p/8", id: "6484", scope: "element" as const, page: "/dashboard", label: "p", source: src };
+  expect(isOldFormOf({ key: "el|/dashboard|components/challenged/PatientSummaryCard.tsx:91|p", id: "6484", scope: "element", page: "/dashboard", label: "p" }, current)).toBe(true);
+  expect(isOldFormOf({ key: "source|components/challenged/PatientSummaryCard.tsx|91|p|d1", id: "6484", scope: "element", page: "", label: "p", source: src }, current)).toBe(true);
+  expect(isOldFormOf({ key: "el|/dashboard|components/challenged/PatientSummaryCard.tsx:80|p", id: "6484", scope: "element", page: "/dashboard", label: "p" }, current)).toBe(false);
+  expect(isOldFormOf({ key: "source|x.tsx|91|p|d2", id: "6484", scope: "element", page: "", label: "p", source: { ...src, digest: "d2" } }, current)).toBe(false);
+});

@@ -9,6 +9,7 @@ import {
 } from "@/features/inspector/cct-notes";
 import {
   findPositionBindings,
+  isOldFormOf,
   positionBindings,
   samePosition,
   updatePositionBindings,
@@ -497,7 +498,7 @@ export async function rebindRecoveredNote(
     ...(alias || note.alias ? { alias: alias || note.alias } : {}),
     locked: true,
   };
-  await storeBinding(binding, token);
+  await storeBinding(binding, token, true);
   return { ...note, ...binding };
 }
 async function writeBindingsOnly(
@@ -516,10 +517,10 @@ async function writeBindingsOnly(
   )
     throw new Error("位置绑定保存后核对不一致，未确认保存。");
 }
-async function storeBinding(binding: NoteBinding, token?: string) {
+async function storeBinding(binding: NoteBinding, token?: string, replaceOld = false) {
   const target = (await wp(`/${binding.id}`, "GET", undefined, token)) as CCTRow;
   if (String(target._ID) !== binding.id) throw new Error("所选注释不存在。");
-  const retained = positionBindings(target.a59, binding.id);
+  const retained = positionBindings(target.a59, binding.id).filter((b) => !replaceOld || !isOldFormOf(b, binding));
   const existing = retained.findIndex((b) => b.key === binding.key);
   if (existing < 0) retained.push(binding);
   else retained[existing] = binding;
@@ -638,7 +639,7 @@ export async function selectNote(
     row = (await wp(`/${binding.id}`, "GET", undefined, token)) as CCTRow;
   }
   const { noteType, tabOrder, ...positionBinding } = binding;
-  await storeBinding({ ...positionBinding, locked: true }, token);
+  await storeBinding({ ...positionBinding, locked: true }, token, true);
   return {
     ...mapRow(row),
     ...positionBinding,
