@@ -1,3 +1,8 @@
+## Current request: Explicit reference status and association control (2026-12-07)
+- [ ] Linked view control is green; missing state is red with a separate explicit association button.
+- [ ] Reopening reads current REL325 membership; verify tests and signed-in browser flow.
+- [ ] Draftbit version/runtime and publishing unverified.
+
 ## Current request: Line-aligned reference controls (2026-12-07)
 - [x] Show reference number, title and both controls on the matching visual line in an 80/20 body/sidebar layout. Browser measured ratio 0.8000 and zero-pixel row differences before/after resizing; adding two lines moved controls 40px, deleting references removed them, scrolling revealed the last reference. Narrow rows scroll horizontally and full titles remain available on hover.
 - [x] Actual REL325 membership drives missing status. Researcher #11586 temporary draft citing #11788 showed 未关联; explicit click persisted b57, fresh page read showed linked, owner-scoped anchor opened #11788. Removed only the new test b57 via UI and restored the unsaved draft; no body saved.

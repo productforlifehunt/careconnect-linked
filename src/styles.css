@@ -44,6 +44,7 @@
   --color-coral-foreground: hsl(var(--coral-foreground));
   --color-success: hsl(var(--success));
   --color-success-foreground: hsl(var(--success-foreground));
+  --color-inspector-linked: hsl(var(--note-text-carecom));
   --color-warning: hsl(var(--warning));
   --color-warning-foreground: hsl(var(--warning-foreground));
   --color-sidebar: hsl(var(--sidebar-background));

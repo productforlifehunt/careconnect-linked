@@ -20,6 +20,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
   depth?: number; noteId?: string | undefined; editorRoot: React.RefObject<HTMLDivElement | null>;
 }) {
   const refs = React.useMemo(() => referenceOccurrences(text), [text]);
+  const referenceIds = [...new Set(refs.map(ref => ref.id))].join(',');
   const [note, setNote] = React.useState<Loaded | { error: string }>();
   const [links, setLinks] = React.useState<Linked[]>();
   const [error, setError] = React.useState('');
@@ -50,9 +51,19 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
       }, cause => { if (live) { setLinks(undefined); setError(String(cause)); } });
     };
     refresh();
+    const root = editorRoot.current;
+    let visible = !!root?.getClientRects().length;
+    const visibility = new MutationObserver(() => {
+      const next = !!root?.getClientRects().length;
+      if (next && !visible) refresh();
+      visible = next;
+    });
+    for (let parent = root?.parentElement; parent; parent = parent.parentElement) {
+      visibility.observe(parent, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+    }
     window.addEventListener('inspector-note-corrected', refresh);
-    return () => { live = false; window.removeEventListener('inspector-note-corrected', refresh); };
-  }, [noteId, !!refs.length]);
+    return () => { live = false; visibility.disconnect(); window.removeEventListener('inspector-note-corrected', refresh); };
+  }, [noteId, referenceIds, editorRoot]);
 
   React.useLayoutEffect(() => {
     const root = editorRoot.current;
@@ -100,11 +111,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
   }, [text, refs, editorRoot]);
 
   const associate = async (id: string) => {
-    if (!noteId || !links) return;
-    if (referenceIsLinked(links, id)) {
-      if (!openRelatedNote(id, noteId)) setError('该笔记已关联，但当前没有展开其关联列表。');
-      return;
-    }
+    if (!noteId || !links || busy || referenceIsLinked(links, id)) return;
     setBusy(id); setError('');
     try {
       const result = await linkRelatedNote({ data: { id: noteId, otherId: id, relationType: 'b57' } });
@@ -120,9 +127,15 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
       {row.refs.map((ref, occurrence) => <React.Fragment key={`${ref.id}-${occurrence}`}>
         <span className="max-w-24 shrink-0 truncate" title={`#${ref.id}(${ref.title})`}>#{ref.id}{ref.title ? `(${ref.title})` : ''}</span>
         <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" onClick={() => onOpen(open === ref.id ? undefined : ref.id)}>查看内容</Button>
-        {noteId && <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" disabled={!links || !!busy} onClick={() => void associate(ref.id)}>
-          {busy === ref.id ? '关联中…' : '查看关联笔记'}{links && !referenceIsLinked(links, ref.id) && <span className="text-destructive">(未关联)</span>}
-        </Button>}
+        {noteId && <>
+          <Button type="button" size="sm" variant="outline" className={`h-5 shrink-0 px-1 text-[10px]${links && referenceIsLinked(links, ref.id) ? ' text-inspector-linked hover:text-inspector-linked' : ''}`} disabled={!links || !referenceIsLinked(links, ref.id)} onClick={() => {
+            if (!openRelatedNote(ref.id, noteId)) setError('该笔记已关联，但当前没有展开其关联列表。');
+          }}>查看关联笔记</Button>
+          {links && !referenceIsLinked(links, ref.id) && <>
+            <span className="shrink-0 text-destructive">(未关联)</span>
+            <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" disabled={!!busy} onClick={() => void associate(ref.id)}>{busy === ref.id ? '关联中…' : '点击关联'}</Button>
+          </>}
+        </>}
       </React.Fragment>)}
     </div>)}
     {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
