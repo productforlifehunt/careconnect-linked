@@ -320,7 +320,7 @@ export async function readInspectorNoteById(rawData: unknown, request: Request) 
   const data = z.object({ id: noteId }).parse(rawData);
   const denied = await researcherOnly(request); if (denied) return { error: denied };
   const { readNoteById } = await import('./inspector-notes.server');
-  try { const n = await readNoteById(data.id, wpToken(request)); return { note: { id: n.id, title: n.title, text: n.text, marks: n.marks } }; } catch (e) { return { error: e instanceof Error ? e.message : '读取失败' }; }
+  try { const n = await readNoteById(data.id, wpToken(request)); return { note: n }; } catch (e) { return { error: e instanceof Error ? e.message : '读取失败' }; }
 }
 
 export async function listRelatedNotes(rawData: unknown, request: Request) {

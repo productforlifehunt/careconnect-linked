@@ -3,7 +3,7 @@
 - [ ] Keep body up/down scroll controls visible; verify plain/rich/popup views in the browser and run relevant tests.
 - [ ] Read #10770 and cared-ones page/related notes; check #11781 task scope against live data and synchronize any unprotected conflicts.
 - [ ] Inventory our App's static-note passages and mark complete sentences/paragraphs; protected notes require specific authorization.
-- [ ] PowerPoint editor parity: awaiting identification of the requested page/project.
+- [ ] Full-content popup: user clarified this is not PowerPoint; add title/body editing, save and related-note controls through existing CCT324/REL325 operations.
 - [ ] Draftbit revision/runtime unverified; do not claim tested compatibility.
 
 ## Current request: Larger note-body spacing and two-line references (2026-12-07)

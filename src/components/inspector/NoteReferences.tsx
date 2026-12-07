@@ -3,7 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverAnchor } from '@/components/ui/popover';
 import { readInspectorNoteById, listRelatedNotes, linkRelatedNote } from '@/lib/inspector-notes.functions';
 import type { Mark } from '@/features/inspector/note-marks';
-import { NoteTextarea } from './NoteTextarea';
+import { ReferenceNoteEditor } from './ReferenceNoteEditor';
+import type { CCTNote } from '@/features/inspector/cct-notes';
 import { openRelatedNote } from '@/features/inspector/note-body-anchor';
 import { referenceOccurrences, referenceIsLinked } from '@/features/inspector/note-references';
 export { referenceAt } from '@/features/inspector/note-references';
@@ -11,7 +12,7 @@ export { referenceAt } from '@/features/inspector/note-references';
 export function noteReferences(text: string) {
   return [...new Map(referenceOccurrences(text).map(ref => [ref.id, { id: ref.id, title: ref.title }])).values()];
 }
-type Loaded = { id: string; title: string; text: string; marks?: Mark[] | undefined };
+type Loaded = CCTNote;
 type Linked = { id: string; relationTypes?: string[] | undefined };
 type Row = { top: number; height: number; refs: ReturnType<typeof referenceOccurrences> };
 
@@ -158,7 +159,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
           <Button type="button" size="sm" variant="ghost" onPointerDown={event => event.stopPropagation()} onClick={() => onOpen(undefined)}>收起</Button>
         </div>
         {!note ? <p className="text-xs text-muted-foreground">读取中…</p> : 'error' in note ? <p role="alert" className="text-xs text-destructive">{note.error}</p>
-          : <NoteTextarea value={note.text} marks={note.marks} markKey={`ref-${depth}-${note.id}`} noteId={note.id} readOnly rows={8} aria-label={`引用笔记 #${note.id} 正文`} refDepth={depth + 1} />}
+          : <ReferenceNoteEditor key={note.id} note={note} depth={depth} onSaved={setNote} />}
       </PopoverContent>
     </Popover>
   </div>;

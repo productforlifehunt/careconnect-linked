@@ -1,4 +1,6 @@
 <!-- LOVABLE:BEGIN -->
+- Static percent-delimited note passages are filtered in a read-only view with remapped colors/rich text, never written back; shared note-body controls handle scrolling in plain, rich and popup editors, preventing hidden content from being lost on save.
+- Reference popups reuse the researcher-only CCT324 note writer and REL325 panels with full note metadata, because editing a reference must preserve review, lock and version fields rather than invent another storage contract.
 - All inspector note lists share the manual uniqueness selector backed only by CCT324 a68 with read-back and ID-scoped UI events, because content/relationship review and uniqueness review are separate.
 - Inspector catalogue, position, related and picker lists share field-separated note filters; server picker filters intersect before limiting results, because body matches must never contaminate title/ID searches.
 ## Shared-repository preservation rules (user requirement, 2026-11-07)

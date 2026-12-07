@@ -1127,6 +1127,9 @@ export async function readNoteById(
   version: string;
   verified: boolean;
   aiLocked: boolean;
+  todo: boolean;
+  category?: string | undefined;
+  appScope?: string | undefined;
   relationVerified: boolean;
   relationDetails: string;
   marks?: Mark[] | undefined;
@@ -1141,6 +1144,9 @@ export async function readNoteById(
     version: row[NOTE_FIELDS["版本"]] || "",
     verified: row.a58 === "b55",
     aiLocked: noteTodo(row[NOTE_FIELDS["严禁ai编辑"]]),
+    todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
+    category: row[NOTE_FIELDS["笔记类别"]] || undefined,
+    appScope: row.a57 || undefined,
     relationVerified:
       row[NOTE_FIELDS["已手动核对笔记关联"]] ===
       NOTE_RELATION_VERIFIED["YES"],
