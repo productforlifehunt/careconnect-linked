@@ -1,7 +1,13 @@
+## Current request: Reference-control acceptance (2026-12-07)
+- [x] Signed-in browser and screenshot review: green linked control, red missing state with separate association, content popup, owner-scoped body anchor, explicit association, immediate removal refresh, reopening, unsaved body restoration and fresh-session test-link cleanup.
+- [x] Rich text heading/bold/list/table preserved; editing remains live. Measured row alignment at normal scale 0px and 110% scale within 0.05px after fixing zoom coordinates. 40/40 relevant regression tests passed.
+- [x] 390×844 fresh mobile panel stays in bounds (x8/w374); content popup opens and is readable. Strict 80/20 layout still requires horizontal scrolling within each narrow reference row; simultaneous full title/status/buttons visibility does not pass mobile acceptance.
+- [ ] Draftbit revision/runtime and published site are unverified; no publication was requested. Acceptance evidence: docs/inspector/reference-controls-acceptance-2026-12-07.md.
+
 ## Current request: Explicit reference status and association control (2026-12-07)
 - [x] Linked view control is green; missing state is red with a separate explicit association button. Signed-in browser DOM measured linked rgb(28,89,64) and missing rgb(239,68,68).
 - [x] Fresh reads on mounting, reference-ID changes and hidden-panel reopening. 10/10 relevant tests passed, including hidden-panel reopening, external refresh and failed writes. Researcher #11586 temporary draft → #11788: explicit association persisted; fresh login showed green; owner-scoped anchor opened the card, UI cancellation succeeded and another fresh login confirmed missing. Original unsaved body restored and never saved.
-- [ ] Screenshot files became unavailable before visual review; browser DOM/interaction results do not constitute screenshot inspection. Previous rich-text/mobile acceptance remains unverified.
+- [x] Follow-up acceptance captured and visually reviewed desktop green controls/content popup/body anchor and mobile reference/popup screenshots; rich-text and zoom checks completed. Mobile narrow-row limitation remains explicitly recorded above.
 - [ ] Draftbit version/runtime and publishing unverified.
 
 ## Current request: Line-aligned reference controls (2026-12-07)

@@ -106,6 +106,26 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+it('broadcasts the owner after removing a reference so inline membership refreshes immediately', async () => {
+  const note = { id: '202', title: '引用目标', text: '原文', version: '', side: 'child' as const, todo: false, verified: false, relationVerified: false, relationDetails: '', relationTypes: ['b57'] };
+  mocks.list.mockResolvedValue({ notes: [note] });
+  mocks.unlink.mockImplementation(async () => {
+    mocks.list.mockResolvedValue({ notes: [] });
+    return { notes: [] };
+  });
+  const changed = vi.fn();
+  window.addEventListener('inspector-note-corrected', changed);
+  try {
+    render(<RelatedNotes noteId='101' relationType='b57' />);
+    fireEvent.click(await screen.findByRole('button', { name: '取消链接' }));
+    await waitFor(() => expect(changed).toHaveBeenCalledTimes(1));
+    expect((changed.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({ id: '101', notes: [] });
+    expect(mocks.unlink).toHaveBeenCalledWith({ data: { id: '101', parent: '101', child: '202', relationType: 'b57' } });
+  } finally {
+    window.removeEventListener('inspector-note-corrected', changed);
+  }
+});
+
 it("shows only the first two page/element notes until expanding, then collapses back to two", async () => {
   const notes = ["201", "202", "203", "204"].map((id, index) => ({
     id,

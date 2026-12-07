@@ -54,7 +54,14 @@ export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
   }, []);
   const [revision, setRevision] = useState(0);
   useEffect(() => {
-    const refresh = () => setRevision(value => value + 1);
+    const refresh = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string; notes?: Related[] }>).detail;
+      if (detail?.id === noteId && detail.notes) {
+        setSource({ notes: detail.notes });
+        return;
+      }
+      setRevision(value => value + 1);
+    };
     const changed = (event: Event) => {
       const { id, category } = (event as CustomEvent<{ id: string; category: string }>).detail;
       setSource(current => ({ ...current, notes: current.notes.map(note => note.id === id ? { ...note, category } : note) }));
@@ -65,7 +72,7 @@ export function RelatedNotes({ noteId, relationType }: RelatedNotesProps) {
       window.removeEventListener('inspector-note-corrected', refresh);
       window.removeEventListener(NOTE_CATEGORY_CHANGED, changed);
     };
-  }, []);
+  }, [noteId]);
   useEffect(() => {
     let live = true;
     setSource({ notes: [], loading: true });
@@ -138,7 +145,7 @@ function RelatedNotesPanel({ noteId, relationType, section, source, onNotes }: R
       if (r.notes) {
         r.notes.forEach((note) => inspectorNotesCache.put(getWPToken() || "", { ...note, key: `cct|${note.id}`, updatedAt: "" }));
         setNotes(r.notes); onNotes(r.notes); setState({ success }); setAi({});
-        window.dispatchEvent(new CustomEvent('inspector-note-corrected', { detail: { id } }));
+        window.dispatchEvent(new CustomEvent('inspector-note-corrected', { detail: { id, notes: r.notes } }));
         return true; }
       setState({ error: r.error || "失败" }); return false;
     } catch (e) { if (active.current === id) setState({ error: String(e) }); return false; }
