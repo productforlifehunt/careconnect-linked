@@ -1,3 +1,11 @@
+## Current request: Static note visibility and person task audit (2026-12-07)
+- [ ] Recognize paired % around complete static sentences/paragraphs; hide/show without changing stored content, colors or references.
+- [ ] Keep body up/down scroll controls visible; verify plain/rich/popup views in the browser and run relevant tests.
+- [ ] Read #10770 and cared-ones page/related notes; check #11781 task scope against live data and synchronize any unprotected conflicts.
+- [ ] Inventory our App's static-note passages and mark complete sentences/paragraphs; protected notes require specific authorization.
+- [ ] PowerPoint editor parity: awaiting identification of the requested page/project.
+- [ ] Draftbit revision/runtime unverified; do not claim tested compatibility.
+
 ## Current request: Larger note-body spacing and two-line references (2026-12-07)
 - [x] Shared plain/mirrored/rich note bodies use 14px type and 35px line height; reference text uses 7px, with full unabridged number/title above the controls. Existing green membership and red missing/link controls are preserved.
 - [x] Researcher browser check: #6331 showed eight full titles fitting the widened sidebar, eight green linked controls, and #11788 content popup. Screenshots visually reviewed; 25/25 regression tests passed and build log reports OK. No note text or relationships were changed.

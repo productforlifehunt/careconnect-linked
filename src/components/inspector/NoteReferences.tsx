@@ -122,7 +122,6 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
     finally { setBusy(undefined); }
   };
-  if (!refs.length) return null;
   const [drag, setDrag] = React.useState({ x: 0, y: 0 });
   React.useEffect(() => { setDrag({ x: 0, y: 0 }); }, [open]);
   const startDrag = (event: React.PointerEvent) => {
@@ -131,6 +130,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
   };
+  if (!refs.length) return null;
   return <div className="relative min-w-0 border-l border-border" style={{ height }} data-inspector-passthrough data-testid="note-reference-sidebar">
     {rows.map((row, index) => <div key={index} className="note-reference-row absolute left-0 right-0 flex items-start gap-2 overflow-x-auto whitespace-nowrap pl-1" style={{ top: row.top, height: row.height }} data-reference-row>
       {row.refs.map((ref, occurrence) => <div className="shrink-0" key={`${ref.id}-${occurrence}`}>

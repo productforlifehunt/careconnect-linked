@@ -6,6 +6,8 @@ import type { RichNoteHandle } from './RichNoteEditor';
 import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 import { NoteReferences, referenceAt } from "./NoteReferences";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { ChevronUp, ChevronDown } from 'lucide-react';
+import { hideStaticNote } from '@/features/inspector/static-note';
 
 const COLORS = [
   { name: "警灯红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
@@ -65,7 +67,23 @@ function fromRaw(text: string, r: number) { let n = 0; for (let k = 0; k < r && 
 type NoteTextareaProps = Omit<TextareaProps, "value"> & { value: string; markKey?: string | undefined; noteId?: string | undefined; marks?: Mark[] | undefined; onMarksChange?: ((marks: Mark[]) => void) | undefined; refDepth?: number | undefined };
 
 export function NoteTextarea(props: NoteTextareaProps) {
-  return <NoteTextareaContent key={props.markKey} {...props} />;
+  const [hidden, setHidden] = React.useState(false);
+  const root = React.useRef<HTMLDivElement>(null);
+  const filtered = React.useMemo(() => hidden ? hideStaticNote(props.value, props.marks ?? legacyNoteMarks(props.markKey)) : undefined, [hidden, props.value, props.marks, props.markKey]);
+  const scroll = (direction: number) => {
+    const input = root.current?.querySelector<HTMLElement>('textarea, .note-rich-content');
+    if (input) { input.scrollTop += direction * input.clientHeight * 0.75; input.dispatchEvent(new Event('scroll')); }
+  };
+  return <div ref={root} className="relative" data-testid="note-body-view">
+    <Button type="button" size="sm" variant="outline" className="mb-1 text-xs" aria-pressed={hidden} onClick={() => setHidden(value => !value)}>{hidden ? '显示静态读写元素' : '隐藏静态读写元素'}</Button>
+    <div className="relative pr-7">
+      {filtered ? <NoteTextareaContent key={`${props.markKey}-filtered`} {...props} value={filtered.text} marks={filtered.marks} readOnly onChange={() => {}} onMarksChange={undefined} /> : <NoteTextareaContent key={props.markKey} {...props} />}
+      <div className="absolute right-0 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1 bg-background" aria-label="正文滚动">
+        <Button type="button" size="icon" variant="outline" className="h-6 w-6" title="正文上拉" aria-label="正文上拉" onClick={() => scroll(-1)}><ChevronUp className="h-4 w-4" /></Button>
+        <Button type="button" size="icon" variant="outline" className="h-6 w-6" title="正文下拉" aria-label="正文下拉" onClick={() => scroll(1)}><ChevronDown className="h-4 w-4" /></Button>
+      </div>
+    </div>
+  </div>;
 }
 
 function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange, refDepth = 0, ...props }: NoteTextareaProps) {

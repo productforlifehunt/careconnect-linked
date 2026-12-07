@@ -31,3 +31,14 @@ test("colour buttons end with care.com green after 草莓粉", () => {
   const names = Array.from(bar.querySelectorAll("button")).map((b) => b.querySelector("span")?.textContent ?? "").filter(Boolean);
   expect(names).toEqual(["警灯红", "兰博基尼橙", "黄页黄", "美元绿", "推特青", "红牛蓝", "老年痴呆紫", "草莓粉", "care.com绿", "care.com浅绿", "Sensor Tower绿"]);
 });
+
+test('static visibility toggling never sends filtered text to a save handler', () => {
+  const onChange = vi.fn(), onMarksChange = vi.fn();
+  const r = render(<NoteTextarea aria-label="static-body" marks={[]} value="动态。%完整静态句。%继续。" onChange={onChange} onMarksChange={onMarksChange} />);
+  fireEvent.click(r.getByRole('button', { name: '隐藏静态读写元素' }));
+  expect(r.getByLabelText('static-body')).toHaveValue('动态。继续。');
+  fireEvent.click(r.getByRole('button', { name: '显示静态读写元素' }));
+  expect(r.getByLabelText('static-body')).toHaveValue('动态。%完整静态句。%继续。');
+  expect(onChange).not.toHaveBeenCalled();
+  expect(onMarksChange).not.toHaveBeenCalled();
+});
