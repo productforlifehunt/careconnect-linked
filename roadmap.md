@@ -1,4 +1,9 @@
 ## Current request: Every listing-grid card note (2026-12-07)
+- [x] Re-audit all 371 current JSX map roots: 128 record/derived-row positions, 11 fixed/local-content cards, 232 non-record candidates; recover 117 candidate note identities and 379 explicit reference occurrences. Eight positions still need identity review; counts are not a semantic pass.
+- [x] Correct nine uncoloured legacy bodies #105/#188/#247/#275/#289/#305/#384/#402/#543; preserve titles, category, locks and bindings. Add/read back #543→#12077 b57. Real inspector full-body comparisons and all nine full-body screenshots were visually reviewed after retrying an initially clipped capture.
+- [ ] Resolve the eight unmatched positions; distinguish record cards from their form options, nested slots and fixed-statistic cards before creating anything.
+- [ ] Review the 92 explicit content-review leads saved in docs/inspector/listing-card-content-review-queue-2026-12-07.json; some contain unsupported CCT identifiers, old mismatched descriptions or missing field/file detail. Flags are not final verdicts. Six corrected location-note titles still need reference-safe renaming; nine repairs are not nine complete-format approvals.
+- [ ] Reconcile every original page/logic/card association, all existing card bodies, protected passages and non-map renderers; do not treat 379 existing references with b58 as proof of complete expected-link coverage.
 - [x] Re-read latest #10770 and inventory all 165 repeated card candidates; separate true data cards from navigation, tabs and static prose.
 - [x] Create nine missing independent card notes #12093–#12101; update nine page notes, six unlocked logic notes and 15 REL325 b58 links with read-back.
 - [x] User explicitly authorised list-card REL325 b58 links and full-title references only in locked #6856/#6858/#6859/#6861/#6866/#10589/#10590; preserve every other field and coloured passage.
