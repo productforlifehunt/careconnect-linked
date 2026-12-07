@@ -1,6 +1,7 @@
 ## Current request: Larger note-body spacing and two-line references (2026-12-07)
 - [x] Shared plain/mirrored/rich note bodies use 14px type and 35px line height; reference text uses 7px, with full unabridged number/title above the controls. Existing green membership and red missing/link controls are preserved.
 - [x] Researcher browser check: #6331 showed eight full titles fitting the widened sidebar, eight green linked controls, and #11788 content popup. Screenshots visually reviewed; 25/25 regression tests passed and build log reports OK. No note text or relationships were changed.
+- [x] Continued real-browser check: unsaved plain draft moves references 69.975px after two added lines; rich headings/bold/list/table preserved with row differences under 0.05px at normal/110% scale. Mobile #6331→#11788 popup height now uses available space; inner text scrolls to the actual end. Screenshots reviewed, no saved records changed, 25/25 tests passed.
 - [ ] Narrow panels still scroll horizontally for long titles; Draftbit and published URL are not verified for this request.
 
 ## Current request: Reference-control acceptance (2026-12-07)

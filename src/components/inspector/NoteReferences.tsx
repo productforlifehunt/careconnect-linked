@@ -144,7 +144,7 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
     <Popover open={!!open} onOpenChange={value => { if (!value) onOpen(undefined); }}>
       <PopoverAnchor asChild><span className="absolute left-0 top-0" /></PopoverAnchor>
-      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[70vh] w-[min(56rem,90vw)] overflow-auto p-3" onOpenAutoFocus={event => event.preventDefault()}>
+      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" onOpenAutoFocus={event => event.preventDefault()}>
         <div className="mb-2 flex items-start justify-between gap-2 text-xs font-medium">
           <span>#{open}{note && 'title' in note ? `(${note.title})` : ''}</span>
           <Button type="button" size="sm" variant="ghost" onClick={() => onOpen(undefined)}>收起</Button>
