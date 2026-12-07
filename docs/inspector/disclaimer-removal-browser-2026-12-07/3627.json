@@ -1,0 +1,32 @@
+{
+  "id": "3627",
+  "title": "药物页 · 药品详情与日志状态",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n\r\n\r\n《本项功能》\r\n药物页 · 药品详情与日志状态。\r\n展示按具体计划、展开后的时段及对应记录区分，今日按计划日期 a88 归属。历史／进度／依从率从计划与每次记录读取和计算，不另写汇总状态列；最新说明未指定比例公式，不沿用“日志数量就是应服数量”或缺失状态默认为成功的规则。\r\n\r\n《用药安排字段》\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "CCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3627-top.png",
+    "3627-end.png"
+  ],
+  "status": "pass"
+}
