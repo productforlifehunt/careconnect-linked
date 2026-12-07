@@ -1,0 +1,13 @@
+{
+ "id": "529",
+ "title": "被护理者姓名标签",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n名单[读取当前用户 REL219]\n姓名[读取当前App CCT151 用户名，见 #12077；空值为“被护理者”]\n头像[读取当前App CCT151 a99；空值显示姓名首字]\n邮箱[读取 WordPress Users email，遮蔽显示]\n点击[切换本次选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:260",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
