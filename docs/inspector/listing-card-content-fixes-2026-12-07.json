@@ -197,36 +197,352 @@
       "apiReadbackVerified": true,
       "beforeMarks": [],
       "afterMarks": []
+    },
+    {
+      "id": "1010",
+      "before": "类别：动态读写元素。\n显示：被照护者的头像、姓名、关系，来自 CCT285「Cared Ones」avatar_url「Avatar URL」（URL）、full_name「Full Name」（Text）、relationship「Relationship」（Text）。\n数据链：当前组ID → REL204「Group to Cared Ones」→ CCT285「Cared Ones」。\n计算：姓名取 full_name，若为空则取 name；关系值转换为小写显示。\n备用：数据为空时显示空列表。\n点击：跳转至该 id 对应的被照护者详情页。",
+      "after": "类别：动态读写元素。\n名单[读取当前群组 REL223，成员角色 a57 含 b56]\n头像[读取当前App CCT151 a99；空值显示姓名首字或“?”]\n姓名[读取当前App CCT151 用户名，见 #12077；空值显示“被护理者”]\n关系[父级 relationship 为空，显示固定文案“被护理者”]\n查看资料[跳转 /cared-ones]\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx:31",
+      "reason": "纠正虚构 CCT285/REL204、关系小写转换及详情跳转；补逐项来源和调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/CaredOnesTab.tsx:28-42",
+        "src/features/cared-ones/source.wordpress-extended.ts:223-252",
+        "src/integrations/wp-schema.ts:1319"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n名单[读取当前群组 REL223，成员角色 a57 含 b56]\n头像[读取当前App CCT151 a99；空值显示姓名首字或“?”]\n姓名[读取当前App CCT151 用户名，见 #12077；空值显示“被护理者”]\n关系[父级 relationship 为空，显示固定文案“被护理者”]\n查看资料[跳转 /cared-ones]\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx:31"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1114",
+      "before": "类别：动态读写元素。\n显示：图像，来自 CCT008「组相册项」image_url「图像」（图片）。\n数据链：直接读取 CCT008「组相册项」。\n条件：image_url「图像」不为空。\n显示：文字，来自 CCT008「组相册项」caption「标题」（文本）。\n数据链：直接读取 CCT008「组相册项」。\n条件：caption「标题」不为空。",
+      "after": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102",
+      "reason": "纠正虚构 CCT008；补图片媒体来源、占位、删除及调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/GalleryTab.tsx:101-126",
+        "src/features/care-groups/source.wordpress-extended.ts:957-974",
+        "src/integrations/wp-schema.ts:932-940",
+        "src/integrations/wp-schema.ts:1337"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1215",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：p.name，来自 CCT001「User Profile」name「Full Name」（String）。\n数据链：直接读取传入组件的成员列表 p。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。",
+      "after": "类别：动态读写元素。\n显示：p.name，来自 CCT001「User Profile」name「Full Name」（String）。\n数据链：直接读取传入组件的成员列表 p。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。",
+      "reason": "移除“地点功能更新”“仍是”“原已有”等声明会重叠橙色 inspectorMarks[111,415)，整条保留。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/GroupLocationTab.tsx:21-45",
+        "a59.inspectorMarks[0]:111-415,c=2"
+      ]
+    },
+    {
+      "id": "1382",
+      "before": "类别：动态读写元素。\n显示：提现记录列表（ID、日期、金额、状态），来自 CCT054「Withdrawals」id「ID」、created「创建时间」、amount「金额」、status「状态」（Collection）。\n数据链：当前用户 → REL021「UserWithdrawals」 → CCT054「Withdrawals」\n计算：日期取 created 转 String 后 slice 截取；金额取 amount 转 Number 并保留两位小数 toFixed(2)。\n备用：列表为空时不显示。",
+      "after": "类别：动态读写元素。\n记录[通过 get_my_payout 读取当前用户 Dokan /dokan/v1/withdraw；展开历史且非空才列出]\n日期[读取 created，截取前10字符]\n金额[读取 amount，保留两位小数并显示币种]\n状态[读取 status，approved 使用主色标签]\n调用 src/components/provider/PayoutAccountsCard.tsx:289",
+      "reason": "提现来自 Dokan，不是 CCT054/REL021；界面不显示记录ID，补逐项来源与调用。",
+      "sourceEvidence": [
+        "src/components/provider/PayoutAccountsCard.tsx:280-294",
+        "src/services/woocommerce-api.ts:632-634",
+        "supabase/functions/wp-admin-ops/index.ts:729-733",
+        "src/integrations/wp-schema.ts:1-1390"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n记录[通过 get_my_payout 读取当前用户 Dokan /dokan/v1/withdraw；展开历史且非空才列出]\n日期[读取 created，截取前10字符]\n金额[读取 amount，保留两位小数并显示币种]\n状态[读取 status，approved 使用主色标签]\n调用 src/components/provider/PayoutAccountsCard.tsx:289"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1387",
+      "before": "类别：动态读写元素。\n显示：通知或私信列表的标题、正文及时间。\n数据链：直接读取 CCT058「Notifications」与 CCT062「Conversations」。\n条件：按当前标签页筛选 all（全部）/ unread（未读）/ read（已读），未读定义为 CCT058.is_read = false 或 CCT062.unread_count > 0。\n计算：标题来自 CCT058.message 或 CCT062.title；正文来自 CCT058.content 或 CCT062.last_message_body；时间来自 row.at；总未读数为 CCT058 未读条数与 CCT062 未读线程数之和。\n备用：通知正文为空时显示“”，会话名称与消息预览在字段缺失时显示本地回退文字。\n点击：执行 openRow 跳转至对应通知详情或私信会话页面。",
+      "after": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100",
+      "reason": "纠正虚构 CCT058/CCT062；补通知及会话逐项来源、真实筛选与点击。",
+      "sourceEvidence": [
+        "src/pages/Inbox.tsx:100-154",
+        "src/integrations/wp-schema.ts:625-670",
+        "src/integrations/wp-schema.ts:1273-1275",
+        "src/features/notifications/source.wordpress.ts:66-107"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1402",
+      "before": "类别：动态读写元素。\n显示：s.value，来自 CCT008「CareGroupStats」val「数值」（Number）。\n显示：s.label，来自 CCT008「CareGroupStats」lab「标签名」（String）。\n数据链：直接读取 CCT008「CareGroupStats」。",
+      "after": "类别：动态读写元素。\n待办数[经 REL233 读取 CCT204，统计未完成任务；读取失败显示“—”]\n成员数[读取当前群组 REL223，统计成员数]\n被护理者数[读取 REL223 成员角色 (a57)，统计含 b56 者]\n标签[固定文案及当前App导航名称，无数据读写]\n点击[切换 tasks/members/cared-ones tab]\n调用 src/components/care-circle/tabs/HomeTab.tsx:80",
+      "reason": "移除虚构 CCT008 CareGroupStats，改为实际统计关系与固定标签，补调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/HomeTab.tsx:80-97",
+        "src/pages/CareCircle.tsx:338-341",
+        "src/pages/CareCircle.tsx:595-601",
+        "src/integrations/wp-schema.ts:1319",
+        "src/integrations/wp-schema.ts:1343"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n待办数[经 REL233 读取 CCT204，统计未完成任务；读取失败显示“—”]\n成员数[读取当前群组 REL223，统计成员数]\n被护理者数[读取 REL223 成员角色 (a57)，统计含 b56 者]\n标签[固定文案及当前App导航名称，无数据读写]\n点击[切换 tasks/members/cared-ones tab]\n调用 src/components/care-circle/tabs/HomeTab.tsx:80"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1447",
+      "before": "类别：动态读写元素。\n显示：待办任务数，来自 CCT001「CareGroup」pendingTasksCount「待办任务数」（Integer）。\n显示：成员数，来自 CCT001「CareGroup」membersCount「成员总数」（Integer）。\n显示：被照顾者数，来自 CCT001「CareGroup」caredOnesCount「被照顾者总数」（Integer）。\n显示：动态列表，来自 CCT102「CareGroupPosts」allPosts「全部动态」（List）。\n数据链：直接读取 CCT102「CareGroupPosts」 → REL105「PostAuthor」 → CCT005「Members」\n条件：content「内容」不为空 且 activeGroupId「所属群组ID」匹配 且 仅限前 5 条\n计算：author_id 去除 \"wp-\" 前缀后匹配 CCT005 的 id；type「类型」映射为“讨论/公告/祝福”\n备用：姓名缺失时显示“成员”；头像缺失时显示“？”\n点击：统计按钮跳转至 tasks/members/cared-ones；作者或管理员可执行编辑、删除；管理员可执行置顶操作。",
+      "after": "类别：动态读写元素。\n动态[经 REL226 读取当前群组 CCT202，显示父级 allPosts 前5条]\n作者[读取父级 author.full_name；空值显示“成员”]\n头像字[读取作者姓名首字；空值“?”]\n类型[读取 CCT202 Type (a55)：b55讨论、b56公告、b57祝福]\n日期[读取 CCT202 创建时间]\n标题[读取 CCT202 Title (a56)，非空才显示]\n正文[读取 CCT202 Content (a57)]\n评论[读取 REL229 关联的 CCT141]\n编辑、删除、置顶[当前作者或管理员操作对应动态；置顶写 CCT202 a58]\n调用 src/components/care-circle/tabs/HomeTab.tsx:143",
+      "reason": "移除虚构 CCT001/CCT102/CCT005/REL105；统计属独立卡片，不在动态笔记重复；补逐项来源。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/HomeTab.tsx:143-160",
+        "src/features/care-groups/source.wordpress-extended.ts:79-119",
+        "src/integrations/wp-schema.ts:915-930",
+        "src/integrations/wp-schema.ts:1335",
+        "src/integrations/wp-schema.ts:1622"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n动态[经 REL226 读取当前群组 CCT202，显示父级 allPosts 前5条]\n作者[读取父级 author.full_name；空值显示“成员”]\n头像字[读取作者姓名首字；空值“?”]\n类型[读取 CCT202 Type (a55)：b55讨论、b56公告、b57祝福]\n日期[读取 CCT202 创建时间]\n标题[读取 CCT202 Title (a56)，非空才显示]\n正文[读取 CCT202 Content (a57)]\n评论[读取 REL229 关联的 CCT141]\n编辑、删除、置顶[当前作者或管理员操作对应动态；置顶写 CCT202 a58]\n调用 src/components/care-circle/tabs/HomeTab.tsx:143"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1548",
+      "before": "类别：动态读写元素。\n显示：p.full_name，来自 CCT100「Person」full_name「Full Name」（String）。\n数据链：inviteSearch 结果 → CCT100「Person」。\n条件：inviteSearch.length >= 2 且 invitePerson 为空。\n备用：字段为空时显示“No name”。\n显示：p.email，来自 CCT100「Person」email「Email」（String）。\n数据链：inviteSearch 结果 → CCT100「Person」。\n条件：p.email 不为空。\n点击：写入 REL223「Group Members」status = \"pending\"，id = \"组ID:用户ID\"，role = 被选角色。",
+      "after": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n邮箱[读取 WordPress Users email，非空才显示]\n显示条件[页面 inviteSearch 至少2字且未选中人员]\n点击[仅设置 invitePerson，不写入 REL223]\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx:144",
+      "reason": "纠正虚构 CCT100 及点击立即创建邀请的错误，补来源与调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/InviteMembersTab.tsx:141-155",
+        "src/features/shared/wp-users.ts:275-305",
+        "src/integrations/wp-schema.ts:1319"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n邮箱[读取 WordPress Users email，非空才显示]\n显示条件[页面 inviteSearch 至少2字且未选中人员]\n点击[仅设置 invitePerson，不写入 REL223]\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx:144"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1594",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示搜索结果的用户信息和脱敏邮箱，资料来自 WordPress 及当前应用扩展资料。已在群组的用户显示“已在群组”，不可重复邀请；点击邀请写入 REL223（父：199. Care Group，子：Users）的待接受邀请，提交期间禁用按钮。",
+      "after": "类别：动态读写元素。\n显示搜索结果的用户信息和脱敏邮箱，资料来自 WordPress 及当前应用扩展资料。已在群组的用户显示“已在群组”，不可重复邀请；点击邀请写入 REL223（父：199. Care Group，子：Users）的待接受邀请，提交期间禁用按钮。",
+      "reason": "绑定的 InviteMembersTab:182 已变为说明及“从我的被护理者中邀请”区，原文称搜索结果；缺少唯一语义锚点，不能确认该笔记对应搜索按钮还是被护理者邀请按钮。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/InviteMembersTab.tsx:182-207",
+        "src/integrations/wp-schema.ts:1319"
+      ]
+    },
+    {
+      "id": "1631",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：inv.name 或 inv.invited_email，来自 CCT223「Pending Group Members」name「Name」或 invited_email「Invited Email」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n条件：status「Status」= pending「Pending」且 id「ID」匹配当前组 ID。\n备用：字段为空时显示“No name”。\n点击：调用 disconnect 撤销邀请。\n显示：inv.role，来自 CCT223「Pending Group Members」role「Role」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n%显示：固定文字“取消”或“Cancel”。%\n点击：调用 disconnect 撤销邀请。",
+      "after": "类别：动态读写元素。\n显示：inv.name 或 inv.invited_email，来自 CCT223「Pending Group Members」name「Name」或 invited_email「Invited Email」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n条件：status「Status」= pending「Pending」且 id「ID」匹配当前组 ID。\n备用：字段为空时显示“No name”。\n点击：调用 disconnect 撤销邀请。\n显示：inv.role，来自 CCT223「Pending Group Members」role「Role」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n%显示：固定文字“取消”或“Cancel”。%\n点击：调用 disconnect 撤销邀请。",
+      "reason": "绑定的 InviteMembersTab:246 现为加入码角色/到期/使用次数及操作，非原文待处理成员；原 CCT223 亦不存在。无法在仅改正文范围内确认原绑定身份，跳过防止把另一种卡片写入该笔记。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/InviteMembersTab.tsx:237-261",
+        "src/integrations/wp-schema.ts:1319"
+      ]
+    },
+    {
+      "id": "1642",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：邀请名，来自 CCT037「GroupInvites」NAME「名称」（String）。\n数据链：直接读取 CCT037「GroupInvites」。\n条件：GROUP_ID「群组 ID」= 当前活跃群组 ID。\n备用：字段 inv.is_revoked 为 true 时显示“重新启用 / Reactivate”，否则显示“撤销 / Revoke”。\n点击：点击“删除 / Delete”执行删除 Hook；点击“撤销/重新启用”更新 inv.is_revoked 状态。",
+      "after": "类别：动态读写元素。\n显示：邀请名，来自 CCT037「GroupInvites」NAME「名称」（String）。\n数据链：直接读取 CCT037「GroupInvites」。\n条件：GROUP_ID「群组 ID」= 当前活跃群组 ID。\n备用：字段 inv.is_revoked 为 true 时显示“重新启用 / Reactivate”，否则显示“撤销 / Revoke”。\n点击：点击“删除 / Delete”执行删除 Hook；点击“撤销/重新启用”更新 inv.is_revoked 状态。",
+      "reason": "原绑定 InviteMembersTab:219 现为群组链接区，而原文是邀请名及撤销菜单；CCT037 未定义。需先确认加入码卡片的唯一绑定，避免把别的元素内容写入此笔记。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/InviteMembersTab.tsx:219-246",
+        "src/integrations/wp-schema.ts:1-1390"
+      ]
+    },
+    {
+      "id": "1657",
+      "before": "类别：动态读写元素。\n显示：照护者头像、姓名、掩码后的email、申请状态文字或解除按钮，来自 CCT219「照护关系」a58「邀请状态」（String）。\n数据链：当前用户 → REL219「照护关系（被照护人视角）」→ CCT219「照护关系」。\n条件：CCT219 a58「邀请状态」!= \"declined\" 且 用户ID != 当前用户ID。\n计算：取 a58 为 accepted 和 pending 的记录并按 parent 去重，accepted 优先。\n备用：姓名缺失时显示“No name set”，无头像时显示姓名首字母或“?”。\n点击：点击接受/拒绝或解除按钮，写入 CCT219 a58「邀请状态」为 \"accepted\" / \"declined\" 或删除该行。",
+      "after": "类别：动态读写元素。\n名单[读取当前用户作为子端的 REL219 父用户，排除自身和 a58=b57；按父用户去重，b55优先]\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填写姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字或“?”]\n邮箱[读取 WordPress Users email，遮蔽显示]\n申请状态[读取 REL219 a58，b56显示等待同意]\n同意/拒绝[写入 REL219 a58=b55/b57]\n解除[确认后解除对应 REL219]\n调用 src/components/settings/WhoCaresForMePanel.tsx:93",
+      "reason": "纠正把 REL219 当作 CCT219、状态值为英文而非字典代码的错误，补逐项来源与调用。",
+      "sourceEvidence": [
+        "src/components/settings/WhoCaresForMePanel.tsx:93-158",
+        "src/features/cared-ones/my-caregivers.ts:23-81",
+        "src/integrations/wp-schema.ts:1309"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n名单[读取当前用户作为子端的 REL219 父用户，排除自身和 a58=b57；按父用户去重，b55优先]\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填写姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字或“?”]\n邮箱[读取 WordPress Users email，遮蔽显示]\n申请状态[读取 REL219 a58，b56显示等待同意]\n同意/拒绝[写入 REL219 a58=b55/b57]\n解除[确认后解除对应 REL219]\n调用 src/components/settings/WhoCaresForMePanel.tsx:93"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1742",
+      "before": "类别：动态读写元素。\n显示：子群组名称、描述、成员列表及操作入口。\n数据链：直接读取 CCT41「CareCircleMemberCategory」内 memberCategories 列表。\n条件：父级组件按 cat.id 遍历输出。\n计算：成员列表为传入的 members 数组；新建子群组提交字段为 groupId (CCT1「CareCircle」id)、name、description、color。\n备用：memberCategories 列表为空时显示创建建议。\n点击：删除按钮调用 deleteCategory 并传入 cat.id；新增入口跳转创建弹窗并写入 groupId、name、description、color。",
+      "after": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)]\n描述[读取 CCT201 Description (a56)]\n颜色[读取 CCT201 Color (a57)]\n成员[经 REL225 读取当前子组的用户]\n删除[删除 cat.id 对应的 CCT201]\n新增[打开创建弹窗；写入 CCT201 a55/a56/a57，并通过 REL224 关联当前群组 CCT199]\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx:74",
+      "reason": "纠正虚构 CCT41/CCT1 与直接读取成员数组的错误；补真实关系、字段与调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/MemberGroupsTab.tsx:71-86",
+        "src/features/care-groups/source.wordpress-extended.ts:1026-1080",
+        "src/integrations/wp-schema.ts:902-913",
+        "src/integrations/wp-schema.ts:1321-1323"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)]\n描述[读取 CCT201 Description (a56)]\n颜色[读取 CCT201 Color (a57)]\n成员[经 REL225 读取当前子组的用户]\n删除[删除 cat.id 对应的 CCT201]\n新增[打开创建弹窗；写入 CCT201 a55/a56/a57，并通过 REL224 关联当前群组 CCT199]\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx:74"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1746",
+      "before": "类别：动态读写元素。\n显示：媒体图片，来自 CCT061「媒体附件」URL「访问链接」（图片）。\n显示：媒体文件名，来自 CCT061「媒体附件」NAME「文件名称」（文本）。\n数据链：直接读取 CCT061「媒体附件」。\n条件：m.isImage「是否为图片」= true 时显示图片，否则显示文件。",
+      "after": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 才显示]\n文件名[读取 WordPress 媒体 title.rendered，空值取 slug 或ID]\n文件链接[打开该媒体URL]\n移除[从页面 value 移除媒体ID，不删除媒体]\n调用 src/components/shared/MediaAttachments.tsx:69",
+      "reason": "移除虚构 CCT061，改为真实 WordPress 媒体库及页面状态；补调用。",
+      "sourceEvidence": [
+        "src/components/shared/MediaAttachments.tsx:69-86",
+        "src/lib/wp-media.ts:89-123",
+        "src/integrations/wp-schema.ts:1-1390"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 才显示]\n文件名[读取 WordPress 媒体 title.rendered，空值取 slug 或ID]\n文件链接[打开该媒体URL]\n移除[从页面 value 移除媒体ID，不删除媒体]\n调用 src/components/shared/MediaAttachments.tsx:69"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1757",
+      "before": "类别：动态读写元素。\n显示：图片或文件链接及其名称，来自 CCT162「媒体附件」URL「访问路径」（string）及 NAME「文件名称」（string）。\n数据链：直接读取 CCT162「媒体附件」。\n计算：m.isImage 成立时显示图片预览，否则显示文件图标；href 赋值为 m.url。",
+      "after": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 时预览]\n名称[读取媒体 title.rendered，空值取 slug 或ID；非图片时显示]\n点击[新窗口打开媒体URL]\n调用 src/components/shared/MediaAttachments.tsx:107",
+      "reason": "CCT162 不是媒体附件；组件实际读取 WordPress 媒体库，补逐项来源与调用。",
+      "sourceEvidence": [
+        "src/components/shared/MediaAttachments.tsx:94-114",
+        "src/lib/wp-media.ts:89-123",
+        "src/integrations/wp-schema.ts:1-1390"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 时预览]\n名称[读取媒体 title.rendered，空值取 slug 或ID；非图片时显示]\n点击[新窗口打开媒体URL]\n调用 src/components/shared/MediaAttachments.tsx:107"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1768",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：other.avatar_url「头像」、other.full_name「姓名」、c.unread_count「未读数」、c.last_message「最后消息」、c.last_message_at「最后时间」，来自 CCT021「Conversations」各列（Object）。\n数据链：直接读取 CCT021「Conversations」→ REL044「Users」获取 other。\n条件：c.participant_1_id 或 c.participant_2_id 包含当前 profile.id，且 c.id 符合搜索关键词或 readFilter 状态。\n计算：other 优先取 other_user_id，若无则比较 participant_1_id 与 profile.id 取非自身的一方；full_name 优先 other_user_name 其次非组名的 chat_name。\n备用：头像为空时显示 null，名称为空时显示用户编号或“对话”，无会话时显示 messages.noConversations。\n点击：setSelectedConvoId 写入选中 ID，setSelectedOtherUser 写入对方信息，若 unread_count > 0 则更新已读状态。",
+      "after": "类别：动态读写元素。\n显示：other.avatar_url「头像」、other.full_name「姓名」、c.unread_count「未读数」、c.last_message「最后消息」、c.last_message_at「最后时间」，来自 CCT021「Conversations」各列（Object）。\n数据链：直接读取 CCT021「Conversations」→ REL044「Users」获取 other。\n条件：c.participant_1_id 或 c.participant_2_id 包含当前 profile.id，且 c.id 符合搜索关键词或 readFilter 状态。\n计算：other 优先取 other_user_id，若无则比较 participant_1_id 与 profile.id 取非自身的一方；full_name 优先 other_user_name 其次非组名的 chat_name。\n备用：头像为空时显示 null，名称为空时显示用户编号或“对话”，无会话时显示 messages.noConversations。\n点击：setSelectedConvoId 写入选中 ID，setSelectedOtherUser 写入对方信息，若 unread_count > 0 则更新已读状态。",
+      "reason": "已确认 CCT021/REL044 与字典不符；但会话显示名、头像及未读数需继续追踪 useConversations 的实际服务映射，本轮尚未完成该上游核实，保留原文而非猜测替换。",
+      "sourceEvidence": [
+        "src/pages/Messages.tsx:13-32",
+        "src/pages/Messages.tsx:300-350",
+        "src/integrations/wp-schema.ts:625-652",
+        "src/integrations/wp-schema.ts:1273-1275"
+      ]
+    },
+    {
+      "id": "1786",
+      "before": "类别：动态读写元素。\n显示：成员总数，来自 CCT021「Care Circle」members 字段（Array）。\n计算：members 数组的 length 长度。\n备用：membersLoading 为 true 时显示“—”。\n显示：头像文字，来自 CCT021「Care Circle」members.display_name 或 members.profile.full_name（String）。\n计算：取 display_name 首字符，若为空取 profile.full_name 首字符。\n备用：上述字段皆为空时显示“？”。\n显示：成员姓名，来自 CCT021「Care Circle」members.display_name（String）。\n备用：字段为空时显示空字符串。\n显示：身份标签，来自 CCT021「Care Circle」members.is_owner、members.is_admin、members.is_cared_one（Boolean）。\n计算：is_owner 为真显示“拥有者”；is_admin 为真且 is_owner 为假显示“管理员”；is_cared_one 为真显示“被照顾者”。\n点击：触发父组件角色变更或删除成员的 mutation。",
+      "after": "类别：动态读写元素。\n成员总数[读取当前群组 REL223 的成员数；加载中显示“—”]\n头像[读取当前App CCT151 a99；空值取群组显示名或App用户名首字，再空为“?”]\n姓名[读取 REL223 成员显示名 (a55)，空值取App用户名，见 #12077；再空为“未填姓名”]\n邮箱[读取 WordPress Users email；空值显示空白]\n身份[读取 REL223 成员类型 (a56)：b56拥有者、b57管理员；成员角色 (a57) 含 b56显示被护理者；其余显示成员]\n操作[父级角色变更或删除对应 REL223]\n调用 src/components/care-circle/tabs/MembersTab.tsx:35",
+      "reason": "纠正虚构 CCT021 和字段，补真实 REL223、头像、邮箱来源及姓名回退和调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/MembersTab.tsx:35-65",
+        "src/features/care-groups/source.wordpress.ts:105-127",
+        "src/integrations/wp-schema.ts:1319"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n成员总数[读取当前群组 REL223 的成员数；加载中显示“—”]\n头像[读取当前App CCT151 a99；空值取群组显示名或App用户名首字，再空为“?”]\n姓名[读取 REL223 成员显示名 (a55)，空值取App用户名，见 #12077；再空为“未填姓名”]\n邮箱[读取 WordPress Users email；空值显示空白]\n身份[读取 REL223 成员类型 (a56)：b56拥有者、b57管理员；成员角色 (a57) 含 b56显示被护理者；其余显示成员]\n操作[父级角色变更或删除对应 REL223]\n调用 src/components/care-circle/tabs/MembersTab.tsx:35"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1873",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：m.content「内容」，来自 CCT520「Direct Messages」content「内容」（Text）。\n数据链：直接读取 CCT520「Direct Messages」。\n条件：conversation_id「会话ID」= 当前选中会话ID。\n计算：附件 URL 与正文合并写入 content；引用回复先执行 encodeQuote 编码再合并。\n点击：点击会话列表触发 messages.selectConversation 切换选中会话。",
+      "after": "类别：动态读写元素。\n显示：m.content「内容」，来自 CCT520「Direct Messages」content「内容」（Text）。\n数据链：直接读取 CCT520「Direct Messages」。\n条件：conversation_id「会话ID」= 当前选中会话ID。\n计算：附件 URL 与正文合并写入 content；引用回复先执行 encodeQuote 编码再合并。\n点击：点击会话列表触发 messages.selectConversation 切换选中会话。",
+      "reason": "原绑定 Messages:378 现为对方头像和姓名头部，非消息气泡；原 CCT520 未定义。需先确认消息气泡唯一绑定，不能仅按旧行号改正文。",
+      "sourceEvidence": [
+        "src/pages/Messages.tsx:375-398",
+        "src/integrations/wp-schema.ts:642-652"
+      ]
+    },
+    {
+      "id": "1878",
+      "before": "类别：动态读写元素。\n显示：发送者姓名，来自 CCT102「GroupMessages」sender.full_name「Full Name」（Text）。\n数据链：直接读取 CCT102「GroupMessages」。\n备用：字段为空时显示“未填姓名”。\n显示：消息正文，来自 CCT102「GroupMessages」content「Content」/ message_content「Message Content」（Text）。\n数据链：直接读取 CCT102「GroupMessages」。\n显示：发送时间，来自 CCT102「GroupMessages」created_at「Created At」（Timestamp）。\n数据链：直接读取 CCT102「GroupMessages」。\n计算：created_at 经 formatTime 函数转换。\n%显示：固定文字“无消息”。%\n条件：CCT102「GroupMessages」记录集合为空。",
+      "after": "类别：动态读写元素。\n消息[当前群组取得 CCT121 会话，再经 REL138 读取 CCT126]\n发送者[读取发送人的当前App CCT151 用户名，见 #12077；本人发送时隐藏，空值“未填姓名”]\n正文[读取 CCT126 Chat message content (a55)]\n时间[读取 CCT126 创建时间，经 formatTime 显示]\n空列表[固定文案“还没有消息，开始聊天吧！”，无数据读写]\n调用 src/components/care-circle/tabs/MessagesTab.tsx:36",
+      "reason": "移除虚构 CCT102 GroupMessages，补真实会话及消息来源、本人姓名隐藏与调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/MessagesTab.tsx:36-48",
+        "src/hooks/use-care-data.ts:379-387",
+        "src/integrations/wp-schema.ts:642-652",
+        "src/integrations/wp-schema.ts:1275"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n消息[当前群组取得 CCT121 会话，再经 REL138 读取 CCT126]\n发送者[读取发送人的当前App CCT151 用户名，见 #12077；本人发送时隐藏，空值“未填姓名”]\n正文[读取 CCT126 Chat message content (a55)]\n时间[读取 CCT126 创建时间，经 formatTime 显示]\n空列表[固定文案“还没有消息，开始聊天吧！”，无数据读写]\n调用 src/components/care-circle/tabs/MessagesTab.tsx:36"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "1918",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n新建会话弹窗中显示联系人。点击后：查找双方已有的一对一会话，存在则复用；否则新增 Chat Conversation (CCT121)，CHAT_TYPE (CCT121 a55（Label/Name: Chat type）)（Radio）设为 ONE_TO_ONE (b55（Label/Name: One to One）)，CHAT_NAME (CCT121 a56（Label/Name: Chat name）)（Text）为空，LAST_MESSAGE_AT (CCT121 a57（Label/Name: Last message at）)（Datetime）为当前时间，并关联双方成员。成功选择该会话并关闭联系人弹窗，失败提示操作失败原因。",
+      "after": "类别：动态读写元素。\n新建会话弹窗中显示联系人。点击后：查找双方已有的一对一会话，存在则复用；否则新增 Chat Conversation (CCT121)，CHAT_TYPE (CCT121 a55（Label/Name: Chat type）)（Radio）设为 ONE_TO_ONE (b55（Label/Name: One to One）)，CHAT_NAME (CCT121 a56（Label/Name: Chat name）)（Text）为空，LAST_MESSAGE_AT (CCT121 a57（Label/Name: Last message at）)（Datetime）为当前时间，并关联双方成员。成功选择该会话并关闭联系人弹窗，失败提示操作失败原因。",
+      "reason": "原绑定 Messages:451 现为发送报价按钮，非新建会话联系人；原文也未描述联系人显示项。需先确认新建会话按钮的唯一绑定，本轮仅能记录，不能把报价按钮改写成联系人。",
+      "sourceEvidence": [
+        "src/pages/Messages.tsx:447-467",
+        "src/integrations/wp-schema.ts:625-637",
+        "src/integrations/wp-schema.ts:1273"
+      ]
     }
   ],
   "counts": {
-    "fixed": 9,
-    "skipped": 1,
-    "pending": 82,
+    "fixed": 22,
+    "skipped": 8,
+    "pending": 62,
     "browserVerified": 0
   },
-  "processed": 10,
+  "processed": 30,
   "remainingIds": [
-    "1010",
-    "1114",
-    "1215",
-    "1382",
-    "1387",
-    "1402",
-    "1447",
-    "1548",
-    "1594",
-    "1631",
-    "1642",
-    "1657",
-    "1742",
-    "1746",
-    "1757",
-    "1768",
-    "1786",
-    "1873",
-    "1878",
-    "1918",
     "1961",
     "2014",
     "2064",
@@ -290,7 +606,7 @@
     "10569",
     "11843"
   ],
-  "checkpoint": "首批10条；API写入已读回，浏览器核验未完成",
+  "checkpoint": "累计30条已有处理记录；剩余62条；浏览器核验未完成",
   "repositoryChangeForApplyingAgent": {
     "file": "docs/inspector/listing-card-content-fixes-2026-12-07.json",
     "location": "新增文件；若已存在则先合并核对",
