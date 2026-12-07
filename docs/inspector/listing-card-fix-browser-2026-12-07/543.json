@@ -1,0 +1,13 @@
+{
+ "id": "543",
+ "title": "添加被照护者 · 搜索结果选择",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名、邮箱或“?”首字]\n邮箱[读取 WordPress Users email，遮蔽后为空取 user_name]\n点击[仅选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:291",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
