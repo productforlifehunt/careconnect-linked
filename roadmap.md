@@ -1208,3 +1208,5 @@
 - [x] Emergency page #6278 intro + #6864 reference; #10539 rewritten as list-card dynamic element; REL325 b58 6864→10539. API read-back OK.
 - [ ] Browser visual check of #6278/#10539.
 - [ ] Audit every page/logic note with listing grids for independent list-card notes.
+- [x] List cards: #10538 plan, #10582 notes, #10580 tips rewritten; new #12092 documents; page+logic b58 links; intros added to #6168/#6249.
+- [ ] Remaining pages with listing grids (medicine/check-in/family-voice/info-card/tasks/contacts and non-cared-ones pages) not audited.
