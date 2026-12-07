@@ -18,7 +18,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
 
-function show(text = '#11788(姓名输入框)', onPointerDown?: React.PointerEventHandler<HTMLDivElement>) {
+function show(text = '#11788(姓名输入框)', onPointerDown?: React.PointerEventHandler<HTMLDivElement>, onJump?: (start: number, end: number) => void) {
   const root = document.createElement('div');
   const input = document.createElement('textarea');
   const mirror = document.createElement('div');
@@ -26,7 +26,7 @@ function show(text = '#11788(姓名输入框)', onPointerDown?: React.PointerEve
   mirror.textContent = text;
   root.append(input, mirror); document.body.append(root);
   vi.spyOn(input, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 200 } as DOMRect);
-  return render(<div onPointerDown={onPointerDown}><NoteReferences text={mirror.textContent} noteId="6331" editorRoot={{ current: root }} onOpen={vi.fn()} /></div>);
+  return render(<div onPointerDown={onPointerDown}><NoteReferences text={mirror.textContent} noteId="6331" editorRoot={{ current: root }} onOpen={vi.fn()} onJump={onJump} /></div>);
 }
 
 it('links a missing citation only on the explicit click through b57, then stops duplicate writes', async () => {
@@ -134,4 +134,21 @@ it('does not pass popup drag or pointer interactions to the inspector panel', as
   fireEvent.pointerUp(window);
   fireEvent.pointerDown(within(popup).getByRole('textbox'));
   expect(panelDrag).not.toHaveBeenCalled();
+});
+
+it('searches every reference occurrence by partial title or ID and locates it without a write', async () => {
+  const jump = vi.fn();
+  const result = show('#11788(姓名输入框)\n#12077(用户App内用户名)', undefined, jump);
+  const search = result.getByRole('searchbox', { name: '搜索当前关联编号或标题' });
+  fireEvent.change(search, { target: { value: '用户名' } });
+  const results = result.getByLabelText('关联搜索结果');
+  fireEvent.click(within(results).getByRole('button', { name: '定位' }));
+  expect(jump).toHaveBeenCalledWith(14, 31);
+  expect(search).toHaveValue('');
+  fireEvent.change(search, { target: { value: '2077' } });
+  api.read.mockResolvedValue({ note: { id: '12077', title: '用户App内用户名' } });
+  fireEvent.click(within(result.getByLabelText('关联搜索结果')).getByRole('button', { name: /^查看$/ }));
+  await result.findByRole('textbox', { name: '弹窗笔记标题' });
+  expect(api.read).toHaveBeenCalledWith({ data: { id: '12077' } });
+  expect(api.link).not.toHaveBeenCalled();
 });

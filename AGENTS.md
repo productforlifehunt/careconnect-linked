@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+- Shared note-body search uses unchanged text offsets for both body matches and reference-ID/title results; jumps use rendered plain-text ranges or rich-document positions, because wrapping and paragraph separators must not misplace results or mutate notes.
 - Listing-note audits keep source identities, explicit reference edges, semantic review and browser evidence as separate results; fixed menus/statistic slots and nested record controls are not automatically new card designs, because matching a JSX fingerprint or relation cannot prove correct note content.
 - Reference content popups keep independent open/editor/drag state and dismiss only through their own collapse control; portal pointer events never initiate parent-panel dragging, because opening or moving one note must not close or move another surface.
 - Static percent-delimited note passages are filtered in a read-only view with remapped colors/rich text, never written back; shared note-body controls handle scrolling in plain, rich and popup editors, preventing hidden content from being lost on save.

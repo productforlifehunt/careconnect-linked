@@ -66,7 +66,15 @@ export default React.forwardRef<RichNoteHandle, Props>(function RichNoteEditor({
     jump(start, end) {
       if (!editor) return;
       const positions: number[] = [];
-      editor.state.doc.descendants((node, pos) => { if (node.isText) for (let i = 0; i < (node.text?.length || 0); i++) positions.push(pos + i); });
+      let offset = 0;
+      const text = editor.getText({ blockSeparator: '\n' });
+      editor.state.doc.descendants((node, pos) => {
+        if (!node.isText || !node.text) return;
+        const start = text.indexOf(node.text, offset);
+        if (start < 0) return;
+        for (let i = 0; i < node.text.length; i++) positions[start + i] = pos + i;
+        offset = start + node.text.length;
+      });
       const from = positions[start]; const to = positions[end - 1];
       if (from !== undefined && to !== undefined) editor.chain().focus().setTextSelection({ from, to: to + 1 }).scrollIntoView().run();
     },

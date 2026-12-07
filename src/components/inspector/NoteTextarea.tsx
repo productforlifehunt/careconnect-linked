@@ -8,6 +8,7 @@ import { NoteReferences, referenceAt } from "./NoteReferences";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import { hideStaticNote } from '@/features/inspector/static-note';
+import { NoteBodySearch } from './NoteBodySearch';
 
 const COLORS = [
   { name: "警灯红", v: "--note-red", t: "--note-text-red", use: "特别注意" },
@@ -138,9 +139,25 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
     if (!el) return;
     el.focus();
     el.setSelectionRange(fromRaw(text, start), fromRaw(text, end));
-    const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
-    const line = text.slice(0, start).split("\n").length - 1;
-    el.scrollTop = Math.max(0, line * lh - el.clientHeight / 3);
+    const mirror = back.current;
+    if (mirror) {
+      const walker = window.document.createTreeWalker(mirror, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode(), offset = 0;
+      while (node) {
+        const length = node.textContent?.length ?? 0;
+        if (start < offset + length) {
+          const range = window.document.createRange();
+          range.setStart(node, start - offset);
+          range.setEnd(node, Math.min(start - offset + 1, length));
+          const zoom = mirror.offsetWidth ? mirror.getBoundingClientRect().width / mirror.offsetWidth : 1;
+          const top = (range.getBoundingClientRect().top - mirror.getBoundingClientRect().top) / zoom + mirror.scrollTop;
+          el.scrollTop = Math.max(0, top - el.clientHeight / 3);
+          break;
+        }
+        offset += length; node = walker.nextNode();
+      }
+    }
+    el.dispatchEvent(new Event('scroll'));
     measure();
   };
 
@@ -192,6 +209,7 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
       </div>
       <div className={`note-body-columns ${hasReferences ? "grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start" : ""}`} data-testid="note-body-columns">
       <div ref={editorRoot} className="min-w-0">
+      <NoteBodySearch text={text} onJump={jump} />
       {document || paste ? <React.Suspense fallback={<p className="text-muted-foreground">读取中…</p>}>
         <RichNoteEditor key={markKey} ref={rich} document={document ?? plainNoteDocument(text, marks)} paste={paste}
           disabled={props.disabled} readOnly={props.readOnly} label={props['aria-label'] || '注释内容'} rows={props.rows || 8}
@@ -247,7 +265,7 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
         第 {view.top}–{Math.min(total, view.top + view.visible - 1) || 0} 行 · 光标第 {view.caret} 行 · 共 {total} 行
       </p></>}
       </div>
-      {hasReferences && <NoteReferences text={text} open={openRef} onOpen={setOpenRef} depth={refDepth} noteId={noteId} editorRoot={editorRoot} />}
+      {hasReferences && <NoteReferences text={text} open={openRef} onOpen={setOpenRef} depth={refDepth} noteId={noteId} editorRoot={editorRoot} onJump={jump} />}
       </div>
     </div>
   );

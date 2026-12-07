@@ -42,3 +42,20 @@ test('static visibility toggling never sends filtered text to a save handler', (
   expect(onChange).not.toHaveBeenCalled();
   expect(onMarksChange).not.toHaveBeenCalled();
 });
+
+test('body search jumps to every occurrence without saving text or colors', () => {
+  Object.defineProperty(Range.prototype, 'getBoundingClientRect', { configurable: true, value: () => ({ top: 0 }) });
+  const onChange = vi.fn(), onMarksChange = vi.fn();
+  const text = '数据类型\n卡片列表\n数据类型';
+  const r = render(<NoteTextarea aria-label="search-body" marks={[]} value={text} onChange={onChange} onMarksChange={onMarksChange} />);
+  const input = r.getByLabelText('search-body') as HTMLTextAreaElement;
+  fireEvent.change(r.getByRole('searchbox', { name: '搜索当前正文' }), { target: { value: '数据类型' } });
+  fireEvent.click(r.getByRole('button', { name: '第 3 行 数据类型' }));
+  expect(input.selectionStart).toBe(10);
+  expect(input.selectionEnd).toBe(14);
+  fireEvent.click(r.getByRole('button', { name: '下一个匹配' }));
+  expect(input.selectionStart).toBe(0);
+  expect(input.selectionEnd).toBe(4);
+  expect(onChange).not.toHaveBeenCalled();
+  expect(onMarksChange).not.toHaveBeenCalled();
+});
