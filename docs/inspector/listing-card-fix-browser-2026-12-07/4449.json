@@ -1,0 +1,13 @@
+{
+ "id": "4449",
+ "title": "场所详情页 · 成员详细信息与角色",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n成员[路由 CCT215 经 REL249 读取 Users；成员类型 a55 不含 b56/b57]\n姓名[依次取 member.profile.full_name、profile.email、user_id]\n职务[读取 REL249 Facility member role (a56)，空值显示“未填写角色 / Role not listed”]\n调用 src/pages/CareFacilityProfile.tsx:448",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
