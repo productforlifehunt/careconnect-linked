@@ -1,0 +1,21 @@
+{
+  "project": "c85459d8-8acf-4fc5-a8e4-d5448f6ae818",
+  "date": "2026-12-07",
+  "canonicalNote": "12077",
+  "canonicalTitle": "用户App内用户名 #12077",
+  "notesWrittenAndReadBack": 195,
+  "referenceLinksExpected": 196,
+  "referenceLinksReadBack": 196,
+  "lockedAppendOnlyAuthorized": [
+    "10590",
+    "10589",
+    "6866",
+    "6858",
+    "6856"
+  ],
+  "legacyRowsExtractedFrom6840": 8,
+  "errors": [],
+  "wordPressNullToEmptyNormalizations": ["10928.a68", "10779.a68", "6332.a68", "10943.a68", "6250.a68", "10933.a68"],
+  "browserVisualVerified": 0,
+  "draftbitVerified": false
+}
