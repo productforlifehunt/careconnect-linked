@@ -3,8 +3,7 @@
 const isDraftbitSandbox =
   typeof window !== "undefined" &&
   (
-    window.location.hostname.endsWith("sandbox.draftbit.dev") ||
-    window.location.hostname.endsWith("sandbox.stagingbit.com") ||
+    [".sandbox.draftbit.dev",".draftbit.page",".sandbox.stagingbit.com"].some((suffix) => window.location.hostname.endsWith(suffix)) ||
     window.location.hostname === "localhost" ||
     window.location.hostname.startsWith("127.")
   );

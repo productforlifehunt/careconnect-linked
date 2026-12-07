@@ -531,10 +531,10 @@ __metadata:
 
 "@careconnect/location@file:./native/care-location::locator=vite_react_shadcn_ts%40workspace%3A.":
   version: 0.1.0
-  resolution: "@careconnect/location@file:./native/care-location#./native/care-location::hash=50b027&locator=vite_react_shadcn_ts%40workspace%3A."
+  resolution: "@careconnect/location@file:./native/care-location#./native/care-location::hash=9878ff&locator=vite_react_shadcn_ts%40workspace%3A."
   peerDependencies:
     "@capacitor/core": ">=8.0.0 <9.0.0"
-  checksum: 10c0/d46a5ddc6d498ad1455e6814abca27c6a18829077471167c81dba5b2656648d5aa1e425f0737af1ce508ad1e06396f3b633a45d9d141d4108fed9285639671af
+  checksum: 10c0/c5dded747fe50275cad0004eb76b7d8d6755fabf33d8386b642d82c426f97833f0667042d2d1960d527fd77a42b7785f982ad16a9af47e9c0a28e947271e9481
   languageName: node
   linkType: hard
 
@@ -1783,15 +1783,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lovable.dev/vite-plugin-hmr-gate@npm:^1.8.0":
-  version: 1.8.2
-  resolution: "@lovable.dev/vite-plugin-hmr-gate@npm:1.8.2"
+"@lovable.dev/vite-plugin-hmr-gate@npm:^1.8.3":
+  version: 1.8.3
+  resolution: "@lovable.dev/vite-plugin-hmr-gate@npm:1.8.3"
   peerDependencies:
     vite: ">=5.0.0 <9.0.0"
   peerDependenciesMeta:
     vite:
       optional: false
-  checksum: 10c0/8109ad8f348e1d33529b8b882a8f02fc54705263b30d5a2d9db07fde4ee1a59e2ddc86fe82de814538f6830ca0912a66cec9350e36de2f9bd9c62bff2ea3994a
+  checksum: 10c0/d07e2c332b39c48b8b3071e95277d57e29312d30deca0dc0e1ca3a38cd17b0f439a64d5dd3d96eaad8b74932244ec61f6e9f5cbec4c30559b0d983acefba29ca
   languageName: node
   linkType: hard
 
@@ -13047,7 +13047,7 @@ __metadata:
     "@hookform/resolvers": "npm:^5.2.2"
     "@lovable.dev/ai-gateway": "npm:^0.1.11"
     "@lovable.dev/vite-plugin-dev-server-bridge": "npm:^1.0.2"
-    "@lovable.dev/vite-plugin-hmr-gate": "npm:^1.8.0"
+    "@lovable.dev/vite-plugin-hmr-gate": "npm:^1.8.3"
     "@radix-ui/react-accordion": "npm:^1.2.12"
     "@radix-ui/react-alert-dialog": "npm:^1.1.15"
     "@radix-ui/react-aspect-ratio": "npm:^1.1.8"

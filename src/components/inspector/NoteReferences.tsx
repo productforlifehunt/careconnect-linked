@@ -176,16 +176,33 @@ function ReferenceNotePopup({ id, depth, onClose }: { id: string; depth: number;
   const startDrag = (event: React.PointerEvent) => {
     event.stopPropagation();
     if (event.button !== 0) return;
-    event.preventDefault();
+    const target = event.target as HTMLElement;
+    if (!event.currentTarget.contains(target)) return;
+    if (target.closest('button,input,textarea,select,a,label,[role=button],[role=option],[role=switch],[role=tab],[role=combobox],[role=checkbox],[contenteditable=""],[contenteditable=true],[data-no-drag]')) return;
+    if (event.nativeEvent.offsetX > target.clientWidth && target.clientWidth > 0) return;
     const sx = event.clientX - drag.x, sy = event.clientY - drag.y;
-    const move = (e: PointerEvent) => setDrag({ x: e.clientX - sx, y: e.clientY - sy });
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    let dragging = false;
+    const move = (e: PointerEvent) => {
+      if (!dragging) {
+        if (Math.abs(e.clientX - event.clientX) + Math.abs(e.clientY - event.clientY) < 4) return;
+        dragging = true;
+        window.getSelection()?.removeAllRanges();
+        document.body.style.userSelect = 'none';
+      }
+      setDrag({ x: e.clientX - sx, y: e.clientY - sy });
+    };
+    const up = () => {
+      document.body.style.userSelect = '';
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   };
   return <Popover open>
       <PopoverAnchor asChild><span className="absolute left-0 top-0" /></PopoverAnchor>
-      <PopoverContent data-rw-inspector data-inspector-passthrough data-note-popup-id={id} side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" style={{ translate: `${drag.x}px ${drag.y}px` }} onOpenAutoFocus={event => event.preventDefault()} onPointerDown={event => event.stopPropagation()} onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => event.preventDefault()}>
-        <div className="mb-2 flex cursor-move touch-none select-none items-start justify-between gap-2 text-xs font-medium" title="拖拽移动" onPointerDown={startDrag}>
+      <PopoverContent data-rw-inspector data-inspector-passthrough data-note-popup-id={id} side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" style={{ translate: `${drag.x}px ${drag.y}px` }} title="弹窗空白处可拖动 / Drag blank areas to move" onOpenAutoFocus={event => event.preventDefault()} onPointerDown={startDrag} onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => event.preventDefault()}>
+        <div className="mb-2 flex cursor-move touch-none select-none items-start justify-between gap-2 text-xs font-medium" title="拖拽移动 / Drag to move">
           <span>#{id}{note && 'title' in note ? `(${note.title})` : ''}</span>
           <Button type="button" size="sm" variant="ghost" onPointerDown={event => event.stopPropagation()} onClick={onClose}>收起</Button>
         </div>
