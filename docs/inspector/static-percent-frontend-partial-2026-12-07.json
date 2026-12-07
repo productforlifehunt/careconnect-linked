@@ -1,0 +1,581 @@
+{
+  "checkedDom": 48,
+  "notes": [
+    {
+      "id": "11787",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "11787-shown.png"
+      ]
+    },
+    {
+      "id": "11781",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "11781-shown.png"
+      ]
+    },
+    {
+      "id": "11025",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 3,
+      "screenshots": [
+        "11025-shown.png",
+        "11025-hidden.png"
+      ]
+    },
+    {
+      "id": "6542",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6542-shown.png",
+        "6542-hidden.png"
+      ]
+    },
+    {
+      "id": "6533",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6533-shown.png",
+        "6533-hidden.png"
+      ]
+    },
+    {
+      "id": "6531",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6531-shown.png",
+        "6531-hidden.png"
+      ]
+    },
+    {
+      "id": "6529",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 2,
+      "screenshots": [
+        "6529-shown.png",
+        "6529-hidden.png"
+      ]
+    },
+    {
+      "id": "6528",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6528-shown.png",
+        "6528-hidden.png"
+      ]
+    },
+    {
+      "id": "6526",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6526-shown.png",
+        "6526-hidden.png"
+      ]
+    },
+    {
+      "id": "6521",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6521-shown.png",
+        "6521-hidden.png"
+      ]
+    },
+    {
+      "id": "6520",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6520-shown.png",
+        "6520-hidden.png"
+      ]
+    },
+    {
+      "id": "6519",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6519-shown.png",
+        "6519-hidden.png"
+      ]
+    },
+    {
+      "id": "6513",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6513-shown.png",
+        "6513-hidden.png"
+      ]
+    },
+    {
+      "id": "6512",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6512-shown.png",
+        "6512-hidden.png"
+      ]
+    },
+    {
+      "id": "6511",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6511-shown.png",
+        "6511-hidden.png"
+      ]
+    },
+    {
+      "id": "6510",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6510-shown.png",
+        "6510-hidden.png"
+      ]
+    },
+    {
+      "id": "6509",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6509-shown.png",
+        "6509-hidden.png"
+      ]
+    },
+    {
+      "id": "6506",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6506-shown.png",
+        "6506-hidden.png"
+      ]
+    },
+    {
+      "id": "6505",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6505-shown.png",
+        "6505-hidden.png"
+      ]
+    },
+    {
+      "id": "6503",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6503-shown.png",
+        "6503-hidden.png"
+      ]
+    },
+    {
+      "id": "6502",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6502-shown.png",
+        "6502-hidden.png"
+      ]
+    },
+    {
+      "id": "6501",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6501-shown.png",
+        "6501-hidden.png"
+      ]
+    },
+    {
+      "id": "6499",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6499-shown.png",
+        "6499-hidden.png"
+      ]
+    },
+    {
+      "id": "6498",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6498-shown.png",
+        "6498-hidden.png"
+      ]
+    },
+    {
+      "id": "6496",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6496-shown.png",
+        "6496-hidden.png"
+      ]
+    },
+    {
+      "id": "6492",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6492-shown.png",
+        "6492-hidden.png"
+      ]
+    },
+    {
+      "id": "6491",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6491-shown.png",
+        "6491-hidden.png"
+      ]
+    },
+    {
+      "id": "6490",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6490-shown.png",
+        "6490-hidden.png"
+      ]
+    },
+    {
+      "id": "6489",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6489-shown.png",
+        "6489-hidden.png"
+      ]
+    },
+    {
+      "id": "6488",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6488-shown.png",
+        "6488-hidden.png"
+      ]
+    },
+    {
+      "id": "6485",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6485-shown.png",
+        "6485-hidden.png"
+      ]
+    },
+    {
+      "id": "6483",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6483-shown.png",
+        "6483-hidden.png"
+      ]
+    },
+    {
+      "id": "6482",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6482-shown.png",
+        "6482-hidden.png"
+      ]
+    },
+    {
+      "id": "6481",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6481-shown.png",
+        "6481-hidden.png"
+      ]
+    },
+    {
+      "id": "6477",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6477-shown.png",
+        "6477-hidden.png"
+      ]
+    },
+    {
+      "id": "6476",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6476-shown.png",
+        "6476-hidden.png"
+      ]
+    },
+    {
+      "id": "6474",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6474-shown.png",
+        "6474-hidden.png"
+      ]
+    },
+    {
+      "id": "6470",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6470-shown.png",
+        "6470-hidden.png"
+      ]
+    },
+    {
+      "id": "6469",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6469-shown.png",
+        "6469-hidden.png"
+      ]
+    },
+    {
+      "id": "6467",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6467-shown.png",
+        "6467-hidden.png"
+      ]
+    },
+    {
+      "id": "6465",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6465-shown.png",
+        "6465-hidden.png"
+      ]
+    },
+    {
+      "id": "6464",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6464-shown.png",
+        "6464-hidden.png"
+      ]
+    },
+    {
+      "id": "6463",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6463-shown.png",
+        "6463-hidden.png"
+      ]
+    },
+    {
+      "id": "6460",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6460-shown.png",
+        "6460-hidden.png"
+      ]
+    },
+    {
+      "id": "6459",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6459-shown.png",
+        "6459-hidden.png"
+      ]
+    },
+    {
+      "id": "6458",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6458-shown.png",
+        "6458-hidden.png"
+      ]
+    },
+    {
+      "id": "6457",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6457-shown.png",
+        "6457-hidden.png"
+      ]
+    },
+    {
+      "id": "6455",
+      "category": "a57",
+      "body": true,
+      "hideRestore": true,
+      "scrollControls": true,
+      "colorsCount": 0,
+      "screenshots": [
+        "6455-shown.png",
+        "6455-hidden.png"
+      ]
+    }
+  ],
+  "notChecked": 2016,
+  "reason": "category catalogue timed out and parallel browser context closed"
+}
