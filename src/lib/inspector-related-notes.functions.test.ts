@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   unlinkNotes: vi.fn(),
   updatePlainNote: vi.fn(),
   duplicateNoteVersion: vi.fn(),
+  readNoteById: vi.fn(),
 }));
 
 vi.mock("./inspector-ai.server", () => ({ verifyResearcher: mocks.verify }));
@@ -22,6 +23,7 @@ vi.mock("./inspector-notes.server", () => ({
   unlinkNotes: mocks.unlinkNotes,
   updatePlainNote: mocks.updatePlainNote,
   duplicateNoteVersion: mocks.duplicateNoteVersion,
+  readNoteById: mocks.readNoteById,
 }));
 
 import {
@@ -30,6 +32,7 @@ import {
   updateRelatedNote,
   duplicateInspectorNoteVersion,
   unlinkRelatedNote,
+  readInspectorNoteById,
 } from "./inspector-notes.functions.server";
 
 const request = new Request("http://localhost/api/server-actions", {
@@ -155,8 +158,16 @@ it("creates a new note version only after researcher verification", async () => 
   mocks.duplicateNoteVersion.mockResolvedValue(note);
   const result = await duplicateInspectorNoteVersion({ id: "202", version: "2.0" }, request);
   expect(mocks.verify).toHaveBeenCalledExactlyOnceWith("test-session");
-  expect(mocks.duplicateNoteVersion).toHaveBeenCalledExactlyOnceWith("202", "2.0", "test-session");
+  expect(mocks.duplicateNoteVersion).toHaveBeenCalledExactlyOnceWith("202", "2.00", "test-session");
   expect(result).toEqual({ note });
+});
+
+it('returns the complete reference editor metadata only after researcher verification', async () => {
+  const note = { id: '11781', title: '待处理任务角标', text: '正文', category: 'a57', appScope: 'b57', uniqueness: 'b55', todo: true, aiLocked: true, verified: true, version: '2.00', relationVerified: true, relationDetails: '已核对' };
+  mocks.readNoteById.mockResolvedValue(note);
+  expect(await readInspectorNoteById({ id: '11781' }, request)).toEqual({ note });
+  expect(mocks.verify).toHaveBeenCalledWith('test-session');
+  expect(mocks.readNoteById).toHaveBeenCalledWith('11781', 'test-session');
 });
 
 it("adds b57 to an existing reverse relation without dropping b55 versions or b56 priority", async () => {

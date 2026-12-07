@@ -1130,6 +1130,7 @@ export async function readNoteById(
   todo: boolean;
   category?: string | undefined;
   appScope?: string | undefined;
+  uniqueness?: string | undefined;
   relationVerified: boolean;
   relationDetails: string;
   marks?: Mark[] | undefined;
@@ -1147,6 +1148,7 @@ export async function readNoteById(
     todo: noteTodo(row[NOTE_FIELDS["待完成"]]),
     category: row[NOTE_FIELDS["笔记类别"]] || undefined,
     appScope: row.a57 || undefined,
+    uniqueness: row[NOTE_FIELDS["唯一性核对"]] || undefined,
     relationVerified:
       row[NOTE_FIELDS["已手动核对笔记关联"]] ===
       NOTE_RELATION_VERIFIED["YES"],

@@ -3,8 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverAnchor } from '@/components/ui/popover';
 import { readInspectorNoteById, listRelatedNotes, linkRelatedNote } from '@/lib/inspector-notes.functions';
 import type { Mark } from '@/features/inspector/note-marks';
-import { ReferenceNoteEditor } from './ReferenceNoteEditor';
-import type { CCTNote } from '@/features/inspector/cct-notes';
+import { ReferenceNoteEditor, type ReferenceNote } from './ReferenceNoteEditor';
 import { openRelatedNote } from '@/features/inspector/note-body-anchor';
 import { referenceOccurrences, referenceIsLinked } from '@/features/inspector/note-references';
 export { referenceAt } from '@/features/inspector/note-references';
@@ -12,7 +11,7 @@ export { referenceAt } from '@/features/inspector/note-references';
 export function noteReferences(text: string) {
   return [...new Map(referenceOccurrences(text).map(ref => [ref.id, { id: ref.id, title: ref.title }])).values()];
 }
-type Loaded = CCTNote;
+type Loaded = ReferenceNote;
 type Linked = { id: string; relationTypes?: string[] | undefined };
 type Row = { top: number; height: number; refs: ReturnType<typeof referenceOccurrences> };
 

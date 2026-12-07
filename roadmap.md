@@ -2,7 +2,7 @@
 - [ ] Recognize paired % around complete static sentences/paragraphs; hide/show without changing stored content, colors or references.
 - [ ] Keep body up/down scroll controls visible; verify plain/rich/popup views in the browser and run relevant tests.
 - [ ] Read #10770 and cared-ones page/related notes; check #11781 task scope against live data and synchronize any unprotected conflicts.
-- [ ] Inventory our App's static-note passages and mark complete sentences/paragraphs; protected notes require specific authorization.
+- [ ] Mark all our App static sentences/paragraphs via API, including #1433/#11046 after explicit second authorization; preserve original words/colors/locks and visually check every changed note.
 - [ ] Full-content popup: user clarified this is not PowerPoint; add title/body editing, save and related-note controls through existing CCT324/REL325 operations.
 - [ ] Draftbit revision/runtime unverified; do not claim tested compatibility.
 
