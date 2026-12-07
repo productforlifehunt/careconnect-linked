@@ -466,7 +466,7 @@ export default function ReadWriteInspector() {
       return;
     if (e.nativeEvent.offsetX > t.clientWidth && t.clientWidth > 0) return;
     const el = panelRef.current;
-    if (!el) return;
+    if (!el || !el.contains(t)) return;
     const sx = e.clientX,
       sy = e.clientY;
     const r = el.getBoundingClientRect();

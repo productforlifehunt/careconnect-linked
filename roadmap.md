@@ -1,3 +1,8 @@
+## Current request: Independent persistent note popups (2026-12-07)
+- [x] Allow multiple content popups; retain each draft until its explicit collapse.
+- [x] Isolate popup drag and pointer events from the inspector panel.
+- [ ] Run regression tests and verify both interactions in the signed-in browser.
+
 ## Current request: Canonical in-app username note (2026-12-07)
 - [x] Complete existing #12077 using #10770/#6840 and current CCT151/REL152 profile logic; extract eight duplicate field rows from #6840.
 - [x] Save/read back 192 scoped note bodies and 193 REL325 links. Restore three other-App notes (#10928/#10943/#10761); do not count them as completed scope.

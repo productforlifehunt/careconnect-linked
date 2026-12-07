@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { fireEvent, render, waitFor, cleanup } from '@testing-library/react';
+import { fireEvent, render, waitFor, cleanup, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { NoteReferences } from './NoteReferences';
 
@@ -7,6 +7,7 @@ const api = vi.hoisted(() => ({ list: vi.fn(), link: vi.fn(), read: vi.fn(), anc
 vi.mock('@/lib/inspector-notes.functions', () => ({ listRelatedNotes: api.list, linkRelatedNote: api.link, readInspectorNoteById: api.read }));
 vi.mock('@/features/inspector/note-body-anchor', () => ({ openRelatedNote: api.anchor }));
 vi.mock('./NoteTextarea', () => ({ NoteTextarea: () => null }));
+vi.mock('./ReferenceNoteEditor', () => ({ ReferenceNoteEditor: ({ note }: { note: { title: string } }) => <input aria-label="弹窗笔记标题" defaultValue={note.title} /> }));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -17,15 +18,15 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren(); });
 
-function show() {
+function show(text = '#11788(姓名输入框)', onPointerDown?: React.PointerEventHandler<HTMLDivElement>) {
   const root = document.createElement('div');
   const input = document.createElement('textarea');
   const mirror = document.createElement('div');
   mirror.dataset['referenceMirror'] = '';
-  mirror.textContent = '#11788(姓名输入框)';
+  mirror.textContent = text;
   root.append(input, mirror); document.body.append(root);
   vi.spyOn(input, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 200 } as DOMRect);
-  return render(<NoteReferences text={mirror.textContent} noteId="6331" editorRoot={{ current: root }} onOpen={vi.fn()} />);
+  return render(<div onPointerDown={onPointerDown}><NoteReferences text={mirror.textContent} noteId="6331" editorRoot={{ current: root }} onOpen={vi.fn()} /></div>);
 }
 
 it('links a missing citation only on the explicit click through b57, then stops duplicate writes', async () => {
@@ -94,4 +95,43 @@ it('refreshes when an existing hidden panel is opened again', async () => {
   await waitFor(() => expect(result.getByRole('button', { name: '查看关联笔记' })).not.toBeDisabled());
   expect(api.list).toHaveBeenCalledTimes(2);
   expect(api.link).not.toHaveBeenCalled();
+});
+
+it('keeps multiple notes and their drafts open until each explicit collapse', async () => {
+  api.read.mockImplementation(async ({ data }: { data: { id: string } }) => ({ note: { id: data.id, title: `笔记${data.id}` } }));
+  const result = show('#11788(姓名输入框) #12077(用户App内用户名)');
+  const buttons = await result.findAllByRole('button', { name: '查看内容' });
+  const firstButton = buttons[0]; const secondButton = buttons[1];
+  if (!firstButton || !secondButton) throw new Error('Missing reference controls');
+  fireEvent.click(firstButton);
+  const first = await result.findByRole('textbox', { name: '弹窗笔记标题' });
+  fireEvent.change(first, { target: { value: '未保存草稿' } });
+  fireEvent.click(secondButton);
+  await waitFor(() => expect(result.getAllByRole('textbox', { name: '弹窗笔记标题' })).toHaveLength(2));
+  fireEvent.pointerDown(document.body);
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  fireEvent.click(firstButton);
+  expect(first).toHaveValue('未保存草稿');
+  expect(api.read).toHaveBeenCalledTimes(2);
+  const popup = document.querySelector('[data-note-popup-id="12077"]');
+  if (!(popup instanceof HTMLElement)) throw new Error('Missing second popup');
+  fireEvent.click(within(popup).getByRole('button', { name: '收起' }));
+  await waitFor(() => expect(document.querySelector('[data-note-popup-id="12077"]')).toBeNull());
+  expect(first).toHaveValue('未保存草稿');
+});
+
+it('does not pass popup drag or pointer interactions to the inspector panel', async () => {
+  api.read.mockResolvedValue({ note: { id: '11788', title: '姓名输入框' } });
+  const panelDrag = vi.fn();
+  const result = show(undefined, panelDrag);
+  fireEvent.click(await result.findByRole('button', { name: '查看内容' }));
+  await result.findByRole('textbox', { name: '弹窗笔记标题' });
+  const popup = document.querySelector('[data-note-popup-id="11788"]');
+  if (!(popup instanceof HTMLElement)) throw new Error('Missing popup');
+  const handle = within(popup).getByTitle('拖拽移动');
+  fireEvent.pointerDown(handle, { button: 0, clientX: 100, clientY: 100 });
+  fireEvent.pointerMove(window, { clientX: 140, clientY: 130 });
+  fireEvent.pointerUp(window);
+  fireEvent.pointerDown(within(popup).getByRole('textbox'));
+  expect(panelDrag).not.toHaveBeenCalled();
 });

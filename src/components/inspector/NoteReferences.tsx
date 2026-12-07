@@ -21,24 +21,18 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
 }) {
   const refs = React.useMemo(() => referenceOccurrences(text), [text]);
   const referenceIds = [...new Set(refs.map(ref => ref.id))].join(',');
-  const [note, setNote] = React.useState<Loaded | { error: string }>();
+  const [openIds, setOpenIds] = React.useState<string[]>([]);
+  const openNote = (id: string) => setOpenIds(current => current.includes(id) ? current : [...current, id]);
   const [links, setLinks] = React.useState<Linked[]>();
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState<string>();
   const [rows, setRows] = React.useState<Row[]>([]);
   const [height, setHeight] = React.useState(0);
   React.useEffect(() => {
-    setNote(undefined);
     if (!open) return;
-    let live = true;
-    readInspectorNoteById({ data: { id: open } }).then(result => {
-      if (live) setNote(result.note ?? { error: result.error || '读取失败' });
-    }, cause => { if (live) setNote({ error: String(cause) }); });
-    return () => { live = false; };
-  }, [open]);
-  React.useEffect(() => {
-    if (open && !refs.some(ref => ref.id === open)) onOpen(undefined);
-  }, [refs, open, onOpen]);
+    setOpenIds(current => current.includes(open) ? current : [...current, open]);
+    onOpen(undefined);
+  }, [open, onOpen]);
   React.useEffect(() => {
     setLinks(undefined); setError('');
     if (!noteId || !refs.length) return;
@@ -122,21 +116,13 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     } catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
     finally { setBusy(undefined); }
   };
-  const [drag, setDrag] = React.useState({ x: 0, y: 0 });
-  React.useEffect(() => { setDrag({ x: 0, y: 0 }); }, [open]);
-  const startDrag = (event: React.PointerEvent) => {
-    const sx = event.clientX - drag.x, sy = event.clientY - drag.y;
-    const move = (e: PointerEvent) => setDrag({ x: e.clientX - sx, y: e.clientY - sy });
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
-  };
-  if (!refs.length) return null;
+  if (!refs.length && !openIds.length) return null;
   return <div className="relative min-w-0 border-l border-border" style={{ height }} data-inspector-passthrough data-testid="note-reference-sidebar">
     {rows.map((row, index) => <div key={index} className="note-reference-row absolute left-0 right-0 flex items-start gap-2 overflow-x-auto whitespace-nowrap pl-1" style={{ top: row.top, height: row.height }} data-reference-row>
       {row.refs.map((ref, occurrence) => <div className="shrink-0" key={`${ref.id}-${occurrence}`}>
         <div title={`#${ref.id}(${ref.title})`} data-reference-title>#{ref.id}{ref.title ? `(${ref.title})` : ''}</div>
         <div className="note-reference-actions flex items-center gap-1">
-        <Button type="button" size="sm" variant="outline" className="shrink-0" onClick={() => onOpen(open === ref.id ? undefined : ref.id)}>查看内容</Button>
+        <Button type="button" size="sm" variant="outline" className="shrink-0" onClick={() => openNote(ref.id)}>查看内容</Button>
         {noteId && <>
           <Button type="button" size="sm" variant="outline" className={`shrink-0${links && referenceIsLinked(links, ref.id) ? ' text-inspector-linked hover:text-inspector-linked' : ''}`} disabled={!links || !referenceIsLinked(links, ref.id)} onClick={() => {
             if (!openRelatedNote(ref.id, noteId)) setError('该笔记已关联，但当前没有展开其关联列表。');
@@ -150,16 +136,38 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
       </div>)}
     </div>)}
     {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
-    <Popover open={!!open} onOpenChange={value => { if (!value) onOpen(undefined); }}>
+    {openIds.map(id => <ReferenceNotePopup key={id} id={id} depth={depth} onClose={() => setOpenIds(current => current.filter(value => value !== id))} />)}
+  </div>;
+}
+
+function ReferenceNotePopup({ id, depth, onClose }: { id: string; depth: number; onClose: () => void }) {
+  const [note, setNote] = React.useState<Loaded | { error: string }>();
+  const [drag, setDrag] = React.useState({ x: 0, y: 0 });
+  React.useEffect(() => {
+    let live = true;
+    readInspectorNoteById({ data: { id } }).then(result => {
+      if (live) setNote(result.note ?? { error: result.error || '读取失败' });
+    }, cause => { if (live) setNote({ error: String(cause) }); });
+    return () => { live = false; };
+  }, [id]);
+  const startDrag = (event: React.PointerEvent) => {
+    event.stopPropagation();
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const sx = event.clientX - drag.x, sy = event.clientY - drag.y;
+    const move = (e: PointerEvent) => setDrag({ x: e.clientX - sx, y: e.clientY - sy });
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  };
+  return <Popover open>
       <PopoverAnchor asChild><span className="absolute left-0 top-0" /></PopoverAnchor>
-      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" style={{ translate: `${drag.x}px ${drag.y}px` }} onOpenAutoFocus={event => event.preventDefault()}>
+      <PopoverContent data-rw-inspector data-inspector-passthrough data-note-popup-id={id} side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" style={{ translate: `${drag.x}px ${drag.y}px` }} onOpenAutoFocus={event => event.preventDefault()} onPointerDown={event => event.stopPropagation()} onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => event.preventDefault()}>
         <div className="mb-2 flex cursor-move touch-none select-none items-start justify-between gap-2 text-xs font-medium" title="拖拽移动" onPointerDown={startDrag}>
-          <span>#{open}{note && 'title' in note ? `(${note.title})` : ''}</span>
-          <Button type="button" size="sm" variant="ghost" onPointerDown={event => event.stopPropagation()} onClick={() => onOpen(undefined)}>收起</Button>
+          <span>#{id}{note && 'title' in note ? `(${note.title})` : ''}</span>
+          <Button type="button" size="sm" variant="ghost" onPointerDown={event => event.stopPropagation()} onClick={onClose}>收起</Button>
         </div>
         {!note ? <p className="text-xs text-muted-foreground">读取中…</p> : 'error' in note ? <p role="alert" className="text-xs text-destructive">{note.error}</p>
           : <ReferenceNoteEditor key={note.id} note={note} depth={depth} onSaved={setNote} />}
       </PopoverContent>
-    </Popover>
-  </div>;
+    </Popover>;
 }

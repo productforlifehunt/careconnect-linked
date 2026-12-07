@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+- Reference content popups keep independent open/editor/drag state and dismiss only through their own collapse control; portal pointer events never initiate parent-panel dragging, because opening or moving one note must not close or move another surface.
 - Static percent-delimited note passages are filtered in a read-only view with remapped colors/rich text, never written back; shared note-body controls handle scrolling in plain, rich and popup editors, preventing hidden content from being lost on save.
 - Reference popups reuse the researcher-only CCT324 note writer and REL325 panels with full note metadata, because editing a reference must preserve review, lock and version fields rather than invent another storage contract.
 - All inspector note lists share the manual uniqueness selector backed only by CCT324 a68 with read-back and ID-scoped UI events, because content/relationship review and uniqueness review are separate.
