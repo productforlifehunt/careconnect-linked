@@ -25,7 +25,6 @@ These replace the older TanStack-specific architecture notes below as the user's
 
 <!-- LOVABLE:END -->
 
-- Interview audio and transcript archives live in the private `interview-audio` bucket; existing Raw archives and separate Edited archives never overwrite each other. Fresh generation never reads either archive; only the WordPress-verified researcher saves archives, with Raw saving limited to a complete run and Edited saving explicit manual corrections.
 - Research participant display overrides are private research-file metadata, not account changes or participant/interview relations; both research lists use one explicit-code comparator, and display renames never alter questionnaire roles or answers.
 - Participant and interview read-only recruitment sources share RecruitmentSourceDetails, keeping disclosure behavior consistent without changing saved metadata or researcher editing.
 - The application is light-only; keep one forced light theme and do not expose theme-switching controls, because the care interface must remain visually stable.
@@ -43,10 +42,6 @@ These replace the older TanStack-specific architecture notes below as the user's
 
 - Private task, group, notification and AI-summary reads resolve current-user JetEngine relations before loading CCT rows; legacy service entrypoints delegate to feature sources and account transitions clear read caches so ownership rules and cached identities cannot drift.
 
-- Interview appendix display, editing and TXT/Word export share the timestamp-free formatter, including legacy text, without overwriting stored manual corrections; Word files are built in the browser from that same text so both exports cannot diverge.
-- Interview playback uses click-started, authorized binary chunks except a fixed allowlist of consented demos, which use authorized native full preload with custom no-download controls; hidden/disabled visitors receive no new audio, and transcription stays server-only. Freeze demo eligibility by existing recording identity so sorting/title edits cannot extend consent.
-- Interview controls unlock only after all five archive reads succeed and commit together; failed reads keep controls locked with a whole-set retry, preventing incomplete loading from suggesting missing archives or triggering costly generation.
-- Interview overviews use a public server function that reads only the same publicly readable saved Edited/text archives, never browser-supplied transcript, raw audio or metadata preambles; no archive is modified and generation starts only on explicit expansion.
 - The `consent` site (`/?__site=consent`) is a standalone single-page informed-consent micro site (`src/pages/consent/ConsentApp.tsx`) with no app shell, no care features and no brand identity; its ethics approval fields stay unnumbered because the approval letter leaves number and date blank, and the confirmation is a local browser marker only.
 - The `sick` site (`/?__site=sick`) is a standalone one-picture sick-leave notice (`src/pages/sick/SickApp.tsx`) with no words, no app shell and no brand; it stays link-only (noindex) and its right-click, drag and long-press save paths are blocked only as a deterrent, because a browser that can display a picture can always have it captured.
 - `src/integrations/wp-schema.ts` carries live-GUI-verified corrections that `scripts/build-truth.mjs`/`gen-wp-constants.mjs` do not reproduce; patch it in place and never regenerate it wholesale, because regeneration silently drops verified fields and relation numbers.
@@ -85,4 +80,4 @@ These replace the older TanStack-specific architecture notes below as the user's
 
 - Hosted production builds enter through `src/worker.ts` (default fetch handler only) with a web-stream `entry.server.tsx` and `scripts/worker-require-shim.ts` replacing `createRequire`, because the Worker host rejects non-handler exports and has no CommonJS require; builds with REACT_ROUTER_BUILD_DIRECTORY keep the standard React Router server build.
 
-- Rules for inspector notes and the researcher inspector are in `src/features/inspector/AGENTS.md`, location and zone rules in `src/features/location/AGENTS.md`, care-group link rules in `src/features/care-groups/AGENTS.md`, and schedule time-storage rules in `src/features/schedules/AGENTS.md`.
+- Rules for inspector notes and the researcher inspector are in `src/features/inspector/AGENTS.md`, location and zone rules in `src/features/location/AGENTS.md`, care-group link rules in `src/features/care-groups/AGENTS.md`, schedule time-storage rules in `src/features/schedules/AGENTS.md`, and interview archive, playback and overview rules in `src/features/interviews/AGENTS.md`.
