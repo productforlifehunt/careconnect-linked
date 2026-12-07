@@ -124,20 +124,22 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
   };
   if (!refs.length) return null;
   return <div className="relative min-w-0 border-l border-border" style={{ height }} data-inspector-passthrough data-testid="note-reference-sidebar">
-    {rows.map((row, index) => <div key={index} className="absolute left-0 right-0 flex items-start gap-1 overflow-x-auto whitespace-nowrap pl-1 text-[10px]" style={{ top: row.top, height: row.height }} data-reference-row>
-      {row.refs.map((ref, occurrence) => <React.Fragment key={`${ref.id}-${occurrence}`}>
-        <span className="max-w-24 shrink-0 truncate" title={`#${ref.id}(${ref.title})`}>#{ref.id}{ref.title ? `(${ref.title})` : ''}</span>
-        <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" onClick={() => onOpen(open === ref.id ? undefined : ref.id)}>查看内容</Button>
+    {rows.map((row, index) => <div key={index} className="note-reference-row absolute left-0 right-0 flex items-start gap-2 overflow-x-auto whitespace-nowrap pl-1" style={{ top: row.top, height: row.height }} data-reference-row>
+      {row.refs.map((ref, occurrence) => <div className="shrink-0" key={`${ref.id}-${occurrence}`}>
+        <div title={`#${ref.id}(${ref.title})`} data-reference-title>#{ref.id}{ref.title ? `(${ref.title})` : ''}</div>
+        <div className="note-reference-actions flex items-center gap-1">
+        <Button type="button" size="sm" variant="outline" className="shrink-0" onClick={() => onOpen(open === ref.id ? undefined : ref.id)}>查看内容</Button>
         {noteId && <>
-          <Button type="button" size="sm" variant="outline" className={`h-5 shrink-0 px-1 text-[10px]${links && referenceIsLinked(links, ref.id) ? ' text-inspector-linked hover:text-inspector-linked' : ''}`} disabled={!links || !referenceIsLinked(links, ref.id)} onClick={() => {
+          <Button type="button" size="sm" variant="outline" className={`shrink-0${links && referenceIsLinked(links, ref.id) ? ' text-inspector-linked hover:text-inspector-linked' : ''}`} disabled={!links || !referenceIsLinked(links, ref.id)} onClick={() => {
             if (!openRelatedNote(ref.id, noteId)) setError('该笔记已关联，但当前没有展开其关联列表。');
           }}>查看关联笔记</Button>
           {links && !referenceIsLinked(links, ref.id) && <>
             <span className="shrink-0 text-destructive">(未关联)</span>
-            <Button type="button" size="sm" variant="outline" className="h-5 shrink-0 px-1 text-[10px]" disabled={!!busy} onClick={() => void associate(ref.id)}>{busy === ref.id ? '关联中…' : '点击关联'}</Button>
+            <Button type="button" size="sm" variant="outline" className="shrink-0" disabled={!!busy} onClick={() => void associate(ref.id)}>{busy === ref.id ? '关联中…' : '点击关联'}</Button>
           </>}
         </>}
-      </React.Fragment>)}
+        </div>
+      </div>)}
     </div>)}
     {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
     <Popover open={!!open} onOpenChange={value => { if (!value) onOpen(undefined); }}>

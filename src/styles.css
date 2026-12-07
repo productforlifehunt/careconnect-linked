@@ -84,6 +84,29 @@
   }
 }
 
+.note-body-columns {
+  --note-body-font-size: 0.875rem;
+  --note-body-line-height: 2.5;
+  --note-reference-font-size: calc(var(--note-body-font-size) / 2);
+}
+.note-body-input, .note-body-mirror, .note-rich-editor .note-rich-content {
+  font-size: var(--note-body-font-size);
+  line-height: var(--note-body-line-height);
+  letter-spacing: 0;
+}
+.note-reference-row {
+  font-size: var(--note-reference-font-size);
+  line-height: 1.5;
+  scrollbar-width: thin;
+}
+.note-reference-row::-webkit-scrollbar { height: 3px; }
+.note-reference-actions button {
+  height: 2em;
+  min-height: 0;
+  padding: 0 0.4em;
+  font-size: inherit;
+  line-height: 1.5;
+}
 .note-rich-editor .note-rich-content {
   height: 100%;
   overflow: auto;
@@ -92,7 +115,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.note-rich-content p { margin: 0; min-height: 1.5em; }
+.note-rich-content p { margin: 0; min-height: 2.5em; }
 .note-rich-content table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .note-rich-content td, .note-rich-content th { border: 1px solid hsl(var(--border)); padding: 0.35rem; vertical-align: top; }
 .note-rich-content th { background: hsl(var(--muted)); font-weight: 600; }

@@ -172,7 +172,7 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
           </HoverCard>
         ))}
       </div>
-      <div className={hasReferences ? "grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start" : ""} data-testid="note-body-columns">
+      <div className={`note-body-columns ${hasReferences ? "grid grid-cols-[minmax(0,4fr)_minmax(0,1fr)] items-start" : ""}`} data-testid="note-body-columns">
       <div ref={editorRoot} className="min-w-0">
       {document || paste ? <React.Suspense fallback={<p className="text-muted-foreground">读取中…</p>}>
         <RichNoteEditor key={markKey} ref={rich} document={document ?? plainNoteDocument(text, marks)} paste={paste}
@@ -186,7 +186,7 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
           ref={back}
           data-reference-mirror
           aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words rounded-md border border-transparent px-3 py-2 text-sm text-foreground"
+          className="note-body-mirror pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words rounded-md border border-transparent px-3 py-2 text-sm text-foreground"
           style={{ scrollbarGutter: "stable" }}
         >
           {parts.map((p) => (
@@ -199,7 +199,7 @@ function NoteTextareaContent({ markKey, noteId, marks: savedMarks, onMarksChange
         <Textarea
           {...props}
           ref={ref}
-          className={`relative resize-y bg-transparent ${props.className ?? ""}`}
+          className={`note-body-input relative resize-y bg-transparent ${props.className ?? ""}`}
           style={{ scrollbarGutter: "stable", color: "transparent", caretColor: "hsl(var(--foreground))", ...props.style }}
           onChange={(e) => {
             if (text.includes("\r\n") && marks.length) { const next = marks.map((m) => ({ ...m, a: fromRaw(text, m.a), b: fromRaw(text, m.b) })); setMarks(next); onMarksChange?.(next); }
