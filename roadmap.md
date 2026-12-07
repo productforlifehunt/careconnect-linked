@@ -1,8 +1,11 @@
 ## Current request: Canonical in-app username note (2026-12-07)
-- [ ] Complete existing blank #12077 from #10770/#6840 and current CCT151/REL152 profile logic, including per-app legacy-name fields.
-- [ ] Add the full-title #12077 reference and REL325 b57 link to every scoped note about in-app usernames; extract duplicated field rows from #6840 without disturbing marks/bindings.
-- [ ] User explicitly authorized append-only reference and REL325 changes in locked #10590/#10589/#6866/#6858/#6856; all other text, colours, locks and bindings stay unchanged.
-- [ ] Re-read every API write and visually inspect every changed note in the signed-in App inspector; report exact counts and unverified Draftbit/published states.
+- [x] Complete existing #12077 using #10770/#6840 and current CCT151/REL152 profile logic; extract eight duplicate field rows from #6840.
+- [x] Save/read back 192 scoped note bodies and 193 REL325 links. Restore three other-App notes (#10928/#10943/#10761); do not count them as completed scope.
+- [x] User-authorized five locked notes received append-only full-title references and b57 links; original words/colours/locks/bindings retained.
+- [x] Researcher inspector opened 98/192 notes through real content popups; exact full body/title/lock matched, top/end screenshots reviewed. Temporary #12077 draft restored without saving.
+- [ ] Browser checks for remaining 94 notes, including #1/#11720 popup failures; full paragraph-by-paragraph colour/format review remains incomplete.
+- [ ] Consolidate conflicting old username-field and WordPress-fallback prose in element notes; protected coloured passages require specific authorization before replacement. Current additions do not resolve those old statements.
+- [ ] Draftbit revision/runtime and published checks unverified; no application code changed or publication requested.
 
 ## Current request: Full inspector parity handoff to Remix (2026-12-07)
 - [x] Read target snapshot 01ef04f5 and source 7329407f; compare all 136 direct files across both inspector directories and inspect editor, popup, relation, service and style differences.
