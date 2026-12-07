@@ -1,0 +1,299 @@
+{
+  "queue": "docs/inspector/listing-card-content-review-queue-2026-12-07.json",
+  "requestedAuditPath": "docs/inspector/listing-card-content-fixes-2026-12-07.json",
+  "actualAuditPath": "/tmp/listing-card-content-fixes-2026-12-07.json",
+  "repositoryWriteBlocked": true,
+  "entries": [
+    {
+      "id": "1055",
+      "before": "类别：动态读写元素。\n显示：警报类型（danger 或 ⚠️）及图标 📍，来自 CCT031「Alerts」alert_type「警报类型」（String）。\n数据链：被护理者ID → REL018「CaredPeopleAlerts」→ CCT031「Alerts」\n条件：effectiveSubjectId 匹配且 is_read「是否已读」= false「未读」，仅显示前20条。\n计算：alert_type 包含 'danger' 时显示其名称，否则显示 ⚠️。\n备用：字段为空时显示“danger”或“⚠️”。\n显示：警报详情描述，来自 CCT031「Alerts」message「消息内容」（String）。\n数据链：被护理者ID → REL018「CaredPeopleAlerts」→ CCT031「Alerts」\n计算：message 拼接处理后的 alert_type。\n显示：警报产生时间，来自 CCT031「Alerts」created_at「创建时间」（DateTime）。\n数据链：被护理者ID → REL018「CaredPeopleAlerts」→ CCT031「Alerts」\n显示：操作按钮文字“Dismiss”，来自 CCT001「CommonTranslations」dismiss「忽略」（String）。\n数据链：直接读取 CCT001「CommonTranslations」\n备用：字段为空时显示“Dismiss”。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。\n2. 按圈子暂停共享用REL330；临时泡泡用CCT327＋REL328/REL329和CCT199 a60（Label/Name: Members can use bubbles）。具体操作见地点总功能逻辑笔记#6866(2.13 地点定位与安全危险区域总功能逻辑 #6866)。",
+      "after": "类别：动态读写元素。\n警报[经 REL188 读取当前用户的 CCT185，按当前App筛选 a60；a55=b58，仅显示前20条，含已读]\n图标[根据 CCT185 Title (a56)、Content (a57) 是否含 danger 或“危险”显示警告或定位图标]\n描述[读取 CCT185 Content (a57)，空值取 Title (a56)，再空则显示处理后的警报类型]\n时间[读取 CCT185 cct_created；空值显示空白]\n忽略按钮[文案来自 common.dismiss 翻译，默认“Dismiss”；只在 CCT185 Is read (a59) 未读时显示，点击写入 b55]\n调用 src/pages/GPSTracking.tsx:1113；src/features/location/source.wordpress-extended.ts:406；src/features/notifications/source.wordpress.ts:66",
+      "reason": "纠正虚构 CCT031/REL018/CCT001；纠正按主体及仅未读过滤、警报图标与描述；删除修订声明，补来源与调用。",
+      "sourceEvidence": [
+        "src/pages/GPSTracking.tsx:1113-1130",
+        "src/features/location/source.wordpress-extended.ts:406-422",
+        "src/features/notifications/source.wordpress.ts:66-107",
+        "src/integrations/wp-schema.ts:655-671",
+        "src/integrations/wp-schema.ts:1576"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n警报[经 REL188 读取当前用户的 CCT185，按当前App筛选 a60；a55=b58，仅显示前20条，含已读]\n图标[根据 CCT185 Title (a56)、Content (a57) 是否含 danger 或“危险”显示警告或定位图标]\n描述[读取 CCT185 Content (a57)，空值取 Title (a56)，再空则显示处理后的警报类型]\n时间[读取 CCT185 cct_created；空值显示空白]\n忽略按钮[文案来自 common.dismiss 翻译，默认“Dismiss”；只在 CCT185 Is read (a59) 未读时显示，点击写入 b55]\n调用 src/pages/GPSTracking.tsx:1113；src/features/location/source.wordpress-extended.ts:406；src/features/notifications/source.wordpress.ts:66"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "667",
+      "before": "类别：动态读写元素。\n显示：子组人数（数字），来自 CCT225「子组成员关系」user_id「用户 ID」（Integer）。\n数据链：直接读取 CCT225「子组成员关系」。\n条件：subgroup_id「子组 ID」= 当前子组 ID。\n计算：统计 CCT225 中符合条件的记录总数（records.length）。",
+      "after": "类别：动态读写元素。\n人数[经 REL225 读取当前子组的 Users，统计 records.length]\n成员选择[读取 REL225 child_object_id 判断勾选；点击建立或解除当前子组与该用户的 REL225]\n姓名[读取父级成员 profile.full_name，见 #12077]\n调用 src/components/care-circle/SubgroupCard.tsx:102、184",
+      "reason": "CCT225 实为 REL225；移除虚构列，区分人数统计与绑定的成员选择项，补调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/SubgroupCard.tsx:39-52",
+        "src/components/care-circle/SubgroupCard.tsx:102",
+        "src/components/care-circle/SubgroupCard.tsx:180-187",
+        "src/features/care-groups/source.wordpress-extended.ts:1097-1111",
+        "src/integrations/wp-schema.ts:1323"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n人数[经 REL225 读取当前子组的 Users，统计 records.length]\n成员选择[读取 REL225 child_object_id 判断勾选；点击建立或解除当前子组与该用户的 REL225]\n姓名[读取父级成员 profile.full_name，见 #12077]\n调用 src/components/care-circle/SubgroupCard.tsx:102、184"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "776",
+      "before": "类别：动态读写元素。\n显示：zone.zone_type「区域类型」、zone.zone_name「区域名称」，来自 CCT502「地理围栏列表」zone_type/zone_name（String）。\n数据链：有效主体ID（effectiveSubjectId） → REL501「主体关联区域」 → CCT502「地理围栏列表」。\n条件：zone.is_active「是否激活」 = true。\n计算：圆心半径显示 zone.radius_meters「半径米数」，多边形显示 zone.polygon_points.length「坐标点数」。\n备用：半径为空时显示“手绘范围”或“Drawn area”；到达提醒为空时显示“不提醒到达”；离开提醒为空时显示“不提醒离开”。\n%显示：固定文字“ · ”。%\n显示：zone.is_active「是否激活」，来自 CCT502「地理围栏列表」is_active（Boolean）。\n计算：is_active 为 true 显示“Active”，为 false 显示“Inactive”。\n显示：zone.notify_on_enter「进入提醒」、zone.notify_on_exit「离开提醒」，来自 CCT502「地理围栏列表」notify_on_enter/notify_on_exit（Boolean）。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205",
+      "reason": "删除函数仅调用 CCT214 DELETE，移除未经代码证实的主动解除关系描述。",
+      "sourceEvidence": [
+        "src/features/location/source.wordpress-extended.ts:397"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205"
+      },
+      "status": "fixed",
+      "intermediateBefore": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214，并解除 REL248]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205",
+      "priorReason": "纠正虚构 CCT502/REL501、错误启用过滤及半径回退；补逐项来源与调用；删除修订声明。",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "105",
+      "before": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序]\n标题[读取 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 a56]",
+      "after": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序，空值取 cct_modified]\n标题[读取 CCT121 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 CCT121 a56]\n调用 src/components/ai/AICompanionChatDialog.tsx:191",
+      "reason": "补调用与完整标题来源、排序回退。",
+      "sourceEvidence": [
+        "src/components/ai/AICompanionChatDialog.tsx:191-219",
+        "src/lib/ai-dynamic-knowledge.ts:119-130",
+        "src/integrations/wp-schema.ts:625-637",
+        "src/integrations/wp-schema.ts:1273"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序，空值取 cct_modified]\n标题[读取 CCT121 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 CCT121 a56]\n调用 src/components/ai/AICompanionChatDialog.tsx:191"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "529",
+      "before": "类别：动态读写元素。\n显示本人关联的被护理者姓名、头像及遮蔽后的邮箱；名单通过 REL219（父：Users，子：Users）读取。姓名用当前应用的用户名称，缺失显示“被护理者”；无头像显示姓名首字。点击只切换本次待添加的人员，不立即保存。",
+      "after": "类别：动态读写元素。\n名单[读取当前用户 REL219]\n姓名[读取当前App CCT151 用户名，见 #12077；空值为“被护理者”]\n头像[读取当前App CCT151 a99；空值显示姓名首字]\n邮箱[读取 WordPress Users email，遮蔽显示]\n点击[切换本次选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:260",
+      "reason": "逐项补来源和调用，不改变选择逻辑。",
+      "sourceEvidence": [
+        "src/components/care-circle/GroupDialogs.tsx:251-274",
+        "src/features/cared-ones/source.wordpress.ts:39",
+        "src/features/shared/wp-users.ts:275-305",
+        "src/integrations/wp-schema.ts:1311"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n名单[读取当前用户 REL219]\n姓名[读取当前App CCT151 用户名，见 #12077；空值为“被护理者”]\n头像[读取当前App CCT151 a99；空值显示姓名首字]\n邮箱[读取 WordPress Users email，遮蔽显示]\n点击[切换本次选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:260"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "543",
+      "before": "类别：动态读写元素。\n姓名见 #12077(用户App内用户名 #12077)。头像[读取当前App CCT151 a99]；点击只选择此人，不保存。",
+      "after": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名、邮箱或“?”首字]\n邮箱[读取 WordPress Users email，遮蔽后为空取 user_name]\n点击[仅选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:291",
+      "reason": "补实际显示的邮箱与头像回退、调用行号。",
+      "sourceEvidence": [
+        "src/components/care-circle/GroupDialogs.tsx:289-301",
+        "src/features/shared/wp-users.ts:275-305",
+        "src/integrations/wp-schema.ts:367"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名、邮箱或“?”首字]\n邮箱[读取 WordPress Users email，遮蔽后为空取 user_name]\n点击[仅选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:291"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "703",
+      "before": "类别：动态读写元素。\n显示：CCT021「用户子组」name「名称」或 CCT005「用户信息」display_name「显示名称」（String）。\n数据链：父组件传入属性 value → CCT021「用户子组」或 CCT005「用户信息」。\n条件：id「ID」匹配 value 中定义的允许或排除 ID 列表。\n计算：提取对应 ID 记录的名称字段，多个记录循环渲染为列表项。",
+      "after": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124",
+      "reason": "移除虚构 CCT021/CCT005；绑定项只渲染子组而非用户，补来源与调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/VisibilityPicker.tsx:57-63",
+        "src/components/care-circle/VisibilityPicker.tsx:120-127",
+        "src/features/care-groups/source.wordpress-extended.ts:1026-1035",
+        "src/integrations/wp-schema.ts:902-913",
+        "src/integrations/wp-schema.ts:1618"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "739",
+      "before": "类别：动态读写元素。\n显示：可见性选项名称（name/display_name），来自 CCT000「分类/用户」name/display_name（String）。\n数据链：父级组件传入 value/members/memberCategories → CCT000「分类/用户」。\n计算：提取允许或排除的子组/用户 ID，去除 \"wp-\" 前缀转为 Number 后，从 members 或 memberCategories 中匹配对应的名称。",
+      "after": "类别：动态读写元素。\n姓名[读取父级 members 的 REL223 成员显示名 (a55)，空值取当前App CCT151 用户名，见 #12077；再空为“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字]\n勾选[读取 value 的允许或排除用户ID]\n点击[更新页面 value，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:146",
+      "reason": "移除虚构 CCT000，按绑定的成员选项补姓名、头像、勾选来源及调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/VisibilityPicker.tsx:140-155",
+        "src/features/care-groups/source.wordpress.ts:105-127",
+        "src/integrations/wp-schema.ts:1319"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n姓名[读取父级 members 的 REL223 成员显示名 (a55)，空值取当前App CCT151 用户名，见 #12077；再空为“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字]\n勾选[读取 value 的允许或排除用户ID]\n点击[更新页面 value，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:146"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    },
+    {
+      "id": "954",
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：头像 p.avatar_url、姓名 p.name、位置 p.lastLocation、更新时间 p.lastSeenMs、电量 p.battery、移动状态 p.movingType、共享状态 gps.notSharing，来自 CCT432「GPS_Shares」p「Profile」（Object）。\n数据链：当前用户 → REL108「Cared_Ones」→ CCT432「GPS_Shares」，及首个群组中 is_cared_one 为 true 的成员。\n条件：去掉 wp- 前缀后去重，地图仅保留共享且经纬度均非零者。\n计算：姓名依次取 profile.full_name、成员映射名、固定文字“未知”；地址缺失显示经纬度前四位坐标；电量为 p.battery 四舍五入；轨迹显示 trailPoints 最近 200 点。\n备用：地址缺失显示坐标，更新时间缺失为空，姓名缺失显示“未知”。\n点击：切换 effectiveSubjectId 为当前选中项并跳转地图中心点。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。",
+      "after": "类别：动态读写元素。\n显示：头像 p.avatar_url、姓名 p.name、位置 p.lastLocation、更新时间 p.lastSeenMs、电量 p.battery、移动状态 p.movingType、共享状态 gps.notSharing，来自 CCT432「GPS_Shares」p「Profile」（Object）。\n数据链：当前用户 → REL108「Cared_Ones」→ CCT432「GPS_Shares」，及首个群组中 is_cared_one 为 true 的成员。\n条件：去掉 wp- 前缀后去重，地图仅保留共享且经纬度均非零者。\n计算：姓名依次取 profile.full_name、成员映射名、固定文字“未知”；地址缺失显示经纬度前四位坐标；电量为 p.battery 四舍五入；轨迹显示 trailPoints 最近 200 点。\n备用：地址缺失显示坐标，更新时间缺失为空，姓名缺失显示“未知”。\n点击：切换 effectiveSubjectId 为当前选中项并跳转地图中心点。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。",
+      "reason": "需删除的“地点功能更新”开发声明及“仍是”“原已有”等位于橙色 inspectorMarks[481,785)，修改会重叠保护标记；整条跳过。",
+      "sourceEvidence": [
+        "src/pages/GPSTracking.tsx:1156",
+        "src/integrations/wp-schema.ts:1073",
+        "a59.inspectorMarks[0]:a=481,b=785,c=2"
+      ]
+    },
+    {
+      "id": "976",
+      "before": "类别：动态读写元素。\n显示：选中日期的任务总数，来自 CCT475「任务」id「ID」（Number）。\n显示：任务的完成状态、起止时间、标题、地点、指派人数、帮助状态，来自 CCT475「任务」finish_status「完成状态」（Option）、start_time「开始时间」（DateTime）、end_time「结束时间」（DateTime）、title「标题」（Text）、location「地点」（Text）、assignees「执行人」（Relation）、help_status「帮助需求状态」（Option）。\n数据链：直接读取 CCT475「任务」。\n条件：task_date「任务日期」或 start_time「开始时间」或 due_date「截止时间」截取的日期等于选中日期。\n计算：任务总数为选中日期任务桶的 length；起止时间通过 fmtTime 提取 HH:mm；isDone 状态通过 String(finish_status) === \"b56\" 判定。\n点击：跳转/写入任务 ID。",
+      "after": "类别：动态读写元素。\n任务[读取父级 CCT204 列表，按任务日期 a61、起始时间 a62、到期时间 a67 取首个有效日期；重复任务经 REL263 读取 CCT187 日程并按当天匹配，按起始时间排序]\n完成图标[读取 CCT204 Task finish status (a66)，b56为完成]\n标题[读取 CCT204 Title (a55)]\n时间[读取 CCT204 Task start time (a62)、Task end time (a63)，显示 HH:mm]\n地点[读取 CCT204 Location (a59)]\n指派人数[读取 REL232 子用户数量]\n帮助状态[读取 CCT204 Task help status (a65)，b55无需帮助、b56需要帮助、b57已找到帮助]\n调用 src/components/care-circle/tabs/CalendarTab.tsx:153",
+      "reason": "纠正虚构 CCT475；日历没有任务总数文字或任务卡跳转，移除；补实际字段、重复日程来源与调用。",
+      "sourceEvidence": [
+        "src/components/care-circle/tabs/CalendarTab.tsx:31-84",
+        "src/components/care-circle/tabs/CalendarTab.tsx:153-185",
+        "src/features/care-tasks/source.wordpress.ts:84-86",
+        "src/features/care-tasks/source.wordpress.ts:118-141",
+        "src/integrations/wp-schema.ts:945-973",
+        "src/integrations/wp-schema.ts:1341"
+      ],
+      "browserVerified": false,
+      "payload": {
+        "a56": "类别：动态读写元素。\n任务[读取父级 CCT204 列表，按任务日期 a61、起始时间 a62、到期时间 a67 取首个有效日期；重复任务经 REL263 读取 CCT187 日程并按当天匹配，按起始时间排序]\n完成图标[读取 CCT204 Task finish status (a66)，b56为完成]\n标题[读取 CCT204 Title (a55)]\n时间[读取 CCT204 Task start time (a62)、Task end time (a63)，显示 HH:mm]\n地点[读取 CCT204 Location (a59)]\n指派人数[读取 REL232 子用户数量]\n帮助状态[读取 CCT204 Task help status (a65)，b55无需帮助、b56需要帮助、b57已找到帮助]\n调用 src/components/care-circle/tabs/CalendarTab.tsx:153"
+      },
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": []
+    }
+  ],
+  "counts": {
+    "fixed": 9,
+    "skipped": 1,
+    "pending": 82,
+    "browserVerified": 0
+  },
+  "processed": 10,
+  "remainingIds": [
+    "1010",
+    "1114",
+    "1215",
+    "1382",
+    "1387",
+    "1402",
+    "1447",
+    "1548",
+    "1594",
+    "1631",
+    "1642",
+    "1657",
+    "1742",
+    "1746",
+    "1757",
+    "1768",
+    "1786",
+    "1873",
+    "1878",
+    "1918",
+    "1961",
+    "2014",
+    "2064",
+    "2074",
+    "2125",
+    "2216",
+    "2269",
+    "2338",
+    "2618",
+    "2709",
+    "2806",
+    "3033",
+    "3080",
+    "3130",
+    "3153",
+    "3160",
+    "3242",
+    "3275",
+    "3365",
+    "3420",
+    "3543",
+    "3597",
+    "3623",
+    "3627",
+    "3636",
+    "3757",
+    "3802",
+    "3812",
+    "3926",
+    "3936",
+    "3966",
+    "4008",
+    "4147",
+    "4417",
+    "4440",
+    "4449",
+    "4472",
+    "4540",
+    "4623",
+    "4629",
+    "4718",
+    "4737",
+    "4759",
+    "4844",
+    "5151",
+    "5179",
+    "5189",
+    "5239",
+    "5489",
+    "5507",
+    "5556",
+    "5629",
+    "5642",
+    "5658",
+    "5735",
+    "5750",
+    "5890",
+    "5904",
+    "6011",
+    "6021",
+    "10569",
+    "11843"
+  ],
+  "checkpoint": "首批10条；API写入已读回，浏览器核验未完成",
+  "repositoryChangeForApplyingAgent": {
+    "file": "docs/inspector/listing-card-content-fixes-2026-12-07.json",
+    "location": "新增文件；若已存在则先合并核对",
+    "exactReplacementSource": "/tmp/listing-card-content-fixes-2026-12-07.json"
+  }
+}
