@@ -1,0 +1,16 @@
+{
+  "id": "6011",
+  "title": "项目列表 · 项目概览按钮",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n名称[读取参与者元数据title，空值按访谈标题、别名、用户姓名回退]\n小时数[经 REL306 汇总 CCT319 答卷]\n天数[经 REL307 汇总 CCT317 答卷]\n筛选数[经 REL305 汇总 CCT318 答卷]\n点击[设置页面 selected 为参与者ID]\n调用 src/pages/researcher/ResearcherApp.tsx:213",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6011-top.png",
+    "6011-end.png"
+  ],
+  "status": "pass"
+}

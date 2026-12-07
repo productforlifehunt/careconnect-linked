@@ -1,13 +1,16 @@
 {
- "id": "3275",
- "title": "被护理者信息卡 · 卡片基本信息项",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n名单[经 REL220 读取当前被护理者的 CCT198]\n卡片名字[读取 CCT198 Cared one's information card name (a57)；空值“（未命名）”]\n对外姓名[读取 CCT198 Cared one's name (a55)，非空显示]\n状态[读取 CCT198 Status (a58)]\n情况说明[读取 CCT198 Cared one's information card description (a63)，非空显示]\n位置标记[读取 CCT198 Displays location (a59)，为Yes显示]\n读取状态[加载转圈；失败显示错误；空列表显示“创建第一张”]\n点击[打开该卡详情，不写入]\n对应功能逻辑：#6855。\n调用 src/components/cared-ones/InformationCardCard.tsx:202",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "3275",
+  "title": "被护理者信息卡 · 卡片基本信息项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n名单[经 REL220 读取当前被护理者的 CCT198]\n卡片名字[读取 CCT198 Cared one's information card name (a57)；空值“（未命名）”]\n对外姓名[读取 CCT198 Cared one's name (a55)，非空显示]\n状态[读取 CCT198 Status (a58)]\n情况说明[读取 CCT198 Cared one's information card description (a63)，非空显示]\n位置标记[读取 CCT198 Displays location (a59)，为Yes显示]\n读取状态[加载转圈；失败显示错误；空列表显示“创建第一张”]\n点击[打开该卡详情，不写入]\n对应功能逻辑：#6855。\n调用 src/components/cared-ones/InformationCardCard.tsx:202",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3275-top.png",
+    "3275-end.png"
+  ],
+  "status": "pass"
 }

@@ -1,0 +1,16 @@
+{
+  "id": "5629",
+  "title": "求助任务页 · 任务卡片综合信息",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n标题[读取 CCT204 a55]\n正文[读取 CCT204 a56]\n发布者[读取当前App CCT151 a55]\n地点[读取 CCT204 a59，空值取发布者位置]\n任务日期[读取 CCT204 a61]\n创建日期[读取 CCT204 创建时间]\n状态[读取 CCT204 a65]\n价格[读取 CCT204 a68/a69]\n点击[联系发布者，打开收件箱对话]\n调用 src/pages/TasksNeedingHelp.tsx:188",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5629-top.png",
+    "5629-end.png"
+  ],
+  "status": "pass"
+}

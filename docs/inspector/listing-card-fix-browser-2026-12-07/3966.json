@@ -1,13 +1,16 @@
 {
- "id": "3966",
- "title": "护理方案页 · 文档列表项",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n文档[订单项目 _document_ids]\n调用 src/components/consultation/CarePlanDocRoom.tsx:46",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "3966",
+  "title": "护理方案页 · 文档列表项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n文档[订单项目 _document_ids]\n调用 src/components/consultation/CarePlanDocRoom.tsx:46",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3966-top.png",
+    "3966-end.png"
+  ],
+  "status": "pass"
 }

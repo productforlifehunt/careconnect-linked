@@ -1,0 +1,16 @@
+{
+  "id": "1594",
+  "title": "成员邀请页 · 搜索成员列表项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示姓名[CCT151 a55，经REL152；空则WordPress姓名、slug]及邮箱[WordPress用户；不脱敏]。\n条件[搜索至少2字符且未选人]；姓名空显示“未填姓名”[固定文案]。\n点击[仅选中用户并回填搜索框，不发邀请]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1594-top.png",
+    "1594-end.png"
+  ],
+  "status": "pass"
+}

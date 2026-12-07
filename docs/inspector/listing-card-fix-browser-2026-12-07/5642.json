@@ -1,0 +1,16 @@
+{
+  "id": "5642",
+  "title": "求助任务页 · 求助任务卡片列表",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n列表[读取本人 CCT204，a70=b55，最多100条]\n状态[读取 CCT204 a65；b56求助中、b57已找到]\n调用 src/pages/TasksNeedingHelp.tsx:340",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5642-top.png",
+    "5642-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "1918",
+  "title": "消息页·新建会话联系人按钮",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：新建会话弹窗联系人姓名[CCT151 a55，经REL152；回退WordPress姓名、slug]、邮箱[WordPress用户]及头像[CCT151 a99；空则姓名首字]。\n条件[搜索至少2字符，排除当前用户]；创建期间禁用按钮并显示加载图标[请求状态]。\n点击：复用当前应用下双方恰为全部成员的一对一会话[CCT121、REL137]；否则新增会话，a55=b55、a56为空、a57为当前时间，并以REL137关联双方[CCT121字段及成员关系]。\n成功选择会话、关闭弹窗并清空搜索；失败提示原因[handleStartConversation]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1918-top.png",
+    "1918-end.png"
+  ],
+  "status": "pass"
+}

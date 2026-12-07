@@ -1,0 +1,16 @@
+{
+  "id": "4629",
+  "title": "护理详情页 · 服务项匹配标签",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n服务标签[读取 CCT258 Care provider offers care service type (a68)，映射 CARE_SERVICE_TYPES 中英文标签；按服务方式 (a65) 附加上门/远程]\n条件[对应费率 a66/a67/a69/a70 大于0]\n调用 src/pages/CaregiverProfile.tsx:477",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4629-top.png",
+    "4629-end.png"
+  ],
+  "status": "pass"
+}

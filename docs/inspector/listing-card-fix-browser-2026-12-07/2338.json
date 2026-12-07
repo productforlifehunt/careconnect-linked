@@ -1,0 +1,16 @@
+{
+  "id": "2338",
+  "title": "文章页 · 个人已发布文章列表",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：文章列表，来自 CCT149（Multiple）。\n数据链：直接读取 CCT149。\n条件：当前 App、ARTICLE_TYPES 文章类别及 area/语言筛选（区域或语言为空的旧记录保留），最多取50条；默认全部，仅 mine 时 author_id=profile.user_id；源码未加仅公开或已发布筛选。\n计算：按文章 ID 汇总 REL166 投票，无数据时为空对象。\n备用：投票数为空显示0。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "2338-top.png",
+    "2338-end.png"
+  ],
+  "status": "pass"
+}

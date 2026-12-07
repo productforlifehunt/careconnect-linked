@@ -1,0 +1,16 @@
+{
+  "id": "1631",
+  "title": "邀请成员页 · 待处理成员姓名与邮箱",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：待处理邀请的姓名[REL223 a55；为空补读用户公开资料]，再回退 inv.invited_email，仍为空显示“未填姓名 / No name”[固定文案；当前数据链 invited_email 为 null]。\n数据链：当前群组 → REL223 → Users，仅保留邀请状态为 pending 的成员[REL223 a58=b56]。\n显示：“等待对方接受 · 身份”[固定文案]及拥有者、管理员或普通成员[REL223 a56 成员类型转换；不是 a57 成员角色]。\n显示：“取消 / Cancel”[固定文案]。\n点击：cancelInvitation.mutate(inv.id)，将群组与该用户的 REL223 关系断开[关系接口 disconnect]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1631-top.png",
+    "1631-end.png"
+  ],
+  "status": "pass"
+}

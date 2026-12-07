@@ -1,0 +1,16 @@
+{
+  "id": "5658",
+  "title": "求助任务页 · 待处理申请状态详情",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n申请[当前用户经 REL232 parents 读取 CCT204 任务]\n标题[读取 CCT204 Title (a55)，空值“护理任务”]\n地点[读取 CCT204 Location (a59)，非空显示]\n申请状态[读取 REL232 Assigned caregiver status (a55)：b55等待、b56接受、b57未选中；未知值等待]\n正文[读取 CCT204 Description (a56)，非空显示]\n调用 src/pages/TasksNeedingHelp.tsx:309",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5658-top.png",
+    "5658-end.png"
+  ],
+  "status": "pass"
+}

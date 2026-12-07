@@ -1,0 +1,16 @@
+{
+  "id": "5179",
+  "title": "寻找页 · 人员名称显示",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n人员名称[读取当前用户经 REL219 关联的被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示“被护理者”]\n点击[设置页面 selectedId，显示该人员 LocationCard]\n调用 src/pages/FindCaredOnes.tsx:41",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5179-top.png",
+    "5179-end.png"
+  ],
+  "status": "pass"
+}

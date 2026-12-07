@@ -1,13 +1,16 @@
 {
- "id": "2064",
- "title": "任务页 · 分类任务待办与完成统计",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "2064",
+  "title": "任务页 · 分类任务待办与完成统计",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "2064-top.png",
+    "2064-end.png"
+  ],
+  "status": "pass"
 }

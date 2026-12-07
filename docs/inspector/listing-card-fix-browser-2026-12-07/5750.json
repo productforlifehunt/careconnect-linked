@@ -1,0 +1,16 @@
+{
+  "id": "5750",
+  "title": "记录列表页 · 答题进度展示与详情入口",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n答题数[读取 localStorage esm:records 的 answers，统计非null、非空字符串、非空数组项]\n删除[按ID删除本地记录]\n调用 src/pages/esm/EsmEntries.tsx:87",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5750-top.png",
+    "5750-end.png"
+  ],
+  "status": "pass"
+}

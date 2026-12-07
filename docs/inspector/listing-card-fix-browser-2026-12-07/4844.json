@@ -1,0 +1,16 @@
+{
+  "id": "4844",
+  "title": "社区页 · 帖子列表卡片",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n标题[读取 CCT149 Title (a55)]\n正文[读取 CCT149 Content (a56)]\n作者[读取当前App CCT151 社区名 (a56)，见 #12077]\n日期[读取 CCT149 创建时间]\n赞数[经 REL166 统计 CCT30 a55=b55，空值0]\n踩数[经 REL166 统计 CCT30 a55=b56，空值0]\n点击[跳转 /community/帖子ID]\n调用 src/pages/Community.tsx:282",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4844-top.png",
+    "4844-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "5239",
+  "title": "服务商面板 · 收入汇总与退款状态展示",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n总收入[读取当前护理者 WooCommerce/Dokan 订单，汇总已完成订单 total_cost]\n待结算[汇总已确认订单 total_cost]\n金额[首页统计 toFixed(0)，收入tab toFixed(2)]\n退款状态[读取订单 _refund_status，筛选 requested、approved、declined]\n调用 src/pages/ProviderDashboard.tsx:191、427",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5239-top.png",
+    "5239-end.png"
+  ],
+  "status": "pass"
+}

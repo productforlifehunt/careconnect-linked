@@ -1,0 +1,16 @@
+{
+  "id": "5890",
+  "title": "今日页 · 时段打卡状态跳转按钮",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n时段[本地生成0–23小时]\n完成状态[读取 localStorage esm:records 的 hourly_log，按今日slot统计]\n记录数[读取相同slot的记录数量]\n点击[跳 /log/hourly?slot=当前ID]\n调用 src/pages/esm/EsmToday.tsx:88",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5890-top.png",
+    "5890-end.png"
+  ],
+  "status": "pass"
+}

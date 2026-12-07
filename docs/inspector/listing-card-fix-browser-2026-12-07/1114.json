@@ -1,13 +1,16 @@
 {
- "id": "1114",
- "title": "相册页 · 图片与标题展示项",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "1114",
+  "title": "相册页 · 图片与标题展示项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1114-top.png",
+    "1114-end.png"
+  ],
+  "status": "pass"
 }

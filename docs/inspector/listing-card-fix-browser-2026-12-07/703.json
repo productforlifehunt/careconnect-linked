@@ -1,13 +1,16 @@
 {
- "id": "703",
- "title": "可见性选择器 · 子组或用户名单",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "703",
+  "title": "可见性选择器 · 子组或用户名单",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "703-top.png",
+    "703-end.png"
+  ],
+  "status": "pass"
 }

@@ -1,13 +1,16 @@
 {
- "id": "2014",
- "title": "通知页·通知卡片",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n标题[读取 CCT185 Notification title (a56)]\n正文[读取 CCT185 Notification content (a57)]\n时间[读取 CCT185 创建时间]\n点击后：若该通知未读，先将 Notification (CCT185) 的 NOTIFICATION_IS_READ (CCT185 a59（Label/Name: Notification is read）)（Radio）写为 YES (b55（Label/Name: Yes）)，再按通知链接跳转；旧预约链接统一转到预约页。已经读过的不再写入，无有效链接则只留在当前页；没有单独的已读失败提示。\n调用 src/pages/Notifications.tsx:110",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "2014",
+  "title": "通知页·通知卡片",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n标题[读取 CCT185 Notification title (a56)]\n正文[读取 CCT185 Notification content (a57)]\n时间[读取 CCT185 创建时间]\n点击后：若该通知未读，先将 Notification (CCT185) 的 NOTIFICATION_IS_READ (CCT185 a59（Label/Name: Notification is read）)（Radio）写为 YES (b55（Label/Name: Yes）)，再按通知链接跳转；旧预约链接统一转到预约页。已经读过的不再写入，无有效链接则只留在当前页；没有单独的已读失败提示。\n调用 src/pages/Notifications.tsx:110",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "2014-top.png",
+    "2014-end.png"
+  ],
+  "status": "pass"
 }

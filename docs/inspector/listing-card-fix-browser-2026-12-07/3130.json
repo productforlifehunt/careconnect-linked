@@ -1,13 +1,16 @@
 {
- "id": "3130",
- "title": "服务商概览 · 预约收入概览与排班详情",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "3130",
+  "title": "服务商概览 · 预约收入概览与排班详情",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3130-top.png",
+    "3130-end.png"
+  ],
+  "status": "pass"
 }

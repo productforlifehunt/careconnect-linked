@@ -1,0 +1,16 @@
+{
+  "id": "2806",
+  "title": "预约 · 列表项目明细 #2806",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：预约列表项目明细[BookingCard；数据经wpFetchBookings读取WooCommerce订单及原生预约]。\n提供者名称[订单首个商品名称去除服务后缀，映射provider.full_name]；服务类型[订单_service_type，回退首个商品名]；空值分别显示翻译项“provider”和“Care”[组件备用]。\n日期[原生预约start，回退订单_appointment_date及创建日期]；时间与时长[appointment_time、duration_hour，优先原生预约，回退订单元数据]。\n金额[订单total映射total_cost，空为0]；货币符号[中文¥，其他语言$]。\n状态[订单status转换后翻译，翻译缺失则以下划线替换为空格]；备注[订单_special_instructions映射special_instruction，经cleanBookingNote清理，非空才显示]。\n点击[取消、改期、评价、退款及私信菜单，依预约状态显示；提供者名称跳转护理者详情]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "2806-top.png",
+    "2806-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "5507",
+  "title": "搜索结果页 · 护理者个人信息概览",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n头像[读取当前App CCT151 Avatar (a99)，空值 /placeholder.svg]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n评分[经 REL264 汇总 CCT31 Rating (a57)，一位小数]\n评论数[统计上述评价，空值0]\n位置[读取 CCT258 Location (a64)]\n简介[读取 CCT258 Description (a107)]\n服务方式[读取 CCT258 a65 映射标签，点击切换筛选]\n服务类型[读取 CCT258 a68 映射标签，点击切换筛选]\n费率[读取 CCT258 a66/a67/a69/a70，按小时或次分别显示；全空“价格待询”]\n点击卡片[跳 /caregiver/用户ID]\n调用 src/pages/SearchResults.tsx:361",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5507-top.png",
+    "5507-end.png"
+  ],
+  "status": "pass"
+}

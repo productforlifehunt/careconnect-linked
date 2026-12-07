@@ -1,0 +1,16 @@
+{
+  "id": "5904",
+  "title": "访谈页 · 访谈录音档案列表项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n标题[读取 interview-audio 私有存储的 meta/<path>.json 中 title，空值取去开头数字下划线的文件名]\n列表[经 listRecordings 调用 interview-audio 服务的 list，读取桶根目录文件；按研究标题、路径排序]\n点击[设置页面 selected 为当前path，切换录音；不写rec参数]\n调用 src/pages/researcher/InterviewsPanel.tsx:84",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5904-top.png",
+    "5904-end.png"
+  ],
+  "status": "pass"
+}

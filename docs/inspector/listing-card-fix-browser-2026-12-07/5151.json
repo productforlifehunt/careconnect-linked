@@ -1,0 +1,16 @@
+{
+  "id": "5151",
+  "title": "收藏夹页 · 护理者收藏列表卡片",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n收藏[当前用户经 REL295 读取护理者 Users，再读当前App资料；非 CCT300]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n头像[读取 CCT151 Avatar (a99)，空值 /placeholder.svg]\n评分[经 REL264 统计 CCT31 Rating (a57)，一位小数]\n评论数[统计相同评价，空值0]\n位置[读取 CCT258 a64]\n费率[读取 CCT258 a66/a67/a69/a70，见 ProviderRates]\n服务类型[读取 CCT258 a68 映射标签]\n预约[仅 listed 时跳 /caregiver/用户ID]\n取消收藏[解除当前 REL295 关联]\n调用 src/pages/Favorites.tsx:41",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5151-top.png",
+    "5151-end.png"
+  ],
+  "status": "pass"
+}

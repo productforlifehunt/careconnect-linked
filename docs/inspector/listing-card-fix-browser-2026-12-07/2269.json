@@ -1,13 +1,16 @@
 {
- "id": "2269",
- "title": "祝福页签 · 祝福动态列表项",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n祝福[经 REL226 读取当前群组 CCT202，Type (a55)=b57]\n作者[读取父级 author.full_name；空值显示空白]\n正文[读取 CCT202 Content (a57)]\n日期[读取 CCT202 创建时间，按界面语言格式化]\n调用 src/components/care-circle/tabs/WishesTab.tsx:54",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "2269",
+  "title": "祝福页签 · 祝福动态列表项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n祝福[经 REL226 读取当前群组 CCT202，Type (a55)=b57]\n作者[读取父级 author.full_name；空值显示空白]\n正文[读取 CCT202 Content (a57)]\n日期[读取 CCT202 创建时间，按界面语言格式化]\n调用 src/components/care-circle/tabs/WishesTab.tsx:54",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "2269-top.png",
+    "2269-end.png"
+  ],
+  "status": "pass"
 }

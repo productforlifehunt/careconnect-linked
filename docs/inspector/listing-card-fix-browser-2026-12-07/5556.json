@@ -1,0 +1,16 @@
+{
+  "id": "5556",
+  "title": "共享信息卡页 · 紧急联系人拨号链接",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n联系人[读取 CCT198 经 REL221 选中的ID，与当前被护理者经 REL245 读取的 CCT211 取交集]\n姓名[读取 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n详情[读取 CCT211 Detail (a56)，非空显示]\n地址[读取 CCT211 Address (a58)，非空显示]\n备注[读取 CCT211 Note (a60)，非空显示]\n点击[打开 tel:当前电话]\n调用 src/pages/SharedInformationCard.tsx:118",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5556-top.png",
+    "5556-end.png"
+  ],
+  "status": "pass"
+}

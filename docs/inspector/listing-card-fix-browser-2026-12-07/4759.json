@@ -1,0 +1,16 @@
+{
+  "id": "4759",
+  "title": "购物车页 · 已应用优惠券代码",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n优惠码[读取 WooCommerce Store API wc/store/v1/cart 的 coupons[].code，非 CCT]\n移除[按当前 code 调用购物车优惠券移除接口]\n调用 src/pages/Cart.tsx:138",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4759-top.png",
+    "4759-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "5735",
+  "title": "每日记录页 · 时段补记跳转按钮",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n时段名称[读取页面 missedSlots() 结果的 label；本地按0–23小时生成，非 CCT602]\n筛选[读取 localStorage esm:records 的 hourly_log 记录，显示今日当前小时及之前未记录时段]\n点击[跳转 /log/hourly?slot=当前slot.id]\n调用 src/pages/esm/EsmDailyLog.tsx:31",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5735-top.png",
+    "5735-end.png"
+  ],
+  "status": "pass"
+}

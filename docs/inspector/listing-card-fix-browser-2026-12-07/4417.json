@@ -1,13 +1,16 @@
 {
- "id": "4417",
- "title": "评价列表 · 评价人姓名与发布时间",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n评价[路由 CCT215 经 REL294 读取 CCT31]\n评价人[读取 review.reviewer.full_name，空值显示“匿名用户”]\n日期[读取 CCT31 创建时间，按界面语言显示年月日]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CareFacilityProfile.tsx:347",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "4417",
+  "title": "评价列表 · 评价人姓名与发布时间",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n评价[路由 CCT215 经 REL294 读取 CCT31]\n评价人[读取 review.reviewer.full_name，空值显示“匿名用户”]\n日期[读取 CCT31 创建时间，按界面语言显示年月日]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CareFacilityProfile.tsx:347",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4417-top.png",
+    "4417-end.png"
+  ],
+  "status": "pass"
 }

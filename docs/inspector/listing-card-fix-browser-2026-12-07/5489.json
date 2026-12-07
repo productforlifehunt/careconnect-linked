@@ -1,0 +1,16 @@
+{
+  "id": "5489",
+  "title": "搜索结果页 · 筛选文案与状态显示",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：搜索结果中的机构卡片[SearchResults机构分支的Card]。\n机构名[CCT215 a55]、简介[CCT215 a56；非空才显示]、地址[CCT215 a63地点与a64地址；过滤空值，中文空格连接，其他语言逗号连接]。\n显示：机构类型[CCT215 a57]、可照护失智症阶段[CCT215 a58]、房型[CCT215 a59]及人数范围[CCT215 a62；有值才显示]，选项通过本地字典转换为当前语言标签[facilityLabels / facilityLabel]。\n显示：平均评分及评论数[机构经REL294关联CCT31，评分字段a57聚合]；平均分保留一位小数，缺失显示翻译项common.new，缺少汇总时数量为0[reviewSummary]。\n显示：建筑、星形、定位图标及“查看详情 / View details”按钮[固定图标及文案]。\n点击卡片或详情按钮跳转 /facility/{facility.id}[当前机构ID]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5489-top.png",
+    "5489-end.png"
+  ],
+  "status": "pass"
+}

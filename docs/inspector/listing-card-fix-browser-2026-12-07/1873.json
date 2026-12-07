@@ -1,0 +1,16 @@
+{
+  "id": "1873",
+  "title": "消息页 · 聊天气泡消息内容",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n显示：消息正文[CCT126 a55]，经当前会话的REL138读取消息；发送者与当前用户相同时右对齐[消息作者]。\n显示：引用内容由QuoteCard渲染[正文引用协议]；普通正文移除附件URL后显示[MessageBubble]。\n附件：优先用CCT126 a57解析的媒体URL，否则取正文URL；图片或文件链接可另开页[媒体及正文]。\n时间[消息创建时间，本地格式化]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1873-top.png",
+    "1873-end.png"
+  ],
+  "status": "pass"
+}

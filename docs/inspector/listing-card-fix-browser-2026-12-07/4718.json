@@ -1,0 +1,16 @@
+{
+  "id": "4718",
+  "title": "护理服务者 · 评价作者与内容",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n姓名[读取评价作者当前App CCT151 Name (a55)，空值“未填姓名”]\n日期[读取 CCT31 创建时间]\n星数[经 REL264 读取 CCT31 Rating (a57)]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CaregiverProfile.tsx:746",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4718-top.png",
+    "4718-end.png"
+  ],
+  "status": "pass"
+}

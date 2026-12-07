@@ -1,13 +1,16 @@
 {
- "id": "4147",
- "title": "护理圈 · 当前活动群组名称",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取已接受成员关系对应的 CCT199 Name (a55)]\n选中[页面 activeGroupId 等于该群组ID]\n点击[跳转 groupHref(g.id)]\n调用 src/pages/CareCircle.tsx:450",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "4147",
+  "title": "护理圈 · 当前活动群组名称",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取已接受成员关系对应的 CCT199 Name (a55)]\n选中[页面 activeGroupId 等于该群组ID]\n点击[跳转 groupHref(g.id)]\n调用 src/pages/CareCircle.tsx:450",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4147-top.png",
+    "4147-end.png"
+  ],
+  "status": "pass"
 }

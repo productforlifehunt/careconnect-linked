@@ -1,0 +1,16 @@
+{
+  "id": "4737",
+  "title": "购物车 · 商品列表卡片",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n名称[读取 Woo Store API cart.items.name]\n说明[读取 items.description，去HTML]\n服务方[读取 items.item_data 中 vendor]\n价格[读取页面适配 items.price]\n删除[按 item.key 移除商品]\n调用 src/pages/Cart.tsx:107",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4737-top.png",
+    "4737-end.png"
+  ],
+  "status": "pass"
+}

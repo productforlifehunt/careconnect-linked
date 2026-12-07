@@ -1,13 +1,16 @@
 {
- "id": "1387",
- "title": "收件箱 · 消息标题正文及时间列表",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "1387",
+  "title": "收件箱 · 消息标题正文及时间列表",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "1387-top.png",
+    "1387-end.png"
+  ],
+  "status": "pass"
 }

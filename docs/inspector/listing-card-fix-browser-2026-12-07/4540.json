@@ -1,7 +1,16 @@
 {
- "id": "4540",
- "title": "被护理者页 · 护理对象姓名链接",
- "category": "a57",
- "status": "fail",
- "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"所有动态读写元素\", exact=True)\n    - locator resolved to <button data-inspector-id=\"components/inspector/ReadWriteInspector/ReadWriteInspector/Button/aa6c2d14200a\" data-inspector-source=\"components/inspector/ReadWriteInspector.tsx:1315:15:07f77ad16dcf60707111099b7ffe94ca8bfc5a0b826f92ea7219e3e2cfb16e6f:1\" class="
+  "id": "4540",
+  "title": "被护理者页 · 护理对象姓名链接",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n姓名[当前用户经 REL219 取被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示站点被护理者称谓]\n点击[切换对应被护理者功能页签]\n调用 src/pages/CaredOnes.tsx:215",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "4540-top.png",
+    "4540-end.png"
+  ],
+  "status": "pass"
 }

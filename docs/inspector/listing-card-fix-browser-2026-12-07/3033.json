@@ -1,0 +1,24 @@
+{
+  "id": "3033",
+  "title": "护理员首页 · 退款状态统计",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：refund_status「退款状态」 = 'requested'「已申请」。\n计算：符合条件的订单条目总数。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：refund_status「退款状态」 = 'approved'「已批准」 或 'declined'「已拒绝」。\n计算：符合条件的订单条目总数。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：status「订单状态」 = 'completed'「已完成」。\n计算：SUM(各项total_cost)。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "数据链：当前用户→REL190→CCT187通用日历事件；CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at）起止、CCT187 a59（Label/Name: All day）全天、CCT187 a62（Label/Name: Timezone）时区、CCT187 a66（Label/Name: RRULE）重复、CCT187 a68（Label/Name: EXDATES）排除、CCT187 a71（Label/Name: Show as）忙闲、CCT187 a74（Label/Name: Is availability）可约、CCT187 a89（Label/Name: Tags）类别、CCT187 a91（Label/Name: App）应用。每周与日期例外是日历行的页面适配，不是另建Availability表或自制关系。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n资料链：当前用户→REL259→CCT258护理者扩展资料；姓名/电话从当前App的CCT151经REL152读取。服务与价格使用CCT258 a65（Label/Name: Care provider offers service type）/CCT258 a68（Label/Name: Care provider offers care service type）/CCT258 a66（Label/Name: Care provider’s hourly rate for in person service）/CCT258 a67（Label/Name: Care provider’s hourly rate for remote service）/CCT258 a69（Label/Name: Care provider’s rate for remote checkins）/CCT258 a70（Label/Name: Care provider’s rate for remote medicine supervision），不是自建Provider、Services或Profile表。\n计算：specific_date「特定日期」有值则覆盖对应日期的周排班，无值则按周循环，默认显示 09:00–17:00。\n\n《本次交易核对补充》\n以下逐项区分既定要求与当前代码缺口；与前文冲突的现状描述以此处为准，不将缺口写成已实现功能。\n\n预约订单与支付状态：订单是 WooCommerce 原生订单，不另建预约 CCT；护理者身份、标价来自 CCT258/REL259，可约窗口来自 CCT187/REL190。商品只在加入购物车时创建为隐藏、虚拟、单独出售的 simple 商品，非已启用 WooCommerce Bookings 插件的证据。当前 enrichOrdersWithServiceMeta 主要读取首项商品，将 _care_service_start_date/start_time、quantity/rate/label/notes 和 _dokan_vendor_id 临时补为 _appointment_date/time、_duration_hours、_hourly_rate、_service_type、_special_instructions、_provider_id；这是接口响应补充，未因此持久化到订单。多项、多卖家订单只取首项预约资料却显示整单金额，存在错配。\n状态 pending/on-hold→待处理，processing→已确认，completed→已完成，cancelled→已取消，refunded→已退款。服务状态不是付款凭证；set_order_status 核实客户或卖家归属，客户仅可取消，但尚未完整核实已付款及合法状态转换。date_paid、payment_result 与真实渠道结果必须分开判断。服务者读取先取共享商店有限最新订单再筛本人，不能称完整历史。依据：supabase/functions/wp-admin-ops/index.ts（enrichOrdersWithServiceMeta/list_my_vendor_orders/set_order_status）；src/services/wp-data.ts；src/services/woocommerce-api.ts。\n\n退款申请、批准与退钱分开：request_refund 核实订单所属客户，保存 Woo 订单 _refund_status=requested、_refund_reason、_refund_amount；不是当场退款。resolve_refund 核实护理者后，拒绝写 declined，批准先请求 Woo /orders/编号/refunds 的 api_refund:true；失败却改 api_refund:false 记录人工退款，随后仍写 approved，界面可能提示退款已完成。这不能证明钱已退回，属于尚未修复的误报。金额目前按订单总额限制，未完整扣减历史退款；取消后的正常退款入口也不完整。\n必须区分申请、批准、退款记账、渠道实际退回；不把订单留言当成完整争议仲裁或拒付系统。取消政策虽然保存在 CCT258 a63（Label/Name: Care provider’s cancellation policy），取消操作尚未按该政策执行。本次仅更新说明，不改订单、不实际退款。依据：supabase/functions/wp-admin-ops/index.ts（request_refund/resolve_refund）；src/components/booking/BookingThreadDialog.tsx；src/pages/Bookings.tsx；src/hooks/use-cart.ts。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3033-top.png",
+    "3033-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "3365",
+  "title": "信息卡名称标签",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n信息卡名称标签\n\n显示：“这份须知的用途 / What this sheet is for”及必填星号[固定文案]。\n相邻输入框显示或填写用途名称[form.cared_ones_information_card_name，对应CCT198 a57，Text]；输入时更新本地表单[onChange]。\n保存时写入信息卡名称[CCT198 a57]，通过REL220挂在当前被照护者下[Users → CCT198，一对多]。\n卡片列表中的名称为空时显示“（未命名） / (Untitled)”[列表备用文案，不是输入框默认值]。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3365-top.png",
+    "3365-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,13 +1,16 @@
 {
- "id": "3757",
- "title": "探访记录 · 时间备注信息项",
- "category": "a57",
- "fullBodyEqual": true,
- "renderedSpans": [
-  {
-   "text": "类别：动态读写元素。\n记录[经 REL190 取得当前被护理者的探访签到计划 CCT187，再经 REL191 读取该计划 CCT161；按时间降序]\n时间[读取 CCT161 Log event time (a61)，空值取创建时间；按界面语言格式化]\n备注[读取 CCT161 Dose event note (a84)，空值取 Log checkin note (a98)；非空显示]\n调用 src/components/cared-ones/VisitLogCard.tsx:89",
-   "color": "rgb(31, 36, 46)"
-  }
- ],
- "status": "pass"
+  "id": "3757",
+  "title": "探访记录 · 时间备注信息项",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n记录[经 REL190 取得当前被护理者的探访签到计划 CCT187，再经 REL191 读取该计划 CCT161；按时间降序]\n时间[读取 CCT161 Log event time (a61)，空值取创建时间；按界面语言格式化]\n备注[读取 CCT161 Dose event note (a84)，空值取 Log checkin note (a98)；非空显示]\n调用 src/components/cared-ones/VisitLogCard.tsx:89",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "3757-top.png",
+    "3757-end.png"
+  ],
+  "status": "pass"
 }

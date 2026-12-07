@@ -1,0 +1,16 @@
+{
+  "id": "5189",
+  "title": "寻找页 · 护理群组按钮名称",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取 CCT199 Name (a55)，页面按 g.name、g.title、固定“护理群组”依次回退]\n点击[设置页面 groupId]\n调用 src/pages/FindCaredOnes.tsx:76",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "5189-top.png",
+    "5189-end.png"
+  ],
+  "status": "pass"
+}
