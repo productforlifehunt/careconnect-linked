@@ -1,0 +1,13 @@
+{
+ "id": "105",
+ "title": "AI助手 · 历史会话列表容器",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序，空值取 cct_modified]\n标题[读取 CCT121 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 CCT121 a56]\n调用 src/components/ai/AICompanionChatDialog.tsx:191",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

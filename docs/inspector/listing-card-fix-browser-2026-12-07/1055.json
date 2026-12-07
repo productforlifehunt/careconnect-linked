@@ -1,0 +1,13 @@
+{
+ "id": "1055",
+ "title": "GPS追踪页 · 实时警报图标与内容",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n警报[经 REL188 读取当前用户的 CCT185，按当前App筛选 a60；a55=b58，仅显示前20条，含已读]\n图标[根据 CCT185 Title (a56)、Content (a57) 是否含 danger 或“危险”显示警告或定位图标]\n描述[读取 CCT185 Content (a57)，空值取 Title (a56)，再空则显示处理后的警报类型]\n时间[读取 CCT185 cct_created；空值显示空白]\n忽略按钮[文案来自 common.dismiss 翻译，默认“Dismiss”；只在 CCT185 Is read (a59) 未读时显示，点击写入 b55]\n调用 src/pages/GPSTracking.tsx:1113；src/features/location/source.wordpress-extended.ts:406；src/features/notifications/source.wordpress.ts:66",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

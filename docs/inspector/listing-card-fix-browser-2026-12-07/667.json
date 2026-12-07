@@ -1,0 +1,13 @@
+{
+ "id": "667",
+ "title": "子组卡片 · 成员选择计数标签",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n人数[经 REL225 读取当前子组的 Users，统计 records.length]\n成员选择[读取 REL225 child_object_id 判断勾选；点击建立或解除当前子组与该用户的 REL225]\n姓名[读取父级成员 profile.full_name，见 #12077]\n调用 src/components/care-circle/SubgroupCard.tsx:102、184",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
