@@ -1,0 +1,7 @@
+{
+ "id": "4540",
+ "title": "被护理者页 · 护理对象姓名链接",
+ "category": "a57",
+ "status": "fail",
+ "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"所有动态读写元素\", exact=True)\n    - locator resolved to <button data-inspector-id=\"components/inspector/ReadWriteInspector/ReadWriteInspector/Button/aa6c2d14200a\" data-inspector-source=\"components/inspector/ReadWriteInspector.tsx:1315:15:07f77ad16dcf60707111099b7ffe94ca8bfc5a0b826f92ea7219e3e2cfb16e6f:1\" class="
+}

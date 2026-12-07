@@ -1,0 +1,13 @@
+{
+ "id": "4623",
+ "title": "护理者详情 · 服务项目与价格",
+ "category": "a61",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n服务名[读取 CCT258 a68 映射标签]\n单价[读取 CCT258 a66/a67/a69/a70]\n单位[小时或次]\n调用 src/pages/CaregiverProfile.tsx:477",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
