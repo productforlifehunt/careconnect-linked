@@ -123,6 +123,14 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     finally { setBusy(undefined); }
   };
   if (!refs.length) return null;
+  const [drag, setDrag] = React.useState({ x: 0, y: 0 });
+  React.useEffect(() => { setDrag({ x: 0, y: 0 }); }, [open]);
+  const startDrag = (event: React.PointerEvent) => {
+    const sx = event.clientX - drag.x, sy = event.clientY - drag.y;
+    const move = (e: PointerEvent) => setDrag({ x: e.clientX - sx, y: e.clientY - sy });
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  };
   return <div className="relative min-w-0 border-l border-border" style={{ height }} data-inspector-passthrough data-testid="note-reference-sidebar">
     {rows.map((row, index) => <div key={index} className="note-reference-row absolute left-0 right-0 flex items-start gap-2 overflow-x-auto whitespace-nowrap pl-1" style={{ top: row.top, height: row.height }} data-reference-row>
       {row.refs.map((ref, occurrence) => <div className="shrink-0" key={`${ref.id}-${occurrence}`}>
@@ -144,10 +152,10 @@ export function NoteReferences({ text, open, onOpen, depth = 0, noteId, editorRo
     {error && <p role="alert" className="absolute bottom-0 bg-background text-xs text-destructive">{error}</p>}
     <Popover open={!!open} onOpenChange={value => { if (!value) onOpen(undefined); }}>
       <PopoverAnchor asChild><span className="absolute left-0 top-0" /></PopoverAnchor>
-      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" onOpenAutoFocus={event => event.preventDefault()}>
-        <div className="mb-2 flex items-start justify-between gap-2 text-xs font-medium">
+      <PopoverContent data-rw-inspector data-inspector-passthrough side="bottom" align="end" className="z-[10003] max-h-[min(70vh,var(--radix-popover-content-available-height))] w-[min(56rem,90vw)] overflow-auto p-3" style={{ translate: `${drag.x}px ${drag.y}px` }} onOpenAutoFocus={event => event.preventDefault()}>
+        <div className="mb-2 flex cursor-move touch-none select-none items-start justify-between gap-2 text-xs font-medium" title="拖拽移动" onPointerDown={startDrag}>
           <span>#{open}{note && 'title' in note ? `(${note.title})` : ''}</span>
-          <Button type="button" size="sm" variant="ghost" onClick={() => onOpen(undefined)}>收起</Button>
+          <Button type="button" size="sm" variant="ghost" onPointerDown={event => event.stopPropagation()} onClick={() => onOpen(undefined)}>收起</Button>
         </div>
         {!note ? <p className="text-xs text-muted-foreground">读取中…</p> : 'error' in note ? <p role="alert" className="text-xs text-destructive">{note.error}</p>
           : <NoteTextarea value={note.text} marks={note.marks} markKey={`ref-${depth}-${note.id}`} noteId={note.id} readOnly rows={8} aria-label={`引用笔记 #${note.id} 正文`} refDepth={depth + 1} />}
