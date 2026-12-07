@@ -1,3 +1,11 @@
+## Current request: Every listing-grid card note (2026-12-07)
+- [x] Re-read latest #10770 and inventory all 165 repeated card candidates; separate true data cards from navigation, tabs and static prose.
+- [x] Create nine missing independent card notes #12093–#12101; update nine page notes, six unlocked logic notes and 15 REL325 b58 links with read-back.
+- [x] User explicitly authorised list-card REL325 b58 links and full-title references only in locked #6856/#6858/#6859/#6861/#6866/#10589/#10590; preserve every other field and coloured passage.
+- [ ] Complete locked-logic references/links and audit all existing card-to-page/logic links without creating duplicates.
+- [ ] Open every changed note in the signed-in researcher inspector, compare full text and inspect colours/format; API read-back alone is not acceptance.
+- [ ] Record final coverage, remaining blockers, commit and Draftbit verification separately.
+
 ## Current request: Independent persistent note popups (2026-12-07)
 - [x] Allow multiple content popups; retain each draft until its explicit collapse.
 - [x] Isolate popup drag and pointer events from the inspector panel.
