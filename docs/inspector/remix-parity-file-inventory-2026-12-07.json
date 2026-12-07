@@ -1,0 +1,831 @@
+{
+  "source_project": "c85459d8-8acf-4fc5-a8e4-d5448f6ae818",
+  "source_commit": "7329407f",
+  "target_project": "2a5e7c6c-b797-45e9-afd6-a896809e7203",
+  "target_commit": "01ef04f5",
+  "scope": "两边 inspector 目录的全部直接文件；状态为源码比对，不代表运行验收",
+  "counts": {
+    "相同": 25,
+    "不同": 68,
+    "对方缺少": 8,
+    "仅对方有": 35
+  },
+  "files": [
+    {
+      "file": "src/components/inspector/AiEditLockToggle.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "525125cb588857595e687eb7998f852b020d09c55d3160ae832604766cad4cf9"
+    },
+    {
+      "file": "src/components/inspector/CatalogueNoteCreate.tsx",
+      "status": "不同",
+      "source_sha256": "3ff109f1c316898a8bc96c5d2b6771d591c2f5b42fd4f689fd370c6b2c18fd66",
+      "target_sha256": "115fd3ec19cb9430495e9e8ed289bb684ddfac5f7359aacc2b5b5949760afff6"
+    },
+    {
+      "file": "src/components/inspector/ColoredNoteEditor.rich.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "45887c56850ef7e8fa314a2634c92190c791817797729520b029bd902342d197"
+    },
+    {
+      "file": "src/components/inspector/ColoredNoteEditor.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "11ac72200d65a3763a5aabf4c3450b922473c4c9ac07631f2b7a1cd3033e0164"
+    },
+    {
+      "file": "src/components/inspector/ColoredNoteEditor.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "2fc352877259c01e31161efb6d627313d4c1464ad6238c32a7e9a6bc95e7c8db"
+    },
+    {
+      "file": "src/components/inspector/ConflictReportView.test.tsx",
+      "status": "相同",
+      "source_sha256": "168fc5202e7aca41e01ba0e3037d6099fe67154320d2d8de90f29f81769fc74a",
+      "target_sha256": "168fc5202e7aca41e01ba0e3037d6099fe67154320d2d8de90f29f81769fc74a"
+    },
+    {
+      "file": "src/components/inspector/ConflictReportView.tsx",
+      "status": "相同",
+      "source_sha256": "ca77f36ad8a1cd117e34da32aec988f88ec98bff7f26d69580ed4e2d8c4a227e",
+      "target_sha256": "ca77f36ad8a1cd117e34da32aec988f88ec98bff7f26d69580ed4e2d8c4a227e"
+    },
+    {
+      "file": "src/components/inspector/CorrectionEditor.test.tsx",
+      "status": "不同",
+      "source_sha256": "47539b34caf3a448f055231164d8dbfcfdb3664a332fff5f43ad6b1cf3be0551",
+      "target_sha256": "e652bb5c2681b6570fe6c9ebcabb8238577059810233e29f05f6c4a18a91b648"
+    },
+    {
+      "file": "src/components/inspector/CorrectionEditor.tsx",
+      "status": "不同",
+      "source_sha256": "36d3f55ff69bb18bf2d08d3e53bd219ce562e9822e3158a47b8d1b6ad6da4986",
+      "target_sha256": "d546e6a87b2b773483ad66725ca0f5aeaa82bf1da578f4d3227953f52ba6fd12"
+    },
+    {
+      "file": "src/components/inspector/InspectorGate.test.tsx",
+      "status": "不同",
+      "source_sha256": "71ef7b115b6ddbc26b139a8781effbb9f65bd74b9d0494339770d82effec56d7",
+      "target_sha256": "4f42cfead80e356282e3ab96d635f49759ed8e1df4117941052cd2e00f95019d"
+    },
+    {
+      "file": "src/components/inspector/InspectorGate.tsx",
+      "status": "相同",
+      "source_sha256": "d442649c23f87fafc404256eaa49724186c23feb0543f0fceda3a772fbcc765e",
+      "target_sha256": "d442649c23f87fafc404256eaa49724186c23feb0543f0fceda3a772fbcc765e"
+    },
+    {
+      "file": "src/components/inspector/LinkedNoteEditor.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "c69fd341bf95a199f3a93bb7f30d72d952a31ef710ee97ad8b13b0723e6efff8"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.analysis.test.tsx",
+      "status": "不同",
+      "source_sha256": "26cdb1a09b860e415d2f7f896404bdb7fc0d93d45abe5bc16a50e346b8b9f02b",
+      "target_sha256": "aa12d840927bbda2fc258cc485d718b99585cacdff3f37f461bc9ed7bcc9b840"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.body-anchor.test.tsx",
+      "status": "对方缺少",
+      "source_sha256": "e46cf113fe34c2b7ac527907a73fea8ad7c7528e5c4f1c797538cf2005613250",
+      "target_sha256": null
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.create-confirm.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "763cb8799f5abcfef01fcd2923f681afcdd82236f0b2c6958b62f9cf1bf092b8"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.relation-fields.test.tsx",
+      "status": "不同",
+      "source_sha256": "7ae8479d5e839488470ce08f29eb34bae03df371589316da4297164eb0c17ce9",
+      "target_sha256": "72376cb12a66ccede708fc2d2afaba88f864986d702d247d7c6eff4f993537a9"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.select-existing.test.tsx",
+      "status": "不同",
+      "source_sha256": "216e8eba3eb840cdd3c7a73217945cb7026cb3bdc79e8e330d6a3bce2d18698d",
+      "target_sha256": "fcf1b47b82cc79d7625bce534779c7dbbe1d3261f6b874b9d9f1dad4c05a99ed"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.switch.test.tsx",
+      "status": "不同",
+      "source_sha256": "2081164da6ffe3dc3c663172809418fd818b56dd441f27652e157323ea456f0f",
+      "target_sha256": "90cb0766313baefdcc27e1cca4c0706d7f727fcd0b5c5677b6bd830465a303e9"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.tsx",
+      "status": "不同",
+      "source_sha256": "228a7e2b136eff420a19d86d0993ddb628822c23a8de90dc4dc1c384c26a8a9a",
+      "target_sha256": "caa864bc869611f73d14c5b2425235d5bf228491d4f4cb8d6ffffc5e549652a0"
+    },
+    {
+      "file": "src/components/inspector/ManualNotes.type.test.tsx",
+      "status": "不同",
+      "source_sha256": "076eb07bdf63b80a700a0f5e06d5c63bc3a363118f34435978d10dfc4e5ab286",
+      "target_sha256": "cc4d851f8c901763f513f6a7e84d8b568132496615b3c178f2b11a4b68655854"
+    },
+    {
+      "file": "src/components/inspector/NoteAppScopeSelect.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "535ee8d75b71e5553e8086c0e5ade5c331c77da704d6fd50260e94a9725c4a64"
+    },
+    {
+      "file": "src/components/inspector/NoteBodyAnchor.tsx",
+      "status": "不同",
+      "source_sha256": "37d6ec645952097b32d9e7870482cb86b8e2c05d46cced7fa8bee524ef36308d",
+      "target_sha256": "ad22370e01acd902b83df01fe50519b4c417d79993c005c697e292e5728c6e1e"
+    },
+    {
+      "file": "src/components/inspector/NoteCatalogue.tsx",
+      "status": "不同",
+      "source_sha256": "9036b29b263f2a0c60dad4e0cefc5de4747b778824d9cd6aa59bc4be7df7263d",
+      "target_sha256": "c6999f28e099e6c7aeb532364c85b5d73092483503f39892083a69bd59e17419"
+    },
+    {
+      "file": "src/components/inspector/NoteCategorySelect.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "ba3ac1ec275c8250bfee7d8046825d471c04c9ee73c67a8cfb92a9cf495c6343"
+    },
+    {
+      "file": "src/components/inspector/NoteCategorySelect.tsx",
+      "status": "不同",
+      "source_sha256": "19bc5795d4f4e8f3e23389119ae56a2bc951b33565f43d01a4b9e2230922673c",
+      "target_sha256": "3e0724a510c3175669e88589489d306ae00622c6a5dfff00259147b874bae04c"
+    },
+    {
+      "file": "src/components/inspector/NoteFilters.tsx",
+      "status": "不同",
+      "source_sha256": "2d82687c9ac9377dffae383c375d6f35033e31041db8352961a65ce8f81fc61f",
+      "target_sha256": "884dd75c1b780c8a219ad29cfe081754f8daf1e8ea83d7f781bb8e376cec1c0c"
+    },
+    {
+      "file": "src/components/inspector/NoteReferences.test.tsx",
+      "status": "不同",
+      "source_sha256": "16059908e144833f814f74d4e318b0f964d8d3ef8c254e9545f10a9466d9dcfc",
+      "target_sha256": "df2f0f538b44166718aac66bec628a38869a28bd1fcb89cdd366538b2e001ad2"
+    },
+    {
+      "file": "src/components/inspector/NoteReferences.tsx",
+      "status": "不同",
+      "source_sha256": "696f328ba15da0a4d5018fd4836dd77017c37538d329cd24a0a80cd67f1f3aca",
+      "target_sha256": "08a7dee467273938585a1bb9f0d05777011dc3d498627d1742b60fc738280c3e"
+    },
+    {
+      "file": "src/components/inspector/NoteSearchList.test.tsx",
+      "status": "不同",
+      "source_sha256": "544a93d27c9605514d3a54d0371d6cef2d11eeae872d171c1902cb71603824ca",
+      "target_sha256": "e6878369749a166dc3bd41542207101424e6b15a97c508ce4b6b77b2120bbd8d"
+    },
+    {
+      "file": "src/components/inspector/NoteSearchList.tsx",
+      "status": "不同",
+      "source_sha256": "c620edc000596041712c554788ce4f27e4544d885dcfa92af55a856864a1e4de",
+      "target_sha256": "5d21fee961ac910d76c42fc295ce9fecc3eb3c4ad23d7f66c1d88e6d34e808eb"
+    },
+    {
+      "file": "src/components/inspector/NoteTextarea.crlf.test.tsx",
+      "status": "不同",
+      "source_sha256": "95ca65ed2700bca5337508be91accd8613188753bd260c31a4bacab87cd0ec12",
+      "target_sha256": "9ba50760332bc4e63f22f371634dbbbe6d2099bfdbff928ef625400ca534dbc5"
+    },
+    {
+      "file": "src/components/inspector/NoteTextarea.test.tsx",
+      "status": "不同",
+      "source_sha256": "8714301cd52873c690fa6c9cc2f73a0642e4e7101742ce896fa08d8f504e19ef",
+      "target_sha256": "d6b136fd9cbf1beb4bc7d012d19ad4a8f5f3cd46fb2fb348bae0d6ada3246c16"
+    },
+    {
+      "file": "src/components/inspector/NoteTextarea.tsx",
+      "status": "不同",
+      "source_sha256": "a0d4168b7e4648d7764ae04ebe01dcff3c4cbb657d138269ed421b3a55262714",
+      "target_sha256": "4bb0f21da23317426f51845f06927dfc0df6feda9c6894f6bff2ce0ccee28575"
+    },
+    {
+      "file": "src/components/inspector/NoteUniquenessSelect.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "1754da1d0b605ace658eed6d2398e988c890c680da90f22f78be99640a41a5c4"
+    },
+    {
+      "file": "src/components/inspector/NoteUniquenessSelect.tsx",
+      "status": "不同",
+      "source_sha256": "046527a0540126e5ed4e3cc1d6ca8efd0a1d60acc021a2915d9380b6e29103e6",
+      "target_sha256": "93d6d4df384944379b77b374b2446d69025ea9f5e0863f8c3f5b79062fdfe1a4"
+    },
+    {
+      "file": "src/components/inspector/NoteVersionInput.tsx",
+      "status": "不同",
+      "source_sha256": "d2f87d62bdba08497b391de89f92dc1ce413023350ebf8237d4d1c5aabd5e060",
+      "target_sha256": "0a503439f66ea2e41a3f43d428bc98f5ee8bbc89dec4b9954b2bd4133a733c0e"
+    },
+    {
+      "file": "src/components/inspector/OriginSummary.tsx",
+      "status": "相同",
+      "source_sha256": "ea8f41347cd3d6d6262935eda1c9f903736fbdb2845c766ea1cdf76b7c9b96b0",
+      "target_sha256": "ea8f41347cd3d6d6262935eda1c9f903736fbdb2845c766ea1cdf76b7c9b96b0"
+    },
+    {
+      "file": "src/components/inspector/PriorityNotes.test.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "b3bfa9b77bedddf093057df19a9c328e31025c2a2e5bd983f433bf16de8ecb47"
+    },
+    {
+      "file": "src/components/inspector/PriorityNotes.tsx",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "d3585283965d3ffb0ec87133cc15a42916afac34b0ec3979562c59484543fa25"
+    },
+    {
+      "file": "src/components/inspector/ReadWriteInspector.tsx",
+      "status": "不同",
+      "source_sha256": "116d05e5bbe9295fbc09ef04910be78c5898e54efd622fcfca5d8949c50790ef",
+      "target_sha256": "6e3ecd8e0981703edc7272790ae3b59a1badbdb3837b179bd1d5f6f97155b814"
+    },
+    {
+      "file": "src/components/inspector/ReadWriteNarrative.tsx",
+      "status": "相同",
+      "source_sha256": "e897bdd07a86a4db24cd8f4aff3abd85501daf548b598a8e3a41c7670f746edc",
+      "target_sha256": "e897bdd07a86a4db24cd8f4aff3abd85501daf548b598a8e3a41c7670f746edc"
+    },
+    {
+      "file": "src/components/inspector/ReferenceNoteEditor.test.tsx",
+      "status": "对方缺少",
+      "source_sha256": "c2d205b6b3d10916e5ddfcec7d903d1b99c7b26e9fe5ad53d6f21558aba41abd",
+      "target_sha256": null
+    },
+    {
+      "file": "src/components/inspector/ReferenceNoteEditor.tsx",
+      "status": "对方缺少",
+      "source_sha256": "db208389f3f88a84faa04e210c6d21e7acdc4cdb4c794a599f7d74cb19e93e26",
+      "target_sha256": null
+    },
+    {
+      "file": "src/components/inspector/RelatedNotes.relation-fields.test.tsx",
+      "status": "不同",
+      "source_sha256": "f79989fbed78be05f7280661b76e3454f3a89e8fa32eb316bc79a4836484de2f",
+      "target_sha256": "c3366f4f9bece69feb3ed5ed92aeb0fa8542649a1417b4172a1ca6b4feb6699c"
+    },
+    {
+      "file": "src/components/inspector/RelatedNotes.relation-types.test.tsx",
+      "status": "不同",
+      "source_sha256": "68e1618cda6eaeaccf3e684a6d00258dd2687860d0c9bbdef1d91fc12a25cad1",
+      "target_sha256": "c9017b4f38269fd29b4cd5855e961adfa48db4983cfa144a8537ae83e927d0c7"
+    },
+    {
+      "file": "src/components/inspector/RelatedNotes.tsx",
+      "status": "不同",
+      "source_sha256": "fc26e465731f1f13797876da8ad6d59248c5c165d1722dcefba5fde5a392ef47",
+      "target_sha256": "75eb7036bb0ab01f68f2dfdde7e3e6e265fd83804b15a94e000ff605169ec787"
+    },
+    {
+      "file": "src/components/inspector/RichNoteEditor.test.tsx",
+      "status": "不同",
+      "source_sha256": "797dcfdc3d208afa17a46438e19c737e866e8b2a1ad33f48ef482dcdd2381281",
+      "target_sha256": "417ca8e33fd35f9a33016702149ac18a7434315911579f9deca73850ad23b98c"
+    },
+    {
+      "file": "src/components/inspector/RichNoteEditor.tsx",
+      "status": "不同",
+      "source_sha256": "63913315679f4587bc3d1a7cd97bd5191972cf80a054404353fee850946447a2",
+      "target_sha256": "ab161ddeea945bf2287aa39f1ba9ded1d2fe1cdcdacd2994439e5d6f3f1b6228"
+    },
+    {
+      "file": "src/components/inspector/SiteAnalysis.test.tsx",
+      "status": "不同",
+      "source_sha256": "7be64065e255379ab9b4b4c73815bc8241ea3446cec880811de0c68f98360280",
+      "target_sha256": "ac61bd8e039fb7e498bdf361e70bc9911007015e883c93bfee363f45a1a65c00"
+    },
+    {
+      "file": "src/components/inspector/SiteAnalysis.tsx",
+      "status": "不同",
+      "source_sha256": "ae73d3fbddee105ca82c477dcbb757b55631484328df73d59fe57b58ebf024de",
+      "target_sha256": "b557fc9d515f3c0967f1303214806ac79196ef909188dafe9d078cd1efb7fc5f"
+    },
+    {
+      "file": "src/components/inspector/SortableNotes.tsx",
+      "status": "不同",
+      "source_sha256": "405fb88f0e28331adcf539b99b24bb9d76e7508145799e083229c1db2ef6ab9e",
+      "target_sha256": "23f4e6381efa85700a0426db3810299109fbece91a829e1f9457eee86c0f02bd"
+    },
+    {
+      "file": "src/features/inspector/AGENTS.md",
+      "status": "不同",
+      "source_sha256": "9a19cdd89817172f2537c4cac07ef22de39b313017d2a98bb2af0e10ad390008",
+      "target_sha256": "5ae572c7b492778c3f74fd4524bf62d4013d22f0fc77db3c4cea8d054118e3e0"
+    },
+    {
+      "file": "src/features/inspector/ai-edit-lock.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "4301e5ab986eebc5c7655c9ce60413c6240d881d4d70979f5943921f415f5213"
+    },
+    {
+      "file": "src/features/inspector/ai-edit-lock.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "e4bdcd6b84ab5543f278ea1e2448f0485b345f018e7c8f0b224d80ec9ec5741e"
+    },
+    {
+      "file": "src/features/inspector/analysis-capacity.test.ts",
+      "status": "相同",
+      "source_sha256": "87da3671ca91cf4a6d7735830db790945f5ecbaafa00a91be8b3980b6977e7e0",
+      "target_sha256": "87da3671ca91cf4a6d7735830db790945f5ecbaafa00a91be8b3980b6977e7e0"
+    },
+    {
+      "file": "src/features/inspector/brand-inventory.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "03a6a67715b0f6b2e7ca413c3118e5c10f69b517e168c199f48d68de58a64d4e"
+    },
+    {
+      "file": "src/features/inspector/brand-inventory.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "6e52ed3fd1cf1fb248d07138c25de7b0d0f829dd24f4f7f59d16be419bc2722b"
+    },
+    {
+      "file": "src/features/inspector/build-identity.test.ts",
+      "status": "相同",
+      "source_sha256": "b8f0d27b4aee92024c1fff8722bbe69fae7044f10eaef1c51108653988687d03",
+      "target_sha256": "b8f0d27b4aee92024c1fff8722bbe69fae7044f10eaef1c51108653988687d03"
+    },
+    {
+      "file": "src/features/inspector/cct-notes.test.ts",
+      "status": "相同",
+      "source_sha256": "b923a39fbe169016a308dd72c5905948963bca74423c66d10ba35dfc1481fddb",
+      "target_sha256": "b923a39fbe169016a308dd72c5905948963bca74423c66d10ba35dfc1481fddb"
+    },
+    {
+      "file": "src/features/inspector/cct-notes.ts",
+      "status": "不同",
+      "source_sha256": "1db2ff2d7b42ab4ba7f783f16b7563b501103ac8bb812e8ca917129edef66ca2",
+      "target_sha256": "2f6898b85325c1cef6f618758ddce2825f4f7d884769413a988417c18d9e1a73"
+    },
+    {
+      "file": "src/features/inspector/conflict-prompt.ts",
+      "status": "不同",
+      "source_sha256": "5f8210705845cd08751674faf46c2e04f678ea9275ba824a7b60fd14f8962c56",
+      "target_sha256": "6db5706025ce20a538a0d16762b3d8fd90440be1f4362a3a695e2dec14c0c54e"
+    },
+    {
+      "file": "src/features/inspector/conflict-report.test.ts",
+      "status": "相同",
+      "source_sha256": "13306e6aeff86f51972a6042beeb034486fb189ec413ea326836648eac9cbd0b",
+      "target_sha256": "13306e6aeff86f51972a6042beeb034486fb189ec413ea326836648eac9cbd0b"
+    },
+    {
+      "file": "src/features/inspector/conflict-report.ts",
+      "status": "不同",
+      "source_sha256": "edcc9f2cc41084b1f8e299c09d1f3250ce4155a09c81203fa9d212e937a281ef",
+      "target_sha256": "412be63dfc5c70f64a060fe40eb62f838ad530a831403ccb149b15f8f18e4391"
+    },
+    {
+      "file": "src/features/inspector/corrections.test.ts",
+      "status": "不同",
+      "source_sha256": "c4fb21ce4de5e1cd955da73061aa08803cfaaf89c0a29724b799eea3e9cf464d",
+      "target_sha256": "f2d46734bf6f8ac0cb3a62131e4b73a77a5b2bfdd6b621639d15068d5c9a4510"
+    },
+    {
+      "file": "src/features/inspector/corrections.ts",
+      "status": "不同",
+      "source_sha256": "c5be18b776c09737db8588b6e14deddc59a63aa1fc57d6df4c2679dbbd3820a7",
+      "target_sha256": "21d155840534386988cbb413914098d48e44664de3b3d4e72d57e19ca0ea2146"
+    },
+    {
+      "file": "src/features/inspector/decode.ts",
+      "status": "相同",
+      "source_sha256": "26053c38d611e3534c201f527f9a220688e024e77f980b6cd733c8d2cccd4cad",
+      "target_sha256": "26053c38d611e3534c201f527f9a220688e024e77f980b6cd733c8d2cccd4cad"
+    },
+    {
+      "file": "src/features/inspector/event-guard.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "3c78587a03a85f6a45d537699b8a3604e4e1e1fbed24985d595042ad0f9d439b"
+    },
+    {
+      "file": "src/features/inspector/event-guard.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "2c0e84a8efc68d2169f7d284d0f83bccd42dac71ccbf8e7d4941162ba3e6b630"
+    },
+    {
+      "file": "src/features/inspector/inspect-dom.ts",
+      "status": "相同",
+      "source_sha256": "368d50b9bd38a345543dd8b4f70da4b3983ca0292b5ca55891b227bd2e2d4a5c",
+      "target_sha256": "368d50b9bd38a345543dd8b4f70da4b3983ca0292b5ca55891b227bd2e2d4a5c"
+    },
+    {
+      "file": "src/features/inspector/inspection-chunks.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "9ac59a7fcd5e8fcd213dc62bdcb35e1171e597b073c5838f02a1e342ffd80193"
+    },
+    {
+      "file": "src/features/inspector/inspection-chunks.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "b83f04ab66df0bfa572493d9b984277aba900319d44c61db2fa806e663b5f453"
+    },
+    {
+      "file": "src/features/inspector/legacy-match.test.ts",
+      "status": "相同",
+      "source_sha256": "457150d4435e739b1a536739c791f96dd3164d659ed749da30830f86515f0ba3",
+      "target_sha256": "457150d4435e739b1a536739c791f96dd3164d659ed749da30830f86515f0ba3"
+    },
+    {
+      "file": "src/features/inspector/legacy-match.ts",
+      "status": "相同",
+      "source_sha256": "dd67ec2d756020d2cfe43b9737b4604e5092573a12799b5eb3aa24f148b7927f",
+      "target_sha256": "dd67ec2d756020d2cfe43b9737b4604e5092573a12799b5eb3aa24f148b7927f"
+    },
+    {
+      "file": "src/features/inspector/live-index.ts",
+      "status": "相同",
+      "source_sha256": "2643c179c6243d4ac63fda0f387a03b782cea58bceeb42236552e1313423c1b1",
+      "target_sha256": "2643c179c6243d4ac63fda0f387a03b782cea58bceeb42236552e1313423c1b1"
+    },
+    {
+      "file": "src/features/inspector/logic-trace.ts",
+      "status": "相同",
+      "source_sha256": "58c1d90f882aa4d0d20651a1b0c0d8a33946cba1926bd33a5e13f7974b39e478",
+      "target_sha256": "58c1d90f882aa4d0d20651a1b0c0d8a33946cba1926bd33a5e13f7974b39e478"
+    },
+    {
+      "file": "src/features/inspector/note-app-scope.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "95c4b645ec63a44ce489e10bc3aff05c899f0da285e99a270bc3161bca3a2544"
+    },
+    {
+      "file": "src/features/inspector/note-body-anchor.test.ts",
+      "status": "不同",
+      "source_sha256": "b20ec80739650f0b00ee7cfd9388af3457bfeea1e70706c81a9426486e4fc008",
+      "target_sha256": "4b2dfacfe61b242d1f3a30fff9607a0c69ce3bcab67f99b9f3e3bd93b4b58459"
+    },
+    {
+      "file": "src/features/inspector/note-body-anchor.ts",
+      "status": "不同",
+      "source_sha256": "70cb2c63236e6585d983d9478d6f1ed6afb725e00f0e08764f4969681745581b",
+      "target_sha256": "f9d2d77e8bc64c3bccc05af93d6d40ddc996e5366e304247c35e255c1fc34bbe"
+    },
+    {
+      "file": "src/features/inspector/note-catalogue-query.test.ts",
+      "status": "不同",
+      "source_sha256": "8fbfc1cfba3dc09f5502860fadc4d838055e6bce215530569f80da06b40406f2",
+      "target_sha256": "5e86c41c55e7c8aa44d18d72e20a5c3cc737c30df909f3ed92a3112dd96b93ad"
+    },
+    {
+      "file": "src/features/inspector/note-catalogue.test.ts",
+      "status": "对方缺少",
+      "source_sha256": "64089253718180596c8028d50b48daa4fb0d0173887cc97c216f335a483ddf38",
+      "target_sha256": null
+    },
+    {
+      "file": "src/features/inspector/note-catalogue.ts",
+      "status": "不同",
+      "source_sha256": "36807ace6fbfb0cbc6f460247c2de914dd7e7b6d9d0a6b47c7d30adc8d93a2cf",
+      "target_sha256": "1ffcd71a064e141fb3d44ab5dd4193a76372ce2376cb77435585217050679aab"
+    },
+    {
+      "file": "src/features/inspector/note-category.test.ts",
+      "status": "不同",
+      "source_sha256": "a498beeae006ce82de1f75c3562cd9d7313de67cca6421f3b9b6c58d532b8248",
+      "target_sha256": "0f3cc584b0971137ad81bb1e2f733a5f8b0bf54da91d92c6aaf5740e27b44f2e"
+    },
+    {
+      "file": "src/features/inspector/note-category.ts",
+      "status": "不同",
+      "source_sha256": "070791a46a68133e78789dd0c3613fe2831b4912123559da6a49a1b6a98c7e30",
+      "target_sha256": "a0154dbd7ee991a27826d652546cc15449047073de2e61a887ddf111ea8b1afa"
+    },
+    {
+      "file": "src/features/inspector/note-colors.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "82bc6d097ea0f8c7c63eb278c114d114b2c47a6dd8e34d37e2939480c70974ed"
+    },
+    {
+      "file": "src/features/inspector/note-colors.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "ee5097c447850920e1df37ddb35a5f49d15688f4f5c9c0e8e4d3be7185f8dc00"
+    },
+    {
+      "file": "src/features/inspector/note-filters.test.ts",
+      "status": "不同",
+      "source_sha256": "214def819606a7ca71103b52c1932b69682eea0a5f89baf6e0f20ca69350db4c",
+      "target_sha256": "b8caef46cb591b098f656aab20ca7085bb36dbbee0cefa704b0d970f0764851e"
+    },
+    {
+      "file": "src/features/inspector/note-filters.ts",
+      "status": "不同",
+      "source_sha256": "ec9ee7174f1161974c3694b69b7de701754b420512b8460303f09fb17ffc7a2d",
+      "target_sha256": "9f1e232ca5197bcb8f4986e1f8f353280f6547cbace028d35493c8e86a99a7fb"
+    },
+    {
+      "file": "src/features/inspector/note-links.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "2f319ccd8bc02daf20c1e80ab003ad0f0259b851ec0ee1d91dbf6eeef79eb428"
+    },
+    {
+      "file": "src/features/inspector/note-links.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "c385c0aca5a9785649afb22379a21d26d52c0b489b9db1fd7f4df1291c5b71fc"
+    },
+    {
+      "file": "src/features/inspector/note-marks.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "09b2b56cbb5548c43270fb6f12b9150b488695cf502d8869711c768e5f00bf03"
+    },
+    {
+      "file": "src/features/inspector/note-marks.ts",
+      "status": "不同",
+      "source_sha256": "90cf5a39a7beb9941a9ea211e1e633110f330f1c3ef32a6c0e84a0bb4391ce89",
+      "target_sha256": "fcfcc0ffa513748e9dc6588c9aaf0c638028c6613c136fea4b302d15675856db"
+    },
+    {
+      "file": "src/features/inspector/note-order.test.ts",
+      "status": "不同",
+      "source_sha256": "1464911463f6155178ae38d3894a5248e08adb785e81edbaf0059be1a5cb589e",
+      "target_sha256": "2a2fd3c820f0cd81579f28b44304040ad6b75add4aa5d2407f83d34c82e5647b"
+    },
+    {
+      "file": "src/features/inspector/note-order.ts",
+      "status": "不同",
+      "source_sha256": "47401469b7eaf73dba88d1f40dc5169e3bf3439d56a79e09fb8242ef18b863d7",
+      "target_sha256": "08f9c0d1e94492b7bc42fd642a543f7078f73eeec3fcd5732d0a28cc5a9966ad"
+    },
+    {
+      "file": "src/features/inspector/note-references.test.ts",
+      "status": "不同",
+      "source_sha256": "81d83e0629e233ac31a715051c98b3212c895bdf8ec51f7823593dd61434522f",
+      "target_sha256": "ff370bf02e427434a458807f8d45c30e6e1d3d9bf7179a28e8de1b26461001ff"
+    },
+    {
+      "file": "src/features/inspector/note-references.ts",
+      "status": "不同",
+      "source_sha256": "f344da18144feb548fa66cef129a31ef36c6608fa76c0f28f8575a2d6e882628",
+      "target_sha256": "5df68cb38c525ef990e0c297d0f46d7ba6562956f39d27474e8b76137a7fc934"
+    },
+    {
+      "file": "src/features/inspector/note-relation-types.test.ts",
+      "status": "不同",
+      "source_sha256": "459286ea3353d0bbcd11f71f3afd359010c00bd7873d89de85ce4fae1876f88e",
+      "target_sha256": "ba16882a0850b4d46cdfb01296989653f32cde0fa48308f8671db9794fc3b2c3"
+    },
+    {
+      "file": "src/features/inspector/note-relation-types.ts",
+      "status": "不同",
+      "source_sha256": "547cefd22695f5e2fed9bae8964a5efe75e3a4bfffc38b208e46a474c58c57bf",
+      "target_sha256": "0a1f143a25fa9371e34f97ad161d019c9aa6344fb3d024240f4f6a0098bb3399"
+    },
+    {
+      "file": "src/features/inspector/note-uniqueness.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "44c6c675b6752c0adb1a5c5fde826abf7d9d57ffbfba8599d809daf3ada36b96"
+    },
+    {
+      "file": "src/features/inspector/notes-cache.test.ts",
+      "status": "不同",
+      "source_sha256": "6e405c9326f5065aa63ce3a6dcc5077e28134a347521d92c8baf5f0934b0dfdc",
+      "target_sha256": "5f907a298a2f17b90536939ef0b7b75e8ad9ced2296675eaf8039f1af4c163ba"
+    },
+    {
+      "file": "src/features/inspector/notes-cache.ts",
+      "status": "不同",
+      "source_sha256": "5a442ad0f723af14b72400bda6ec25efe3c9caf74bd8121e040c1e9a856bcd2f",
+      "target_sha256": "cbd870f4693e00109c55e113de1c72095429b77f1ea1c8f7bb6fd629f40112d4"
+    },
+    {
+      "file": "src/features/inspector/notes-transport.test.ts",
+      "status": "相同",
+      "source_sha256": "ac8a7a95961f3bc1086c27132a0f7f02533e3e6627d319205860cc0ffbb461b5",
+      "target_sha256": "ac8a7a95961f3bc1086c27132a0f7f02533e3e6627d319205860cc0ffbb461b5"
+    },
+    {
+      "file": "src/features/inspector/notes-transport.ts",
+      "status": "相同",
+      "source_sha256": "8f2d9dd9163e417cf59aa0767ad53dbb45bf225d9721cf2d2a4de6dea6e32397",
+      "target_sha256": "8f2d9dd9163e417cf59aa0767ad53dbb45bf225d9721cf2d2a4de6dea6e32397"
+    },
+    {
+      "file": "src/features/inspector/page-identity.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "8622e5500ea9f9b6f5a1f2595c6c3cf409917ec592ec6038dcc352f6228554df"
+    },
+    {
+      "file": "src/features/inspector/page-identity.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "f414bc4689eee61a0396f42b24b646e671054c38315753926c14668f267365dc"
+    },
+    {
+      "file": "src/features/inspector/page-key.test.ts",
+      "status": "对方缺少",
+      "source_sha256": "f08f98234c47e457658d15258899509973d28049b0af21db5dca523527e1dc27",
+      "target_sha256": null
+    },
+    {
+      "file": "src/features/inspector/panel-bounds.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "28bf4a79493fed0e4b16deff33dff98e4954409f412838c012932dd0c3ec80e8"
+    },
+    {
+      "file": "src/features/inspector/panel-bounds.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "cc19ee21f05e17aa4642d0ad62db7b49ac605e3de405ed76475209a4d2f5b075"
+    },
+    {
+      "file": "src/features/inspector/position-bindings.test.ts",
+      "status": "不同",
+      "source_sha256": "b9a169138405b23f59253e04639f21ae982e3874a3a92131329c63cec85e1536",
+      "target_sha256": "f3790897cec5c0fc359c35a7022d4796e24b2e270b0872c4aa3df2a007d1d208"
+    },
+    {
+      "file": "src/features/inspector/position-bindings.ts",
+      "status": "不同",
+      "source_sha256": "32b14bd2c237720edd6822e110fa8ad84fa575936958730dfe153dd0a8be1ab2",
+      "target_sha256": "01eebeeac8f7884847b43a2757205634ce8ea4ee4006b2610d3eca9ac3f56726"
+    },
+    {
+      "file": "src/features/inspector/project-scope.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "3636ee31fbd9c105da8cac3a6bd333e3c58852ea7554d6eb626557e5147d9e47"
+    },
+    {
+      "file": "src/features/inspector/provenance.ts",
+      "status": "相同",
+      "source_sha256": "8616c09f552407be59f5f319287b6e4b08fe4283763e4abacc756f584f9db796",
+      "target_sha256": "8616c09f552407be59f5f319287b6e4b08fe4283763e4abacc756f584f9db796"
+    },
+    {
+      "file": "src/features/inspector/recorder-browse.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "afebc87a435409f35c826c4bf1386c203963bb03c0fd774848a48621b5ec7c66"
+    },
+    {
+      "file": "src/features/inspector/recorder.ts",
+      "status": "不同",
+      "source_sha256": "1814b6eda18cc2f6dd560739752be33b2711321c35d19d7972fc6627c40ea5d6",
+      "target_sha256": "2d1ddf24f4d4843b86c8ed1f091fb928198155b1ea3d834767fd672f1071906c"
+    },
+    {
+      "file": "src/features/inspector/rich-note.copy.test.ts",
+      "status": "不同",
+      "source_sha256": "bd1105c9866233dc17e9a198bbc8879e3e7d013a61f787cf73e8bf218e94f890",
+      "target_sha256": "1c8137ff478781ecac63cb84893dd3a94f0a9d8169a5e8948d99caf36ddec308"
+    },
+    {
+      "file": "src/features/inspector/rich-note.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "8c3122cbd981c8a6ffc6b34dcc3d4693deda89b94ed201a7153702f72b33226e"
+    },
+    {
+      "file": "src/features/inspector/rich-note.ts",
+      "status": "不同",
+      "source_sha256": "80d3f3c789420ec48a69f6ac2264fe865debf20d9b07fc3cc46504eeb9888d69",
+      "target_sha256": "f619b60493309d6a12d04e87ab00d628b7da730e3ee36b9132a94b60ea38da6d"
+    },
+    {
+      "file": "src/features/inspector/route-inventory.test.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "56ebb5879d45d783f28844f90fb1bf83b80f7fa6b6215991a9418ce949ebe0f9"
+    },
+    {
+      "file": "src/features/inspector/route-inventory.ts",
+      "status": "仅对方有",
+      "source_sha256": null,
+      "target_sha256": "a2bee49384fb22472473f41adc3bdf419ef335a822c18dd5f091e560ebaad829"
+    },
+    {
+      "file": "src/features/inspector/route-key.test.ts",
+      "status": "相同",
+      "source_sha256": "2cd68340157a391a3f9fb3bc96d360314e75d3a22adb68f087390e0318741be1",
+      "target_sha256": "2cd68340157a391a3f9fb3bc96d360314e75d3a22adb68f087390e0318741be1"
+    },
+    {
+      "file": "src/features/inspector/route-key.ts",
+      "status": "不同",
+      "source_sha256": "46605ff011ce46f8a8607bf50e6399900f604cdca21b1f887e4e143bd60465a2",
+      "target_sha256": "76b08c6155ddde75b8e0cf747fefad2816bac51bd71ef2b27929057c848fde2a"
+    },
+    {
+      "file": "src/features/inspector/sensortower.test.ts",
+      "status": "对方缺少",
+      "source_sha256": "c2af10224e4c816a3db3c25db4328cb5e3156868c3de43075e974966aceae2a1",
+      "target_sha256": null
+    },
+    {
+      "file": "src/features/inspector/site-analysis.test.ts",
+      "status": "不同",
+      "source_sha256": "af17caa28cb8ed8201b056d91c6b40afff33f7783e6c6f6207130c9f49415f4b",
+      "target_sha256": "c2cd1fb0e0a0d9f519fbdb061fc0f5b0217bdb951ceb62ac5c1bad3ea8c43229"
+    },
+    {
+      "file": "src/features/inspector/site-analysis.ts",
+      "status": "不同",
+      "source_sha256": "6d241928f3becab3ae06470750eb7575424c93653583dfaf2fc8e5a7cdfb7a50",
+      "target_sha256": "f7f5c2b4afc9833597ba76955da8db514ffaa7be3cf4b70f99f629d6ffd2a08f"
+    },
+    {
+      "file": "src/features/inspector/site-evidence.ts",
+      "status": "不同",
+      "source_sha256": "a94060322fa0d70befaaf6635ada7065d5ec42561dccbaad77b144c6bdaca977",
+      "target_sha256": "d7f5a0362e78c7c3a4cb17045d27d009789b05201863210eb93525b0a3703e86"
+    },
+    {
+      "file": "src/features/inspector/slot-key.test.ts",
+      "status": "相同",
+      "source_sha256": "af2eea77cb7f9a2cb53ad08e166a6fd04d711095b61f4f0f8a705647126f9117",
+      "target_sha256": "af2eea77cb7f9a2cb53ad08e166a6fd04d711095b61f4f0f8a705647126f9117"
+    },
+    {
+      "file": "src/features/inspector/source-evidence.test.ts",
+      "status": "不同",
+      "source_sha256": "7eb8ad4f70a8f1842055692f622406f5d661fc57d2dfdf2ee60bdea463c63017",
+      "target_sha256": "5a799155f23265274011ffdf2f2c3a69884d5bc1ee16893fb5ab08685e1a7965"
+    },
+    {
+      "file": "src/features/inspector/source-evidence.ts",
+      "status": "不同",
+      "source_sha256": "58700b395ebb7a90973700bfd2273fd2109c2c9e373d9be762de3d5202775bda",
+      "target_sha256": "187726e810f542e567ebd522f8316f70e147be1277705e7a531f9f2f29c22949"
+    },
+    {
+      "file": "src/features/inspector/source-notes-shift.test.ts",
+      "status": "相同",
+      "source_sha256": "0c2522b597d0cb400d3aff81d724e0a87b33ff3c4c1968c687d8759c79d99b1c",
+      "target_sha256": "0c2522b597d0cb400d3aff81d724e0a87b33ff3c4c1968c687d8759c79d99b1c"
+    },
+    {
+      "file": "src/features/inspector/source-notes.test.ts",
+      "status": "相同",
+      "source_sha256": "1cf16329c69ea492609664acc73fd4aa4689f5abb14f6ef8de53aadcdb12a36a",
+      "target_sha256": "1cf16329c69ea492609664acc73fd4aa4689f5abb14f6ef8de53aadcdb12a36a"
+    },
+    {
+      "file": "src/features/inspector/source-notes.ts",
+      "status": "不同",
+      "source_sha256": "f0d911f9998651cce203712992b6dc744264645c946a4bf8879858879859ad44",
+      "target_sha256": "be2831e7964f47e429ec9d9ba67cbd9c56a065cd9fa336c2771cefb27ad3b55b"
+    },
+    {
+      "file": "src/features/inspector/stable-anchor.test.ts",
+      "status": "相同",
+      "source_sha256": "779261b6220863b2f4470e6d9b80992f6ad1d2e5d568f2e9b7ea97511248d8b6",
+      "target_sha256": "779261b6220863b2f4470e6d9b80992f6ad1d2e5d568f2e9b7ea97511248d8b6"
+    },
+    {
+      "file": "src/features/inspector/static-note.test.ts",
+      "status": "对方缺少",
+      "source_sha256": "1828d5ddd5641595203ddf0cbc496a3ae6cce16ddf4802a0d3dd00d548f8524c",
+      "target_sha256": null
+    },
+    {
+      "file": "src/features/inspector/static-note.ts",
+      "status": "对方缺少",
+      "source_sha256": "97e595db859b26c6bb505816e761820cc4956e7e912a65846bd9323756a1ceed",
+      "target_sha256": null
+    },
+    {
+      "file": "src/features/inspector/unified-key.test.tsx",
+      "status": "相同",
+      "source_sha256": "1e18dea8a01454c0f60f286ef6a5a0b6cda15d1ed6ad7eb79e34a653af69b5a3",
+      "target_sha256": "1e18dea8a01454c0f60f286ef6a5a0b6cda15d1ed6ad7eb79e34a653af69b5a3"
+    },
+    {
+      "file": "src/features/inspector/visible-identity.test.tsx",
+      "status": "相同",
+      "source_sha256": "b72a27386849296826188bc4c7a83d1a949f7b5915ed0d98aae4f4b94de94ca6",
+      "target_sha256": "b72a27386849296826188bc4c7a83d1a949f7b5915ed0d98aae4f4b94de94ca6"
+    },
+    {
+      "file": "src/features/inspector/visible-scope.test.tsx",
+      "status": "不同",
+      "source_sha256": "6ab6eac087e52a61bfdbc6db8a438cefc33499465924ac67701e664829125641",
+      "target_sha256": "d257a9d64e221f51f9f47ebd6f17a05371ae5638f6b1cb9931298c5b27c9c97f"
+    }
+  ]
+}

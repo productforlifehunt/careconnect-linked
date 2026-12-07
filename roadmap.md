@@ -1,3 +1,8 @@
+## Current request: Full inspector parity handoff to Remix (2026-12-07)
+- [x] Read target snapshot 01ef04f5 and source 7329407f; compare all 136 direct files across both inspector directories and inspect editor, popup, relation, service and style differences.
+- [x] Deliver the complete display/operation merge checklist, target-specific parameter adaptation and itemized browser acceptance; source regressions 39/39 passed.
+- [ ] Target changes and end-to-end acceptance require execution in the target project's chat; cross-project snapshots are read-only. Target/Draftbit runtime and revision unverified.
+
 ## Current request: Static note visibility and person task audit (2026-12-07)
 - [ ] Recognize paired % around complete static sentences/paragraphs; hide/show without changing stored content, colors or references.
 - [ ] Keep body up/down scroll controls visible; verify plain/rich/popup views in the browser and run relevant tests.
