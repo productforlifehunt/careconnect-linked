@@ -1,0 +1,13 @@
+{
+ "id": "2216",
+ "title": "任务页 · 任务信息卡片列表",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n完成任务[读取父级 CCT204，Task finish status (a66)=b56]\n标题[读取 CCT204 Title (a55)，加删除线]\n完成图标[读取 CCT204 a66；点击图标或标题恢复 a66=b55、Task completed at (a64)=空串]\n删除[管理员或创建者删除当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:484",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

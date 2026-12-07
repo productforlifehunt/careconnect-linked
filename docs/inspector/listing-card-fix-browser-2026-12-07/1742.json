@@ -1,0 +1,13 @@
+{
+ "id": "1742",
+ "title": "成员群组页 · 子群组信息卡片",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)]\n描述[读取 CCT201 Description (a56)]\n颜色[读取 CCT201 Color (a57)]\n成员[经 REL225 读取当前子组的用户]\n删除[删除 cat.id 对应的 CCT201]\n新增[打开创建弹窗；写入 CCT201 a55/a56/a57，并通过 REL224 关联当前群组 CCT199]\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx:74",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

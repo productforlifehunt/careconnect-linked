@@ -1,0 +1,13 @@
+{
+ "id": "3242",
+ "title": "公告列表 · 公告条目详情",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n公告[经 REL226 读取当前群组 CCT202，Type (a55)=b56]\n发布者[读取父级 author.full_name；空值显示空白]\n发布时间[读取 CCT202 创建时间]\n定时发布时间[读取 CCT202 Scheduled at (a59)，排期时显示]\n标题[读取 CCT202 Title (a56)，非空显示]\n正文[读取 CCT202 Content (a57)]\n排期提示[固定文案“已排期，将于”“发布（仅你可见）”，无数据读写]\n调用 src/components/care-circle/tabs/AnnouncementsTab.tsx:85",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

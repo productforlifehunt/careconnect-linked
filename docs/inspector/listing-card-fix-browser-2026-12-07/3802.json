@@ -1,0 +1,13 @@
+{
+ "id": "3802",
+ "title": "内容中心 · 文章分类卡片",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n标题[读取 src/data/hub-articles.ts 的 HUB_ARTICLES.title，按界面语言选值]\n摘要[读取 HUB_ARTICLES.body 的首段]\n阅读时间[读取 HUB_ARTICLES.minutes]\n分类[读取父级 subcategories 的 labelZh/label]\n筛选[页面状态：hub=category、sub 匹配选中分类；标题或摘要包含搜索词]\n分类按钮[更新页面 activeSubcategory]\n点击文章[跳转 basePath/文章key]\n调用 src/components/challenged/ContentHub.tsx:53、201",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

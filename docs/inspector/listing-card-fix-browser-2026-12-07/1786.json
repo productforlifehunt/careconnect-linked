@@ -1,0 +1,13 @@
+{
+ "id": "1786",
+ "title": "成员标签页 · 成员数与头像文字",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n成员总数[读取当前群组 REL223 的成员数；加载中显示“—”]\n头像[读取当前App CCT151 a99；空值取群组显示名或App用户名首字，再空为“?”]\n姓名[读取 REL223 成员显示名 (a55)，空值取App用户名，见 #12077；再空为“未填姓名”]\n邮箱[读取 WordPress Users email；空值显示空白]\n身份[读取 REL223 成员类型 (a56)：b56拥有者、b57管理员；成员角色 (a57) 含 b56显示被护理者；其余显示成员]\n操作[父级角色变更或删除对应 REL223]\n调用 src/components/care-circle/tabs/MembersTab.tsx:35",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

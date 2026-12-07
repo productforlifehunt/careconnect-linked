@@ -1,0 +1,13 @@
+{
+ "id": "1447",
+ "title": "护理群组首页 · 最新动态列表 #1447",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n动态[经 REL226 读取当前群组 CCT202，显示父级 allPosts 前5条]\n作者[读取父级 author.full_name；空值显示“成员”]\n头像字[读取作者姓名首字；空值“?”]\n类型[读取 CCT202 Type (a55)：b55讨论、b56公告、b57祝福]\n日期[读取 CCT202 创建时间]\n标题[读取 CCT202 Title (a56)，非空才显示]\n正文[读取 CCT202 Content (a57)]\n评论[读取 REL229 关联的 CCT141]\n编辑、删除、置顶[当前作者或管理员操作对应动态；置顶写 CCT202 a58]\n调用 src/components/care-circle/tabs/HomeTab.tsx:143",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

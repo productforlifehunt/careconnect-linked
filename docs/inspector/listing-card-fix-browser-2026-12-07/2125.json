@@ -1,0 +1,13 @@
+{
+ "id": "2125",
+ "title": "任务列表 · 任务详情卡片内容",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n任务[读取父级 CCT204，Task finish status (a66)=b55]\n标题[读取 CCT204 Title (a55)]\n描述[读取 CCT204 Description (a56)，非空显示]\n日期[读取 CCT204 Date of the task (a61)]\n开始时间[读取 CCT204 Task start time (a62)]\n结束时间[读取 CCT204 Task end time (a63)]\n地点[读取 CCT204 Location (a59)]\n需要人数[读取 CCT204 People needed (a58)，大于0显示]\n类型[读取 CCT204 Task type (a57)]\n分配回应[读取 REL232 a55，并在父级成员表匹配姓名；空值“未填姓名”]\n照片[读取 CCT204 Photo (a60)，经 WordPress 媒体库解析]\n帮助状态[读取 CCT204 Task help status (a65)]\n完成切换[写 CCT204 a66=b56、Task completed at (a64)=当前时间；恢复写 b55、空时间]\n接受/拒绝[更新当前用户 REL232 a55]\n编辑/删除[管理员或创建者操作当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:386",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

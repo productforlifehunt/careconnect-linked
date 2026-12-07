@@ -1,0 +1,13 @@
+{
+ "id": "739",
+ "title": "可见性选择器 · 选项名称标签",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n姓名[读取父级 members 的 REL223 成员显示名 (a55)，空值取当前App CCT151 用户名，见 #12077；再空为“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字]\n勾选[读取 value 的允许或排除用户ID]\n点击[更新页面 value，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:146",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

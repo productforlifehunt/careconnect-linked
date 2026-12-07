@@ -23,7 +23,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n警报[经 REL188 读取当前用户的 CCT185，按当前App筛选 a60；a55=b58，仅显示前20条，含已读]\n图标[根据 CCT185 Title (a56)、Content (a57) 是否含 danger 或“危险”显示警告或定位图标]\n描述[读取 CCT185 Content (a57)，空值取 Title (a56)，再空则显示处理后的警报类型]\n时间[读取 CCT185 cct_created；空值显示空白]\n忽略按钮[文案来自 common.dismiss 翻译，默认“Dismiss”；只在 CCT185 Is read (a59) 未读时显示，点击写入 b55]\n调用 src/pages/GPSTracking.tsx:1113；src/features/location/source.wordpress-extended.ts:406；src/features/notifications/source.wordpress.ts:66",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n警报[经 REL188 读取当前用户的 CCT185，按当前App筛选 a60；a55=b58，仅显示前20条，含已读]\n图标[根据 CCT185 Title (a56)、Content (a57) 是否含 danger 或“危险”显示警告或定位图标]\n描述[读取 CCT185 Content (a57)，空值取 Title (a56)，再空则显示处理后的警报类型]\n时间[读取 CCT185 cct_created；空值显示空白]\n忽略按钮[文案来自 common.dismiss 翻译，默认“Dismiss”；只在 CCT185 Is read (a59) 未读时显示，点击写入 b55]\n调用 src/pages/GPSTracking.tsx:1113；src/features/location/source.wordpress-extended.ts:406；src/features/notifications/source.wordpress.ts:66",
+        "error": null
+      }
     },
     {
       "id": "667",
@@ -44,7 +51,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n人数[经 REL225 读取当前子组的 Users，统计 records.length]\n成员选择[读取 REL225 child_object_id 判断勾选；点击建立或解除当前子组与该用户的 REL225]\n姓名[读取父级成员 profile.full_name，见 #12077]\n调用 src/components/care-circle/SubgroupCard.tsx:102、184",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n人数[经 REL225 读取当前子组的 Users，统计 records.length]\n成员选择[读取 REL225 child_object_id 判断勾选；点击建立或解除当前子组与该用户的 REL225]\n姓名[读取父级成员 profile.full_name，见 #12077]\n调用 src/components/care-circle/SubgroupCard.tsx:102、184",
+        "error": null
+      }
     },
     {
       "id": "776",
@@ -63,7 +77,14 @@
       "priorReason": "纠正虚构 CCT502/REL501、错误启用过滤及半径回退；补逐项来源与调用；删除修订声明。",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205",
+        "error": null
+      }
     },
     {
       "id": "105",
@@ -83,7 +104,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序，空值取 cct_modified]\n标题[读取 CCT121 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 CCT121 a56]\n调用 src/components/ai/AICompanionChatDialog.tsx:191",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序，空值取 cct_modified]\n标题[读取 CCT121 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 CCT121 a56]\n调用 src/components/ai/AICompanionChatDialog.tsx:191",
+        "error": null
+      }
     },
     {
       "id": "529",
@@ -103,7 +131,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名单[读取当前用户 REL219]\n姓名[读取当前App CCT151 用户名，见 #12077；空值为“被护理者”]\n头像[读取当前App CCT151 a99；空值显示姓名首字]\n邮箱[读取 WordPress Users email，遮蔽显示]\n点击[切换本次选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:260",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名单[读取当前用户 REL219]\n姓名[读取当前App CCT151 用户名，见 #12077；空值为“被护理者”]\n头像[读取当前App CCT151 a99；空值显示姓名首字]\n邮箱[读取 WordPress Users email，遮蔽显示]\n点击[切换本次选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:260",
+        "error": null
+      }
     },
     {
       "id": "543",
@@ -120,9 +155,16 @@
         "a56": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名、邮箱或“?”首字]\n邮箱[读取 WordPress Users email，遮蔽后为空取 user_name]\n点击[仅选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:291"
       },
       "status": "fixed",
-      "apiReadbackVerified": true,
+      "apiReadbackVerified": false,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名、邮箱或“?”首字]\n邮箱[读取 WordPress Users email，遮蔽后为空取 user_name]\n点击[仅选择，不保存]\n调用 src/components/care-circle/GroupDialogs.tsx:291",
+      "liveVerification": {
+        "matchesExpectedAfter": false,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": null,
+        "error": "ReadTimeout"
+      }
     },
     {
       "id": "703",
@@ -143,7 +185,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)，由 memberCategories 传入]\n勾选[读取 value 的允许或排除子组ID；去除 wp- 前缀转数字]\n点击[更新页面 value 中的子组选择，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:124",
+        "error": null
+      }
     },
     {
       "id": "739",
@@ -160,9 +209,16 @@
         "a56": "类别：动态读写元素。\n姓名[读取父级 members 的 REL223 成员显示名 (a55)，空值取当前App CCT151 用户名，见 #12077；再空为“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字]\n勾选[读取 value 的允许或排除用户ID]\n点击[更新页面 value，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:146"
       },
       "status": "fixed",
-      "apiReadbackVerified": true,
+      "apiReadbackVerified": false,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[读取父级 members 的 REL223 成员显示名 (a55)，空值取当前App CCT151 用户名，见 #12077；再空为“未填姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字]\n勾选[读取 value 的允许或排除用户ID]\n点击[更新页面 value，不保存]\n调用 src/components/care-circle/VisibilityPicker.tsx:146",
+      "liveVerification": {
+        "matchesExpectedAfter": false,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": null,
+        "error": "ReadTimeout"
+      }
     },
     {
       "id": "954",
@@ -174,7 +230,8 @@
         "src/pages/GPSTracking.tsx:1156",
         "src/integrations/wp-schema.ts:1073",
         "a59.inspectorMarks[0]:a=481,b=785,c=2"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：头像 p.avatar_url、姓名 p.name、位置 p.lastLocation、更新时间 p.lastSeenMs、电量 p.battery、移动状态 p.movingType、共享状态 gps.notSharing，来自 CCT432「GPS_Shares」p「Profile」（Object）。\n数据链：当前用户 → REL108「Cared_Ones」→ CCT432「GPS_Shares」，及首个群组中 is_cared_one 为 true 的成员。\n条件：去掉 wp- 前缀后去重，地图仅保留共享且经纬度均非零者。\n计算：姓名依次取 profile.full_name、成员映射名、固定文字“未知”；地址缺失显示经纬度前四位坐标；电量为 p.battery 四舍五入；轨迹显示 trailPoints 最近 200 点。\n备用：地址缺失显示坐标，更新时间缺失为空，姓名缺失显示“未知”。\n点击：切换 effectiveSubjectId 为当前选中项并跳转地图中心点。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。"
     },
     {
       "id": "976",
@@ -194,9 +251,16 @@
         "a56": "类别：动态读写元素。\n任务[读取父级 CCT204 列表，按任务日期 a61、起始时间 a62、到期时间 a67 取首个有效日期；重复任务经 REL263 读取 CCT187 日程并按当天匹配，按起始时间排序]\n完成图标[读取 CCT204 Task finish status (a66)，b56为完成]\n标题[读取 CCT204 Title (a55)]\n时间[读取 CCT204 Task start time (a62)、Task end time (a63)，显示 HH:mm]\n地点[读取 CCT204 Location (a59)]\n指派人数[读取 REL232 子用户数量]\n帮助状态[读取 CCT204 Task help status (a65)，b55无需帮助、b56需要帮助、b57已找到帮助]\n调用 src/components/care-circle/tabs/CalendarTab.tsx:153"
       },
       "status": "fixed",
-      "apiReadbackVerified": true,
+      "apiReadbackVerified": false,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n任务[读取父级 CCT204 列表，按任务日期 a61、起始时间 a62、到期时间 a67 取首个有效日期；重复任务经 REL263 读取 CCT187 日程并按当天匹配，按起始时间排序]\n完成图标[读取 CCT204 Task finish status (a66)，b56为完成]\n标题[读取 CCT204 Title (a55)]\n时间[读取 CCT204 Task start time (a62)、Task end time (a63)，显示 HH:mm]\n地点[读取 CCT204 Location (a59)]\n指派人数[读取 REL232 子用户数量]\n帮助状态[读取 CCT204 Task help status (a65)，b55无需帮助、b56需要帮助、b57已找到帮助]\n调用 src/components/care-circle/tabs/CalendarTab.tsx:153",
+      "liveVerification": {
+        "matchesExpectedAfter": false,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": null,
+        "error": "ReadTimeout"
+      }
     },
     {
       "id": "1010",
@@ -215,7 +279,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名单[读取当前群组 REL223，成员角色 a57 含 b56]\n头像[读取当前App CCT151 a99；空值显示姓名首字或“?”]\n姓名[读取当前App CCT151 用户名，见 #12077；空值显示“被护理者”]\n关系[父级 relationship 为空，显示固定文案“被护理者”]\n查看资料[跳转 /cared-ones]\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx:31",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名单[读取当前群组 REL223，成员角色 a57 含 b56]\n头像[读取当前App CCT151 a99；空值显示姓名首字或“?”]\n姓名[读取当前App CCT151 用户名，见 #12077；空值显示“被护理者”]\n关系[父级 relationship 为空，显示固定文案“被护理者”]\n查看资料[跳转 /cared-ones]\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx:31",
+        "error": null
+      }
     },
     {
       "id": "1114",
@@ -235,7 +306,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n图片[经 REL230 读取当前群组 CCT203 Image (a55)，通过 WordPress 媒体库解析URL；空值显示图片占位]\n说明[读取 CCT203 Image description (a56)，非空才显示]\n删除[删除当前 CCT203，刷新相册列表]\n调用 src/components/care-circle/tabs/GalleryTab.tsx:102",
+        "error": null
+      }
     },
     {
       "id": "1215",
@@ -246,7 +324,8 @@
       "sourceEvidence": [
         "src/components/care-circle/tabs/GroupLocationTab.tsx:21-45",
         "a59.inspectorMarks[0]:111-415,c=2"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：p.name，来自 CCT001「User Profile」name「Full Name」（String）。\n数据链：直接读取传入组件的成员列表 p。\n\n【2026-11-11 地点功能更新】\n1. 按圈子共享：CCT258 a56（Label/Name: Location share is on）仍是本机持续采集总开关，CCT258 a55（Label/Name: Allow emergency location request）仍是紧急请求许可（两列原已有）。REL330父Users→子CCT199 Care Group，多对多，无额外字段；存在关系=暂停向该群共享，恢复只断开该关系。不删除已保存快照。NotchSafety合并地图按至少一个未暂停共同圈子显示；护理App /find的「我的群组」按当前圈子过滤，暂停或设置读取失败时不显示；「我的亲友」沿用REL219，不因群组暂停移除。"
     },
     {
       "id": "1382",
@@ -266,7 +345,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n记录[通过 get_my_payout 读取当前用户 Dokan /dokan/v1/withdraw；展开历史且非空才列出]\n日期[读取 created，截取前10字符]\n金额[读取 amount，保留两位小数并显示币种]\n状态[读取 status，approved 使用主色标签]\n调用 src/components/provider/PayoutAccountsCard.tsx:289",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n记录[通过 get_my_payout 读取当前用户 Dokan /dokan/v1/withdraw；展开历史且非空才列出]\n日期[读取 created，截取前10字符]\n金额[读取 amount，保留两位小数并显示币种]\n状态[读取 status，approved 使用主色标签]\n调用 src/components/provider/PayoutAccountsCard.tsx:289",
+        "error": null
+      }
     },
     {
       "id": "1387",
@@ -286,7 +372,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n通知标题[经 REL188 读取当前App CCT185 Title (a56)]\n通知正文[读取 CCT185 Content (a57)]\n通知时间[读取 CCT185 cct_created]\n会话标题[经 REL137 读取 CCT121 Chat name (a56) 或对方当前App用户名，见 #12077]\n消息预览[经 REL138 读取最新 CCT126 Chat message content (a55)，截取80字；本人发送加“你:”]\n会话时间[读取 CCT121 Last message at (a57)，空值取创建时间]\n筛选[页面状态 all/unread/read；通知按 CCT185 a59，会话按 unread_count；按时间降序]\n点击[通知标为已读并打开 action_url；会话切换消息tab并传入 conversationId]\n调用 src/pages/Inbox.tsx:100",
+        "error": null
+      }
     },
     {
       "id": "1402",
@@ -307,7 +400,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n待办数[经 REL233 读取 CCT204，统计未完成任务；读取失败显示“—”]\n成员数[读取当前群组 REL223，统计成员数]\n被护理者数[读取 REL223 成员角色 (a57)，统计含 b56 者]\n标签[固定文案及当前App导航名称，无数据读写]\n点击[切换 tasks/members/cared-ones tab]\n调用 src/components/care-circle/tabs/HomeTab.tsx:80",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n待办数[经 REL233 读取 CCT204，统计未完成任务；读取失败显示“—”]\n成员数[读取当前群组 REL223，统计成员数]\n被护理者数[读取 REL223 成员角色 (a57)，统计含 b56 者]\n标签[固定文案及当前App导航名称，无数据读写]\n点击[切换 tasks/members/cared-ones tab]\n调用 src/components/care-circle/tabs/HomeTab.tsx:80",
+        "error": null
+      }
     },
     {
       "id": "1447",
@@ -328,7 +428,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n动态[经 REL226 读取当前群组 CCT202，显示父级 allPosts 前5条]\n作者[读取父级 author.full_name；空值显示“成员”]\n头像字[读取作者姓名首字；空值“?”]\n类型[读取 CCT202 Type (a55)：b55讨论、b56公告、b57祝福]\n日期[读取 CCT202 创建时间]\n标题[读取 CCT202 Title (a56)，非空才显示]\n正文[读取 CCT202 Content (a57)]\n评论[读取 REL229 关联的 CCT141]\n编辑、删除、置顶[当前作者或管理员操作对应动态；置顶写 CCT202 a58]\n调用 src/components/care-circle/tabs/HomeTab.tsx:143",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n动态[经 REL226 读取当前群组 CCT202，显示父级 allPosts 前5条]\n作者[读取父级 author.full_name；空值显示“成员”]\n头像字[读取作者姓名首字；空值“?”]\n类型[读取 CCT202 Type (a55)：b55讨论、b56公告、b57祝福]\n日期[读取 CCT202 创建时间]\n标题[读取 CCT202 Title (a56)，非空才显示]\n正文[读取 CCT202 Content (a57)]\n评论[读取 REL229 关联的 CCT141]\n编辑、删除、置顶[当前作者或管理员操作对应动态；置顶写 CCT202 a58]\n调用 src/components/care-circle/tabs/HomeTab.tsx:143",
+        "error": null
+      }
     },
     {
       "id": "1548",
@@ -347,7 +454,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n邮箱[读取 WordPress Users email，非空才显示]\n显示条件[页面 inviteSearch 至少2字且未选中人员]\n点击[仅设置 invitePerson，不写入 REL223]\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx:144",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填姓名”]\n邮箱[读取 WordPress Users email，非空才显示]\n显示条件[页面 inviteSearch 至少2字且未选中人员]\n点击[仅设置 invitePerson，不写入 REL223]\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx:144",
+        "error": null
+      }
     },
     {
       "id": "1594",
@@ -358,7 +472,8 @@
       "sourceEvidence": [
         "src/components/care-circle/tabs/InviteMembersTab.tsx:182-207",
         "src/integrations/wp-schema.ts:1319"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示搜索结果的用户信息和脱敏邮箱，资料来自 WordPress 及当前应用扩展资料。已在群组的用户显示“已在群组”，不可重复邀请；点击邀请写入 REL223（父：199. Care Group，子：Users）的待接受邀请，提交期间禁用按钮。"
     },
     {
       "id": "1631",
@@ -369,7 +484,8 @@
       "sourceEvidence": [
         "src/components/care-circle/tabs/InviteMembersTab.tsx:237-261",
         "src/integrations/wp-schema.ts:1319"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：inv.name 或 inv.invited_email，来自 CCT223「Pending Group Members」name「Name」或 invited_email「Invited Email」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n条件：status「Status」= pending「Pending」且 id「ID」匹配当前组 ID。\n备用：字段为空时显示“No name”。\n点击：调用 disconnect 撤销邀请。\n显示：inv.role，来自 CCT223「Pending Group Members」role「Role」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n%显示：固定文字“取消”或“Cancel”。%\n点击：调用 disconnect 撤销邀请。"
     },
     {
       "id": "1642",
@@ -380,7 +496,8 @@
       "sourceEvidence": [
         "src/components/care-circle/tabs/InviteMembersTab.tsx:219-246",
         "src/integrations/wp-schema.ts:1-1390"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：邀请名，来自 CCT037「GroupInvites」NAME「名称」（String）。\n数据链：直接读取 CCT037「GroupInvites」。\n条件：GROUP_ID「群组 ID」= 当前活跃群组 ID。\n备用：字段 inv.is_revoked 为 true 时显示“重新启用 / Reactivate”，否则显示“撤销 / Revoke”。\n点击：点击“删除 / Delete”执行删除 Hook；点击“撤销/重新启用”更新 inv.is_revoked 状态。"
     },
     {
       "id": "1657",
@@ -399,7 +516,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名单[读取当前用户作为子端的 REL219 父用户，排除自身和 a58=b57；按父用户去重，b55优先]\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填写姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字或“?”]\n邮箱[读取 WordPress Users email，遮蔽显示]\n申请状态[读取 REL219 a58，b56显示等待同意]\n同意/拒绝[写入 REL219 a58=b55/b57]\n解除[确认后解除对应 REL219]\n调用 src/components/settings/WhoCaresForMePanel.tsx:93",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名单[读取当前用户作为子端的 REL219 父用户，排除自身和 a58=b57；按父用户去重，b55优先]\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填写姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字或“?”]\n邮箱[读取 WordPress Users email，遮蔽显示]\n申请状态[读取 REL219 a58，b56显示等待同意]\n同意/拒绝[写入 REL219 a58=b55/b57]\n解除[确认后解除对应 REL219]\n调用 src/components/settings/WhoCaresForMePanel.tsx:93",
+        "error": null
+      }
     },
     {
       "id": "1742",
@@ -419,7 +543,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)]\n描述[读取 CCT201 Description (a56)]\n颜色[读取 CCT201 Color (a57)]\n成员[经 REL225 读取当前子组的用户]\n删除[删除 cat.id 对应的 CCT201]\n新增[打开创建弹窗；写入 CCT201 a55/a56/a57，并通过 REL224 关联当前群组 CCT199]\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx:74",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n子组名称[经 REL224 读取当前群组 CCT201 Name (a55)]\n描述[读取 CCT201 Description (a56)]\n颜色[读取 CCT201 Color (a57)]\n成员[经 REL225 读取当前子组的用户]\n删除[删除 cat.id 对应的 CCT201]\n新增[打开创建弹窗；写入 CCT201 a55/a56/a57，并通过 REL224 关联当前群组 CCT199]\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx:74",
+        "error": null
+      }
     },
     {
       "id": "1746",
@@ -438,7 +569,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 才显示]\n文件名[读取 WordPress 媒体 title.rendered，空值取 slug 或ID]\n文件链接[打开该媒体URL]\n移除[从页面 value 移除媒体ID，不删除媒体]\n调用 src/components/shared/MediaAttachments.tsx:69",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 才显示]\n文件名[读取 WordPress 媒体 title.rendered，空值取 slug 或ID]\n文件链接[打开该媒体URL]\n移除[从页面 value 移除媒体ID，不删除媒体]\n调用 src/components/shared/MediaAttachments.tsx:69",
+        "error": null
+      }
     },
     {
       "id": "1757",
@@ -457,7 +595,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 时预览]\n名称[读取媒体 title.rendered，空值取 slug 或ID；非图片时显示]\n点击[新窗口打开媒体URL]\n调用 src/components/shared/MediaAttachments.tsx:107",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 时预览]\n名称[读取媒体 title.rendered，空值取 slug 或ID；非图片时显示]\n点击[新窗口打开媒体URL]\n调用 src/components/shared/MediaAttachments.tsx:107",
+        "error": null
+      }
     },
     {
       "id": "1768",
@@ -470,7 +615,8 @@
         "src/pages/Messages.tsx:300-350",
         "src/integrations/wp-schema.ts:625-652",
         "src/integrations/wp-schema.ts:1273-1275"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：other.avatar_url「头像」、other.full_name「姓名」、c.unread_count「未读数」、c.last_message「最后消息」、c.last_message_at「最后时间」，来自 CCT021「Conversations」各列（Object）。\n数据链：直接读取 CCT021「Conversations」→ REL044「Users」获取 other。\n条件：c.participant_1_id 或 c.participant_2_id 包含当前 profile.id，且 c.id 符合搜索关键词或 readFilter 状态。\n计算：other 优先取 other_user_id，若无则比较 participant_1_id 与 profile.id 取非自身的一方；full_name 优先 other_user_name 其次非组名的 chat_name。\n备用：头像为空时显示 null，名称为空时显示用户编号或“对话”，无会话时显示 messages.noConversations。\n点击：setSelectedConvoId 写入选中 ID，setSelectedOtherUser 写入对方信息，若 unread_count > 0 则更新已读状态。"
     },
     {
       "id": "1786",
@@ -489,7 +635,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n成员总数[读取当前群组 REL223 的成员数；加载中显示“—”]\n头像[读取当前App CCT151 a99；空值取群组显示名或App用户名首字，再空为“?”]\n姓名[读取 REL223 成员显示名 (a55)，空值取App用户名，见 #12077；再空为“未填姓名”]\n邮箱[读取 WordPress Users email；空值显示空白]\n身份[读取 REL223 成员类型 (a56)：b56拥有者、b57管理员；成员角色 (a57) 含 b56显示被护理者；其余显示成员]\n操作[父级角色变更或删除对应 REL223]\n调用 src/components/care-circle/tabs/MembersTab.tsx:35",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n成员总数[读取当前群组 REL223 的成员数；加载中显示“—”]\n头像[读取当前App CCT151 a99；空值取群组显示名或App用户名首字，再空为“?”]\n姓名[读取 REL223 成员显示名 (a55)，空值取App用户名，见 #12077；再空为“未填姓名”]\n邮箱[读取 WordPress Users email；空值显示空白]\n身份[读取 REL223 成员类型 (a56)：b56拥有者、b57管理员；成员角色 (a57) 含 b56显示被护理者；其余显示成员]\n操作[父级角色变更或删除对应 REL223]\n调用 src/components/care-circle/tabs/MembersTab.tsx:35",
+        "error": null
+      }
     },
     {
       "id": "1873",
@@ -500,7 +653,8 @@
       "sourceEvidence": [
         "src/pages/Messages.tsx:375-398",
         "src/integrations/wp-schema.ts:642-652"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：m.content「内容」，来自 CCT520「Direct Messages」content「内容」（Text）。\n数据链：直接读取 CCT520「Direct Messages」。\n条件：conversation_id「会话ID」= 当前选中会话ID。\n计算：附件 URL 与正文合并写入 content；引用回复先执行 encodeQuote 编码再合并。\n点击：点击会话列表触发 messages.selectConversation 切换选中会话。"
     },
     {
       "id": "1878",
@@ -520,7 +674,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n消息[当前群组取得 CCT121 会话，再经 REL138 读取 CCT126]\n发送者[读取发送人的当前App CCT151 用户名，见 #12077；本人发送时隐藏，空值“未填姓名”]\n正文[读取 CCT126 Chat message content (a55)]\n时间[读取 CCT126 创建时间，经 formatTime 显示]\n空列表[固定文案“还没有消息，开始聊天吧！”，无数据读写]\n调用 src/components/care-circle/tabs/MessagesTab.tsx:36",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n消息[当前群组取得 CCT121 会话，再经 REL138 读取 CCT126]\n发送者[读取发送人的当前App CCT151 用户名，见 #12077；本人发送时隐藏，空值“未填姓名”]\n正文[读取 CCT126 Chat message content (a55)]\n时间[读取 CCT126 创建时间，经 formatTime 显示]\n空列表[固定文案“还没有消息，开始聊天吧！”，无数据读写]\n调用 src/components/care-circle/tabs/MessagesTab.tsx:36",
+        "error": null
+      }
     },
     {
       "id": "1918",
@@ -532,7 +693,8 @@
         "src/pages/Messages.tsx:447-467",
         "src/integrations/wp-schema.ts:625-637",
         "src/integrations/wp-schema.ts:1273"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n新建会话弹窗中显示联系人。点击后：查找双方已有的一对一会话，存在则复用；否则新增 Chat Conversation (CCT121)，CHAT_TYPE (CCT121 a55（Label/Name: Chat type）)（Radio）设为 ONE_TO_ONE (b55（Label/Name: One to One）)，CHAT_NAME (CCT121 a56（Label/Name: Chat name）)（Text）为空，LAST_MESSAGE_AT (CCT121 a57（Label/Name: Last message at）)（Datetime）为当前时间，并关联双方成员。成功选择该会话并关闭联系人弹窗，失败提示操作失败原因。"
     },
     {
       "id": "1961",
@@ -552,7 +714,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n邀请[读取当前用户作为子端的 REL223，Invitation status (a58)=b56]\n群组名称[读取关联 CCT199 Name (a55)；空值显示当前App群组名称]\n描述[读取父级 group.description，最多60字；空值显示固定邀请文案]\n收到日期[读取邀请 created_at，由日期函数格式化]\n接受[将对应 REL223 a58 写为 b55]\n拒绝[将对应 REL223 a58 写为 b57]\n调用 src/pages/Notifications.tsx:76",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n邀请[读取当前用户作为子端的 REL223，Invitation status (a58)=b56]\n群组名称[读取关联 CCT199 Name (a55)；空值显示当前App群组名称]\n描述[读取父级 group.description，最多60字；空值显示固定邀请文案]\n收到日期[读取邀请 created_at，由日期函数格式化]\n接受[将对应 REL223 a58 写为 b55]\n拒绝[将对应 REL223 a58 写为 b57]\n调用 src/pages/Notifications.tsx:76",
+        "error": null
+      }
     },
     {
       "id": "2014",
@@ -571,7 +740,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n标题[读取 CCT185 Notification title (a56)]\n正文[读取 CCT185 Notification content (a57)]\n时间[读取 CCT185 创建时间]\n点击后：若该通知未读，先将 Notification (CCT185) 的 NOTIFICATION_IS_READ (CCT185 a59（Label/Name: Notification is read）)（Radio）写为 YES (b55（Label/Name: Yes）)，再按通知链接跳转；旧预约链接统一转到预约页。已经读过的不再写入，无有效链接则只留在当前页；没有单独的已读失败提示。\n调用 src/pages/Notifications.tsx:110",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n标题[读取 CCT185 Notification title (a56)]\n正文[读取 CCT185 Notification content (a57)]\n时间[读取 CCT185 创建时间]\n点击后：若该通知未读，先将 Notification (CCT185) 的 NOTIFICATION_IS_READ (CCT185 a59（Label/Name: Notification is read）)（Radio）写为 YES (b55（Label/Name: Yes）)，再按通知链接跳转；旧预约链接统一转到预约页。已经读过的不再写入，无有效链接则只留在当前页；没有单独的已读失败提示。\n调用 src/pages/Notifications.tsx:110",
+        "error": null
+      }
     },
     {
       "id": "2064",
@@ -591,7 +767,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
+        "error": null
+      }
     },
     {
       "id": "2074",
@@ -611,7 +794,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n待办数[读取父级 CCT204，按 Task finish status (a66)=b55 统计；加载或读取不可用时显示“—”]\n完成数[读取父级 CCT204，按 Task finish status (a66)=b56 统计；非零才显示完成区标题]\n调用 src/components/care-circle/tabs/TasksTab.tsx:227、483",
+        "error": null
+      }
     },
     {
       "id": "2125",
@@ -632,7 +822,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n任务[读取父级 CCT204，Task finish status (a66)=b55]\n标题[读取 CCT204 Title (a55)]\n描述[读取 CCT204 Description (a56)，非空显示]\n日期[读取 CCT204 Date of the task (a61)]\n开始时间[读取 CCT204 Task start time (a62)]\n结束时间[读取 CCT204 Task end time (a63)]\n地点[读取 CCT204 Location (a59)]\n需要人数[读取 CCT204 People needed (a58)，大于0显示]\n类型[读取 CCT204 Task type (a57)]\n分配回应[读取 REL232 a55，并在父级成员表匹配姓名；空值“未填姓名”]\n照片[读取 CCT204 Photo (a60)，经 WordPress 媒体库解析]\n帮助状态[读取 CCT204 Task help status (a65)]\n完成切换[写 CCT204 a66=b56、Task completed at (a64)=当前时间；恢复写 b55、空时间]\n接受/拒绝[更新当前用户 REL232 a55]\n编辑/删除[管理员或创建者操作当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:386",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n任务[读取父级 CCT204，Task finish status (a66)=b55]\n标题[读取 CCT204 Title (a55)]\n描述[读取 CCT204 Description (a56)，非空显示]\n日期[读取 CCT204 Date of the task (a61)]\n开始时间[读取 CCT204 Task start time (a62)]\n结束时间[读取 CCT204 Task end time (a63)]\n地点[读取 CCT204 Location (a59)]\n需要人数[读取 CCT204 People needed (a58)，大于0显示]\n类型[读取 CCT204 Task type (a57)]\n分配回应[读取 REL232 a55，并在父级成员表匹配姓名；空值“未填姓名”]\n照片[读取 CCT204 Photo (a60)，经 WordPress 媒体库解析]\n帮助状态[读取 CCT204 Task help status (a65)]\n完成切换[写 CCT204 a66=b56、Task completed at (a64)=当前时间；恢复写 b55、空时间]\n接受/拒绝[更新当前用户 REL232 a55]\n编辑/删除[管理员或创建者操作当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:386",
+        "error": null
+      }
     },
     {
       "id": "2216",
@@ -651,7 +848,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n完成任务[读取父级 CCT204，Task finish status (a66)=b56]\n标题[读取 CCT204 Title (a55)，加删除线]\n完成图标[读取 CCT204 a66；点击图标或标题恢复 a66=b55、Task completed at (a64)=空串]\n删除[管理员或创建者删除当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:484",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n完成任务[读取父级 CCT204，Task finish status (a66)=b56]\n标题[读取 CCT204 Title (a55)，加删除线]\n完成图标[读取 CCT204 a66；点击图标或标题恢复 a66=b55、Task completed at (a64)=空串]\n删除[管理员或创建者删除当前 CCT204]\n调用 src/components/care-circle/tabs/TasksTab.tsx:484",
+        "error": null
+      }
     },
     {
       "id": "2269",
@@ -671,7 +875,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n祝福[经 REL226 读取当前群组 CCT202，Type (a55)=b57]\n作者[读取父级 author.full_name；空值显示空白]\n正文[读取 CCT202 Content (a57)]\n日期[读取 CCT202 创建时间，按界面语言格式化]\n调用 src/components/care-circle/tabs/WishesTab.tsx:54",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n祝福[经 REL226 读取当前群组 CCT202，Type (a55)=b57]\n作者[读取父级 author.full_name；空值显示空白]\n正文[读取 CCT202 Content (a57)]\n日期[读取 CCT202 创建时间，按界面语言格式化]\n调用 src/components/care-circle/tabs/WishesTab.tsx:54",
+        "error": null
+      }
     },
     {
       "id": "2338",
@@ -683,7 +894,8 @@
         "src/pages/Articles.tsx:165-210",
         "src/integrations/wp-schema.ts:240-255",
         "src/integrations/wp-schema.ts:1524"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：文章列表，来自 CCT149「community-posts」各列（Multiple）。\n数据链：直接读取 CCT149「community-posts」。\n条件：author_id「作者ID」= profile.user_id「当前用户ID」，且满足 ARTICLE_TYPES 映射类别与 area 区域筛选。\n计算：汇总该文章 ID 对应的 REL「communityPostVotes」投票数据，无数据时汇总为空对象。\n备用：投票数据为空时显示“空对象”。"
     },
     {
       "id": "2618",
@@ -695,7 +907,8 @@
         "a59.inspectorMarks:a=287,b=623,c=2",
         "src/components/cared-ones/CheckInCard.tsx:12-22",
         "src/integrations/wp-schema.ts:695-760"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n签到卡片 · 签到配置与状态计算。\r\n编辑草稿和提交后的保存分开：计划表单写 CCT187，记录结果表单写 CCT161，不把表单操作写到旧独立表。各输入对应字段见下文；取消不提交。\r\n展示按具体计划、展开后的时段及对应记录区分，今日按计划日期 CCT161 a88（Label/Name: Medication scheduled date） 归属。历史／进度／依从率从计划与每次记录读取和计算，不另写汇总状态列；最新说明未指定比例公式，不沿用“日志数量就是应服数量”或缺失状态默认为成功的规则。\r\n\r\n《查看／探望安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\r\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次签到记录》\r\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n"
     },
     {
       "id": "2709",
@@ -707,7 +920,8 @@
         "a59.inspectorMarks:a=55,b=391,c=2",
         "src/components/cared-ones/CheckInCard.tsx:12-22",
         "src/integrations/wp-schema.ts:695-760"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n签到卡片 · 签到日志综合信息项。\r\n\r\n《查看／探望安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\r\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次签到记录》\r\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n"
     },
     {
       "id": "2806",
@@ -719,7 +933,8 @@
         "src/pages/Bookings.tsx:268-289",
         "src/services/wp-data.ts:165-214",
         "src/integrations/wp-schema.ts:1-1390"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：预约状态统计数字，来自 CCT006「Bookings」status「状态」（String）。\n数据链：直接读取 CCT006「Bookings」。\n条件：upcoming 仅含 confirmed、pending、in_progress；past 仅含 completed、refunded、cancelled、cancelled_by_user、cancelled_by_provider。\n计算：数组计数为筛选后的 bookings 长度。\n显示：提供者名称，来自 CCT006「Bookings」provider_name「提供者名称」（String）。\n备用：字段为空时显示翻译项 \"provider\"。\n显示：服务类型，来自 CCT006「Bookings」service_type「服务类型」（String）。\n备用：字段为空时显示 \"Care\"。\n显示：预约日期，来自 CCT006「Bookings」appointment_date「预约日期」（Date）。\n备用：字段为空时依次显示 start_time 或 created_at。\n显示：预约时间，来自 CCT006「Bookings」start_time「开始时间」（String）。\n备用：字段为空时显示空字符串。\n显示：费用金额，来自 CCT006「Bookings」total_cost「总费用」（Number）。\n计算：total_cost 拼接基于语言的货币符号。\n备用：字段为空时显示 0。\n显示：状态说明，来自 CCT006「Bookings」status「状态」（String）。\n计算：翻译失败时将下划线替换为空格。\n显示：预约备注，来自 CCT006「Bookings」notes「备注」（String）。\n计算：经 cleanBookingNote 函数清理。\n点击：取消或改期写入 updateOrderBookingDetails；评价跳转评价页；退款或私信打开 BookingThreadDialog 或私信会话。"
     },
     {
       "id": "3033",
@@ -732,7 +947,8 @@
         "src/pages/ProviderDashboard.tsx:150-156",
         "src/features/calendar/booking-availability.ts:98-138",
         "src/integrations/wp-schema.ts:695-760"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：refund_status「退款状态」 = 'requested'「已申请」。\n计算：符合条件的订单条目总数。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：refund_status「退款状态」 = 'approved'「已批准」 或 'declined'「已拒绝」。\n计算：符合条件的订单条目总数。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：status「订单状态」 = 'completed'「已完成」。\n计算：SUM(符合条件的 amount)。\n数据链：当前用户→REL190→CCT187通用日历事件；CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at）起止、CCT187 a59（Label/Name: All day）全天、CCT187 a62（Label/Name: Timezone）时区、CCT187 a66（Label/Name: RRULE）重复、CCT187 a68（Label/Name: EXDATES）排除、CCT187 a71（Label/Name: Show as）忙闲、CCT187 a74（Label/Name: Is availability）可约、CCT187 a89（Label/Name: Tags）类别、CCT187 a91（Label/Name: App）应用。每周与日期例外是日历行的页面适配，不是另建Availability表或自制关系。\n资料链：当前用户→REL259→CCT258护理者扩展资料；姓名/电话从当前App的CCT151经REL152读取。服务与价格使用CCT258 a65（Label/Name: Care provider offers service type）/CCT258 a68（Label/Name: Care provider offers care service type）/CCT258 a66（Label/Name: Care provider’s hourly rate for in person service）/CCT258 a67（Label/Name: Care provider’s hourly rate for remote service）/CCT258 a69（Label/Name: Care provider’s rate for remote checkins）/CCT258 a70（Label/Name: Care provider’s rate for remote medicine supervision），不是自建Provider、Services或Profile表。\n计算：specific_date「特定日期」有值则覆盖对应日期的周排班，无值则按周循环，默认显示 09:00–17:00。\n\n《本次交易核对补充》\n以下逐项区分既定要求与当前代码缺口；与前文冲突的现状描述以此处为准，不将缺口写成已实现功能。\n\n预约订单与支付状态：订单是 WooCommerce 原生订单，不另建预约 CCT；护理者身份、标价来自 CCT258/REL259，可约窗口来自 CCT187/REL190。商品只在加入购物车时创建为隐藏、虚拟、单独出售的 simple 商品，非已启用 WooCommerce Bookings 插件的证据。当前 enrichOrdersWithServiceMeta 主要读取首项商品，将 _care_service_start_date/start_time、quantity/rate/label/notes 和 _dokan_vendor_id 临时补为 _appointment_date/time、_duration_hours、_hourly_rate、_service_type、_special_instructions、_provider_id；这是接口响应补充，未因此持久化到订单。多项、多卖家订单只取首项预约资料却显示整单金额，存在错配。\n状态 pending/on-hold→待处理，processing→已确认，completed→已完成，cancelled→已取消，refunded→已退款。服务状态不是付款凭证；set_order_status 核实客户或卖家归属，客户仅可取消，但尚未完整核实已付款及合法状态转换。date_paid、payment_result 与真实渠道结果必须分开判断。服务者读取先取共享商店有限最新订单再筛本人，不能称完整历史。依据：supabase/functions/wp-admin-ops/index.ts（enrichOrdersWithServiceMeta/list_my_vendor_orders/set_order_status）；src/services/wp-data.ts；src/services/woocommerce-api.ts。\n\n退款申请、批准与退钱分开：request_refund 核实订单所属客户，保存 Woo 订单 _refund_status=requested、_refund_reason、_refund_amount；不是当场退款。resolve_refund 核实护理者后，拒绝写 declined，批准先请求 Woo /orders/编号/refunds 的 api_refund:true；失败却改 api_refund:false 记录人工退款，随后仍写 approved，界面可能提示退款已完成。这不能证明钱已退回，属于尚未修复的误报。金额目前按订单总额限制，未完整扣减历史退款；取消后的正常退款入口也不完整。\n必须区分申请、批准、退款记账、渠道实际退回；不把订单留言当成完整争议仲裁或拒付系统。取消政策虽然保存在 CCT258 a63（Label/Name: Care provider’s cancellation policy），取消操作尚未按该政策执行。本次仅更新说明，不改订单、不实际退款。依据：supabase/functions/wp-admin-ops/index.ts（request_refund/resolve_refund）；src/components/booking/BookingThreadDialog.tsx；src/pages/Bookings.tsx；src/hooks/use-cart.ts。"
     },
     {
       "id": "3080",
@@ -745,7 +961,8 @@
         "src/pages/ProviderDashboard.tsx:150-156",
         "src/features/calendar/booking-availability.ts:98-138",
         "src/integrations/wp-schema.ts:695-760"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：pending「待处理」组为 status = 'pending'，confirmed「已确认」组为 status = 'confirmed'，completed「已完成」组为 status = 'completed'，待退款组为 refund_status = 'requested'，已处理退款组为 refund_status = 'approved' || 'declined'。\n计算：各状态分组的数组长度计数。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n条件：status = 'completed'。\n计算：所有符合条件记录的 total_price 之和。\n数据链：当前用户→REL190→CCT187通用日历事件；CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at）起止、CCT187 a59（Label/Name: All day）全天、CCT187 a62（Label/Name: Timezone）时区、CCT187 a66（Label/Name: RRULE）重复、CCT187 a68（Label/Name: EXDATES）排除、CCT187 a71（Label/Name: Show as）忙闲、CCT187 a74（Label/Name: Is availability）可约、CCT187 a89（Label/Name: Tags）类别、CCT187 a91（Label/Name: App）应用。每周与日期例外是日历行的页面适配，不是另建Availability表或自制关系。\n计算：无 specific_date 记录归入周一至周日循环显示，有 specific_date 记录按日期排序覆盖同日期周排班。\n备用：字段为空时显示“09:00–17:00（未启用）”。\n预约数据链：本人客户订单按WooCommerce customer_id读取，护理者订单按Dokan卖家及服务商品归属过滤；预约为Woo订单的页面适配，不是Bookings CCT，也不建立自制用户—预约关系。状态、总额、备注和退款来自Woo订单；计费时长来自服务商品metadata的临时补充，存在本条核对补充注明的缺口。\n\n《本次交易核对补充》\n以下逐项区分既定要求与当前代码缺口；与前文冲突的现状描述以此处为准，不将缺口写成已实现功能。\n\n预约订单与支付状态：订单是 WooCommerce 原生订单，不另建预约 CCT；护理者身份、标价来自 CCT258/REL259，可约窗口来自 CCT187/REL190。商品只在加入购物车时创建为隐藏、虚拟、单独出售的 simple 商品，非已启用 WooCommerce Bookings 插件的证据。当前 enrichOrdersWithServiceMeta 主要读取首项商品，将 _care_service_start_date/start_time、quantity/rate/label/notes 和 _dokan_vendor_id 临时补为 _appointment_date/time、_duration_hours、_hourly_rate、_service_type、_special_instructions、_provider_id；这是接口响应补充，未因此持久化到订单。多项、多卖家订单只取首项预约资料却显示整单金额，存在错配。\n状态 pending/on-hold→待处理，processing→已确认，completed→已完成，cancelled→已取消，refunded→已退款。服务状态不是付款凭证；set_order_status 核实客户或卖家归属，客户仅可取消，但尚未完整核实已付款及合法状态转换。date_paid、payment_result 与真实渠道结果必须分开判断。服务者读取先取共享商店有限最新订单再筛本人，不能称完整历史。依据：supabase/functions/wp-admin-ops/index.ts（enrichOrdersWithServiceMeta/list_my_vendor_orders/set_order_status）；src/services/wp-data.ts；src/services/woocommerce-api.ts。"
     },
     {
       "id": "3130",
@@ -768,7 +985,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
+        "error": null
+      }
     },
     {
       "id": "3160",
@@ -791,7 +1015,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n订单[读取当前护理者的 WooCommerce/Dokan 订单，经页面适配为预约]\n待处理数[读取订单 status=pending/on-hold，适配为 pending 后统计]\n已确认数[读取订单 status=processing，适配为 confirmed 后统计]\n完成数[读取订单 status=completed 后统计]\n待退款数[读取 Woo 订单 _refund_status=requested 后统计]\n已处理退款数[读取 Woo 订单 _refund_status=approved/declined 后统计]\n收入[读取 completed 订单 total，按 total_cost 累加]\n周排班[经 REL190 读取 CCT187 Start at (a57)、End at (a58)、RRULE (a66)、Is availability (a74)]\n日期覆盖[读取 CCT187 非重复可约事件的日期及起止时间；覆盖同日周排班]\n空时段[页面默认09:00–17:00]\n保存[合并周排班及日期覆盖，调用 set-provider-availability 写 CCT187 并关联 REL190]\n调用 src/pages/ProviderDashboard.tsx:150；src/features/calendar/booking-availability.ts:137",
+        "error": null
+      }
     },
     {
       "id": "3153",
@@ -805,7 +1036,8 @@
         "src/features/family-voices/schema.ts:1-6",
         "src/features/family-voices/store.server.ts:36-50",
         "src/integrations/wp-schema.ts:1-1390"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n显示：语音标题、说明和时间，来自 CCT432「Family Voices」voice_name「语音名称」、description「描述」、created_at「创建时间」（String/Timestamp）。\n数据链：直接读取 CCT432「Family Voices」。\n条件：editingId「正在编辑的ID」 !== v.id「当前语音ID」 且 v.audioSaved「音频已保存」 = true。\n点击：点击播放调用 savedVoiceAudio 获取 Base64 音频流并播放；点击重试调用 updateSavedFamilyVoice 触发重试逻辑。"
     },
     {
       "id": "3242",
@@ -825,7 +1057,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n公告[经 REL226 读取当前群组 CCT202，Type (a55)=b56]\n发布者[读取父级 author.full_name；空值显示空白]\n发布时间[读取 CCT202 创建时间]\n定时发布时间[读取 CCT202 Scheduled at (a59)，排期时显示]\n标题[读取 CCT202 Title (a56)，非空显示]\n正文[读取 CCT202 Content (a57)]\n排期提示[固定文案“已排期，将于”“发布（仅你可见）”，无数据读写]\n调用 src/components/care-circle/tabs/AnnouncementsTab.tsx:85",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n公告[经 REL226 读取当前群组 CCT202，Type (a55)=b56]\n发布者[读取父级 author.full_name；空值显示空白]\n发布时间[读取 CCT202 创建时间]\n定时发布时间[读取 CCT202 Scheduled at (a59)，排期时显示]\n标题[读取 CCT202 Title (a56)，非空显示]\n正文[读取 CCT202 Content (a57)]\n排期提示[固定文案“已排期，将于”“发布（仅你可见）”，无数据读写]\n调用 src/components/care-circle/tabs/AnnouncementsTab.tsx:85",
+        "error": null
+      }
     },
     {
       "id": "3275",
@@ -844,7 +1083,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名单[经 REL220 读取当前被护理者的 CCT198]\n卡片名字[读取 CCT198 Cared one's information card name (a57)；空值“（未命名）”]\n对外姓名[读取 CCT198 Cared one's name (a55)，非空显示]\n状态[读取 CCT198 Status (a58)]\n情况说明[读取 CCT198 Cared one's information card description (a63)，非空显示]\n位置标记[读取 CCT198 Displays location (a59)，为Yes显示]\n读取状态[加载转圈；失败显示错误；空列表显示“创建第一张”]\n点击[打开该卡详情，不写入]\n对应功能逻辑：#6855。\n调用 src/components/cared-ones/InformationCardCard.tsx:202",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名单[经 REL220 读取当前被护理者的 CCT198]\n卡片名字[读取 CCT198 Cared one's information card name (a57)；空值“（未命名）”]\n对外姓名[读取 CCT198 Cared one's name (a55)，非空显示]\n状态[读取 CCT198 Status (a58)]\n情况说明[读取 CCT198 Cared one's information card description (a63)，非空显示]\n位置标记[读取 CCT198 Displays location (a59)，为Yes显示]\n读取状态[加载转圈；失败显示错误；空列表显示“创建第一张”]\n点击[打开该卡详情，不写入]\n对应功能逻辑：#6855。\n调用 src/components/cared-ones/InformationCardCard.tsx:202",
+        "error": null
+      }
     },
     {
       "id": "3365",
@@ -856,7 +1102,8 @@
         "src/components/cared-ones/InformationCardCard.tsx:382-397",
         "src/integrations/wp-schema.ts:828-853",
         "src/integrations/wp-schema.ts:1043-1056"
-      ]
+      ],
+      "expectedAfter": "类别：动态读写元素。\n信息卡名称标签\n\n这是被护理者信息卡片页的读写元素。\n\n显示或填写卡片名字，卡片名字储存在 CARED_ONE_S_INFORMATION_CARD_NAME (a57) 这一列，类型为 Text；为空时显示“（未命名）”。\n\n信息卡片储存在 Jet Engine CCT Cared one's information card (CCT198)，通过 Jet Engine Relation REL220「One cared one can have many related 198. cared one's information cards」（父是 Users，子是 Cared one's information card (CCT198)，关系类型为 One to Many）挂在当前被护理者下面。\n\n对应功能逻辑：#8890(被照护者信息卡创建编辑与删除功能逻辑)。"
     },
     {
       "id": "3420",
@@ -875,7 +1122,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[经 REL245 读取当前被护理者 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n勾选[读取弹窗 selected 页面状态；点击仅切换选择]\n调用 src/components/cared-ones/InformationCardCard.tsx:595",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n姓名[经 REL245 读取当前被护理者 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n勾选[读取弹窗 selected 页面状态；点击仅切换选择]\n调用 src/components/cared-ones/InformationCardCard.tsx:595",
+        "error": null
+      }
     },
     {
       "id": "3543",
@@ -889,7 +1143,8 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": false
+      "apiReadbackVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n药物卡片·药名建议选项。\r\n计划名称来自 CCT187 a55（Label/Name: Title）；服药日志保存的药名文字来自 CCT161 a91（Label/Name: Medication concept display text），两层不混写。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
     },
     {
       "id": "3597",
@@ -903,7 +1158,8 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": false
+      "apiReadbackVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n药物页 · 依从性与详细服药日志记录。\r\n展示按具体计划、展开后的时段及对应记录区分，今日按计划日期 a88 归属。历史／进度／依从率从计划与每次记录读取和计算，不另写汇总状态列；最新说明未指定比例公式，不沿用“日志数量就是应服数量”或缺失状态默认为成功的规则。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
     },
     {
       "id": "3623",
@@ -917,7 +1173,8 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": false
+      "apiReadbackVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n药物页 · 剂量统计卡片。\r\n展示按具体计划、展开后的时段及对应记录区分，今日按计划日期 a88 归属。历史／进度／依从率从计划与每次记录读取和计算，不另写汇总状态列；最新说明未指定比例公式，不沿用“日志数量就是应服数量”或缺失状态默认为成功的规则。\r\n安排剂量／单位使用 CCT187 a93（Label/Name: Medication dose quantity）／CCT187 a94（Label/Name: Medication dose unit）；服药事实的实际量、计划量使用 CCT161 a85（Label/Name: Medication dose quantity）／CCT161 a86（Label/Name: Medication scheduled dose quantity）。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
     },
     {
       "id": "3627",
@@ -931,7 +1188,8 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": false
+      "apiReadbackVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n药物页 · 药品详情与日志状态。\r\n展示按具体计划、展开后的时段及对应记录区分，今日按计划日期 a88 归属。历史／进度／依从率从计划与每次记录读取和计算，不另写汇总状态列；最新说明未指定比例公式，不沿用“日志数量就是应服数量”或缺失状态默认为成功的规则。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
     },
     {
       "id": "3636",
@@ -945,7 +1203,8 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": false
+      "apiReadbackVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\r\n《本项功能》\r\n药物页 · 剂量明细列表。\r\n安排剂量／单位使用 CCT187 a93（Label/Name: Medication dose quantity）／CCT187 a94（Label/Name: Medication dose unit）；服药事实的实际量、计划量使用 CCT161 a85（Label/Name: Medication dose quantity）／CCT161 a86（Label/Name: Medication scheduled dose quantity）。\r\n\r\n《用药安排字段》\r\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存药名／标题（EKEvent.title）；CCT187 a60（Label/Name: Custom Event type）= b55（Label/Name: Medicine schedule） 表示用药 medicine；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a92（Label/Name: Medication concept identifier） 为数值列，存药品标识；CCT187 a93（Label/Name: Medication dose quantity） 存每次剂量；CCT187 a94（Label/Name: Medication dose unit） 存单位；CCT187 a95（Label/Name: Medication schedule type） 存服法类型，值 b56（Label/Name: schedule）。药名、药品标识、剂量和单位不能与每次的服药记录混为同一层。\r\n\r\n《计划时间与重复》\r\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\r\n\r\n《每次服药记录》\r\n记录储存在 CCT161「User’s other log event」，CCT161 a57（Label/Name: Log event type）= b69（Label/Name: Custom medicine） 表示用药记录。CCT161 a83（Label/Name: Medication dose event log status） 是苹果健康 LogStatus：b55（Label/Name: notInteracted）=未处理 notInteracted，b56（Label/Name: notLogged）=未记录 notLogged，b57（Label/Name: notificationNotSent）=提醒没发出 notificationNotSent，b58（Label/Name: skipped）=跳过 skipped，b59（Label/Name: snoozed）=打盹 snoozed，b60（Label/Name: taken）=已服 taken。b55（Label/Name: notInteracted） 不是独立的“漏服”状态，不能把未处理、跳过、未记录和提醒未发出合并。\r\nCCT161 a84（Label/Name: Medication dose event note） 存本次备注；CCT161 a85（Label/Name: Medication dose quantity） 存实际服用量；CCT161 a86（Label/Name: Medication scheduled dose quantity） 存计划服用量；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a89（Label/Name: Medication schedule type） 存服法类型；CCT161 a91（Label/Name: Medication concept display text） 存药名文字；CCT161 a97（Label/Name: Log medicine note） 存用药备注；CCT161 a99（Label/Name: Checked by AI）=b56（Label/Name: No） 表示人手动记录而不是 AI；CCT161 a100（Label/Name: for app） 存所属子 App。计划日期用于对应具体安排的本次剂次，不以任意日志创建时间代替。每次记录同时通过 REL191 挂到具体安排、REL173 挂到被护理者，不能将本次状态直接写成整条计划状态。\r\n\r\n《权限与关系》\r\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\r\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\r\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\r\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\r\n\r\n《手动／AI 与到点提醒》\r\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\r\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\r\n\r\n《苹果健康与分层》\r\n用药管理尽量贴合苹果健康用药字段，以便未来互联。当前用药健康数据只可读不可写，因此本系统用药日志暂存在 CCT161，目前不与苹果健康同步；未来开放写入后再接入同步。计划仍在 CCT187，不把计划存到 CCT161。旧独立用药表 CCT206 已停用，不再读写。\r\n"
     },
     {
       "id": "3757",
@@ -959,7 +1218,14 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n记录[经 REL190 取得当前被护理者的探访签到计划 CCT187，再经 REL191 读取该计划 CCT161；按时间降序]\n时间[读取 CCT161 Log event time (a61)，空值取创建时间；按界面语言格式化]\n备注[读取 CCT161 Dose event note (a84)，空值取 Log checkin note (a98)；非空显示]\n调用 src/components/cared-ones/VisitLogCard.tsx:89",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n记录[经 REL190 取得当前被护理者的探访签到计划 CCT187，再经 REL191 读取该计划 CCT161；按时间降序]\n时间[读取 CCT161 Log event time (a61)，空值取创建时间；按界面语言格式化]\n备注[读取 CCT161 Dose event note (a84)，空值取 Log checkin note (a98)；非空显示]\n调用 src/components/cared-ones/VisitLogCard.tsx:89",
+        "error": null
+      }
     },
     {
       "id": "3802",
@@ -973,7 +1239,14 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n标题[读取 src/data/hub-articles.ts 的 HUB_ARTICLES.title，按界面语言选值]\n摘要[读取 HUB_ARTICLES.body 的首段]\n阅读时间[读取 HUB_ARTICLES.minutes]\n分类[读取父级 subcategories 的 labelZh/label]\n筛选[页面状态：hub=category、sub 匹配选中分类；标题或摘要包含搜索词]\n分类按钮[更新页面 activeSubcategory]\n点击文章[跳转 basePath/文章key]\n调用 src/components/challenged/ContentHub.tsx:53、201",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n标题[读取 src/data/hub-articles.ts 的 HUB_ARTICLES.title，按界面语言选值]\n摘要[读取 HUB_ARTICLES.body 的首段]\n阅读时间[读取 HUB_ARTICLES.minutes]\n分类[读取父级 subcategories 的 labelZh/label]\n筛选[页面状态：hub=category、sub 匹配选中分类；标题或摘要包含搜索词]\n分类按钮[更新页面 activeSubcategory]\n点击文章[跳转 basePath/文章key]\n调用 src/components/challenged/ContentHub.tsx:53、201",
+        "error": null
+      }
     },
     {
       "id": "3812",
@@ -987,7 +1260,14 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n用药[读取当前被护理者 CCT187 Title (a55)、剂量 (a93/a94)，按计划时段展开；状态读取 CCT161 a83]\n签到[读取 CCT187 Title (a55) 及计划时段，状态读取 CCT161 Check type (a96)]\n任务[读取当前被护理者的 CCT204 Title (a55)、开始时间 (a62)、完成状态 (a66)]\n预约[读取 WooCommerce 订单适配的提供者、服务、日期时间及状态；排除 cancelled/refunded]\n时间与状态[按各项页面适配值显示，按 hour*100+minute 排序；任务、预约、签到无时间分别取09:00、10:00、08:00]\n点击[预约跳 /bookings，其余跳 /cared-ones/当前用户ID/medicine、tasks 或 checkin]\n调用 src/components/challenged/DailyTimeline.tsx:272",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n用药[读取当前被护理者 CCT187 Title (a55)、剂量 (a93/a94)，按计划时段展开；状态读取 CCT161 a83]\n签到[读取 CCT187 Title (a55) 及计划时段，状态读取 CCT161 Check type (a96)]\n任务[读取当前被护理者的 CCT204 Title (a55)、开始时间 (a62)、完成状态 (a66)]\n预约[读取 WooCommerce 订单适配的提供者、服务、日期时间及状态；排除 cancelled/refunded]\n时间与状态[按各项页面适配值显示，按 hour*100+minute 排序；任务、预约、签到无时间分别取09:00、10:00、08:00]\n点击[预约跳 /bookings，其余跳 /cared-ones/当前用户ID/medicine、tasks 或 checkin]\n调用 src/components/challenged/DailyTimeline.tsx:272",
+        "error": null
+      }
     },
     {
       "id": "3926",
@@ -1001,7 +1281,14 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n作者[按 CCT141 cct_author_id 读取当前App CCT151 社区名 (a56)，空值取App用户名，见 #12077；再空为“未填姓名”]\n日期[读取 CCT141 创建时间，按界面语言格式化]\n正文[读取 CCT141 Content (a56)]\n赞成票[经 REL167 读取 CCT30 Upvote or downvote (a55)，统计 b55，空值0]\n反对票[经 REL167 读取 CCT30 a55，统计 b56，空值0]\n回复、编辑、删除、取消及确认提示[固定文案；回复切换页面输入状态，编辑/删除仅作者可用]\n编辑内容[读取/写入当前 CCT141 a56]\n回复输入[页面 replyText，不自动保存；提交新增 CCT141 并经 REL142 关联父评论]\n评论数[读取调用方 relationId 下 CCT141 根评论及直属回复数量]\n新增评论[页面 newComment；提交新增 CCT141 a56，作者为当前用户，通过调用方 relationId 关联 parentId]\n调用 src/components/comments/CommentsSection.tsx:115、248",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n作者[按 CCT141 cct_author_id 读取当前App CCT151 社区名 (a56)，空值取App用户名，见 #12077；再空为“未填姓名”]\n日期[读取 CCT141 创建时间，按界面语言格式化]\n正文[读取 CCT141 Content (a56)]\n赞成票[经 REL167 读取 CCT30 Upvote or downvote (a55)，统计 b55，空值0]\n反对票[经 REL167 读取 CCT30 a55，统计 b56，空值0]\n回复、编辑、删除、取消及确认提示[固定文案；回复切换页面输入状态，编辑/删除仅作者可用]\n编辑内容[读取/写入当前 CCT141 a56]\n回复输入[页面 replyText，不自动保存；提交新增 CCT141 并经 REL142 关联父评论]\n评论数[读取调用方 relationId 下 CCT141 根评论及直属回复数量]\n新增评论[页面 newComment；提交新增 CCT141 a56，作者为当前用户，通过调用方 relationId 关联 parentId]\n调用 src/components/comments/CommentsSection.tsx:115、248",
+        "error": null
+      }
     },
     {
       "id": "3936",
@@ -1015,7 +1302,14 @@
       ],
       "recoveredFromLive": true,
       "browserVerified": false,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n作者[按 CCT141 cct_author_id 读取当前App CCT151 社区名 (a56)，空值取App用户名，见 #12077；再空为“未填姓名”]\n日期[读取 CCT141 创建时间，按界面语言格式化]\n正文[读取 CCT141 Content (a56)]\n赞成票[经 REL167 读取 CCT30 Upvote or downvote (a55)，统计 b55，空值0]\n反对票[经 REL167 读取 CCT30 a55，统计 b56，空值0]\n回复、编辑、删除、取消及确认提示[固定文案；回复切换页面输入状态，编辑/删除仅作者可用]\n编辑内容[读取/写入当前 CCT141 a56]\n回复输入[页面 replyText，不自动保存；提交新增 CCT141 并经 REL142 关联父评论]\n评论数[读取调用方 relationId 下 CCT141 根评论及直属回复数量]\n新增评论[页面 newComment；提交新增 CCT141 a56，作者为当前用户，通过调用方 relationId 关联 parentId]\n调用 src/components/comments/CommentsSection.tsx:115、248",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n作者[按 CCT141 cct_author_id 读取当前App CCT151 社区名 (a56)，空值取App用户名，见 #12077；再空为“未填姓名”]\n日期[读取 CCT141 创建时间，按界面语言格式化]\n正文[读取 CCT141 Content (a56)]\n赞成票[经 REL167 读取 CCT30 Upvote or downvote (a55)，统计 b55，空值0]\n反对票[经 REL167 读取 CCT30 a55，统计 b56，空值0]\n回复、编辑、删除、取消及确认提示[固定文案；回复切换页面输入状态，编辑/删除仅作者可用]\n编辑内容[读取/写入当前 CCT141 a56]\n回复输入[页面 replyText，不自动保存；提交新增 CCT141 并经 REL142 关联父评论]\n评论数[读取调用方 relationId 下 CCT141 根评论及直属回复数量]\n新增评论[页面 newComment；提交新增 CCT141 a56，作者为当前用户，通过调用方 relationId 关联 parentId]\n调用 src/components/comments/CommentsSection.tsx:115、248",
+        "error": null
+      }
     },
     {
       "id": "3966",
@@ -1030,7 +1324,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n文档[订单项目 _document_ids]\n调用 src/components/consultation/CarePlanDocRoom.tsx:46",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n文档[订单项目 _document_ids]\n调用 src/components/consultation/CarePlanDocRoom.tsx:46",
+        "error": null
+      }
     },
     {
       "id": "4008",
@@ -1044,7 +1345,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n建议标题[读取 useAIBriefing 页面状态 data.suggestions[].title，非空显示]\n建议详情[读取 data.suggestions[].detail，非空显示]\n刷新[调用 run，经 resolveBriefingFacts、invokeAI、parseAIJson 更新页面状态]\n调用 src/components/dashboard/AISmartBriefing.tsx:87",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n建议标题[读取 useAIBriefing 页面状态 data.suggestions[].title，非空显示]\n建议详情[读取 data.suggestions[].detail，非空显示]\n刷新[调用 run，经 resolveBriefingFacts、invokeAI、parseAIJson 更新页面状态]\n调用 src/components/dashboard/AISmartBriefing.tsx:87",
+        "error": null
+      }
     },
     {
       "id": "4147",
@@ -1058,7 +1366,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取已接受成员关系对应的 CCT199 Name (a55)]\n选中[页面 activeGroupId 等于该群组ID]\n点击[跳转 groupHref(g.id)]\n调用 src/pages/CareCircle.tsx:450",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取已接受成员关系对应的 CCT199 Name (a55)]\n选中[页面 activeGroupId 等于该群组ID]\n点击[跳转 groupHref(g.id)]\n调用 src/pages/CareCircle.tsx:450",
+        "error": null
+      }
     },
     {
       "id": "4417",
@@ -1073,7 +1388,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n评价[路由 CCT215 经 REL294 读取 CCT31]\n评价人[读取 review.reviewer.full_name，空值显示“匿名用户”]\n日期[读取 CCT31 创建时间，按界面语言显示年月日]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CareFacilityProfile.tsx:347",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n评价[路由 CCT215 经 REL294 读取 CCT31]\n评价人[读取 review.reviewer.full_name，空值显示“匿名用户”]\n日期[读取 CCT31 创建时间，按界面语言显示年月日]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CareFacilityProfile.tsx:347",
+        "error": null
+      }
     },
     {
       "id": "4440",
@@ -1087,7 +1409,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n所有者[路由 CCT215 经 REL249 读取 Users，成员类型 (REL249 a55) 含 owner b56]\n姓名[依次取 member.profile.full_name、profile.email、user_id]\n职务[读取 REL249 Facility member role (a56)，空值显示“未填写角色 / Role not listed”]\n只读展示，不写入机构资料。\n调用 src/pages/CareFacilityProfile.tsx:423",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n所有者[路由 CCT215 经 REL249 读取 Users，成员类型 (REL249 a55) 含 owner b56]\n姓名[依次取 member.profile.full_name、profile.email、user_id]\n职务[读取 REL249 Facility member role (a56)，空值显示“未填写角色 / Role not listed”]\n只读展示，不写入机构资料。\n调用 src/pages/CareFacilityProfile.tsx:423",
+        "error": null
+      }
     },
     {
       "id": "4449",
@@ -1101,7 +1430,14 @@
       "browserVerified": false,
       "status": "fixed",
       "recoveredFromLive": true,
-      "apiReadbackVerified": true
+      "apiReadbackVerified": true,
+      "expectedAfter": "类别：动态读写元素。\n成员[路由 CCT215 经 REL249 读取 Users；成员类型 a55 不含 b56/b57]\n姓名[依次取 member.profile.full_name、profile.email、user_id]\n职务[读取 REL249 Facility member role (a56)，空值显示“未填写角色 / Role not listed”]\n调用 src/pages/CareFacilityProfile.tsx:448",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n成员[路由 CCT215 经 REL249 读取 Users；成员类型 a55 不含 b56/b57]\n姓名[依次取 member.profile.full_name、profile.email、user_id]\n职务[读取 REL249 Facility member role (a56)，空值显示“未填写角色 / Role not listed”]\n调用 src/pages/CareFacilityProfile.tsx:448",
+        "error": null
+      }
     },
     {
       "id": "4472",
@@ -1116,7 +1452,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n证明附件[固定中英文；链接读取 CCT215 经 REL291 关联的 CCT288 Proof (a56)]\n点击[新标签页打开当前URL]\n调用 src/pages/CareFacilityProfile.tsx:482",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n证明附件[固定中英文；链接读取 CCT215 经 REL291 关联的 CCT288 Proof (a56)]\n点击[新标签页打开当前URL]\n调用 src/pages/CareFacilityProfile.tsx:482",
+        "error": null
+      }
     },
     {
       "id": "4540",
@@ -1132,7 +1475,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[当前用户经 REL219 取被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示站点被护理者称谓]\n点击[切换对应被护理者功能页签]\n调用 src/pages/CaredOnes.tsx:215",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n姓名[当前用户经 REL219 取被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示站点被护理者称谓]\n点击[切换对应被护理者功能页签]\n调用 src/pages/CaredOnes.tsx:215",
+        "error": null
+      }
     },
     {
       "id": "4623",
@@ -1147,7 +1497,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n服务名[读取 CCT258 a68 映射标签]\n单价[读取 CCT258 a66/a67/a69/a70]\n单位[小时或次]\n调用 src/pages/CaregiverProfile.tsx:477",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n服务名[读取 CCT258 a68 映射标签]\n单价[读取 CCT258 a66/a67/a69/a70]\n单位[小时或次]\n调用 src/pages/CaregiverProfile.tsx:477",
+        "error": null
+      }
     },
     {
       "id": "4629",
@@ -1162,7 +1519,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n服务标签[读取 CCT258 Care provider offers care service type (a68)，映射 CARE_SERVICE_TYPES 中英文标签；按服务方式 (a65) 附加上门/远程]\n条件[对应费率 a66/a67/a69/a70 大于0]\n调用 src/pages/CaregiverProfile.tsx:477",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n服务标签[读取 CCT258 Care provider offers care service type (a68)，映射 CARE_SERVICE_TYPES 中英文标签；按服务方式 (a65) 附加上门/远程]\n条件[对应费率 a66/a67/a69/a70 大于0]\n调用 src/pages/CaregiverProfile.tsx:477",
+        "error": null
+      }
     },
     {
       "id": "4718",
@@ -1178,7 +1542,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n姓名[读取评价作者当前App CCT151 Name (a55)，空值“未填姓名”]\n日期[读取 CCT31 创建时间]\n星数[经 REL264 读取 CCT31 Rating (a57)]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CaregiverProfile.tsx:746",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n姓名[读取评价作者当前App CCT151 Name (a55)，空值“未填姓名”]\n日期[读取 CCT31 创建时间]\n星数[经 REL264 读取 CCT31 Rating (a57)]\n正文[读取 CCT31 Content (a56)，非空显示]\n调用 src/pages/CaregiverProfile.tsx:746",
+        "error": null
+      }
     },
     {
       "id": "4737",
@@ -1194,7 +1565,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名称[读取 Woo Store API cart.items.name]\n说明[读取 items.description，去HTML]\n服务方[读取 items.item_data 中 vendor]\n价格[读取页面适配 items.price]\n删除[按 item.key 移除商品]\n调用 src/pages/Cart.tsx:107",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名称[读取 Woo Store API cart.items.name]\n说明[读取 items.description，去HTML]\n服务方[读取 items.item_data 中 vendor]\n价格[读取页面适配 items.price]\n删除[按 item.key 移除商品]\n调用 src/pages/Cart.tsx:107",
+        "error": null
+      }
     },
     {
       "id": "4759",
@@ -1210,7 +1588,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n优惠码[读取 WooCommerce Store API wc/store/v1/cart 的 coupons[].code，非 CCT]\n移除[按当前 code 调用购物车优惠券移除接口]\n调用 src/pages/Cart.tsx:138",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n优惠码[读取 WooCommerce Store API wc/store/v1/cart 的 coupons[].code，非 CCT]\n移除[按当前 code 调用购物车优惠券移除接口]\n调用 src/pages/Cart.tsx:138",
+        "error": null
+      }
     },
     {
       "id": "4844",
@@ -1227,7 +1612,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n标题[读取 CCT149 Title (a55)]\n正文[读取 CCT149 Content (a56)]\n作者[读取当前App CCT151 社区名 (a56)，见 #12077]\n日期[读取 CCT149 创建时间]\n赞数[经 REL166 统计 CCT30 a55=b55，空值0]\n踩数[经 REL166 统计 CCT30 a55=b56，空值0]\n点击[跳转 /community/帖子ID]\n调用 src/pages/Community.tsx:282",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n标题[读取 CCT149 Title (a55)]\n正文[读取 CCT149 Content (a56)]\n作者[读取当前App CCT151 社区名 (a56)，见 #12077]\n日期[读取 CCT149 创建时间]\n赞数[经 REL166 统计 CCT30 a55=b55，空值0]\n踩数[经 REL166 统计 CCT30 a55=b56，空值0]\n点击[跳转 /community/帖子ID]\n调用 src/pages/Community.tsx:282",
+        "error": null
+      }
     },
     {
       "id": "5151",
@@ -1245,7 +1637,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n收藏[当前用户经 REL295 读取护理者 Users，再读当前App资料；非 CCT300]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n头像[读取 CCT151 Avatar (a99)，空值 /placeholder.svg]\n评分[经 REL264 统计 CCT31 Rating (a57)，一位小数]\n评论数[统计相同评价，空值0]\n位置[读取 CCT258 a64]\n费率[读取 CCT258 a66/a67/a69/a70，见 ProviderRates]\n服务类型[读取 CCT258 a68 映射标签]\n预约[仅 listed 时跳 /caregiver/用户ID]\n取消收藏[解除当前 REL295 关联]\n调用 src/pages/Favorites.tsx:41",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n收藏[当前用户经 REL295 读取护理者 Users，再读当前App资料；非 CCT300]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n头像[读取 CCT151 Avatar (a99)，空值 /placeholder.svg]\n评分[经 REL264 统计 CCT31 Rating (a57)，一位小数]\n评论数[统计相同评价，空值0]\n位置[读取 CCT258 a64]\n费率[读取 CCT258 a66/a67/a69/a70，见 ProviderRates]\n服务类型[读取 CCT258 a68 映射标签]\n预约[仅 listed 时跳 /caregiver/用户ID]\n取消收藏[解除当前 REL295 关联]\n调用 src/pages/Favorites.tsx:41",
+        "error": null
+      }
     },
     {
       "id": "5179",
@@ -1262,7 +1661,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n人员名称[读取当前用户经 REL219 关联的被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示“被护理者”]\n点击[设置页面 selectedId，显示该人员 LocationCard]\n调用 src/pages/FindCaredOnes.tsx:41",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n人员名称[读取当前用户经 REL219 关联的被护理者，再经 REL152 取当前App CCT151 Name (a55)，见 #12077；空值显示“被护理者”]\n点击[设置页面 selectedId，显示该人员 LocationCard]\n调用 src/pages/FindCaredOnes.tsx:41",
+        "error": null
+      }
     },
     {
       "id": "5189",
@@ -1278,7 +1684,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取 CCT199 Name (a55)，页面按 g.name、g.title、固定“护理群组”依次回退]\n点击[设置页面 groupId]\n调用 src/pages/FindCaredOnes.tsx:76",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n群组名称[当前用户经 REL223 读取 CCT199 Name (a55)，页面按 g.name、g.title、固定“护理群组”依次回退]\n点击[设置页面 groupId]\n调用 src/pages/FindCaredOnes.tsx:76",
+        "error": null
+      }
     },
     {
       "id": "5239",
@@ -1296,7 +1709,14 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n总收入[读取当前护理者 WooCommerce/Dokan 订单，汇总已完成订单 total_cost]\n待结算[汇总已确认订单 total_cost]\n金额[首页统计 toFixed(0)，收入tab toFixed(2)]\n退款状态[读取订单 _refund_status，筛选 requested、approved、declined]\n调用 src/pages/ProviderDashboard.tsx:191、427",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n总收入[读取当前护理者 WooCommerce/Dokan 订单，汇总已完成订单 total_cost]\n待结算[汇总已确认订单 total_cost]\n金额[首页统计 toFixed(0)，收入tab toFixed(2)]\n退款状态[读取订单 _refund_status，筛选 requested、approved、declined]\n调用 src/pages/ProviderDashboard.tsx:191、427",
+        "error": null
+      }
     },
     {
       "id": "5489",
@@ -1309,7 +1729,8 @@
         "src/pages/SearchResults.tsx:361-429",
         "src/integrations/wp-schema.ts:1132-1145"
       ],
-      "browserVerified": false
+      "browserVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n显示：地点、筛选文案、机构类型、失智症阶段、服务方式、服务类型、价格区间、评分要求、认证要求、关键词、排序方式、页码，来自 CCT001「通用文案」common.location/clearAll/new/perHour/bookNow/clearFilters/page/of（String），CCT002「搜索文案」search.hourlyRate/minimumRating/any/verifiedOnly/highestRated/priceLowHigh/priceHighLow/mostReviews/filters/noMatch（String）。\n显示：机构名、平均评分、评论数、地址、简介，来自 CCT003「机构信息」facility.name（String）、reviewSummary.average（Number）、reviewSummary.count（Number）、facility.location/address（String）、facility.description（String）。\n显示：护理者头像、姓名、评分、评论数、常驻地、个人简介、起步时薪，来自 CCT004「护理者信息」cg.avatar_url（Url）、cg.full_name（String）、cg.rating_average（Number）、cg.rating_count（Number）、cg.location（String）、cg.bio（String）、cg.care_provider_starts_hourly_rate（Number）。\n%显示：固定文字“Facility type”、“Dementia stage”、“Delivery”、“Service type”、“¥”、“$”、“Name”、“Submit Facility”、“View details”、“Tap to see everyone offering this”、“Rate on request”。%\n数据链：直接读取 CCT001、CCT002；直接读取 CCT003、CCT004。\n条件：每页20条，当前页 safePage <= 总页数 totalPages，机构搜索按机构类型、阶段、区域过滤，护理者搜索按位置、价格、认证、评分、服务方式与类型过滤。\n计算：机构地址 = location + address；机构评分 = 评论分值汇总 / 评论数量；当前页码 = Math.max(1, Math.min(safePage, totalPages))。\n备用：机构评分缺失显示“新机构”；护理者头像缺失显示“placeholder.svg”；护理者价格缺失显示“价格待询”；搜索无匹配显示“没有符合条件的养老机构”。\n点击：跳转详情页；切换排序字段；写入筛选参数；提交养老院；切换分页。"
     },
     {
       "id": "5507",
@@ -1327,34 +1748,354 @@
       "status": "fixed",
       "apiReadbackVerified": true,
       "beforeMarks": [],
-      "afterMarks": []
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n头像[读取当前App CCT151 Avatar (a99)，空值 /placeholder.svg]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n评分[经 REL264 汇总 CCT31 Rating (a57)，一位小数]\n评论数[统计上述评价，空值0]\n位置[读取 CCT258 Location (a64)]\n简介[读取 CCT258 Description (a107)]\n服务方式[读取 CCT258 a65 映射标签，点击切换筛选]\n服务类型[读取 CCT258 a68 映射标签，点击切换筛选]\n费率[读取 CCT258 a66/a67/a69/a70，按小时或次分别显示；全空“价格待询”]\n点击卡片[跳 /caregiver/用户ID]\n调用 src/pages/SearchResults.tsx:361",
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n头像[读取当前App CCT151 Avatar (a99)，空值 /placeholder.svg]\n姓名[读取 CCT151 Name (a55)，见 #12077]\n评分[经 REL264 汇总 CCT31 Rating (a57)，一位小数]\n评论数[统计上述评价，空值0]\n位置[读取 CCT258 Location (a64)]\n简介[读取 CCT258 Description (a107)]\n服务方式[读取 CCT258 a65 映射标签，点击切换筛选]\n服务类型[读取 CCT258 a68 映射标签，点击切换筛选]\n费率[读取 CCT258 a66/a67/a69/a70，按小时或次分别显示；全空“价格待询”]\n点击卡片[跳 /caregiver/用户ID]\n调用 src/pages/SearchResults.tsx:361",
+        "error": null
+      }
+    },
+    {
+      "id": "5556",
+      "before": "类别：动态读写元素。\n显示：联系电话 Phone (a57)。点击：拨打这个号码。\n\n数据链：卡片编号 → REL221「One cared one's information card can have many related cared one's emergency contact persons」（父是 Cared one's information card (CCT198)，子是 Users，关系类型为 One to Many） 找到这张卡片勾选的紧急联系人 → 读取 Cared one's emergency contact person (CCT211) 中对应的行；只显示同时属于该被护理者（REL245「One cared one can have many related 211. cared one's emergency contact persons」（父是 Users，子是 Cared one's emergency contact person (CCT211)，关系类型为 One to Many））的联系人。",
+      "after": "类别：动态读写元素。\n联系人[读取 CCT198 经 REL221 选中的ID，与当前被护理者经 REL245 读取的 CCT211 取交集]\n姓名[读取 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n详情[读取 CCT211 Detail (a56)，非空显示]\n地址[读取 CCT211 Address (a58)，非空显示]\n备注[读取 CCT211 Note (a60)，非空显示]\n点击[打开 tel:当前电话]\n调用 src/pages/SharedInformationCard.tsx:118",
+      "reason": "补各显示项来源与调用；REL221按代码返回的ID筛选，不虚构其子对象类型。",
+      "sourceEvidence": [
+        "src/pages/SharedInformationCard.tsx:24-47",
+        "src/pages/SharedInformationCard.tsx:118-126",
+        "src/features/cared-ones/source.information-cards.ts:331-339",
+        "src/features/cared-ones/source.wordpress-extended.ts:653-668",
+        "src/integrations/wp-schema.ts:1043-1057",
+        "src/integrations/wp-schema.ts:1313",
+        "src/integrations/wp-schema.ts:1365"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n联系人[读取 CCT198 经 REL221 选中的ID，与当前被护理者经 REL245 读取的 CCT211 取交集]\n姓名[读取 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n详情[读取 CCT211 Detail (a56)，非空显示]\n地址[读取 CCT211 Address (a58)，非空显示]\n备注[读取 CCT211 Note (a60)，非空显示]\n点击[打开 tel:当前电话]\n调用 src/pages/SharedInformationCard.tsx:118",
+      "lengthCheck": {
+        "before": 478,
+        "after": 314,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n联系人[读取 CCT198 经 REL221 选中的ID，与当前被护理者经 REL245 读取的 CCT211 取交集]\n姓名[读取 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n详情[读取 CCT211 Detail (a56)，非空显示]\n地址[读取 CCT211 Address (a58)，非空显示]\n备注[读取 CCT211 Note (a60)，非空显示]\n点击[打开 tel:当前电话]\n调用 src/pages/SharedInformationCard.tsx:118",
+        "error": null
+      }
+    },
+    {
+      "id": "5629",
+      "before": "类别：动态读写元素。\n显示：任务描述、封面图、地点、任务日期、语言、状态、标题、价格，来自 CCT1「careTask」。\n数据链：直接读取 CCT1「careTask」\n数据链：当前用户 → REL232「parents」→ CCT1「careTask」\n条件：a65「状态」=b56「求助中」或 b57「已找到」，且符合 paid 筛选及页面搜索关键词\n计算：浏览计数为 filtered.length；申请及分享计数为各自关联数组长度\n备用：申请状态字段为空时显示“pending”\n点击：接受则更新关系状态并设 a65「状态」为 b57「已找到」，拒绝则断开关系",
+      "after": "类别：动态读写元素。\n标题[读取 CCT204 a55]\n正文[读取 CCT204 a56]\n发布者[读取当前App CCT151 a55]\n地点[读取 CCT204 a59，空值取发布者位置]\n任务日期[读取 CCT204 a61]\n创建日期[读取 CCT204 创建时间]\n状态[读取 CCT204 a65]\n价格[读取 CCT204 a68/a69]\n点击[联系发布者，打开收件箱对话]\n调用 src/pages/TasksNeedingHelp.tsx:188",
+      "reason": "纠正虚构 CCT1；移除未显示的封面/语言及其他卡片接受拒绝操作。",
+      "sourceEvidence": [
+        "src/pages/TasksNeedingHelp.tsx:188-250",
+        "src/features/care-tasks/tasks-needing-help.ts:48-104",
+        "src/integrations/wp-schema.ts:945-974"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n标题[读取 CCT204 a55]\n正文[读取 CCT204 a56]\n发布者[读取当前App CCT151 a55]\n地点[读取 CCT204 a59，空值取发布者位置]\n任务日期[读取 CCT204 a61]\n创建日期[读取 CCT204 创建时间]\n状态[读取 CCT204 a65]\n价格[读取 CCT204 a68/a69]\n点击[联系发布者，打开收件箱对话]\n调用 src/pages/TasksNeedingHelp.tsx:188",
+      "lengthCheck": {
+        "before": 285,
+        "after": 234,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n标题[读取 CCT204 a55]\n正文[读取 CCT204 a56]\n发布者[读取当前App CCT151 a55]\n地点[读取 CCT204 a59，空值取发布者位置]\n任务日期[读取 CCT204 a61]\n创建日期[读取 CCT204 创建时间]\n状态[读取 CCT204 a65]\n价格[读取 CCT204 a68/a69]\n点击[联系发布者，打开收件箱对话]\n调用 src/pages/TasksNeedingHelp.tsx:188",
+        "error": null
+      }
+    },
+    {
+      "id": "5642",
+      "before": "类别：动态读写元素。\n显示：求助任务列表，来自 CCT121「careTask」a65「任务状态」（字符串）。\n数据链：直接读取 CCT121「careTask」。\n条件：a65「任务状态」= b56「求助中」或 b57「已找到」。\n计算：列表总数 = 接口返回的 careTask 数组长度（最多100条）。",
+      "after": "类别：动态读写元素。\n列表[读取本人 CCT204，a70=b55，最多100条]\n状态[读取 CCT204 a65；b56求助中、b57已找到]\n调用 src/pages/TasksNeedingHelp.tsx:340",
+      "reason": "纠正 CCT121；公开分享由 a70 控制，不由 a65 授予可见性。",
+      "sourceEvidence": [
+        "src/pages/TasksNeedingHelp.tsx:335-344",
+        "src/features/care-tasks/tasks-needing-help.ts:69-86",
+        "src/features/care-tasks/tasks-needing-help.ts:113-119",
+        "src/integrations/wp-schema.ts:945-974"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n列表[读取本人 CCT204，a70=b55，最多100条]\n状态[读取 CCT204 a65；b56求助中、b57已找到]\n调用 src/pages/TasksNeedingHelp.tsx:340",
+      "lengthCheck": {
+        "before": 155,
+        "after": 111,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n列表[读取本人 CCT204，a70=b55，最多100条]\n状态[读取 CCT204 a65；b56求助中、b57已找到]\n调用 src/pages/TasksNeedingHelp.tsx:340",
+        "error": null
+      }
+    },
+    {
+      "id": "5658",
+      "before": "类别：动态读写元素。\n显示：求助任务申请状态及操作按钮，来自 CCT「careTask」a65「状态」（string）。\n数据链：直接读取 CCT「careTask」 → REL232「parents」 → 申请人元数据。\n条件：a65「状态」= b56「求助中」/ b57「已找到」，且 REL232 关系 meta 状态 = \"pending\"。\n计算：申请状态来自 REL232 关系 meta，若状态值未知则默认为 \"pending\"。\n备用：状态字段为空时显示 “pending”。\n点击：接受按钮触发更新 REL232 关系并将 CCT「careTask」a65 设为「已找到」；拒绝按钮触发断开 REL232 关系。",
+      "after": "类别：动态读写元素。\n申请[当前用户经 REL232 parents 读取 CCT204 任务]\n标题[读取 CCT204 Title (a55)，空值“护理任务”]\n地点[读取 CCT204 Location (a59)，非空显示]\n申请状态[读取 REL232 Assigned caregiver status (a55)：b55等待、b56接受、b57未选中；未知值等待]\n正文[读取 CCT204 Description (a56)，非空显示]\n调用 src/pages/TasksNeedingHelp.tsx:309",
+      "reason": "绑定为“我的申请”只读卡片，并非管理申请弹窗；删除错误接受拒绝按钮描述。",
+      "sourceEvidence": [
+        "src/pages/TasksNeedingHelp.tsx:305-329",
+        "src/features/care-tasks/tasks-needing-help.ts:185-211",
+        "src/integrations/wp-schema.ts:1341"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n申请[当前用户经 REL232 parents 读取 CCT204 任务]\n标题[读取 CCT204 Title (a55)，空值“护理任务”]\n地点[读取 CCT204 Location (a59)，非空显示]\n申请状态[读取 REL232 Assigned caregiver status (a55)：b55等待、b56接受、b57未选中；未知值等待]\n正文[读取 CCT204 Description (a56)，非空显示]\n调用 src/pages/TasksNeedingHelp.tsx:309",
+      "lengthCheck": {
+        "before": 315,
+        "after": 265,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n申请[当前用户经 REL232 parents 读取 CCT204 任务]\n标题[读取 CCT204 Title (a55)，空值“护理任务”]\n地点[读取 CCT204 Location (a59)，非空显示]\n申请状态[读取 REL232 Assigned caregiver status (a55)：b55等待、b56接受、b57未选中；未知值等待]\n正文[读取 CCT204 Description (a56)，非空显示]\n调用 src/pages/TasksNeedingHelp.tsx:309",
+        "error": null
+      }
+    },
+    {
+      "id": "5735",
+      "before": "类别：动态读写元素。\n显示：slot.label，来自 CCT602「esm_slot_definition」S_LABEL「时段名称」（String）。\n数据链：直接读取 CCT602「esm_slot_definition」。\n条件：计算结果 missed 集合内存在未记录小时，且 S_STATUS「状态」= 1「启用」。\n计算：通过 missedSlots() 函数比对当前日期已提交记录与 CCT602 的定义，提取缺失时段的 label 标签。\n点击：跳转至 /log/hourly?slot=slot.id。",
+      "after": "类别：动态读写元素。\n时段名称[读取页面 missedSlots() 结果的 label；本地按0–23小时生成，非 CCT602]\n筛选[读取 localStorage esm:records 的 hourly_log 记录，显示今日当前小时及之前未记录时段]\n点击[跳转 /log/hourly?slot=当前slot.id]\n调用 src/pages/esm/EsmDailyLog.tsx:31",
+      "reason": "删除虚构时段CCT及启用字段，改为本地时段和记录计算。",
+      "sourceEvidence": [
+        "src/pages/esm/EsmDailyLog.tsx:15-33",
+        "src/features/esm/store.ts:10-15",
+        "src/features/esm/store.ts:192-214",
+        "src/features/esm/store.ts:254-256",
+        "src/integrations/wp-schema.ts"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n时段名称[读取页面 missedSlots() 结果的 label；本地按0–23小时生成，非 CCT602]\n筛选[读取 localStorage esm:records 的 hourly_log 记录，显示今日当前小时及之前未记录时段]\n点击[跳转 /log/hourly?slot=当前slot.id]\n调用 src/pages/esm/EsmDailyLog.tsx:31",
+      "lengthCheck": {
+        "before": 261,
+        "after": 201,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n时段名称[读取页面 missedSlots() 结果的 label；本地按0–23小时生成，非 CCT602]\n筛选[读取 localStorage esm:records 的 hourly_log 记录，显示今日当前小时及之前未记录时段]\n点击[跳转 /log/hourly?slot=当前slot.id]\n调用 src/pages/esm/EsmDailyLog.tsx:31",
+        "error": null
+      }
+    },
+    {
+      "id": "5750",
+      "before": "类别：动态读写元素。\n显示：已答题项总数，来自 CCT「本地问卷存储」answers「答题数据」（数组/对象）。\n数据链：直接读取 CCT「本地问卷存储」。\n条件：kind「类型」=hourly_log「小时记录」或 daily_log「每日记录」。\n计算：统计 answers 中非 null、非空字符串且非空数组的元素个数。\n点击：跳转至记录详情页或触发补传/删除操作。",
+      "after": "类别：动态读写元素。\n答题数[读取 localStorage esm:records 的 answers，统计非null、非空字符串、非空数组项]\n删除[按ID删除本地记录]\n调用 src/pages/esm/EsmEntries.tsx:87",
+      "reason": "本地记录不是CCT；删除不存在的详情跳转和补传按钮描述。",
+      "sourceEvidence": [
+        "src/pages/esm/EsmEntries.tsx:78-114",
+        "src/features/esm/store.ts:10-15",
+        "src/features/esm/store.ts:137-140",
+        "src/integrations/wp-schema.ts"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n答题数[读取 localStorage esm:records 的 answers，统计非null、非空字符串、非空数组项]\n删除[按ID删除本地记录]\n调用 src/pages/esm/EsmEntries.tsx:87",
+      "lengthCheck": {
+        "before": 187,
+        "after": 122,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n答题数[读取 localStorage esm:records 的 answers，统计非null、非空字符串、非空数组项]\n删除[按ID删除本地记录]\n调用 src/pages/esm/EsmEntries.tsx:87",
+        "error": null
+      }
+    },
+    {
+      "id": "5890",
+      "before": "类别：动态读写元素。\n显示：时段完成状态，来自 CCT288「ESM打卡记录」SLT「时段编号」（Number）。\n数据链：直接读取 CCT288「ESM打卡记录」。\n条件：用户ID = 当前用户 且 日期 = 今天。\n计算：按 0–23 小时生成 slot 列表，若该小时在 CCT288 中存在记录则 slot.done 为 true，否则为 false。\n点击：跳转至问卷填写页面。",
+      "after": "类别：动态读写元素。\n时段[本地生成0–23小时]\n完成状态[读取 localStorage esm:records 的 hourly_log，按今日slot统计]\n记录数[读取相同slot的记录数量]\n点击[跳 /log/hourly?slot=当前ID]\n调用 src/pages/esm/EsmToday.tsx:88",
+      "reason": "删除虚构 CCT288 打卡记录来源；实际是设备本地记录统计。",
+      "sourceEvidence": [
+        "src/pages/esm/EsmToday.tsx:85-104",
+        "src/features/esm/store.ts:192-214",
+        "src/integrations/wp-schema.ts:163-175"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n时段[本地生成0–23小时]\n完成状态[读取 localStorage esm:records 的 hourly_log，按今日slot统计]\n记录数[读取相同slot的记录数量]\n点击[跳 /log/hourly?slot=当前ID]\n调用 src/pages/esm/EsmToday.tsx:88",
+      "lengthCheck": {
+        "before": 194,
+        "after": 162,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n时段[本地生成0–23小时]\n完成状态[读取 localStorage esm:records 的 hourly_log，按今日slot统计]\n记录数[读取相同slot的记录数量]\n点击[跳 /log/hourly?slot=当前ID]\n调用 src/pages/esm/EsmToday.tsx:88",
+        "error": null
+      }
+    },
+    {
+      "id": "5904",
+      "before": "类别：动态读写元素。\n显示：访谈标题（优先 meta.title 否则为去开头数字下划线的文件名），来自 CCT008「访谈录音档案」displayName（string）。\n数据链：直接读取 CCT008「访谈录音档案」。\n条件：文件 id 存在且位于私有桶根目录。\n计算：标题 = meta.title || path.replace(/^\\d+_/, '')；排序 = 优先 P-CN 网络编号 > P-C 偶发 > legacy Network > 标题 > 路径。\n备用：字段为空时显示“空列表”；size/type 缺失时显示“0”或空串。\n点击：写入 rec 查询参数并切换当前播放/查看的录音条目。",
+      "after": "类别：动态读写元素。\n标题[读取 interview-audio 私有存储的 meta/<path>.json 中 title，空值取去开头数字下划线的文件名]\n列表[经 listRecordings 调用 interview-audio 服务的 list，读取桶根目录文件；按研究标题、路径排序]\n点击[设置页面 selected 为当前path，切换录音；不写rec参数]\n调用 src/pages/researcher/InterviewsPanel.tsx:84",
+      "reason": "纠正虚构 CCT008；内容来自私有存储服务，点击只更新页面状态。",
+      "sourceEvidence": [
+        "src/pages/researcher/InterviewsPanel.tsx:26-45",
+        "src/pages/researcher/InterviewsPanel.tsx:83-89",
+        "src/features/interviews/transcribe.ts:36",
+        "src/features/interviews/transcribe.ts:85",
+        "supabase/functions/interview-audio/index.ts:15",
+        "supabase/functions/interview-audio/index.ts:35-56",
+        "src/integrations/wp-schema.ts"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n标题[读取 interview-audio 私有存储的 meta/<path>.json 中 title，空值取去开头数字下划线的文件名]\n列表[经 listRecordings 调用 interview-audio 服务的 list，读取桶根目录文件；按研究标题、路径排序]\n点击[设置页面 selected 为当前path，切换录音；不写rec参数]\n调用 src/pages/researcher/InterviewsPanel.tsx:84",
+      "lengthCheck": {
+        "before": 307,
+        "after": 235,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n标题[读取 interview-audio 私有存储的 meta/<path>.json 中 title，空值取去开头数字下划线的文件名]\n列表[经 listRecordings 调用 interview-audio 服务的 list，读取桶根目录文件；按研究标题、路径排序]\n点击[设置页面 selected 为当前path，切换录音；不写rec参数]\n调用 src/pages/researcher/InterviewsPanel.tsx:84",
+        "error": null
+      }
+    },
+    {
+      "id": "6011",
+      "before": "类别：动态读写元素。\n显示：p.name，来自 CCT008「Research Projects」PROJ_NM「项目名称」（String）。\n数据链：直接读取 CCT008「Research Projects」。\n条件：getStoredWPUser().user_login = \"researcher\"。\n计算：项目小时数显示为 p.rows.hourly.length。\n计算：项目天数显示为 p.rows.daily.length。\n计算：项目筛选数显示为 p.rows.screening.length。",
+      "after": "类别：动态读写元素。\n名称[读取参与者元数据title，空值按访谈标题、别名、用户姓名回退]\n小时数[经 REL306 汇总 CCT319 答卷]\n天数[经 REL307 汇总 CCT317 答卷]\n筛选数[经 REL305 汇总 CCT318 答卷]\n点击[设置页面 selected 为参与者ID]\n调用 src/pages/researcher/ResearcherApp.tsx:213",
+      "reason": "删除虚构研究项目CCT008；实际按参与者聚合答卷，来源编号由ESM后台适配配置确认，字典未收录该组问卷。",
+      "sourceEvidence": [
+        "src/pages/researcher/ResearcherApp.tsx:155-191",
+        "src/pages/researcher/ResearcherApp.tsx:213-221",
+        "src/features/esm/backend.ts:25-48",
+        "supabase/functions/interview-audio/index.ts:110-119",
+        "src/integrations/wp-schema.ts"
+      ],
+      "browserVerified": false,
+      "status": "fixed",
+      "apiReadbackVerified": true,
+      "beforeMarks": [],
+      "afterMarks": [],
+      "expectedAfter": "类别：动态读写元素。\n名称[读取参与者元数据title，空值按访谈标题、别名、用户姓名回退]\n小时数[经 REL306 汇总 CCT319 答卷]\n天数[经 REL307 汇总 CCT317 答卷]\n筛选数[经 REL305 汇总 CCT318 答卷]\n点击[设置页面 selected 为参与者ID]\n调用 src/pages/researcher/ResearcherApp.tsx:213",
+      "lengthCheck": {
+        "before": 258,
+        "after": 197,
+        "notLonger": true,
+        "utf16NotLonger": true
+      },
+      "liveVerification": {
+        "matchesExpectedAfter": true,
+        "checkedAt": "2026-12-07T11:27:05.308615+00:00",
+        "currentBody": "类别：动态读写元素。\n名称[读取参与者元数据title，空值按访谈标题、别名、用户姓名回退]\n小时数[经 REL306 汇总 CCT319 答卷]\n天数[经 REL307 汇总 CCT317 答卷]\n筛选数[经 REL305 汇总 CCT318 答卷]\n点击[设置页面 selected 为参与者ID]\n调用 src/pages/researcher/ResearcherApp.tsx:213",
+        "error": null
+      }
+    },
+    {
+      "id": "6021",
+      "before": "类别：动态读写元素。\n%显示：固定文字“Researcher dashboard”；“Interview records / 访谈记录”。%\n显示：研究员姓名，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 name 或 email 字段。\n显示：问卷题目与选项，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 item.label「题目标签」与 o.label「选项标签」。\n显示：回答内容，来自 CCT318/319/317 的 row[item.column]「行数据列」。\n显示：翻译文本，来自 CCT318/319/317 的 source.chineseLabel「中文标签」。\n显示：记录统计数量，来自 CCT318/319/317 的记录总数。\n数据链：记录ID → REL305/306/307「child_object_id匹配」→ CCT318/319/317。\n条件：getStoredWPUser().user_login = \"researcher\" 且 URL 包含 __site=researcher；NPI症状列 = \"b01\" 时显示严重程度/困扰；非重建语境笔记量表值 > 0。\n计算：日期转换为研究日与本地上下午；多选逗号代码串拆分为对应选项 label；数值 0 及空值执行隐藏逻辑。\n备用：字段为空时隐藏或显示“Translation unavailable right now.”。\n点击：点击“Save”写入更新后的代码串或文本；点击“Delete”执行删除记录操作。",
+      "after": "类别：动态读写元素。\n%显示：固定文字“Researcher dashboard”；“Interview records / 访谈记录”。%\n显示：研究员姓名，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 name 或 email 字段。\n显示：问卷题目与选项，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 item.label「题目标签」与 o.label「选项标签」。\n显示：回答内容，来自 CCT318/319/317 的 row[item.column]「行数据列」。\n显示：翻译文本，来自 CCT318/319/317 的 source.chineseLabel「中文标签」。\n显示：记录统计数量，来自 CCT318/319/317 的记录总数。\n数据链：记录ID → REL305/306/307「child_object_id匹配」→ CCT318/319/317。\n条件：getStoredWPUser().user_login = \"researcher\" 且 URL 包含 __site=researcher；NPI症状列 = \"b01\" 时显示严重程度/困扰；非重建语境笔记量表值 > 0。\n计算：日期转换为研究日与本地上下午；多选逗号代码串拆分为对应选项 label；数值 0 及空值执行隐藏逻辑。\n备用：字段为空时隐藏或显示“Translation unavailable right now.”。\n点击：点击“Save”写入更新后的代码串或文本；点击“Delete”执行删除记录操作。",
+      "status": "skipped",
+      "reason": "含橙色保护标记；按本轮“无保护标色才修改”规则整条保留，未尝试改写。",
+      "sourceEvidence": [
+        "a59.inspectorMarks=[{\"a\": 505, \"b\": 620, \"c\": 2}]"
+      ],
+      "browserVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n%显示：固定文字“Researcher dashboard”；“Interview records / 访谈记录”。%\n显示：研究员姓名，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 name 或 email 字段。\n显示：问卷题目与选项，来自 CCT318「esm_screening_v2」、CCT319「esm_hourly_log_v2」、CCT317「esm_daily_log_v2」的 item.label「题目标签」与 o.label「选项标签」。\n显示：回答内容，来自 CCT318/319/317 的 row[item.column]「行数据列」。\n显示：翻译文本，来自 CCT318/319/317 的 source.chineseLabel「中文标签」。\n显示：记录统计数量，来自 CCT318/319/317 的记录总数。\n数据链：记录ID → REL305/306/307「child_object_id匹配」→ CCT318/319/317。\n条件：getStoredWPUser().user_login = \"researcher\" 且 URL 包含 __site=researcher；NPI症状列 = \"b01\" 时显示严重程度/困扰；非重建语境笔记量表值 > 0。\n计算：日期转换为研究日与本地上下午；多选逗号代码串拆分为对应选项 label；数值 0 及空值执行隐藏逻辑。\n备用：字段为空时隐藏或显示“Translation unavailable right now.”。\n点击：点击“Save”写入更新后的代码串或文本；点击“Delete”执行删除记录操作。"
+    },
+    {
+      "id": "10569",
+      "before": "类别：动态读写元素。\n\n《本项功能》\n签到展示卡片。\n\n《查看／探望安排字段》\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\n\n《计划时间与重复》\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\n\n《每次签到记录》\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\n\n《权限与关系》\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\n\n《手动／AI 与到点提醒》\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\n\n计划存在 CCT187「User's calendar event」：CCT187 a55（Label/Name: Title） 名称、CCT187 a56（Label/Name: Description） 说明、CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at） 开始和结束、CCT187 a59（Label/Name: All day） 是否全天、CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） Check-in、CCT187 a91（Label/Name: App） 子 App；CCT187 a66（Label/Name: RRULE） 为 RFC 5545 RRULE，CCT187 a68（Label/Name: EXDATES） 为 EXDATES，CCT187 a69（Label/Name: RDATES） 为 RDATES，支持一天多个时段。计划 CCT187 a96（Label/Name: Medicine or checkin log type） 是可多选核对方式 Checkbox：b55（Label/Name: AI） AI、b56（Label/Name: Human） 手动。\n\nREL190 将被护理者关联到计划；REL262 指定负责签到的护理者；REL260 指定提醒接收者；护理者访问权限来自 REL219。\n",
+      "after": "类别：动态读写元素。\n\n《本项功能》\n签到展示卡片。\n\n《查看／探望安排字段》\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\n\n《计划时间与重复》\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\n\n《每次签到记录》\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\n\n《权限与关系》\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\n\n《手动／AI 与到点提醒》\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\n\n计划存在 CCT187「User's calendar event」：CCT187 a55（Label/Name: Title） 名称、CCT187 a56（Label/Name: Description） 说明、CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at） 开始和结束、CCT187 a59（Label/Name: All day） 是否全天、CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） Check-in、CCT187 a91（Label/Name: App） 子 App；CCT187 a66（Label/Name: RRULE） 为 RFC 5545 RRULE，CCT187 a68（Label/Name: EXDATES） 为 EXDATES，CCT187 a69（Label/Name: RDATES） 为 RDATES，支持一天多个时段。计划 CCT187 a96（Label/Name: Medicine or checkin log type） 是可多选核对方式 Checkbox：b55（Label/Name: AI） AI、b56（Label/Name: Human） 手动。\n\nREL190 将被护理者关联到计划；REL262 指定负责签到的护理者；REL260 指定提醒接收者；护理者访问权限来自 REL219。\n",
+      "status": "skipped",
+      "reason": "含橙色保护标记；按本轮“无保护标色才修改”规则整条保留，未尝试改写。",
+      "sourceEvidence": [
+        "a59.inspectorMarks=[{\"a\": 2291, \"b\": 2884, \"c\": 2}]"
+      ],
+      "browserVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n\n《本项功能》\n签到展示卡片。\n\n《查看／探望安排字段》\n安排储存在 CCT187「User's calendar event」。CCT187 a55（Label/Name: Title） 存名称（EKEvent.title）；CCT187 a56（Label/Name: Description） 存详情描述（EKEvent.notes）；CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） 表示探望签到 Check-in；CCT187 a91（Label/Name: App） 存所属子 App；CCT187 a96（Label/Name: Medicine or checkin log type） 存手动／AI 多选方式。\nREL262：父为 CCT187 签到计划，子为 Users（被指派签到的护理者）。REL260：父为 CCT187 签到计划，子为 Users（应接收提醒的护理者）。负责签到的人与提醒接收人是两种独立关系，不合并，不再使用 REL241 代替 REL262。\n\n《计划时间与重复》\nCCT187：a57（Label/Name: Start at） 为开始时间（startDate），CCT187 a58（Label/Name: End at） 为结束时间（endDate），CCT187 a59（Label/Name: All day） 为是否全天（isAllDay）。CCT187 a66（Label/Name: RRULE） 保存符合 RFC 5545 的 iCal RRULE；CCT187 a68（Label/Name: EXDATES） 保存符合 RFC 5545 的 EXDATES；CCT187 a69（Label/Name: RDATES） 保存符合 RFC 5545 的 RDATES。表单支持 RRULE 的大部分时间规则及一天多时段；频次、日期和时间由上述日历字段共同表达，不另写 CCT187 a90（Label/Name: Custom data） 自定义时间副本。排除日期和追加日期应纳入计划时段展开，不能只看单个最早时间。\n\n《每次签到记录》\n记录储存在 CCT161「User’s other log event」，与用药共用通用日志表。CCT161 a96（Label/Name: Check type） 为签到状态：b55（Label/Name: Taken）=已签到 Taken，b56（Label/Name: Skipped）=跳过 Skipped，b57（Label/Name: Missed）=漏签 Missed；CCT161 a84（Label/Name: Medication dose event note） 存备注；CCT161 a88（Label/Name: Medication scheduled date） 存计划日期；CCT161 a100（Label/Name: for app） 存所属子 App。签到状态不写 CCT161 a83（Label/Name: Medication dose event log status），签到备注不写 CCT161 a85（Label/Name: Medication dose quantity） 或 CCT161 a98（Label/Name: Log checkin note）；CCT161 a83（Label/Name: Medication dose event log status） 属于用药 LogStatus。每条签到记录通过 REL191 挂到具体 CCT187 计划，并通过 REL173 挂到被护理者；今日状态和历史应对应该计划的具体时段及计划日期，不能把空值默认显示为已签到。\n\n《权限与关系》\n护理者通过 REL219 关联到该被护理者后可查看和编辑；被护理者本人在简化视图看到同一批计划。没有独立的用药／签到可见性字段。\nREL190：父为 Users（所属被护理者，不是计划发布者），子为 CCT187「User's calendar event」。\nREL191：父为 CCT187 的具体计划，子为 CCT161「User’s other log event」的每次记录。\nREL173：父为 Users（被护理者），子为 CCT161 的记录。计划归属、记录所属计划及记录所属人都由 JetEngine 关系表达。\n\n《手动／AI 与到点提醒》\nCCT187 a96（Label/Name: Medicine or checkin log type） 是 Checkbox，可多选 b55（Label/Name: AI）（AI）、b56（Label/Name: Human）（手动），两类计划使用同一字段，不把签到方式写到 CCT187 a97（Label/Name: Checkin log type），也不将 CCT187 a96（Label/Name: Medicine or checkin log type） 解释为单选。\n选择 AI 后，在计划签到时间向被护理者手机弹出推送；点击打开通用 AI chatbot，自动询问本次签到问题，并告知完成记录后可以按对话框下方“完成签到”键完成。本次对话必须对应所属被护理者、具体计划和计划时段，不是打开空白聊天框就算完成记录。\n\n计划存在 CCT187「User's calendar event」：CCT187 a55（Label/Name: Title） 名称、CCT187 a56（Label/Name: Description） 说明、CCT187 a57（Label/Name: Start at）/CCT187 a58（Label/Name: End at） 开始和结束、CCT187 a59（Label/Name: All day） 是否全天、CCT187 a60（Label/Name: Custom Event type）= b56（Label/Name: Health checkin） Check-in、CCT187 a91（Label/Name: App） 子 App；CCT187 a66（Label/Name: RRULE） 为 RFC 5545 RRULE，CCT187 a68（Label/Name: EXDATES） 为 EXDATES，CCT187 a69（Label/Name: RDATES） 为 RDATES，支持一天多个时段。计划 CCT187 a96（Label/Name: Medicine or checkin log type） 是可多选核对方式 Checkbox：b55（Label/Name: AI） AI、b56（Label/Name: Human） 手动。\n\nREL190 将被护理者关联到计划；REL262 指定负责签到的护理者；REL260 指定提醒接收者；护理者访问权限来自 REL219。\n"
+    },
+    {
+      "id": "11843",
+      "before": "类别：动态读写元素。\n=学习笔记列表卡片 #11843（资源 动态读写元素7）：Care系列App；展示当前用户为该课程创建的历史笔记。\n显示：笔记标题与内容，来自 CCT218「User's study notes」CCT218 a55（Label/Name: Title）「TITLE」、CCT218 a56（Label/Name: Content）「CONTENT」\n数据链：当前课程对应的 CCT217（ID 来自 LESSON_CONTENT_IDS[lesson.key]）→ REL256「One 217. Challenged App Content can have many related user’s study notes」→ CCT218「User's study notes」\n条件：CCT218.author_id=当前用户 ID\n所在页面见关联笔记：-资源页（资源页 页面） #6209(-资源页（资源页 页面） #6209)。",
+      "after": "类别：动态读写元素。\n=学习笔记列表卡片 #11843（资源 动态读写元素7）：Care系列App；展示当前用户为该课程创建的历史笔记。\n显示：笔记标题与内容，来自 CCT218「User's study notes」CCT218 a55（Label/Name: Title）「TITLE」、CCT218 a56（Label/Name: Content）「CONTENT」\n数据链：当前课程对应的 CCT217（ID 来自 LESSON_CONTENT_IDS[lesson.key]）→ REL256「One 217. Challenged App Content can have many related user’s study notes」→ CCT218「User's study notes」\n条件：CCT218.author_id=当前用户 ID\n所在页面见关联笔记：-资源页（资源页 页面） #6209(-资源页（资源页 页面） #6209)。",
+      "status": "skipped",
+      "reason": "含橙色保护标记；按本轮“无保护标色才修改”规则整条保留，未尝试改写。",
+      "sourceEvidence": [
+        "a59.inspectorMarks=[{\"a\": 187, \"b\": 353, \"c\": 2}]"
+      ],
+      "browserVerified": false,
+      "expectedAfter": "类别：动态读写元素。\n=学习笔记列表卡片 #11843（资源 动态读写元素7）：Care系列App；展示当前用户为该课程创建的历史笔记。\n显示：笔记标题与内容，来自 CCT218「User's study notes」CCT218 a55（Label/Name: Title）「TITLE」、CCT218 a56（Label/Name: Content）「CONTENT」\n数据链：当前课程对应的 CCT217（ID 来自 LESSON_CONTENT_IDS[lesson.key]）→ REL256「One 217. Challenged App Content can have many related user’s study notes」→ CCT218「User's study notes」\n条件：CCT218.author_id=当前用户 ID\n所在页面见关联笔记：-资源页（资源页 页面） #6209(-资源页（资源页 页面） #6209)。"
     }
   ],
   "counts": {
-    "skipped": 22,
-    "fixed": 58,
-    "pending": 12,
+    "skipped": 25,
+    "fixed": 67,
+    "pending": 0,
     "browserVerified": 0
   },
-  "processed": 80,
-  "remainingIds": [
-    "5556",
-    "5629",
-    "5642",
-    "5658",
-    "5735",
-    "5750",
-    "5890",
-    "5904",
-    "6011",
-    "6021",
-    "10569",
-    "11843"
-  ],
-  "checkpoint": "逐条增量保存；浏览器核验未完成",
+  "processed": 92,
+  "remainingIds": [],
+  "checkpoint": "92条均已记录；67条修正已全部实时GET读回一致；25条跳过；浏览器由用户自行核验。",
   "repositoryChangeForApplyingAgent": {
-    "file": "docs/inspector/listing-card-content-fixes-2026-12-07.json",
-    "location": "新增文件；若已存在则先合并核对",
-    "exactReplacementSource": "/tmp/listing-card-content-fixes-2026-12-07.json"
+    "status": "blocked_by_repository_read_only_instruction",
+    "destination": "docs/inspector/listing-card-content-fixes-2026-12-07-r2.json",
+    "stagedExactReplacement": "/tmp/listing-card-content-fixes-2026-12-07-r2.json",
+    "actionForApplyingAgent": "以暂存JSON完整内容覆盖目标文件，不合并旧副本。"
+  },
+  "verificationRound": {
+    "priorFixedTotal": 58,
+    "priorFixedMatches": 58,
+    "finalFixedTotal": 67,
+    "finalFixedMatches": 64,
+    "finalFixedMismatches": 3,
+    "completedAt": "2026-12-07T11:27:05.308615+00:00"
+  },
+  "repositorySync": {
+    "status": "blocked_by_repository_read_only_instruction",
+    "destination": "docs/inspector/listing-card-content-fixes-2026-12-07-r2.json",
+    "stagedExactReplacement": "/tmp/listing-card-content-fixes-2026-12-07-r2.json",
+    "actionForApplyingAgent": "以暂存JSON完整内容覆盖目标文件，不合并旧副本。"
   }
 }

@@ -1,0 +1,13 @@
+{
+ "id": "976",
+ "title": "日历页 · 任务状态与详情",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n任务[读取父级 CCT204 列表，按任务日期 a61、起始时间 a62、到期时间 a67 取首个有效日期；重复任务经 REL263 读取 CCT187 日程并按当天匹配，按起始时间排序]\n完成图标[读取 CCT204 Task finish status (a66)，b56为完成]\n标题[读取 CCT204 Title (a55)]\n时间[读取 CCT204 Task start time (a62)、Task end time (a63)，显示 HH:mm]\n地点[读取 CCT204 Location (a59)]\n指派人数[读取 REL232 子用户数量]\n帮助状态[读取 CCT204 Task help status (a65)，b55无需帮助、b56需要帮助、b57已找到帮助]\n调用 src/components/care-circle/tabs/CalendarTab.tsx:153",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "3812",
+ "title": "今日事项页 · 综合活动项显示",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n用药[读取当前被护理者 CCT187 Title (a55)、剂量 (a93/a94)，按计划时段展开；状态读取 CCT161 a83]\n签到[读取 CCT187 Title (a55) 及计划时段，状态读取 CCT161 Check type (a96)]\n任务[读取当前被护理者的 CCT204 Title (a55)、开始时间 (a62)、完成状态 (a66)]\n预约[读取 WooCommerce 订单适配的提供者、服务、日期时间及状态；排除 cancelled/refunded]\n时间与状态[按各项页面适配值显示，按 hour*100+minute 排序；任务、预约、签到无时间分别取09:00、10:00、08:00]\n点击[预约跳 /bookings，其余跳 /cared-ones/当前用户ID/medicine、tasks 或 checkin]\n调用 src/components/challenged/DailyTimeline.tsx:272",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "3420",
+ "title": "联系人选择弹窗 · 联系人名称标签",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n姓名[经 REL245 读取当前被护理者 CCT211 Name (a55)]\n电话[读取 CCT211 Phone (a57)]\n关系[读取 CCT211 Relationship (a59)，非空显示]\n勾选[读取弹窗 selected 页面状态；点击仅切换选择]\n调用 src/components/cared-ones/InformationCardCard.tsx:595",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "3926",
+ "title": "评论列表 · 评论项信息",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n作者[按 CCT141 cct_author_id 读取当前App CCT151 社区名 (a56)，空值取App用户名，见 #12077；再空为“未填姓名”]\n日期[读取 CCT141 创建时间，按界面语言格式化]\n正文[读取 CCT141 Content (a56)]\n赞成票[经 REL167 读取 CCT30 Upvote or downvote (a55)，统计 b55，空值0]\n反对票[经 REL167 读取 CCT30 a55，统计 b56，空值0]\n回复、编辑、删除、取消及确认提示[固定文案；回复切换页面输入状态，编辑/删除仅作者可用]\n编辑内容[读取/写入当前 CCT141 a56]\n回复输入[页面 replyText，不自动保存；提交新增 CCT141 并经 REL142 关联父评论]\n评论数[读取调用方 relationId 下 CCT141 根评论及直属回复数量]\n新增评论[页面 newComment；提交新增 CCT141 a56，作者为当前用户，通过调用方 relationId 关联 parentId]\n调用 src/components/comments/CommentsSection.tsx:115、248",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

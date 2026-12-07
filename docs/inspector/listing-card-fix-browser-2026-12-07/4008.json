@@ -1,0 +1,13 @@
+{
+ "id": "4008",
+ "title": "AI智能简报 · 建议标题与详情列表",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n建议标题[读取 useAIBriefing 页面状态 data.suggestions[].title，非空显示]\n建议详情[读取 data.suggestions[].detail，非空显示]\n刷新[调用 run，经 resolveBriefingFacts、invokeAI、parseAIJson 更新页面状态]\n调用 src/components/dashboard/AISmartBriefing.tsx:87",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

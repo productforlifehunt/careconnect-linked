@@ -1,0 +1,13 @@
+{
+ "id": "1878",
+ "title": "群组消息页 · 发送者与消息全文显示",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n消息[当前群组取得 CCT121 会话，再经 REL138 读取 CCT126]\n发送者[读取发送人的当前App CCT151 用户名，见 #12077；本人发送时隐藏，空值“未填姓名”]\n正文[读取 CCT126 Chat message content (a55)]\n时间[读取 CCT126 创建时间，经 formatTime 显示]\n空列表[固定文案“还没有消息，开始聊天吧！”，无数据读写]\n调用 src/components/care-circle/tabs/MessagesTab.tsx:36",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

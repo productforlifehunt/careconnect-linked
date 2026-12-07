@@ -1,0 +1,13 @@
+{
+ "id": "1402",
+ "title": "首页 · 护理圈统计数据标签按钮",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n待办数[经 REL233 读取 CCT204，统计未完成任务；读取失败显示“—”]\n成员数[读取当前群组 REL223，统计成员数]\n被护理者数[读取 REL223 成员角色 (a57)，统计含 b56 者]\n标签[固定文案及当前App导航名称，无数据读写]\n点击[切换 tasks/members/cared-ones tab]\n调用 src/components/care-circle/tabs/HomeTab.tsx:80",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

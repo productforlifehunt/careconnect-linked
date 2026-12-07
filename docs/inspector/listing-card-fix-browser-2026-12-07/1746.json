@@ -1,0 +1,13 @@
+{
+ "id": "1746",
+ "title": "媒体附件 · 图片或文件预览",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n图片[按父级媒体ID读取 WordPress 媒体库 source_url 或缩略图URL；mime_type 为 image/* 才显示]\n文件名[读取 WordPress 媒体 title.rendered，空值取 slug 或ID]\n文件链接[打开该媒体URL]\n移除[从页面 value 移除媒体ID，不删除媒体]\n调用 src/components/shared/MediaAttachments.tsx:69",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

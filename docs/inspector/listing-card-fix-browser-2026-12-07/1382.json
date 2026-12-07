@@ -1,0 +1,13 @@
+{
+ "id": "1382",
+ "title": "提现账户 · 提现历史数据列表",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n记录[通过 get_my_payout 读取当前用户 Dokan /dokan/v1/withdraw；展开历史且非空才列出]\n日期[读取 created，截取前10字符]\n金额[读取 amount，保留两位小数并显示币种]\n状态[读取 status，approved 使用主色标签]\n调用 src/components/provider/PayoutAccountsCard.tsx:289",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "776",
+ "title": "GPS追踪页 · 地理围栏详情",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n区域名称[读取 CCT214 Zone type (a55)、Zone name (a57)]\n读取[经 REL248 读取 effectiveSubjectId 的 CCT214；保留停用区域]\n范围[读取 CCT214 Shape type (a56)、Radius meters (a62)、Polygon points (a63)；多边形显示点数，圆形半径为空显示100米]\n分隔点[固定文案“ · ”，无数据读写]\n启用状态[读取 CCT214 Is active (a69)；b56为停用，其余为启用]\n到达提醒[读取 CCT214 Notify on enter (a64)；b56显示到达提醒，否则不提醒到达]\n离开提醒[读取 CCT214 Notify on exit (a65)；b56显示离开提醒，否则不提醒离开]\n启用开关[写入当前 CCT214 a69]\n编辑[打开当前区域表单]\n删除[删除当前 CCT214]\n调用 src/pages/GPSTracking.tsx:710；src/features/location/source.wordpress-extended.ts:205",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

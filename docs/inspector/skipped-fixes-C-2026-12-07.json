@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "id": 3153,
+      "status": "skipped",
+      "before": "类别：动态读写元素。\n显示：语音标题、说明和时间，来自 CCT432「Family Voices」voice_name「语音名称」、description「描述」、created_at「创建时间」（String/Timestamp）。\n数据链：直接读取 CCT432「Family Voices」。\n条件：editingId「正在编辑的ID」 !== v.id「当前语音ID」 且 v.audioSaved「音频已保存」 = true。\n点击：点击播放调用 savedVoiceAudio 获取 Base64 音频流并播放；点击重试调用 updateSavedFamilyVoice 触发重试逻辑。",
+      "after": "类别：动态读写元素。\n显示：语音标题、说明和时间，来自 CCT432「Family Voices」voice_name「语音名称」、description「描述」、created_at「创建时间」（String/Timestamp）。\n数据链：直接读取 CCT432「Family Voices」。\n条件：editingId「正在编辑的ID」 !== v.id「当前语音ID」 且 v.audioSaved「音频已保存」 = true。\n点击：点击播放调用 savedVoiceAudio 获取 Base64 音频流并播放；点击重试调用 updateSavedFamilyVoice 触发重试逻辑。",
+      "reason": "组件→lib/family-voices→family-voices/store.server.ts→专用 schema 已确认使用 CCT322 cared_one_relatives_voice / REL323；但 src/integrations/wp-schema.ts 无这两个定义，违反中央 schema 编号可查硬规则，不能按用户要求的例外写入。",
+      "protectedRanges": [],
+      "apiReadbackVerified": false
+    },
+    {
+      "id": 2338,
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：文章列表，来自 CCT149「community-posts」各列（Multiple）。\n数据链：直接读取 CCT149「community-posts」。\n条件：author_id「作者ID」= profile.user_id「当前用户ID」，且满足 ARTICLE_TYPES 映射类别与 area 区域筛选。\n计算：汇总该文章 ID 对应的 REL「communityPostVotes」投票数据，无数据时汇总为空对象。\n备用：投票数据为空时显示“空对象”。",
+      "after": "类别：动态读写元素。\n显示：文章列表，来自 CCT149（Multiple）。\n数据链：直接读取 CCT149。\n条件：当前 App、ARTICLE_TYPES 文章类别及 area/语言筛选（区域或语言为空的旧记录保留），最多取50条；默认全部，仅 mine 时 author_id=profile.user_id；源码未加仅公开或已发布筛选。\n计算：按文章 ID 汇总 REL166 投票，无数据时为空对象。\n备用：投票数为空显示0。",
+      "reason": "已按绑定组件的最终数据源最小修正；保护区间、长度、中央 schema 编号检查通过。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": 1768,
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：other.avatar_url「头像」、other.full_name「姓名」、c.unread_count「未读数」、c.last_message「最后消息」、c.last_message_at「最后时间」，来自 CCT021「Conversations」各列（Object）。\n数据链：直接读取 CCT021「Conversations」→ REL044「Users」获取 other。\n条件：c.participant_1_id 或 c.participant_2_id 包含当前 profile.id，且 c.id 符合搜索关键词或 readFilter 状态。\n计算：other 优先取 other_user_id，若无则比较 participant_1_id 与 profile.id 取非自身的一方；full_name 优先 other_user_name 其次非组名的 chat_name。\n备用：头像为空时显示 null，名称为空时显示用户编号或“对话”，无会话时显示 messages.noConversations。\n点击：setSelectedConvoId 写入选中 ID，setSelectedOtherUser 写入对方信息，若 unread_count > 0 则更新已读状态。",
+      "after": "类别：动态读写元素。\n显示：other.avatar_url「头像」、other.full_name「姓名」、c.unread_count「未读标记」、c.last_message「最后消息」、c.last_message_at「时间」。\n数据链：useConversations → CCT121，经 REL137 取当前用户参与的会话及成员，限定当前 App 并排除 AI；经 REL138 取 CCT126 中 ID 最大的消息。\n姓名与头像：另一位成员经 REL152 关联 CCT151，优先当前 App（a01）记录，兼容无 App 标记旧记录；姓名取 a55，空时退 WordPress name/slug；头像仅取 a99，不用共享 WordPress 头像。\n条件：按姓名搜索，并按 readFilter 筛选已读/未读。\n计算：最新消息非本人发送且时间有效、晚于设备本地已读时间（或无有效已读时间）时 unread_count=1，否则为0，非未读消息总数。\n备用：头像为空显示姓名首字母；名称为空时依次用非 __group: 前缀的 chat_name、用户编号或“对话”，无会话时显示 messages.noConversations。\n点击：写入选中 ID 和对方信息；实际消息加载完成且有未读时更新本地已读标记。",
+      "reason": "已按绑定组件的最终数据源最小修正；保护区间、长度、中央 schema 编号检查通过。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    }
+  ],
+  "counts": {
+    "fixed": 2,
+    "skipped": 1,
+    "failed": 0,
+    "apiReadbackVerified": 2
+  }
+}

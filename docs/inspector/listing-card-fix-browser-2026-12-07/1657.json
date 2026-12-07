@@ -1,0 +1,13 @@
+{
+ "id": "1657",
+ "title": "谁在护理我页 · 护理者列表项与管理按钮",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n名单[读取当前用户作为子端的 REL219 父用户，排除自身和 a58=b57；按父用户去重，b55优先]\n姓名[读取当前App CCT151 用户名，见 #12077；空值“未填写姓名”]\n头像[读取当前App CCT151 a99；空值取姓名首字或“?”]\n邮箱[读取 WordPress Users email，遮蔽显示]\n申请状态[读取 REL219 a58，b56显示等待同意]\n同意/拒绝[写入 REL219 a58=b55/b57]\n解除[确认后解除对应 REL219]\n调用 src/components/settings/WhoCaresForMePanel.tsx:93",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

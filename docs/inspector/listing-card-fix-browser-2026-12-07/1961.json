@@ -1,0 +1,13 @@
+{
+ "id": "1961",
+ "title": "通知页 · 待处理群组邀请详情",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n邀请[读取当前用户作为子端的 REL223，Invitation status (a58)=b56]\n群组名称[读取关联 CCT199 Name (a55)；空值显示当前App群组名称]\n描述[读取父级 group.description，最多60字；空值显示固定邀请文案]\n收到日期[读取邀请 created_at，由日期函数格式化]\n接受[将对应 REL223 a58 写为 b55]\n拒绝[将对应 REL223 a58 写为 b57]\n调用 src/pages/Notifications.tsx:76",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}

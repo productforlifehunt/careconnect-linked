@@ -1,0 +1,13 @@
+{
+ "id": "1010",
+ "title": "被护理者列表 · 个人信息卡片",
+ "category": "a57",
+ "fullBodyEqual": true,
+ "renderedSpans": [
+  {
+   "text": "类别：动态读写元素。\n名单[读取当前群组 REL223，成员角色 a57 含 b56]\n头像[读取当前App CCT151 a99；空值显示姓名首字或“?”]\n姓名[读取当前App CCT151 用户名，见 #12077；空值显示“被护理者”]\n关系[父级 relationship 为空，显示固定文案“被护理者”]\n查看资料[跳转 /cared-ones]\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx:31",
+   "color": "rgb(31, 36, 46)"
+  }
+ ],
+ "status": "pass"
+}
