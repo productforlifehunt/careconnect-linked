@@ -1,0 +1,9 @@
+{
+  "id": "188",
+  "title": "预约详情页 · 排序后的备注列表",
+  "screenshots": [
+    "188-0.png"
+  ],
+  "fullBodyEqual": true,
+  "status": "pass"
+}

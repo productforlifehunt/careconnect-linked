@@ -1,0 +1,9 @@
+{
+  "id": "305",
+  "title": "位置页 · 地理围栏管理面板",
+  "screenshots": [
+    "305-0.png"
+  ],
+  "fullBodyEqual": true,
+  "status": "pass"
+}

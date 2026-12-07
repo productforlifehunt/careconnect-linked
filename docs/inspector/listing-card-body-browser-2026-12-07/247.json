@@ -1,0 +1,9 @@
+{
+  "id": "247",
+  "title": "位置卡 · 地理围栏区域地图显示",
+  "screenshots": [
+    "247-0.png"
+  ],
+  "fullBodyEqual": true,
+  "status": "pass"
+}

@@ -1,0 +1,73 @@
+{
+  "project": "c85459d8-8acf-4fc5-a8e4-d5448f6ae818",
+  "changes": [
+    {
+      "id": "105",
+      "title": "AI助手 · 历史会话列表容器",
+      "before": "类别：动态读写元素。\n显示：AI会话列表，来自 CCT121「AI会话」id「ID」、title「标题」（String）。\n数据链：直接读取 CCT121「AI会话」。\n条件：无 onComplete 且无 starterPrompt 且非 appGuide 任务。\n计算：对 CCT121 数据集执行 map 遍历输出。\n点击：写入本地缓存 ai-active-thread 并切换当前活动线程。",
+      "after": "类别：动态读写元素。\n会话[经 REL137 读取当前用户 CCT121；a55=b57、a58=当前App，按 a57 降序]\n标题[读取 a56；空值显示新对话]\n点击[切换会话并写本地 ai-active-thread]\n改名[更新同条 a56]",
+      "bodyReadBack": true
+    },
+    {
+      "id": "188",
+      "title": "预约详情页 · 排序后的备注列表",
+      "before": "类别：动态读写元素。\n显示：备注列表，来自 CCT102「Order Notes」note「备注内容」及 date_created「创建时间」（集合）。\n数据链：直接读取 CCT102「Order Notes」。\n条件：order_id「关联工单」= 当前 orderId，且工单状态为 open。\n计算：按 date_created 排序，使用 formatDateTime 格式化时间，语言随 i18n.language。",
+      "after": "类别：动态读写元素。\n预约沟通；当前预约弹窗。\n备注[读取 WooCommerce orders/<订单ID>/notes 的 note，每条一项]\n时间[读取同条 date_created，按当前语言格式化]\n空列表[显示固定提示]\n调用 src/components/booking/BookingThreadDialog.tsx",
+      "bodyReadBack": true
+    },
+    {
+      "id": "247",
+      "title": "位置卡 · 地理围栏区域地图显示",
+      "before": "类别：动态读写元素。\n显示：区域位置标记、半径圆（缺省200米）或多边形，来自 CCT214「Location Zones」CCT214 a55（Label/Name: Zone type）「Zone Type」（Select）、CCT214 a57（Label/Name: Zone name）「Zone Name」（Text）、CCT214 a59（Label/Name: Custom color）「Zone Color」（Color Picker）。\n数据链：被照护者ID → REL106「Cared One Zones」→ CCT214「Location Zones」\n条件：CCT214 a55（Label/Name: Zone type）「Zone Type」= b55（Label/Name: Safe）「Safe」/ b56（Label/Name: Danger）「Danger」/ b57（Label/Name: Custom）「Custom」，且当前时间在时段限制内或未设置时段。\n计算：多边形顶点坐标经 parseFloat 转换，若包含角半径则应用 Chaikin 算法平滑处理；区域颜色由 CCT214 a59（Label/Name: Custom color）「Zone Color」合法六位色值确定，否则回退默认蓝。\n备用：半径字段为空时显示“200”。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n区域状态列表；Care系列App；被护理者位置页的实时位置 tab。\n列表[经 Users→REL248→CCT214 读取当前被护理者区域，每区一项]\n区域名[读取 CCT214 Zone type (a55)、Zone name (a57)]\n色标[读取 CCT214 Custom color (a59)；按区域类型取默认色]\n范围状态[计算：CCT213 Latitude (a55)、Longitude (a56) 与 CCT214 a60、a61、a62、a63 的圆形或多边形范围]\n距离[计算：当前位置与区域中心的距离]\n提醒状态[读取 CCT214 a64、a65、a66、a67、a68、a69；安全区外、危险区内或自定义区所设进入离开条件]\n空列表[不显示区域状态块]\n调用 src/components/care/LocationCard.tsx",
+      "bodyReadBack": true
+    },
+    {
+      "id": "275",
+      "title": "位置卡 · 位置区域与轨迹汇总",
+      "before": "类别：动态读写元素。\n显示：位置区域列表、历史轨迹或预警记录，来自 CCT214「Location Zone」CCT214 a57（Label/Name: Zone name）「Zone Name」（String）、CCT215「Location History」CCT215 a60（Label/Name: Care facility provides room facility）「Timestamp」（DateTime）、CCT216「Location Request」a65「Status」（String）。\n数据链：被看护人ID → REL201「Cared Person Data」→ CCT214/215/216。\n条件：请求列表仅显示 CCT214 a65（Label/Name: Notify on exit）「Status」= pending「待处理」；未读警报仅显示 a70「Is Read」= false。\n计算：区域中心点由多边形所有顶点经纬度均值计算；区域颜色 CCT214 a59（Label/Name: Custom color）「Custom Color」非合法六位十六进制时显示默认蓝色；跨午夜时段判定为（当前时间 >= 开始时间 OR 当前时间 <= 结束时间）。\n备用：区域列表为空时显示空状态；备注字段 CCT214 a58（Label/Name: Custom description） 为空时显示“无备注”。\n点击：点击“取消”写入 CCT216 a65 为 cancelled；点击“确认”写入 CCT216 a70 为 true；点击“编辑”跳转区域配置页。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n待回应位置请求卡片；Care系列App；被护理者位置页的请求 tab。\n列表[读取当前账号、当前被护理者的浏览器 locreq 记录，保留 pending 项]\n状态[比较 CCT213 Captured at (a67) 与请求 created_at；请求后有位置记录则为已回应]\n留言[读取本地请求 message；空值不显示]\n时间[读取本地请求 created_at]\n紧急标记[读取本地请求 is_emergency]\n移除[删除本机该请求日志，不撤回已送达通知]\n读取位置[经 Users→REL165→CCT213 取得当前被护理者快照]\n调用 src/components/care/LocationCard.tsx、src/features/location/source.wordpress-extended.ts",
+      "bodyReadBack": true
+    },
+    {
+      "id": "289",
+      "title": "位置页 · 区域名称及统计徽标",
+      "before": "类别：动态读写元素。\n显示：区域名及徽标，来自 CCT214「区域定义」CCT214 a57（Label/Name: Zone name）「区域名称」（Text）。\n数据链：被看护人 → REL302「看护关系」→ CCT214「区域定义」。\n条件：CCT214 a55（Label/Name: Zone type）「区域类型」= b55（Label/Name: Safe）「安全」/ b56（Label/Name: Danger）「危险」/ b57（Label/Name: Custom）「自定义」。\n计算：区域徽标显示 CCT214 总记录数；颜色由 CCT214 a59（Label/Name: Custom color）「自定义颜色」合法六位值覆盖默认蓝色；警报状态由坐标与区域半径（球面距离）或多边形（射线法）计算越界触发。\n备用：字段为空时徽标零值隐藏。\n点击：跳转至区域管理或编辑入口（非 readOnly 状态）。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n已回应位置请求卡片；Care系列App；被护理者位置页的请求 tab。\n列表[读取当前账号、当前被护理者的本地 locreq 日志，只显示非 pending 项]\n回应状态[比较当前被护理者经 REL165 取得的 CCT213 Captured at (a67) 与请求 created_at]\n留言[读取本地 message；空值不显示]\n时间[读取本地 created_at]\n紧急标记[读取本地 is_emergency]\n调用 src/components/care/LocationCard.tsx",
+      "bodyReadBack": true
+    },
+    {
+      "id": "305",
+      "title": "位置页 · 地理围栏管理面板",
+      "before": "类别：动态读写元素。\n显示：位置、区域徽标（区域总数）、未读状态、待处理请求、警报列表、历史记录、坐标、时间、精度、电量，来自 CCT214「地理围栏」CCT214 a57（Label/Name: Zone name）「名称」、CCT214 a58（Label/Name: Custom description）「备注」、CCT214 a59（Label/Name: Custom color）「自定义颜色」（文本/颜色值）。\n数据链：直接读取 CCT214「地理围栏」。\n条件：待处理请求 status「状态」=pending「待处理」，区域徽标在数量为 0 时隐藏。\n计算：未读状态为 !is_read；区域类型 CCT214 a55（Label/Name: Zone type）「类型」对应 b55（Label/Name: Safe）「安全」、b56（Label/Name: Danger）「危险」、b57（Label/Name: Custom）「自定义」；合法六位颜色覆盖默认蓝色；半径用球面距离，多边形用射线法；时段限制在缺少起止时间或跨午夜（或条件）时均视为有效。\n备用：区域总数为零时隐藏徽标，警报或历史数组为空时显示空态。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n位置提醒列表卡片；Care系列App；被护理者位置页的提醒 tab。\n列表[经 REL188 读取当前用户的 CCT185 通知，保留位置类型 a55=b58]\n类型[由通知标题 CCT185 a56 和内容 a57 判断危险提醒或其他位置提醒]\n正文[读取 CCT185 a57；空值显示 a56]\n时间[读取通知创建时间]\n已读[读取当前账号设备上的通知阅读标记]\n确认[将同条通知标记已读；不修改区域]\n空列表[显示固定提示]\n调用 src/components/care/LocationCard.tsx、src/features/location/source.wordpress-extended.ts",
+      "bodyReadBack": true
+    },
+    {
+      "id": "384",
+      "title": "位置围栏信息列表项",
+      "before": "类别：动态读写元素。\n显示：区域位置信息，来自 CCT214「位置围栏」CCT214 a57（Label/Name: Zone name）「区域名称」、CCT214 a58（Label/Name: Custom description）「备注」、CCT214 a59（Label/Name: Custom color）「自定义颜色」（列表）。\n数据链：被关爱者ID → REL108「关联位置」→ CCT214「位置围栏」。\n条件：CCT214 a55（Label/Name: Zone type）「区域类型」= b55（Label/Name: Safe）「安全」/ b56（Label/Name: Danger）「危险」/ b57（Label/Name: Custom）「自定义」。\n计算：区域徽标显示 CCT214 总记录数且为零时隐藏；CCT214 a59（Label/Name: Custom color） 颜色值仅在合法六位色码时覆盖默认蓝色；区域触发逻辑按球面距离或射线法判定。\n备用：字段为空时显示默认蓝色。\n点击：跳转至位置管理或编辑页面。\n\n【2026-11-11 地点功能更新】\n1. 当前补充不改变原有区域表单或信息卡的可见性规则。固定安全/危险区域仍为CCT214＋REL248，泡泡是另一个临时位置模糊显示功能，不是安全区。",
+      "after": "类别：动态读写元素。\n区域管理列表卡片；Care系列App；被护理者位置页的区域 tab。\n列表[经 Users→REL248→CCT214 读取当前被护理者区域]\n名称[读取 a55、a57]\n形状与范围[读取 a56、a60、a61、a62、a63]\n说明[读取 a58；空值不显示]\n颜色[读取 a59]\n时段[读取 a66、a67、a68、a69]\n当前状态[计算：CCT213 a55、a56 与该区域范围及生效时段]\n进入提醒[读写同条 CCT214 a64：关闭 b55、开启 b56]\n离开提醒[读写同条 CCT214 a65：关闭 b55、开启 b56]\n编辑[打开该区域表单，更新同条 CCT214]\n删除[删除该 CCT214 区域]\n调用 src/components/care/LocationCard.tsx",
+      "bodyReadBack": true
+    },
+    {
+      "id": "402",
+      "title": "位置卡片 · 被看护人位置详情",
+      "before": "类别：动态读写元素。\n显示：被看护人位置详情及状态。\n数据链：直接读取 CCT201「被看护人实时状态」a01「地理坐标」、a02「定位时间」、a03「定位精度」、a04「当前电量」。\n条件：!is_read「未读状态」且 status=pending「待处理请求」。\n计算：区域总数 > 0 时显示徽标；区域颜色 a59「自定义颜色」符合六位色值则覆盖默认蓝；判定越界：安全区在外、危险区在内、自定义区仅触碰；时段有效性：缺起止时间或符合（跨午夜用“或”逻辑）当前时间。\n点击：readOnly 为 false 时跳转编辑入口。\n\n【2026-11-11 地点功能更新】\n1. 泡泡生效时地图只显示范围，遮掉地址、速度和移动状态并隐藏轨迹。此遮蔽当前在App显示层完成，不能声称WordPress原始API已隐藏准确坐标；整体泡泡读取失败会隐藏人员，但关联读取失败存在被当作空关联的分支，尚不能宣称所有失败路径都已保护。",
+      "after": "类别：动态读写元素。\n位置历史卡片；Care系列App；被护理者位置页的历史 tab。\n列表[经 REL165 读取当前被护理者 CCT213 快照，按 a67 降序；泡泡隐藏期间记录不显示]\n时间[读取 a67]\n坐标[读取 a55、a56]\n紧急标记[读取 a68]\n展开详情[读取地址 a66、精度 a57、设备 a63、移动状态 a62、电量 a64、充电 a65]\n地图按钮[有有效坐标时把地图移到该记录位置]\n调用 src/components/care/LocationCard.tsx",
+      "bodyReadBack": true
+    },
+    {
+      "id": "543",
+      "title": "添加被照护者 · 搜索结果选择",
+      "before": "类别：动态读写元素。\n输入至少两个字符后搜索 WordPress 用户，姓名取应用专属扩展资料，头像优先用资料头像、再用账户头像。显示姓名和遮蔽邮箱；无姓名显示“未填姓名”，无头像显示首字母。点击只选中此人，不写入群组。",
+      "after": "类别：动态读写元素。\n姓名见 #12077(用户App内用户名 #12077)。头像[读取当前App CCT151 a99]；点击只选择此人，不保存。",
+      "bodyReadBack": true
+    }
+  ],
+  "limits": [
+    "Legacy titles of six location notes are unchanged and need separate reference-safe renaming.",
+    "This nine-note repair does not constitute full semantic acceptance of 117 candidate notes."
+  ],
+  "usernameRelationReadBack": true
+}
