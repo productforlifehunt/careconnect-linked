@@ -1,0 +1,7 @@
+{
+ "id": "4472",
+ "title": "场所详情页 · 证明附件下载链接",
+ "category": "a61",
+ "status": "fail",
+ "error": "Locator.wait_for: Timeout 40000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"note-catalogue-a61\").locator(\"article\").filter(has=get_by_role(\"button\", name=re.compile(r\"场所详情页\\ ·\\ 证明附件下载链接\"))).first to be visible\n"
+}

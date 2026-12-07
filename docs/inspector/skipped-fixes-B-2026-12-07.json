@@ -1,0 +1,82 @@
+{
+  "entries": [
+    {
+      "id": "1594",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示搜索结果的用户信息和脱敏邮箱，资料来自 WordPress 及当前应用扩展资料。已在群组的用户显示“已在群组”，不可重复邀请；点击邀请写入 REL223（父：199. Care Group，子：Users）的待接受邀请，提交期间禁用按钮。",
+      "after": "类别：动态读写元素。\n显示姓名[CCT151 a55，经REL152；空则WordPress姓名、slug]及邮箱[WordPress用户；不脱敏]。\n条件[搜索至少2字符且未选人]；姓名空显示“未填姓名”[固定文案]。\n点击[仅选中用户并回填搜索框，不发邀请]。",
+      "reason": "重新定位原元素：InviteMembersTab.tsx:144-154 搜索结果按钮；核对数据链并缩短正文后通过断言。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "1631",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：inv.name 或 inv.invited_email，来自 CCT223「Pending Group Members」name「Name」或 invited_email「Invited Email」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n条件：status「Status」= pending「Pending」且 id「ID」匹配当前组 ID。\n备用：字段为空时显示“No name”。\n点击：调用 disconnect 撤销邀请。\n显示：inv.role，来自 CCT223「Pending Group Members」role「Role」（String）。\n数据链：直接读取 CCT223「Pending Group Members」。\n%显示：固定文字“取消”或“Cancel”。%\n点击：调用 disconnect 撤销邀请。",
+      "after": "类别：动态读写元素。\n显示：待处理邀请的姓名[REL223 a55；为空补读用户公开资料]，再回退 inv.invited_email，仍为空显示“未填姓名 / No name”[固定文案；当前数据链 invited_email 为 null]。\n数据链：当前群组 → REL223 → Users，仅保留邀请状态为 pending 的成员[REL223 a58=b56]。\n显示：“等待对方接受 · 身份”[固定文案]及拥有者、管理员或普通成员[REL223 a56 成员类型转换；不是 a57 成员角色]。\n显示：“取消 / Cancel”[固定文案]。\n点击：cancelInvitation.mutate(inv.id)，将群组与该用户的 REL223 关系断开[关系接口 disconnect]。",
+      "reason": "重新定位原元素：InviteMembersTab.tsx:320-328 待处理邀请卡片；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "1642",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：邀请名，来自 CCT037「GroupInvites」NAME「名称」（String）。\n数据链：直接读取 CCT037「GroupInvites」。\n条件：GROUP_ID「群组 ID」= 当前活跃群组 ID。\n备用：字段 inv.is_revoked 为 true 时显示“重新启用 / Reactivate”，否则显示“撤销 / Revoke”。\n点击：点击“删除 / Delete”执行删除 Hook；点击“撤销/重新启用”更新 inv.is_revoked 状态。",
+      "after": "类别：动态读写元素。\n显示：旧邀请名称[CCT200 a56]，空则令牌[CCT200 a55]。\n数据链：当前群组经REL222读取CCT200，排除加入码。\n状态[按撤销、过期、用完、有效排序计算]。\n点击“撤销/重新启用”[固定文案]切换CCT200 a60；点击“删除”[固定文案]删除邀请记录。",
+      "reason": "重新定位原元素：InviteMembersTab.tsx:293-307 旧邀请条目；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "1873",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：m.content「内容」，来自 CCT520「Direct Messages」content「内容」（Text）。\n数据链：直接读取 CCT520「Direct Messages」。\n条件：conversation_id「会话ID」= 当前选中会话ID。\n计算：附件 URL 与正文合并写入 content；引用回复先执行 encodeQuote 编码再合并。\n点击：点击会话列表触发 messages.selectConversation 切换选中会话。",
+      "after": "类别：动态读写元素。\n显示：消息正文[CCT126 a55]，经当前会话的REL138读取消息；发送者与当前用户相同时右对齐[消息作者]。\n显示：引用内容由QuoteCard渲染[正文引用协议]；普通正文移除附件URL后显示[MessageBubble]。\n附件：优先用CCT126 a57解析的媒体URL，否则取正文URL；图片或文件链接可另开页[媒体及正文]。\n时间[消息创建时间，本地格式化]。",
+      "reason": "重新定位原元素：Messages.tsx:421-427 MessageBubble；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "1918",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n新建会话弹窗中显示联系人。点击后：查找双方已有的一对一会话，存在则复用；否则新增 Chat Conversation (CCT121)，CHAT_TYPE (CCT121 a55（Label/Name: Chat type）)（Radio）设为 ONE_TO_ONE (b55（Label/Name: One to One）)，CHAT_NAME (CCT121 a56（Label/Name: Chat name）)（Text）为空，LAST_MESSAGE_AT (CCT121 a57（Label/Name: Last message at）)（Datetime）为当前时间，并关联双方成员。成功选择该会话并关闭联系人弹窗，失败提示操作失败原因。",
+      "after": "类别：动态读写元素。\n显示：新建会话弹窗联系人姓名[CCT151 a55，经REL152；回退WordPress姓名、slug]、邮箱[WordPress用户]及头像[CCT151 a99；空则姓名首字]。\n条件[搜索至少2字符，排除当前用户]；创建期间禁用按钮并显示加载图标[请求状态]。\n点击：复用当前应用下双方恰为全部成员的一对一会话[CCT121、REL137]；否则新增会话，a55=b55、a56为空、a57为当前时间，并以REL137关联双方[CCT121字段及成员关系]。\n成功选择会话、关闭弹窗并清空搜索；失败提示原因[handleStartConversation]。",
+      "reason": "重新定位原元素：Messages.tsx:494-504 联系人按钮；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "2806",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：预约状态统计数字，来自 CCT006「Bookings」status「状态」（String）。\n数据链：直接读取 CCT006「Bookings」。\n条件：upcoming 仅含 confirmed、pending、in_progress；past 仅含 completed、refunded、cancelled、cancelled_by_user、cancelled_by_provider。\n计算：数组计数为筛选后的 bookings 长度。\n显示：提供者名称，来自 CCT006「Bookings」provider_name「提供者名称」（String）。\n备用：字段为空时显示翻译项 \"provider\"。\n显示：服务类型，来自 CCT006「Bookings」service_type「服务类型」（String）。\n备用：字段为空时显示 \"Care\"。\n显示：预约日期，来自 CCT006「Bookings」appointment_date「预约日期」（Date）。\n备用：字段为空时依次显示 start_time 或 created_at。\n显示：预约时间，来自 CCT006「Bookings」start_time「开始时间」（String）。\n备用：字段为空时显示空字符串。\n显示：费用金额，来自 CCT006「Bookings」total_cost「总费用」（Number）。\n计算：total_cost 拼接基于语言的货币符号。\n备用：字段为空时显示 0。\n显示：状态说明，来自 CCT006「Bookings」status「状态」（String）。\n计算：翻译失败时将下划线替换为空格。\n显示：预约备注，来自 CCT006「Bookings」notes「备注」（String）。\n计算：经 cleanBookingNote 函数清理。\n点击：取消或改期写入 updateOrderBookingDetails；评价跳转评价页；退款或私信打开 BookingThreadDialog 或私信会话。",
+      "after": "类别：动态读写元素。\n显示：预约列表项目明细[BookingCard；数据经wpFetchBookings读取WooCommerce订单及原生预约]。\n提供者名称[订单首个商品名称去除服务后缀，映射provider.full_name]；服务类型[订单_service_type，回退首个商品名]；空值分别显示翻译项“provider”和“Care”[组件备用]。\n日期[原生预约start，回退订单_appointment_date及创建日期]；时间与时长[appointment_time、duration_hour，优先原生预约，回退订单元数据]。\n金额[订单total映射total_cost，空为0]；货币符号[中文¥，其他语言$]。\n状态[订单status转换后翻译，翻译缺失则以下划线替换为空格]；备注[订单_special_instructions映射special_instruction，经cleanBookingNote清理，非空才显示]。\n点击[取消、改期、评价、退款及私信菜单，依预约状态显示；提供者名称跳转护理者详情]。",
+      "reason": "重新定位原元素：Bookings.tsx:141-185 BookingCard；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "3365",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n信息卡名称标签\n\n这是被护理者信息卡片页的读写元素。\n\n显示或填写卡片名字，卡片名字储存在 CARED_ONE_S_INFORMATION_CARD_NAME (a57) 这一列，类型为 Text；为空时显示“（未命名）”。\n\n信息卡片储存在 Jet Engine CCT Cared one's information card (CCT198)，通过 Jet Engine Relation REL220「One cared one can have many related 198. cared one's information cards」（父是 Users，子是 Cared one's information card (CCT198)，关系类型为 One to Many）挂在当前被护理者下面。\n\n对应功能逻辑：#8890(被照护者信息卡创建编辑与删除功能逻辑)。",
+      "after": "类别：动态读写元素。\n信息卡名称标签\n\n显示：“这份须知的用途 / What this sheet is for”及必填星号[固定文案]。\n相邻输入框显示或填写用途名称[form.cared_ones_information_card_name，对应CCT198 a57，Text]；输入时更新本地表单[onChange]。\n保存时写入信息卡名称[CCT198 a57]，通过REL220挂在当前被照护者下[Users → CCT198，一对多]。\n卡片列表中的名称为空时显示“（未命名） / (Untitled)”[列表备用文案，不是输入框默认值]。",
+      "reason": "重新定位原元素：InformationCardCard.tsx:274-278 用途名称标签与输入框；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    },
+    {
+      "id": "5489",
+      "status": "fixed",
+      "before": "类别：动态读写元素。\n显示：地点、筛选文案、机构类型、失智症阶段、服务方式、服务类型、价格区间、评分要求、认证要求、关键词、排序方式、页码，来自 CCT001「通用文案」common.location/clearAll/new/perHour/bookNow/clearFilters/page/of（String），CCT002「搜索文案」search.hourlyRate/minimumRating/any/verifiedOnly/highestRated/priceLowHigh/priceHighLow/mostReviews/filters/noMatch（String）。\n显示：机构名、平均评分、评论数、地址、简介，来自 CCT003「机构信息」facility.name（String）、reviewSummary.average（Number）、reviewSummary.count（Number）、facility.location/address（String）、facility.description（String）。\n显示：护理者头像、姓名、评分、评论数、常驻地、个人简介、起步时薪，来自 CCT004「护理者信息」cg.avatar_url（Url）、cg.full_name（String）、cg.rating_average（Number）、cg.rating_count（Number）、cg.location（String）、cg.bio（String）、cg.care_provider_starts_hourly_rate（Number）。\n%显示：固定文字“Facility type”、“Dementia stage”、“Delivery”、“Service type”、“¥”、“$”、“Name”、“Submit Facility”、“View details”、“Tap to see everyone offering this”、“Rate on request”。%\n数据链：直接读取 CCT001、CCT002；直接读取 CCT003、CCT004。\n条件：每页20条，当前页 safePage <= 总页数 totalPages，机构搜索按机构类型、阶段、区域过滤，护理者搜索按位置、价格、认证、评分、服务方式与类型过滤。\n计算：机构地址 = location + address；机构评分 = 评论分值汇总 / 评论数量；当前页码 = Math.max(1, Math.min(safePage, totalPages))。\n备用：机构评分缺失显示“新机构”；护理者头像缺失显示“placeholder.svg”；护理者价格缺失显示“价格待询”；搜索无匹配显示“没有符合条件的养老机构”。\n点击：跳转详情页；切换排序字段；写入筛选参数；提交养老院；切换分页。",
+      "after": "类别：动态读写元素。\n显示：搜索结果中的机构卡片[SearchResults机构分支的Card]。\n机构名[CCT215 a55]、简介[CCT215 a56；非空才显示]、地址[CCT215 a63地点与a64地址；过滤空值，中文空格连接，其他语言逗号连接]。\n显示：机构类型[CCT215 a57]、可照护失智症阶段[CCT215 a58]、房型[CCT215 a59]及人数范围[CCT215 a62；有值才显示]，选项通过本地字典转换为当前语言标签[facilityLabels / facilityLabel]。\n显示：平均评分及评论数[机构经REL294关联CCT31，评分字段a57聚合]；平均分保留一位小数，缺失显示翻译项common.new，缺少汇总时数量为0[reviewSummary]。\n显示：建筑、星形、定位图标及“查看详情 / View details”按钮[固定图标及文案]。\n点击卡片或详情按钮跳转 /facility/{facility.id}[当前机构ID]。",
+      "reason": "重新定位原元素：SearchResults.tsx:328-357 机构卡片；已核对组件数据链及schema。",
+      "protectedRanges": [],
+      "apiReadbackVerified": true
+    }
+  ],
+  "counts": {
+    "fixed": 8,
+    "skipped": 0,
+    "failed": 0,
+    "apiReadbackVerified": 8
+  }
+}
