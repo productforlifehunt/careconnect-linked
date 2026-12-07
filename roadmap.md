@@ -1203,3 +1203,8 @@
 - [ ] 全量 2,034 条前端逐条颜色和格式目视核对未完成：目录读取超时导致审核中止；接口读回不替代前端验收。
 - [ ] 任务笔记逐条语义验收和 #10770 前端格式验收未完成。
 - [ ] Draftbit 版本与实际运行未验证；正式网址未发布验收。
+
+## Current request: List-card notes (2026-12-07)
+- [x] Emergency page #6278 intro + #6864 reference; #10539 rewritten as list-card dynamic element; REL325 b58 6864→10539. API read-back OK.
+- [ ] Browser visual check of #6278/#10539.
+- [ ] Audit every page/logic note with listing grids for independent list-card notes.
