@@ -1,0 +1,16 @@
+{
+  "id": "12094",
+  "title": "=护理方法被护理者选择卡片（AI伙伴 动态读写元素68） #12094",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=护理方法被护理者选择卡片（AI伙伴 动态读写元素68）：Care系列App；/ai-companion。\n列表[经 REL219 读取当前用户已接受的被护理者，排除待同意和缺少用户编号的记录，每位一张选择卡片]\n姓名[读取关联用户在当前 App 的 CCT151 资料行 Name (a55)；唯一标准见 #12077(用户App内用户名 #12077)]\n护理方法数量[经 REL243 读取该被护理者的 CCT209 记录并计数；查询成功后显示]\n点击卡片[把该被护理者编号写入当前选择状态，切换下方护理方法列表；不写 CCT 或 REL]\n空列表[没有可选被护理者时显示固定提示]\n调用 src/components/ai/CareTipContextPicker.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12094-top.png",
+    "12094-end.png"
+  ],
+  "status": "pass"
+}

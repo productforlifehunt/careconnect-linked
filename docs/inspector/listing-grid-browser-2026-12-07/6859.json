@@ -1,0 +1,81 @@
+{
+  "id": "6859",
+  "title": "2.6 用药管理总功能逻辑 #6859",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\r\n\r\n用药管理分为 CCT187 用药安排与 CCT161 单次服药记录。\r\n\r\n《3》实际使用数据字段：\r\n\r\n（数据类型1）用药计划储存在Jet Engine CCT User's calendar event (CCT",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "187)\r\n\r\n详见关联笔记：CCT187 User's calendar event（users_calendar_event）数据类",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)\r\n\r\nUser's calendar event (CCT187) 的各列：\r\n\r\n药名 储存在 Title (a55) 这一列，类型为 Text。\r\n\r\nMedication concept identifier 储存在 Medication concept identifier (a92) 这一列，类型为 Text。用途：药品标识。\r\n\r\nMedication dose quantity 储存在 Medication dose quantity (a93) 这一列，类型为 Number。用途：剂量。\r\n\r\nMedication dose unit 储存在 Medication dose unit (a94) 这一列，类型为 Text。用途：单位。\r\n\r\nMedication schedule type 储存在 Medication schedule type (a95) 这一列，类型为 Radio，可选值为 「asNeeded」(b55)、「schedule」(b56)。用途：服法。\r\n\r\n时段 储存在 Start at (a57) 这一列，类型为 Datetime。用途：和 RRULE (a66) 一起算出每天的服药时段。\r\n\r\nRRULE 储存在 RRULE (a66) 这一列，类型为 Textarea。用途：重复规则。\r\n\r\n通用日历还使用：Description (a56)，Textarea，说明；End at (a58)，Datetime，结束时间；All day (a59)，Radio，「Yes」(b55)／「No」(b56)，是否全天；Timezone (a62)，Text，时区；EXDATES (a68)，Textarea，排除日期；RDATES (a69)，Textarea，追加日期；App (a91)，Text，当前子App标识。\r\n\r\n启用状态 储存在 Status (a63) 这一列，类型为 Radio，可选值为 「confirmed」(b55)、「tentative」(b56)、「cancelled」(b57)。用途：「confirmed」(b55) 为启用，「cancelled」(b57) 为停用。\r\n\r\nMedicine or checkin log type 储存在 Medicine or checkin log type (a96)（Label/Name: Medicine or checkin log type） 这一列，类型为 Checkbox，可选值为 「AI」(b55)、「Human」(b56)。\r\n用途：手动/AI 核对方式，可多选。\r\n\r\n（数据类型2）用药计划通过Jet Engine Relation REL190「One user can have many related 187",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": ". User's calendar event」关联到被护理者\r\n\r\n详见关联笔记：REL190 One user can have many related 187. User's calendar event（One to many）数据类型 #10830(REL190 One user can have many related 187. User's calendar event（One to many）数据类型 #10830)；CCT187 User's calendar eve",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "nt（users_calendar_event）数据类型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)\r\n\r\n这条关联的父是 Users（被护理者），子是 User's calendar event (CCT187)，关系类型为 One to Many。\r\n\r\n（数据类型3）负责护理者通过Jet Engine Relation REL262「One 187. user's calendar event can ha",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ve many related invited users」关联到用药计划\r\n\r\n详见关联笔记：REL262 One 187. user's calendar event can have many related invited users（One to many）数据类型 #10863(REL262 One 187. user's calendar event can have many related invited users（One to many）数据类型 #10863)；CCT187 User's calend",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "ar event（users_calendar_event）数据类型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)\r\n\r\n这条关联的父是 User's calendar event (CCT187)，子是 Users（负责护理者），关系类型为 One to Many。\r\n\r\n（数据类型4）提醒接收者通过Jet Engine Relation REL260「One 187. checkin schedule can have many related careg",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ivers who will receive notification」关联到用药计划\r\n\r\n详见关联笔记：REL260 One 187. checkin schedule can have many related caregivers who will receive notification（One to many）数据类型 #10862(REL260 One 187. checkin schedule can have many related caregivers who will receive notification（One to many）数据类型 #10862)；CCT187 User's ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "calendar event（users_calendar_event）数据类型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)\r\n\r\n这条关联的父是 User's calendar event (CCT187)，子是 Users（提醒接收者），关系类型为 One to Many。\r\n\r\n（数据类型5）查看和编辑权限",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "通过Jet Engine Relation REL219关联护理者与被护理者，详见笔记#6854(2.1 用户所亲自护理的被护理者Caredone总功能逻辑 #6854)。\r\n\r\n详见关联笔记：REL219 One user can ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "have many related cared ones（Many to many）数据类型 #10806(REL219 One user can have many related cared ones（Many to many）数据类型 #10806)\r\n\r\n（数据类型6）每次",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "服药记录储存在Jet Engine CCT User’s other log event (CCT161)\r\n\r\n详见关联笔记：",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "CCT161 User’s other log event（users_log_event）数据类型 #10812(CCT161 User’s other log event（users_log_event）数据类型 #10812)\r\n\r\nUser’s other log event (CCT161) 的各列：\r\n\r\nLog event type 储存在 Log event type (a57) 这一列，类型为 Radio，可选值为 「Smoking」(b55)、「Drinking (alcohol)」(b56)、「Porn」(b57)、「Water/Drinking (not alcohol, like a drinking track App)」(b58)、「Food」(b59)、「Breathing exercise」(b60)、「Workout」(b61)、「Motivation」(b62)、「Pledge」(b63)、「Memory」(b64)、「Sleep」(b65)、「Mood」(b66)、「Apple health symptoms」(b67)、「Custom health symptoms」(b68)、「Custom medicine」(b69)、「AI Memory」(b70)、「Note」(b71)、「Fasting」(b72)。\r\n用途：用药日志写入「Custom medicine」(b69)。\r\n\r\nMedication dose event log status 储存在 Medication dose event log status (a83) 这一列，类型为 Radio，可选值为 「notInteracted」(b55)、「notLogged」(b56)、「notificationNotSent」(b57)、「skipped」(b58)、「snoozed」(b59)、「taken」(b60)。\r\n用途：保存 Apple Health LogStatus。\r\n\r\nMedication dose event note 储存在 Medication dose event note (a84) 这一列，类型为 Textarea。用途：备注。\r\n\r\nMedication dose quantity 储存在 Medication dose quantity (a85) 这一列，类型为 Number。用途：实际剂量。\r\n\r\nMedication scheduled dose quantity 储存在 Medication scheduled dose quantity (a86) 这一列，类型为 Number。用途：计划剂量。\r\n\r\nMedication scheduled date 储存在 Medication scheduled date (a88) 这一列，类型为 Datetime。用途：计划日期。\r\n\r\nMedication schedule type 储存在 Medication schedule type (a89) 这一列，类型为 Radio，可选值为 「asNeeded」(b55)、「schedule」(b56)。用途：服法。\r\n\r\nMedication concept display text 储存在 Medication concept display text (a91) 这一列，类型为 Text。用途：药名。\r\n\r\nLog medicine note 储存在 Log medicine note (a97) 这一列，类型为 Text。用途：用药备注。\r\n\r\nChecked by AI 储存在 Checked by AI (a99) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：「Yes」(b55) 为 AI，「No」(b56) 为手动。\r\n\r\nfor app 储存在 for app (a100) 这一列，类型为 Text。用途：子 App。\r\n\r\n（数据类型7）服药记录通过Jet Engine Relation REL191「On",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "e 187. user's calendar event can have many related 161. user's log events」关联到具体用药计划\r\n\r\n详见关联笔记：REL191 One 187. user's calendar event can have many related 161. user's log events（One to many）数据类型 #10825(REL191 One 187. user's calendar event can have many related 161. user's log events（One to many）数据类型 #10825)；CCT187 User's calendar event（use",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "rs_calendar_event）数据类型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)；CCT161 User’s other log event（users_log_event）数据类型 #10812(CCT161 User’s other log event（users_log_event）数据类型 #10812)\r\n\r\n这条关联的父是 User's calendar event (CCT187)，子是 User’s other log event (CCT161)，关系类型为 One to Many。\r\n\r\n（数据类型8）服药记录",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "通过Jet Engine Relation REL173「One user can have many related 161. User’s log event」关联到被护理者\r\n\r\n详见关联笔记：REL173 One user can have many related 161. User’",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "s log event（One to many）数据类型 #10824(REL173 One user can have many related 161. User’s log event（One to many）数据类型 #10824)；CCT161 User’s other log event（users_log_event）数据类型 #10812(CCT161 User’s other log event（users_log_event）数据类型 #10812)\r\n\r\n这条关联的父是 Users（被护理者），子是 User’s other log event (CCT161)，关系类型为 One to Many。\r\n\r\n《4》实际落地功能逻辑：\r\n\r\n-被护理者用药页 #10979(-被护理者用药页 #10979)：ChallengeD、CareCNC；/cared-ones/<被护理者ID>/medicine\r\n调用 src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10979(-被护理者用药页 #10979) -被护理者用药页\r\n\r\n--时间线 #10980(--服药时间线 #10980)：ChallengeD、CareCNC；24 小时时间轴，每个计划时段显示：\r\n调用 src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10980(--服药时间线 #10980) --时间线\r\n\r\n--记录 #10981(--服药记录 #10981)：ChallengeD、CareCNC；列出各次服药记录，每条显示：\r\n调用 src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10981(--服药记录 #10981) --记录\r\n\r\n--用药管理 #10986(--用药管理 #10986)：ChallengeD、CareCNC；列出全部用药计划，每条显示：\r\n调用 src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10986(--用药管理 #10986) --用药管理\r\n\r\n=添加药品弹窗 #10985(=添加药品弹窗 #10985)：ChallengeD、CareCNC；药品名称（必填，可搜索）[写入 CCT187 Title (a55)；选中药品时药品标识写入 a92]\r\n调用 src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10985(=添加药品弹窗 #10985) =添加药品弹窗\r\n\r\n=编辑药品弹窗 #10992(=编辑药品弹窗 #10992)：ChallengeD、CareCNC；回填添加药品弹窗 #10985(=添加药品弹窗 #10985)的同一组项目，每项读写同一列；保存更新原 CCT187，取消关闭表单；普通时间修改保留 a68、a69。\r\n调用 src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10992(=编辑药品弹窗 #10992) =编辑药品弹窗\r\n\r\n=服药记录弹窗 #10983(=服药记录弹窗 #10983)：ChallengeD、CareCNC；备注[写入 CCT161 Medication dose event note (a84)]\r\n调用 src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10983(=服药记录弹窗 #10983) =服药记录弹窗\r\n\r\n=历史记录弹窗 #10982(=服药历史记录弹窗 #10982)：ChallengeD、CareCNC；各次记录：状态[读取 CCT161 a83]、计划日期[读取 CCT161 a88]、备注[读取 CCT161 a84]\r\n调用 src/components/cared-ones/MedicineCard.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10982(=服药历史记录弹窗 #10982) =历史记录弹窗\r\n\r\n=删除确认框 #10881(=删除确认框 #10881)：ChallengeD、CareCNC；确认后删除该 CCT187，已有 CCT161 记录保留。\r\n调用 src/components/cared-ones/RowActions.tsx\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10881(=删除确认框 #10881) =删除确认框\r\n\r\n\n=药物页 · 依从性与详细服药日志记录 #3597(药物页 · 依从性与详细服药日志记录):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3597(药物页 · 依从性与详细服药日志记录) =药物页 · 依从性与详细服药日志记录\n\n=药物页 · 今日服药依从性与进度概览 #3618(药物页 · 今日服药依从性与进度概览):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3618(药物页 · 今日服药依从性与进度概览) =药物页 · 今日服药依从性与进度概览\n\n=药物页 · 剂量统计卡片 #3623(药物页 · 剂量统计卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3623(药物页 · 剂量统计卡片) =药物页 · 剂量统计卡片\n\n=药物页 · 药品详情与日志状态 #3627(药物页 · 药品详情与日志状态):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3627(药物页 · 药品详情与日志状态) =药物页 · 药品详情与日志状态\n\n=药物页 · 剂量明细列表 #3636(药物页 · 剂量明细列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3636(药物页 · 剂量明细列表) =药物页 · 剂量明细列表\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n+手动用药提醒 #10991(+手动用药提醒 #10991)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10991(+手动用药提醒 #10991) +手动用药提醒\r\n\r\n+AI用药提醒 #10988(+AI用药提醒 #10988)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10988(+AI用药提醒 #10988) +AI用药提醒\r\n\r\n+已服用记录 #10987(+已服用记录 #10987)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10987(+已服用记录 #10987) +已服用记录\r\n\r\n+跳过服药记录 #10989(+跳过服药记录 #10989)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10989(+跳过服药记录 #10989) +跳过服药记录\r\n\r\n+漏服记录 #10990(+漏服记录 #10990)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10990(+漏服记录 #10990) +漏服记录",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6859-top.png",
+    "6859-end.png"
+  ],
+  "status": "pass"
+}

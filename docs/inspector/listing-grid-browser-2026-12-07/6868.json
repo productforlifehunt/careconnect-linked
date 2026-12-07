@@ -1,0 +1,97 @@
+{
+  "id": "6868",
+  "title": "2.15 ChallengeDApp内容与学习笔记总功能逻辑 #6868",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "\n\nChallengeDApp内容与学习笔记总功能逻辑 #6868(2.15 ChallengeDApp内容与学习笔记总功能逻辑 #6868)\n\n《1》目的与功能逻辑简述：\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ChallengeD 内容与学习笔记：官方提供的知识内容，用户可以添加学习笔记，并可以把学习笔记转存为某位被照护者的护理方法。",
+      "color": "rgb(0, 26, 158)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "噱头功能，宁烂勿缺，这年代不会有人看的，但没有又说不过去，就当SEO文吧",
+      "color": "rgb(0, 26, 158)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "没有子App区分",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "没有推送",
+      "color": "rgb(28, 160, 242)"
+    },
+    {
+      "text": "\n\n《3》实际使用数据字段：\n\n课程正文、学习进度、是否阅读和收藏全部存在前端。\n\n（数据类型1）课程网址储存在Jet Engine CCT Challenged App Content (CCT217)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT217 Challenged App Content（challenged_content）数据类型 #10867(CCT217 Challenged App Content（challenged_content）数据类型 #10867)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nChallenged App Content (CCT217) 的各列：\n\nTitle 储存在 Title (a55) 这一列，类型为 Text。用途：存课程URL。\n\n（数据类型2）学习笔记储存在Jet Engine CCT User's study notes (CCT218)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT218 User's study notes（study_notes）数据类型 #10865(CCT218 User's study notes（study_notes）数据类型 #10865)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nUser's study notes (CCT218) 的各列：\n\nTitle 储存在 Title (a55) 这一列，类型为 Text。\n\nContent 储存在 Content (a56) 这一列，类型为 Textarea。\n\n（数据类型3）学习笔记通过Jet Engine Relation REL256「One 217. Challenged App Content can have many related user's study notes」关联到课程\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL256 One 217. Challenged App Content can have many related user's study notes（One to many）数据类型 #10866(REL256 One 217. Challenged App Content can have many related user's study notes（One to many）数据类型 #10866)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Challenged App Content (CCT217)，子是 User's study notes (CCT218)，关系类型为 One to Many。\n\n（数据类型4）学习笔记可以转存为护理贴士，储存在Jet Engine CCT Cared one’s care tip (CCT209)，详见笔记#6862(2.9 护理方法总功能逻辑 #6862)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT209 Cared one's care tip（care_tip）数据类型 #10816(CCT209 Cared one's care tip（care_tip）数据类型 #10816)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型5）护理贴士通过Jet Engine Relation REL257「One 217. Challenged App Content can have many related cared one's care tips」关联到课程\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL257 One 217. Challenged App Content can have many related cared one's care tips（One to many）数据类型 #10869(REL257 One 217. Challenged App Content can have many related cared one's care tips（One to many）数据类型 #10869)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Challenged App Content (CCT217)，子是 Cared one's care tip (CCT209)，关系类型为 One to Many。\n\n（数据类型6）护理贴士通过Jet Engine Relation REL243 归属被护理者，见相关笔记 #6862(2.9 护理方法总功能逻辑 #6862)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL243 One cared one can have many related cared one's care tips（One to many）数据类型 #10821(REL243 One cared one can have many related cared one's care tips（One to many）数据类型 #10821)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-资源页 #10915(-资源页 #10915)：/resources\n调用：src/app/routes/resources.tsx、src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10915(-资源页 #10915) -资源页\n\n-模块页 #10913(-模块页 #10913)：/resources/<模块>\n调用：src/app/routes/resources_.$module.tsx、src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10913(-模块页 #10913) -模块页\n\n-教程页 #10912(-教程页 #10912)：/resources/<模块>/<教程>\n调用：src/app/routes/resources_.$module.$lesson.tsx、src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10912(-教程页 #10912) -教程页\n\n-子教程页 #10914(-子教程页 #10914)：/resources/<模块>/<教程>/<子教程>\n调用：src/app/routes/resources_.$module.$lesson.$section.tsx、src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10914(-子教程页 #10914) -子教程页\n\n-文章页 #10917(-文章页 #10917)：/awared、/cared、/coped、/safed、/accompanied 下的 /<栏目>/<文章ID>\n调用：src/app/routes/awared.$id.tsx 等各栏目 $id 路由、src/pages/ChallengedArticleDetail.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10917(-文章页 #10917) -文章页\n\n-学习笔记分享页 #10916(-学习笔记分享页 #10916)：/share/note\n调用：src/app/routes/share.note.tsx、src/pages/SharedStudyNote.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10916(-学习笔记分享页 #10916) -学习笔记分享页\n\n=学习笔记区 #10911(=学习笔记区 #10911)：出现在教程页 #10912(-教程页 #10912)、子教程页 #10914(-子教程页 #10914)、文章页 #10917(-文章页 #10917)。\n调用：src/components/challenged/StudyNotesPanel.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10911(=学习笔记区 #10911) =学习笔记区\n\n=课程搜索结果卡片 #12099(=课程搜索结果卡片（资源 动态读写元素134） #12099):\n调用 src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12099(=课程搜索结果卡片（资源 动态读写元素134） #12099) =课程搜索结果卡片\n\n=课程模块列表卡片 #12100(=课程模块列表卡片（资源 动态读写元素135） #12100):\n调用 src/pages/Resources.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12100(=课程模块列表卡片（资源 动态读写元素135） #12100) =课程模块列表卡片\n\n=文章页 · 个人已发布文章列表 #2338(文章页 · 个人已发布文章列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2338(文章页 · 个人已发布文章列表) =文章页 · 个人已发布文章列表\n\n=分类筛选 · 子类标签切换按钮 #3792(分类筛选 · 子类标签切换按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3792(分类筛选 · 子类标签切换按钮) =分类筛选 · 子类标签切换按钮\n\n=内容中心 · 文章卡片列表 #3795(内容中心 · 文章卡片列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3795(内容中心 · 文章卡片列表) =内容中心 · 文章卡片列表\n\n=内容中心 · 文章分类卡片 #3802(内容中心 · 文章分类卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3802(内容中心 · 文章分类卡片) =内容中心 · 文章分类卡片\n\n=学习笔记面板 · 笔记列表项显示与编辑触发 #3876(学习笔记面板 · 笔记列表项显示与编辑触发):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3876(学习笔记面板 · 笔记列表项显示与编辑触发) =学习笔记面板 · 笔记列表项显示与编辑触发\n\n=评论列表 · 评论项信息 #3926(评论列表 · 评论项信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3926(评论列表 · 评论项信息) =评论列表 · 评论项信息\n\n=评论列表 · 评论作者与时间 #3936(评论列表 · 评论作者与时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3936(评论列表 · 评论作者与时间) =评论列表 · 评论作者与时间\n\n=资源页 · 课程选择跳转按钮 #5345(资源页 · 课程选择跳转按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5345(资源页 · 课程选择跳转按钮) =资源页 · 课程选择跳转按钮\n\n=资源页 · 行动建议列表项 #5372(资源页 · 行动建议列表项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5372(资源页 · 行动建议列表项) =资源页 · 行动建议列表项\n\n=资源页 · 测验卡片组件 #5383(资源页 · 测验卡片组件):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5383(资源页 · 测验卡片组件) =资源页 · 测验卡片组件\n\n=资源页 · 测验选项反馈文本 #5396(资源页 · 测验选项反馈文本):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5396(资源页 · 测验选项反馈文本) =资源页 · 测验选项反馈文本\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6868-top.png",
+    "6868-end.png"
+  ],
+  "status": "pass"
+}

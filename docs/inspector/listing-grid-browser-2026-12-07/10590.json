@@ -1,0 +1,217 @@
+{
+  "id": "10590",
+  "title": "2.4 护理群组总功能逻辑 #10590",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\n\n护理群组让多位家人、朋友与护理者在同一群内协作，围绕群组成员中被标记为被护理者的人管理任务、日历、位置、消息、讨论、公告、祝福、相册、成员及子群范围。\n\n《3》实际使用数据字段：\n\n（数据类型1）护理群组储存在Jet Engine CCT Care Group (CCT199)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT199 Care Group（care_group）数据类型 #10780(CCT199 Care Group（care_group）数据类型 #10780)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCare Group (CCT199) 的各列：\n\nName 储存在 Name (a55) 这一列，类型为 Text。用途：群名称。\n\nDescription 储存在 Description (a56) 这一列，类型为 Textarea。用途：群介绍。\n\nGroup type 储存在 Group type (a57) 这一列，类型为 Radio，可选值为 「Public」(b55)、「Private」(b56)。用途：公开或私密。\n\nStatus 储存在 Status (a59) 这一列，类型为 Radio，可选值为 「Active」(b55)、「No」(b56)。用途：群状态。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Members can use bubbles 储存在 Members can use bubbles (a60) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：群管理员设置成员能否使用泡泡，空值按允许",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "。\n\n群成员通过Jet Engine Relation REL223「One care group can have many related care group members」关联到护理群组\n\n这条关联的父是 Care Group (CCT199)，子是 Users（成员），关系类型为 Many to Many。\n\n这条关联本身带有以下字段：\n\ncare group's member display name 储存在 care group's member display name (a55) 这一列，类型为 Text。用途：群内显示名。\n\ncare group's member types 储存在 care group's member types (a56) 这一列，类型为 Checkbox，可选值为 「nothing special」(b55)、「owner」(b56)、「admin」(b57)。用途：成员类型。\n\ncare group's member roles 储存在 care group's member roles (a57) 这一列，类型为 Checkbox，可选值为 「nothing special」(b55)、「cared one」(b56)。用途：成员角色。\n\ncare group's member invitation status 储存在 care group's member invitation status (a58) 这一列，类型为 Radio，可选值为 「accepted」(b55)、「pending」(b56)、「declined」(b57)。用途：邀请状态。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "（数据类型2）邀请链接和加入码储存在Jet Engine CCT Care group invite (CCT200)",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT200 Care group invite（care_group_invite）数据类型 #10834(CCT200 Care group invite（care_group_invite）数据类型 #10834)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Care group invite (CCT200) 的各列：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Token 储存在 Token (a55) 这一列，类型为 Text。用途：邀请链接令牌。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Name 储存在 Name (a56) 这一列，类型为 Text。用途：名称。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Has expiration 储存在 Has expiration (a571) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否设有效期。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Expires_at 储存在 Expires_at (a572) 这一列，类型为 Datetime。用途：到期时间。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Has max uses 储存在 Has max uses (a581) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否限制使用次数。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Max_uses 储存在 Max_uses (a582) 这一列，类型为 Number。用途：最多使用次数。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Use count 储存在 Use count (a59) 这一列，类型为 Number。用途：已使用次数。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Is active 储存在 Is active (a60) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否有效，默认「Yes」(b55)。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Note 储存在 Note (a61) 这一列，类型为 Text。用途：备注。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "The user is invited as 储存在 The user is invited as (a62) 这一列，类型为 Radio，可选值为 「Normal group member」(b55)、「Owner」(b56)、「Admin」(b57)。用途：受邀人加入后的身份。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Custom or App Native generated 储存在 Custom or App Native generated (a63) 这一列，类型为 Radio，可选值为 「Custom」(b55)、「App Native generated」(b56)。用途：自定义或 App 自动生成。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Invite link or join code 储存在 Invite link or join code (a64) 这一列，类型为 Radio，可选值为 「Invite link」(b55)、「Pass code」(b56)。用途：「Pass code」(b56) 为加入码。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Join code 储存在 Join code (a65) 这一列，类型为 Text。用途：加入码，每个群可以有多",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "个。\n\n邀请链接和加入码通过Jet Engine Relation REL222「One care group can many related 200. care group invites」关联到护理群组\n\n这条关联的父是 Care Group (CCT199)，子是 Care group invite (CCT200)，关系类型为 One to Many。\n\n（数据类型3）私有成员组储存在Jet Engine CCT The related private member groups of one care group (CCT201)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT201 The related private member groups of one care group（care_group_pmg）数据类型 #10835(CCT201 The related private member groups of one care group（care_group_pmg）数据类型 #10835)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nThe related private member groups of one care group (CCT201) 的各列：\n\nname 储存在 name (a55) 这一列，类型为 Text。用途：名称。\n\ndescription 储存在 description (a56) 这一列，类型为 Textarea。用途：说明。\n\ncolor 储存在 color (a57) 这一列，类型为 Colorpicker。用途：颜色。\n\n私有成员组通过Jet Engine Relation REL224「One care group can have many related private member groups」关联到护理群组\n\n这条关联的父是 Care Group (CCT199)，子是 The related private member groups of one care group (CCT201)，关系类型为 One to Many。\n\n私有成员组成员通过Jet Engine Relation REL225「One care group's private member group can have related members」关联到私有成员组\n\n这条关联的父是 The related private member groups of one care group (CCT201)，子是 Users（成员），关系类型为 Many to Many。\n\n这条关联本身带有以下字段：\n\ncare group's private member group member types 储存在 care group's private member group member types (a55) 这一列，类型为 Checkbox，可选值为 「nothing special」(b55)、「owner」(b56)、「admin」(b57)。用途：子群成员类型。\n\ncare group's private member group member invitation status 储存在 care group's private member group member invitation status (a56) 这一列，类型为 Radio，可选值为 「accepted」(b55)、「pending」(b56)、「declined」(b57)。\n\n（数据类型4）群帖子储存在Jet Engine CCT The related not too special posts of one care group (CCT202)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT202 The related not too special posts of one care group（care_group_post）数据类型 #10832(CCT202 The related not too special posts of one care group（care_group_post）数据类型 #10832)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nThe related not too special posts of one care group (CCT202) 的各列：\n\ntype 储存在 type (a55) 这一列，类型为 Checkbox，可选值为 「discussion」(b55)、「announcement」(b56)、「wish」(b57)。用途：帖子类型。\n\ntitle 储存在 title (a56) 这一列，类型为 Text。用途：标题。\n\ncontent 储存在 content (a57) 这一列，类型为 Text。用途：内容。\n\nis pinned 储存在 is pinned (a58) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否置顶。\n\nscheduled at 储存在 scheduled at (a59) 这一列，类型为 Datetime。用途：定时发布时间。\n\n群帖子通过Jet Engine Relation REL226「One care group can have many related not too special posts」关联到护理群组\n\n这条关联的父是 Care Group (CCT199)，子是 The related not too special posts of one care group (CCT202)，关系类型为 One to Many。\n\n帖子可见的私有成员组通过Jet Engine Relation REL227「One related not too special posts of one care group can have many related care group's private member groups that it's visible to」关联到帖子\n\n这条关联的父是 The related not too special posts of one care group (CCT202)，子是 The related private member groups of one care group (CCT201)，关系类型为 Many to Many。\n\n帖子不可见的私有成员组通过Jet Engine Relation REL293「One 202 related not too special posts of one care group can have many related 201 care group's private member groups that it's not visible to」关联到帖子\n\n这条关联的父是 The related not too special posts of one care group (CCT202)，子是 The related private member groups of one care group (CCT201)，关系类型为 Many to Many。\n\n帖子可见的用户通过Jet Engine Relation REL228「One related not too special posts of one care group can have many related users that it's visible to」关联到帖子\n\n这条关联的父是 The related not too special posts of one care group (CCT202)，子是 Users（可见用户），关系类型为 Many to Many。\n\n帖子不可见的用户通过Jet Engine Relation REL292「One 202. related  not too special posts of one care group can have many related users that it’s not visible to」关联到帖子\n\n这条关联的父是 The related not too special posts of one care group (CCT202)，子是 Users（不可见用户），关系类型为 Many to Many。\n\n帖子评论通过Jet Engine Relation REL229「One related not too special posts of one care group can have many related comments」关联到帖子\n\n这条关联的父是 The related not too special posts of one care group (CCT202)，子是 Comment (CCT141)，关系类型为 One to Many。\n\n评论回复通过Jet Engine Relation REL142关联到被回复的评论，详见笔记#10761(1.3 论坛与朋友圈总功能逻辑 #10761)。\n\n（数据类型5）群相册储存在Jet Engine CCT Care Group Gallery (CCT203)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT203 Care Group Gallery（care_group_gallery）数据类型 #10833(CCT203 Care Group Gallery（care_group_gallery）数据类型 #10833)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCare Group Gallery (CCT203) 的各列：\n\nImage 储存在 Image (a55) 这一列，类型为 Media。用途：照片。\n\nImage description 储存在 Image description (a56) 这一列，类型为 Textarea。用途：照片说明。\n\nTaken at 储存在 Taken at (a57) 这一列，类型为 Datetime。用途：拍摄时间。\n\n群相册条目通过Jet Engine Relation REL230「One care group can many related 203. care group galleries」关联到护理群组\n\n这条关联的父是 Care Group (CCT199)，子是 Care Group Gallery (CCT203)，关系类型为 One to Many。\n\n（数据类型6）护理任务储存在通用护理任务CCT Jet Engine CCT Care Task (CCT204)，通过Jet Engine Relation REL233关联到护理群组，详见笔记#6858(2.5 护理任务总功能逻辑 #6858)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT204 Care Task（care_task）数据类型 #10782(CCT204 Care Task（care_task）数据类型 #10782)；REL233 One care group can have many related 204. care tasks（Many to many）数据类型 #10846(REL233 One care group can have many related 204. care tasks（Many to many）数据类型 #10846)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型7）群聊储存在通用对话CCT Jet Engine CCT Chat Conversation (CCT121)，通过Jet Engine Relation REL265关联到护理群组，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT121 Chat Conversation（chat_conversation）数据类型 #10783(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)；REL265 One 199. care group can have one related group live 121. chat conversation（One to one）数据类型 #10786(REL265 One 199. care group can have one related group live 121. chat conversation（One to one）数据类型 #10786)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型8）通知储存在通用通知CCT Jet Engine CCT Notification (CCT185)，通过Jet Engine Relation REL188关联到接收人，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT185 Notification（users_notification）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)；REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794(REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型9）泡泡储存在Jet Engine CCT Location bubble (CCT327)，通过REL329关联到护理群组；创建者关联REL328、暂停共享关联REL330，详见笔记#6866(2.13 地点定位与安全危险区域总功能逻辑 #6866)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT327 Location bubble（location_bubble）数据类型 #10828(CCT327 Location bubble（location_bubble）数据类型 #10828)；REL329 One care group can have many related location bubbles（One to many）数据类型 #10844(REL329 One care group can have many related location bubbles（One to many）数据类型 #10844)；REL328 One user can have many created location bubbles（One to many）数据类型 #10848(REL328 One user can have many created location bubbles（One to many）数据类型 #10848)；REL330 Users pause location sharing with care groups（Many to many）数据类型 #10845(REL330 Users pause location sharing with care groups（Many to many）数据类型 #10845)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-护理群组 #11090(-护理群组 #11090)：/care-circle/<群ID>，也是唯一群组分享链接；\n调用 src/pages/CareCircle.tsx，链接由 src/features/care-groups/join-link.ts 生成。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11090(-护理群组 #11090) -护理群组\n\n-我的群列表 #11089(-我的群列表 #11089)：/care-circle；\n调用 src/pages/CareCircle.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11089(-我的群列表 #11089) -我的群列表\n\n--首页 #11087(--首页 #11087)：?tab=home；\n调用 src/components/care-circle/tabs/HomeTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11087(--首页 #11087) --首页\n\n--日历 #11088(--日历 #11088)：?tab=calendar；\n调用 src/components/care-circle/tabs/CalendarTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11088(--日历 #11088) --日历\n\n--任务 #11092(--任务 #11092)：?tab=tasks；\n调用 src/components/care-circle/tabs/TasksTab.tsx、src/hooks/use-care-data.ts；任务字段见 #6858(2.5 护理任务总功能逻辑 #6858)。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11092(--任务 #11092) --任务\n\n--被护理者位置 #11058(--被护理者位置 #11058)：?tab=location；\n调用 src/components/care-circle/tabs/GroupLocationTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11058(--被护理者位置 #11058) --被护理者位置\n\n--消息 #11091(--消息 #11091)：?tab=messages；\n调用 src/components/care-circle/tabs/MessagesTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11091(--消息 #11091) --消息\n\n--公告 #11142(--公告 #11142)：?tab=announcements；\n调用 src/components/care-circle/tabs/AnnouncementsTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11142(--公告 #11142) --公告\n\n--祝福 #11141(--祝福 #11141)：?tab=wishes；\n调用 src/components/care-circle/tabs/WishesTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11141(--祝福 #11141) --祝福\n\n--相册 #11093(--相册 #11093)：?tab=gallery；\n调用 src/components/care-circle/tabs/GalleryTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11093(--相册 #11093) --相册\n\n--群组被护理者 #11095(--群组被护理者 #11095)：?tab=cared-ones；\n调用 src/components/care-circle/tabs/CaredOnesTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11095(--群组被护理者 #11095) --群组被护理者\n\n--成员 #11094(--成员 #11094)：?tab=members；\n调用 src/components/care-circle/tabs/MembersTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11094(--成员 #11094) --成员\n\n--邀请成员 #11096(--邀请成员 #11096)：?tab=invite；\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11096(--邀请成员 #11096) --邀请成员\n\n--子群组 #11097(--子群组 #11097)：?tab=member-groups；\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx、src/components/care-circle/SubgroupCard.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11097(--子群组 #11097) --子群组\n\n--群组设置 #11098(--群组设置 #11098)：?tab=settings；\n调用 src/components/care-circle/tabs/GroupSettingsTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11098(--群组设置 #11098) --群组设置\n\n--使用指南与帮助 #11099(--使用指南与帮助 #11099)：?tab=help；显示群组指南及帮助入口，不写数据。调用 src/components/care-circle/tabs/GroupHelpTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11099(--使用指南与帮助 #11099) --使用指南与帮助\n\n=创建群弹窗 #11101(=创建群弹窗 #11101)：填写群名、描述及本人群内显示名；保存 CCT199，创建者经 REL223 加入为 owner、accepted，显示名写 REL223 a55。调用 src/pages/CareCircle.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11101(=创建群弹窗 #11101) =创建群弹窗\n\n=加入码弹窗 #11100(=加入码弹窗 #11100)：输入加入码，查 CCT200 a65及 REL222，检查启用、期限、次数；\n调用 src/pages/CareCircle.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11100(=加入码弹窗 #11100) =加入码弹窗\n\n=入组引导 #11102(=入组引导 #11102)：受邀者接受/拒绝更新 REL223 a58；\n调用 src/components/care-circle/GroupOnboarding.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11102(=入组引导 #11102) =入组引导\n\n=编辑帖子弹窗 #11103(=编辑帖子弹窗 #11103)：回填标题、正文、类型及可见范围，保存更新原 CCT202和关系，取消关闭。\n调用 src/components/care-circle/GroupDialogs.tsx，复用 src/components/care-circle/VisibilityPicker.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11103(=编辑帖子弹窗 #11103) =编辑帖子弹窗\n\n=任务弹窗 #11104(=任务弹窗 #11104)：填写标题、描述、类型、人数、地点、照片、日期、起止时间、完成时间、帮助状态、完成状态、截止及价格，保存 CCT204及任务关系；\n调用 src/components/care-circle/tabs/TasksTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11104(=任务弹窗 #11104) =任务弹窗\n\n=找帮手确认框 #11105(=找帮手确认框 #11105)：确认后共享任务，取消不修改。\n调用 src/components/care-circle/tabs/TasksTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11105(=找帮手确认框 #11105) =找帮手确认框\n\n=位置管理 #11106(=位置管理 #11106)：复用 src/components/care/LocationCard.tsx，读取位置、轨迹、警报、请求。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11106(=位置管理 #11106) =位置管理\n\n=添加被护理者弹窗 #11107(=护理群组添加被护理者弹窗 #11107)：选人后建立群成员关系并标记 REL223 a57=b56。调用 src/components/care-circle/GroupDialogs.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11107(=护理群组添加被护理者弹窗 #11107) =添加被护理者弹窗\n\n=移除成员确认框 #11109(=移除成员确认框 #11109)：确认移除指定成员，取消不修改。调用 src/components/care-circle/tabs/MembersTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11109(=移除成员确认框 #11109) =移除成员确认框\n\n=创建子群组弹窗 #11108(=创建子群组弹窗 #11108)：填写名称、描述、颜色，选择母群成员后保存；取消关闭。\n调用 src/components/care-circle/tabs/MemberGroupsTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11108(=创建子群组弹窗 #11108) =创建子群组弹窗\n\n=子群设置弹窗 #11110(=子群设置弹窗 #11110)：修改名称、描述、颜色和成员后保存；取消关闭。\n调用 src/components/care-circle/SubgroupCard.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11110(=子群设置弹窗 #11110) =子群设置弹窗\n\n=退出群组确认框 #11112(=退出群组确认框 #11112)：确认后退出，取消不修改。\n调用 src/components/care-circle/tabs/GroupSettingsTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11112(=退出群组确认框 #11112) =退出群组确认框\n\n=删除群组确认框 #11111(=删除群组确认框 #11111)：确认后删除群组，取消不修改。\n调用 src/components/care-circle/tabs/GroupSettingsTab.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11111(=删除群组确认框 #11111) =删除群组确认框\n\n=位置卡片 · 区域类别名称与数字徽标 #223(位置卡片 · 区域类别名称与数字徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#223(位置卡片 · 区域类别名称与数字徽标) =位置卡片 · 区域类别名称与数字徽标\n\n=位置卡 · 地理围栏区域地图显示 #247(位置卡 · 地理围栏区域地图显示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#247(位置卡 · 地理围栏区域地图显示) =位置卡 · 地理围栏区域地图显示\n\n=位置卡 · 位置区域与轨迹汇总 #275(位置卡 · 位置区域与轨迹汇总):\n具体功能逻辑见关联相关页面元素/数据类型笔记#275(位置卡 · 位置区域与轨迹汇总) =位置卡 · 位置区域与轨迹汇总\n\n=位置页 · 区域名称及统计徽标 #289(位置页 · 区域名称及统计徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#289(位置页 · 区域名称及统计徽标) =位置页 · 区域名称及统计徽标\n\n=位置页 · 地理围栏管理面板 #305(位置页 · 地理围栏管理面板):\n具体功能逻辑见关联相关页面元素/数据类型笔记#305(位置页 · 地理围栏管理面板) =位置页 · 地理围栏管理面板\n\n=区域管理页 · 区域类型展示按钮 #326(区域管理页 · 区域类型展示按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#326(区域管理页 · 区域类型展示按钮) =区域管理页 · 区域类型展示按钮\n\n=位置历史页 · 区域待处理请求未读数 #328(位置历史页 · 区域待处理请求未读数):\n具体功能逻辑见关联相关页面元素/数据类型笔记#328(位置历史页 · 区域待处理请求未读数) =位置历史页 · 区域待处理请求未读数\n\n=区域类型判定按钮 #371(区域类型判定按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#371(区域类型判定按钮) =区域类型判定按钮\n\n=位置围栏信息列表项 #384(位置围栏信息列表项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#384(位置围栏信息列表项) =位置围栏信息列表项\n\n=位置卡片 · 被看护人位置详情 #402(位置卡片 · 被看护人位置详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#402(位置卡片 · 被看护人位置详情) =位置卡片 · 被看护人位置详情\n\n=区域编辑器 · 路径坐标编辑容器 #448(区域编辑器 · 路径坐标编辑容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#448(区域编辑器 · 路径坐标编辑容器) =区域编辑器 · 路径坐标编辑容器\n\n=添加被照护者 · 搜索结果选择 #543(添加被照护者 · 搜索结果选择):\n具体功能逻辑见关联相关页面元素/数据类型笔记#543(添加被照护者 · 搜索结果选择) =添加被照护者 · 搜索结果选择\n\n=标签排序页 · 标签项目 #625(标签排序页 · 标签项目):\n具体功能逻辑见关联相关页面元素/数据类型笔记#625(标签排序页 · 标签项目) =标签排序页 · 标签项目\n\n=日历页 · 日期格任务计数 #966(日历页 · 日期格任务计数):\n具体功能逻辑见关联相关页面元素/数据类型笔记#966(日历页 · 日期格任务计数) =日历页 · 日期格任务计数\n\n=日历页 · 任务状态与详情 #976(日历页 · 任务状态与详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#976(日历页 · 任务状态与详情) =日历页 · 任务状态与详情\n\n=被护理者列表 · 个人信息卡片 #1010(被护理者列表 · 个人信息卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1010(被护理者列表 · 个人信息卡片) =被护理者列表 · 个人信息卡片\n\n=相册页 · 图片与标题展示项 #1114(相册页 · 图片与标题展示项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1114(相册页 · 图片与标题展示项) =相册页 · 图片与标题展示项\n\n=首页 · 护理圈统计数据标签按钮 #1402(首页 · 护理圈统计数据标签按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1402(首页 · 护理圈统计数据标签按钮) =首页 · 护理圈统计数据标签按钮\n\n=护理群组首页 · 最新动态列表 #1447 #1447(护理群组首页 · 最新动态列表 #1447):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1447(护理群组首页 · 最新动态列表 #1447) =护理群组首页 · 最新动态列表 #1447\n\n=邀请成员页 · 待处理成员姓名与邮箱 #1631(邀请成员页 · 待处理成员姓名与邮箱):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1631(邀请成员页 · 待处理成员姓名与邮箱) =邀请成员页 · 待处理成员姓名与邮箱\n\n=成员邀请页 · 邀请名称与操作选项 #1642(成员邀请页 · 邀请名称与操作选项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1642(成员邀请页 · 邀请名称与操作选项) =成员邀请页 · 邀请名称与操作选项\n\n=成员群组页 · 子群组信息卡片 #1742(成员群组页 · 子群组信息卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1742(成员群组页 · 子群组信息卡片) =成员群组页 · 子群组信息卡片\n\n=媒体附件 · 图片或文件预览 #1746(媒体附件 · 图片或文件预览):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1746(媒体附件 · 图片或文件预览) =媒体附件 · 图片或文件预览\n\n=成员标签页 · 成员数与头像文字 #1786(成员标签页 · 成员数与头像文字):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1786(成员标签页 · 成员数与头像文字) =成员标签页 · 成员数与头像文字\n\n=群组消息页 · 发送者与消息全文显示 #1878(群组消息页 · 发送者与消息全文显示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1878(群组消息页 · 发送者与消息全文显示) =群组消息页 · 发送者与消息全文显示\n\n=任务列表 · 任务详情卡片内容 #2125(任务列表 · 任务详情卡片内容):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2125(任务列表 · 任务详情卡片内容) =任务列表 · 任务详情卡片内容\n\n=任务页 · 任务信息卡片列表 #2216(任务页 · 任务信息卡片列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2216(任务页 · 任务信息卡片列表) =任务页 · 任务信息卡片列表\n\n=祝福页签 · 祝福动态列表项 #2269(祝福页签 · 祝福动态列表项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2269(祝福页签 · 祝福动态列表项) =祝福页签 · 祝福动态列表项\n\n=公告列表 · 公告条目详情 #3242(公告列表 · 公告条目详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3242(公告列表 · 公告条目详情) =公告列表 · 公告条目详情\n\n=评论列表 · 评论项信息 #3926(评论列表 · 评论项信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3926(评论列表 · 评论项信息) =评论列表 · 评论项信息\n\n=评论列表 · 评论作者与时间 #3936(评论列表 · 评论作者与时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3936(评论列表 · 评论作者与时间) =评论列表 · 评论作者与时间\n\n=群组加入码列表卡片 #12095(=群组加入码列表卡片（护理圈 动态读写元素183） #12095):\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12095(=群组加入码列表卡片（护理圈 动态读写元素183） #12095) =群组加入码列表卡片\n\n+发布群讨论 #11114(+发布群讨论 #11114)：\n调用 src/features/care-groups/source.wordpress-extended.ts:createGroupPostWordPress → src/features/notifications/notify-events.ts:notifyGroupPost。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11114(+发布群讨论 #11114) +发布群讨论\n\n+发布群公告 #11113(+发布群公告 #11113)：\n调用 src/features/care-groups/source.wordpress-extended.ts:createGroupPostWordPress → src/features/notifications/notify-events.ts:notifyGroupPost。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11113(+发布群公告 #11113) +发布群公告\n\n+发布群祝福 #11115(+发布群祝福 #11115)：\n调用 src/features/care-groups/source.wordpress-extended.ts:createGroupPostWordPress → src/features/notifications/notify-events.ts:notifyGroupPost。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11115(+发布群祝福 #11115) +发布群祝福\n\n+邀请站内用户 #11116(+邀请站内用户 #11116)：\n调用 src/features/care-groups/source.wordpress-extended.ts:inviteToGroupWordPress → src/features/notifications/notify-events.ts:notifyGroupInvite。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11116(+邀请站内用户 #11116) +邀请站内用户\n\n+接受入群邀请 #11117(+接受入群邀请 #11117)：\n调用 src/features/care-groups/source.wordpress-extended.ts:acceptInvitationWordPress → src/features/notifications/notify-events.ts:notifyInviteResponse。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11117(+接受入群邀请 #11117) +接受入群邀请\n\n+拒绝入群邀请 #11119(+拒绝入群邀请 #11119)：\n调用 src/features/care-groups/source.wordpress-extended.ts:declineInvitationWordPress → src/features/notifications/notify-events.ts:notifyInviteResponse。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11119(+拒绝入群邀请 #11119) +拒绝入群邀请\n\n+申请入群 #11118(+申请入群 #11118)：\n调用 src/features/care-groups/source.wordpress-extended.ts:requestToJoinGroupWordPress → src/features/notifications/notify-events.ts:notifyJoinRequest。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11118(+申请入群 #11118) +申请入群\n\n+批准入群申请 #11122(+批准入群申请 #11122)：\n调用 src/features/care-groups/source.wordpress-extended.ts:answerJoinRequestWordPress → src/features/notifications/notify-events.ts:notifyJoinRequestAnswered。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11122(+批准入群申请 #11122) +批准入群申请\n\n+拒绝入群申请 #11123(+拒绝入群申请 #11123)：\n调用 src/features/care-groups/source.wordpress-extended.ts:answerJoinRequestWordPress → src/features/notifications/notify-events.ts:notifyJoinRequestAnswered。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11123(+拒绝入群申请 #11123) +拒绝入群申请\n\n+成员身份变更 #11120(+成员身份变更 #11120)：\n调用 src/features/care-groups/source.wordpress-extended.ts:updateMemberRoleWordPress → src/features/notifications/notify-events.ts:notifyMemberRoleChanged。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11120(+成员身份变更 #11120) +成员身份变更\n\n+移除群成员 #11121(+移除群成员 #11121)：\n调用 src/features/care-groups/source.wordpress-extended.ts:removeGroupMemberWordPress → src/features/notifications/notify-events.ts:notifyMemberRemoved。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11121(+移除群成员 #11121) +移除群成员\n\n+添加子群成员 #11124(+添加子群成员 #11124)：\n调用 src/hooks/use-care-data.ts:useAddMemberToSubgroup → src/features/notifications/notify-events.ts:notifySubgroupApproved。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11124(+添加子群成员 #11124) +添加子群成员\n\n+创建任务并指派 #11015(+创建任务并指派 #11015)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11015(+创建任务并指派 #11015) +创建任务并指派\n\n+编辑任务并指派 #11014(+编辑任务并指派 #11014)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11014(+编辑任务并指派 #11014) +编辑任务并指派\n\n+任务标为完成 #11012(+任务标为完成 #11012)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11012(+任务标为完成 #11012) +任务标为完成\n\n+任务标为未完成 #11016(+任务标为未完成 #11016)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11016(+任务标为未完成 #11016) +任务标为未完成\n\n+有人提出帮忙 #11018(+有人提出帮忙 #11018)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11018(+有人提出帮忙 #11018) +有人提出帮忙\n\n+群聊新消息 #11131(+群聊新消息 #11131)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11131(+群聊新消息 #11131) +群聊新消息\n\n+邀请站外邮箱 #11130(+邀请站外邮箱 #11130)：\n调用 src/features/care-groups/source.wordpress-extended.ts:inviteToGroupWordPress → src/features/notifications/invite-email.ts:sendGroupInviteEmail。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11130(+邀请站外邮箱 #11130) +邀请站外邮箱\n\n+圈子地点签到 #11132(+圈子地点签到 #11132)：\n调用 src/features/location/circle-alerts.ts:checkInToCircles。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11132(+圈子地点签到 #11132) +圈子地点签到\n\n+圈子低电量提醒 #11134(+圈子低电量提醒 #11134)：\n调用 src/features/location/circle-alerts.ts:maybeAlertLowBattery。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11134(+圈子低电量提醒 #11134) +圈子低电量提醒\n\n+创建泡泡 #11133(+创建泡泡 #11133)：\n调用 src/features/location/bubbles.ts:createBubble。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11133(+创建泡泡 #11133) +创建泡泡\n\n+本人结束泡泡 #11136(+本人结束泡泡 #11136)：\n调用 src/features/location/bubbles.ts:popBubble。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11136(+本人结束泡泡 #11136) +本人结束泡泡\n\n+离开范围结束泡泡 #11137(+离开范围结束泡泡 #11137)：\n调用 src/features/location/bubbles.ts:checkMyBubblesAfterPosition → popBubble。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11137(+离开范围结束泡泡 #11137) +离开范围结束泡泡\n\n+成员戳破泡泡 #11135(+成员戳破泡泡 #11135)：\n调用 src/features/location/bubbles.ts:burstBubble。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11135(+成员戳破泡泡 #11135) +成员戳破泡泡\n\n+紧急情况结束泡泡 #11139(+紧急情况结束泡泡 #11139)：\n调用 src/features/location/bubbles.ts:checkMyBubblesAfterPosition。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11139(+紧急情况结束泡泡 #11139) +紧急情况结束泡泡\n\n*群消息轮询 #11138(*群消息轮询 #11138)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11138(*群消息轮询 #11138) *群消息轮询\n\n*通知轮询 #11140(*通知轮询 #11140)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11140(*通知轮询 #11140) *通知轮询\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "10590-top.png",
+    "10590-end.png"
+  ],
+  "status": "pass"
+}

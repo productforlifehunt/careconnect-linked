@@ -2,9 +2,13 @@
 - [x] Re-read latest #10770 and inventory all 165 repeated card candidates; separate true data cards from navigation, tabs and static prose.
 - [x] Create nine missing independent card notes #12093–#12101; update nine page notes, six unlocked logic notes and 15 REL325 b58 links with read-back.
 - [x] User explicitly authorised list-card REL325 b58 links and full-title references only in locked #6856/#6858/#6859/#6861/#6866/#10589/#10590; preserve every other field and coloured passage.
-- [ ] Complete locked-logic references/links and audit all existing card-to-page/logic links without creating duplicates.
-- [ ] Open every changed note in the signed-in researcher inspector, compare full text and inspect colours/format; API read-back alone is not acceptance.
-- [ ] Record final coverage, remaining blockers, commit and Draftbit verification separately.
+- [x] Complete authorised locked-logic references/links; the write run reported 50 mapped pages, 142 card/control notes, 210 page pairs and 166 total-logic pairs with 376 read-back operations. These are card/control candidates, not 142 distinct listing-grid designs.
+- [x] Remove malformed-insertion duplicate text from 62 notes and read back; two temporary duplicate pages #12102/#12106 were deleted, retaining original #6151/#6480.
+- [x] Open all 75 changed notes in the signed-in actual inspector and compare their full bodies; 20 total-logic popup titles and locks matched. Save 150 top/end screenshots and computed-colour evidence.
+- [x] Save coverage and verification limitations in docs/inspector/listing-grid-acceptance-2026-12-07.json. Saved Draftbit branch revision observed: 505d71b6; runtime unverified.
+- [ ] Fully review all intermediate paragraphs, colours and formatting in every changed note; top/end captures and exact-body comparisons are not full visual acceptance. Long background browser runs were lost when the sandbox restarted; short batches now have durable results.
+- [ ] Inspect original route-level page/related-card displays and independently recover the complete relation matrix; temporary detailed write/repair backups were lost in sandbox restarts. Do not claim whole-App completion or original-colour parity.
+- [ ] Verify Draftbit runtime; no Draftbit browser/deployment evidence was supplied or collected.
 
 ## Current request: Independent persistent note popups (2026-12-07)
 - [x] Allow multiple content popups; retain each draft until its explicit collapse.

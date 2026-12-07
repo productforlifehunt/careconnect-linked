@@ -1,0 +1,265 @@
+{
+  "id": "10565",
+  "title": "1.18+2.17 AI 对话与 AI 分析总功能逻辑 #10565",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\r\n\r\n🏀三个子App共用AI对话、App帮助、群组帮助、智能简报、用药/探望提示和信息卡片助手；支持普通聊天、陪伴、按权限查询，以及用户明确要求的记录写入。\r\n\r\nChallengeD系列（ChallengeD、CareCNC、NotchSafety）AI点数无限：不检查订阅或点数，不扣减、不收费，只在后台统计用量；规则见 #6840(1.15+2.19 用户档案、设置、新手引导，App内付费、金币、广告与盈利模式总功能逻辑 #6840)。🏀\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "\n⚽️Notch系列（Afresh、Adry、Ablocked、BeNotch 及 BeNotch 子集App、NotchNote）另有各自的AI教练：Afresh 为 Fresh Assistant，Adry 为 Adry Assistant，Ablocked 为 Ablocked Assistant，BeNotch 及子集App为 Notch Assistant（带近7天健康数据）；Notch系列AI一律收费，没有免费额度：有效订阅不扣点数，否则按点数扣减，点数不足时打开付费弹窗。⚽️\r\n\r\n《3》实际使用数据资源：\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "AI 动态数据读写与权限判断的统一入口在 src/lib/ai-dynamic-knowledge.ts；静态知识小条目与使用指南在 src/lib/ai-static-knowledge.ts；AI 名称、角色、语言与基本语气在 supabase/functions/_shared/ai-prompts.ts。各子 App 共用这三个文件，按当前 App 区分内容。",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "（数据类型1）对话储存在通用对话CCT Jet Engine CCT Chat Conversation (CCT121)；AI对话的Chat type (a55)写「AI」(b57)，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\r\n\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n详见关联笔记：CCT121 Chat Conversation（chat_conversation）数据类型 #1078",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "3(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)\r\n\r\n（数据类型2）对话成员通过Jet Engine Relation REL137关联到对话，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n\r\n详见关联笔记：REL137 One chat conversation can have many related chatters（Many to many）数据类型 #10",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "791(REL137 One chat conversation can have many related chatters（Many to many）数据类型 #10791)\r\n\r\n（数据类型3）消息储存在通用消息CCT Jet Engine CCT Chat Message (CCT126)，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "。\r\n\r\n详见关联笔记：CCT126 Chat Message（chat_message）数据类型 #",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "10784(CCT126 Chat Message（chat_message）数据类型 #10784)\r\n\r\n（数据类型4）消息通过Jet Engine Relation REL138关联到对话，详见笔记#105",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "89(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\r\n\r\n详见关联笔记：REL138 One chat conversation can have many related chat messages（One to many）数据类型",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " #10789(REL138 One chat conversation can have many related chat messages（One to many）数据类型 #10789)\r\n\r\n（数据类型5）身份和设置储存在Jet Engine CCT User‘s extended profile (CCT151)；AI帮助显示与设置按当前App档案读取，详见笔记#",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "6840(1.15+2.19 用户档案、设置、新手引导，App内付费、金币、广告与盈利模式总功能逻辑 #6840)。\r\n\r\n详见关联笔记：CCT151 User‘s extended profile（users_extended_prof）数据",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "类型 #10779(CCT151 User‘s extended profile（users_extended_prof）数据类型 #10779)\r\n\r\n（数据类型6）身份和设置通过Jet Engine Relation REL152关联到用户，详见笔",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "记#6840(1.15+2.19 用户档案、设置、新手引导，App内付费、金币、广告与盈利模式总功能逻辑 #6840)。\r\n\r\n详见关联笔记：REL152 One user can have one related user‘s extended profile（One to many）数据类型 #10788(REL152 One user can have one related user‘s extended profile（One to many）数据类型 #10788)；REL219 One user can have many related cared ones（Many to many）",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "数",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "据",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "类型 #10806(REL219 One user can have many related cared ones（Many to many）数据类型 #10806)\r\n\r\n🏀被护理者访问依现有REL219护理关系和群组权限判定，详见笔记#6854(2.1 用户所亲自护理的被护理者Caredone总功能逻辑 #6854)、#10590(2.4 护理群组总功能逻辑 #10590)。\r\n\r\n（数据类型7）用药/探望安排储存在Jet Engine CCT User's calendar event (CCT187)；用药详见笔记#6859(2.6 用药管理总功能逻辑 #6859)，探望详",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "见笔记#6860(2.7 查看探望Checkin总功能逻辑 #6860)。\r\n\r\n详见关联笔记：CCT187 User's calendar event（users_calendar_even",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "t）数据类型 #10817(CCT187 User's calendar event（users_calendar_event）数据类型 #10817)\r\n\r\n（数据类型8）每次用药/探望记录储存在Jet Engine CCT User’s other log event (CCT161)；用药详见笔记#6859(2.6 用药管理总功能逻辑 #6859)，探",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "望详见笔记#6860(2.7 查看探望Checkin总功能逻辑 #6860)。\r\n\r\n详见关联笔记：CCT161 User’s other log event（users_log_ev",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "ent）数据类型 #10812(CCT161 User’s other log event（users_log_event）数据类型 #10812)\r\n\r\n（数据类型9）记录通过Jet Engine Relation REL191关联到具体用药/探望安排；用药详见笔记#6859(2.6 用药管理总功能逻辑 #6859)",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "，探望详见笔记#6860(2.7 查看探望Checkin总功能逻辑 #6860)。\r\n\r\n详见关联笔记：REL191 One 187. user's calendar event can have many related 161. user's log events（One to",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " many）数据类型 #10825(REL191 One 187. user's calendar event can have many related 161. user's log events（One to many）数据类型 #10825)\r\n\r\n（数据类型10）记录通过Jet Engine Relation REL173关联到被护理者；用药详见笔记#68",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "59(2.6 用药管理总功能逻辑 #6859)，探望详见笔记#6860(2.7 查看探望Checkin总功能逻辑 #6860)。\r\n\r\n详见关联笔记：REL173 One user can have many related 161. User’s log event（One ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "to many）数据类型 #10824(REL173 One user can have many related 161. User’s log event（One to many）数据类型 #10824)\r\n\r\n（数据类型11）护理方法储存在Jet Engine CCT Cared one’s care tip (C",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "CT209)，详见笔记#6862(2.9 护理方法总功能逻辑 #6862)。\r\n\r\n详见关联笔记：CCT209 Cared one's care tip",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "（care_tip）数据类型 #10816(CCT209 Cared one's care tip（care_tip）数据类型 #10816)\r\n\r\n（数据类型12）护理方法通过Jet Engine Relation REL24",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "3关联到被护理者，详见笔记#6862(2.9 护理方法总功能逻辑 #6862)。\r\n\r\n详见关联笔记：REL243 One cared one can have many related cared one's care tips（",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "One to many）数据类型 #10821(REL243 One cared one can have many related cared one's care tips（One to many）数据类型 #10821)\r\n\r\n（数据类型13）信息卡片储存在Jet Engine CCT Cared one’s information car",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "d (CCT198)，详见笔记#6855(2.2 被护理者信息卡片总功能逻辑 #6855)。\r\n\r\n详见关联笔记：CCT198 Cared one's information card（cared_",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "one_info_card）数据类型 #10820(CCT198 Cared one's information card（cared_one_info_card）数据类型 #10820)\r\n\r\n（数据类型14）信息卡片通过Jet Engine Relation R",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "EL220关联到被护理者，详见笔记#6855(2.2 被护理者信息卡片总功能逻辑 #6855)。\r\n\r\n详见关联笔记：REL220 One cared one can have many related 198. cared one's information cards（One to many）数据类型 #10823(REL220 One cared one can have many related 198. cared one's information cards（One to many）数据类型 #10823)；CCT197 Cared one's care note（care_note）数据类型 #10813(CCT197 Cared one's care note（care_note）数据类型 #10813)；CCT210 Cared one's care plan（care_plan）数据类型 #10815(CCT210 Cared one's care plan（care_plan）数据类型 #10815)；CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819(CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819)；CCT212 Cared one's care document（care_document）数据类型 #10818(CCT212 Cared one's care document（care_document）数据类型 #10818)；CCT213 The current location of one user（current_location）数据类型 #10814(CCT213 The current location of one user（current_location）数据类型 #10814)；CCT214 Safe Zone（safe_zone）数据类型 #10810(CCT214 Safe Zone（safe_zone）数据类型 #10810)；CCT204 Care Task（care_task）数据类型 #10782(CCT204 Care Task（care_task）数据类型 #10782)；CCT185 Notification（use",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "rs_notification）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)\r\n\r\nAI按当前卡片可见资料与现有权限读取，不以访客自己的资料替代卡片关联的人。\r\n\r\n按需读取：护理记录[CCT197，详见笔记#6861(2.8 护理记录总功能逻辑 #6861)]、护理计划[CCT210，详见笔记#6863(2.10 护理计划总功能逻辑 #6863)]、紧急联系人[CCT211，详见笔记#6864(2.11 紧急联系人总功能逻辑 #6864)]、文档[CCT212，详见笔记#6865(2.12 被护理人文档总功能逻辑 #6865)]、位置及区域[CCT213/CCT214，详见笔记#6866(2.13 地点定位与安全危险区域总功能逻辑 #6866)]、护理任务[CCT204，详见笔记#6858(2.5 护理任务总功能逻辑 #6858)]、通知[CCT185，",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "见",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "笔",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)]。普通聊天不创建护理业务记录。🏀\r\n\r\n⚽️（数据类型15）Notch系列订阅储存在Jet Engine CCT User's subscription (CCT192)，通过 REL194 关联到用",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "户；用途：判断是否有有效订阅。字段见 #10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n详见关联笔记：CCT192 User's subscription（users_subscription）数据类型 #10801(CCT192 User's subscription（users_subscription）数据类型 #10801)；REL194 One user can have many related 192. User's subscr",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "iption（One to many）数据类型 #10811(REL194 One user can have many related 192. User's subscription（One to many）数据类型 #10811)\r\n\r\n（数据类型16）Notch系列AI点数储存在Jet Engine CCT User's ai credit (CCT193)，通过 REL195 关联到用户；用途：每次",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "AI请求记一行用量并扣点数。字段见 #10773(金币和App内付费总功能逻辑 #10773)。⚽️\r\n\r\n详见关联笔记：CCT193 User's ai credit（users_credit_ledger）数据类型 #10798(CCT193 User's ai credit（users_credit_ledger）数据类型 #10798)；REL195 One user can have many related 193. User's ai",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " credit（One to ma",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "n",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "y）数据类型 #10805(REL195 One user can have many related 193. User's ai credit（One to many）数据类型 #10805)\r\n\r\n《4》实际落地功能逻辑：\r\n\r\n🏀-控制面板 #10944(-Care系列控制面板 #10944)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10944(-Care系列控制面板 #10944) -Care系列控制面板\r\n\r\n-护理群组页 #11148(-Care系列护理群组页 #11148)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11148(-Care系列护理群组页 #11148) -Care系列护理群组页\r\n\r\n-被护理者信息卡片页 #10947(-Care系列被护理者信息卡片页 #10947)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10947(-Care系列被护理者信息卡片页 #10947) -Care系列被护理者信息卡片页\r\n\r\n-ChallengeD系列AI助手页 #10948(-Care系列ChallengeD系列AI助手页 #10948)：\r\n调用 src/pages/AICompanion.tsx、src/contexts/AIAssistantContext.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10948(-Care系列ChallengeD系列AI助手页 #10948) -Care系列ChallengeD系列AI助手页\r\n\r\n--群组使用帮助 #10949(--Care系列群组使用帮助 #10949)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#109",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "4",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "9(--Care系列群组使用帮助 #10949)",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " --Care系列群组使用帮助\r\n\r\n=AI助手对话框 #10946(=Care系列AI助手对话框 #10946)：\r\n调用 src/components/ai/AICompanionChatDialog.",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "t",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "sx、src/components/ai/AICompanionChat.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "记",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "#",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "1",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "0946(=Care系列AI助手对话框 #10946) =Care系列AI助手对话框\r\n\r\n=AI App Help助手对话框 #10950(=Care系列AI App Help助手对话框 #10950)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10950(=Care系列AI App Help助手对话框 #10950)",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": " =Care系列AI App Help助手对话框\r\n《手动／AI 与到点提醒》\r\nChallengeD 右下悬浮球AI助手popup 2. CareCNC 右下悬浮球AI助手popup 3. NotchSafety 右下悬浮球AI助手popup\r\nsrc/components/cared-ones/CheckInCard.tsx → AIAssistantContext.openWriteAssistant({skill:\"record-check-in\"}) → AICompanionChat.tsx\r\n页面文件按规则读取用户数据(通过src/lib/ai-dynamic-knowledge.ts获取当下用户个人信息、该用户所护理人的个人信息和当下用户对相关信息的获取权限)，必要时查询src/lib/ai-static-knowledge.ts获取App与群组操作指南，与supabase/functions/_shared/ai-prompts.ts聚合成AI prompt发送给supabase/functions/ai/index.ts，通过唤起通用右下悬浮球AI助手对用户进行探望(checkin）智能提示与查看\r\n到点提醒并记录一次探望 / 签到\r\n读 187 定义；写 161\r\n签到计划[读取 CCT187 a55、a57、a66]\r\n签到结果[写入 CCT161 a96：checked「b55」、skipped「b56」、no-response「b57」]\r\n备注[写入 CCT161 a84]\r\n计划日期[写入 CCT161 a88]\r\nAI 标记[写入 CCT161 a99 =「Yes」(b55)]\r\nApp[写入 CCT161 a100]\r\n经 REL191 关联计划、REL173 关联被护理者\r\n前端指令：buildCheckInContext() + skill 的 finish rule；动态 skill：写入 record-check-in（logCheckinWordPress，状态 checked / skipped / no-response，刷新 checkinLogs），读 resolveCheckInFacts()；静态 skill：care-tips 按需\r\n\r\n=-用药提示与记录 #11415(=-Care系列用药提示与记录 #11415)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11415(=-Care系列用药提示与记录 #11415) =-Care系列用药提示与记录\r\n\r\n\n=AI消息列表卡片 #12093(=AI消息列表卡片（AI伙伴 动态读写元素67） #12093):\n调用 src/components/ai/AICompanionChat.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12093(=AI消息列表卡片（AI伙伴 动态读写元素67） #12093) =AI消息列表卡片\n\n=护理方法被护理者选择卡片 #12094(=护理方法被护理者选择卡片（AI伙伴 动态读写元素68） #12094):\n调用 src/components/ai/CareTipContextPicker.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12094(=护理方法被护理者选择卡片（AI伙伴 动态读写元素68） #12094) =护理方法被护理者选择卡片\n\n=AI助手 · 历史会话列表容器 #105(AI助手 · 历史会话列表容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#105(AI助手 · 历史会话列表容器) =AI助手 · 历史会话列表容器\n\n=AI助手页 · 助手能力详情项标题与描述 #2000(AI助手页 · 助手能力详情项标题与描述):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2000(AI助手页 · 助手能力详情项标题与描述) =AI助手页 · 助手能力详情项标题与描述\n\n=AI助手页 · 特性能力及安全文案 #2002(AI助手页 · 特性能力及安全文案):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2002(AI助手页 · 特性能力及安全文案) =AI助手页 · 特性能力及安全文案\n\n=AI助手页 · 安全守则文案列表 #2036(AI助手页 · 安全守则文案列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2036(AI助手页 · 安全守则文案列表) =AI助手页 · 安全守则文案列表\n\n=护理方法选择列表卡片 #11707 #11707(护理方法选择列表卡片 #11707):\n调用 src/components/ai/CareTipContextPicker.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11707(护理方法选择列表卡片 #11707) =护理方法选择列表卡片 #11707\n\n=已发送护理方法列表卡片 #11708 #11708(已发送护理方法列表卡片 #11708):\n调用 src/components/ai/CareTipContextPicker.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11708(已发送护理方法列表卡片 #11708) =已发送护理方法列表卡片 #11708\n\n=常用护理方法列表卡片 #11709 #11709(常用护理方法列表卡片 #11709):\n调用 src/components/ai/CareTipContextPicker.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11709(常用护理方法列表卡片 #11709) =常用护理方法列表卡片 #11709\n\n*统一人格 #11416(*Care系列统一人格 #11416)：\r\n调用 supabase/functions/_shared/ai-prompts.ts。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11416(*Care系列统一人格 #11416) *Care系列统一人格\r\n\r\n*动态访问权限 #11417(*Care系列动态访问权限 #11417)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11417(*Care系列动态访问权限 #11417) *Care系列动态访问权限\r\n\r\n*动态子App来源 #11418(*Care系列动态子App来源 #11418)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11418(*Care系列动态子App来源 #11418) *Care系列动态子App来源\r\n\r\n*静态知识 #11419(*Care系列静态知识 #11419)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11419(*Care系列静态知识 #11419) *Care系列静态知识\r\n\r\n*skill索引格式 #11420(*Care系列skill索引格式 #11420)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11420(*Care系列skill索引格式 #11420) *Care系列skill索引格式\r\n\r\n*请求组装 #11421(*Care系列请求组装 #11421)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11421(*Care系列请求组装 #11421) *Care系列请求组装\r\n\r\n*AI对话调用 #11422(*Care系列AI对话调用 #11422)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11422(*Care系列AI对话调用 #11422) *Care系列AI对话调用\r\n\r\n*AI task职责 #11423(*Care系列AI task职责 #11423)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11423(*Care系列AI task职责 #11423) *Care系列AI task职责\r\n\r\n*chat-chat #11424(*Care系列chat-chat #11424)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11424(*Care系列chat-chat #11424) *Care系列chat-chat\r\n\r\n*chat-vision #11425(*Care系列chat-vision #11425)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11425(*Care系列chat-vision #11425) *Care系列chat-vision\r\n\r\n*vision-chat #11426(*Care系列vision-chat #11426)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11426(*Care系列vision-chat #11426) *Care系列vision-chat\r\n\r\n*vision-vision #11427(*Care系列vision-vision #11427)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11427(*Care系列vision-vision #11427) *Care系列vision-vision\r\n\r\n*chat-voice #11428(*Care系列chat-voice #11428)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11428(*Care系列chat-voice #11428) *Care系列chat-voice\r\n\r\n*voice-chat #11429(*Care系列voice-chat #11429)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11429(*Care系列voice-chat #11429) *Care系列voice-chat\r\n\r\n*voice-vision #11430(*Care系列voice-vision #11430)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11430(*Care系列voice-vision #11430) *Care系列voice-vision\r\n\r\n*vision-voice #11431(*Care系列vision-voice #11431)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11431(*Care系列vision-voice #11431) *Care系列vision-voice\r\n\r\n*同时上传语音与图片 #11432(*Care系列同时上传语音与图片 #11432)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11432(*Care系列同时上传语音与图片 #11432) *Care系列同时上传语音与图片\r\n\r\n*子App与语言身份 #11433(*Care系列子App与语言身份 #11433)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11433(*Care系列子App与语言身份 #11433) *Care系列子App与语言身份\r\n\r\n*动态数据读写 #1",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "14",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "34(*Care系列动态数据读写 #11434)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11434(*Care系列动态数据读写 #11434) *Care系列动态数据读写🏀\r\n\r\n⚽️-AI教练页 #11435(-Notch系列AI教练页 #11435)：\r\n调用 src/app/routes/_site.app_.coach.tsx、src/components/ai/AICompanionChatDialog.tsx、src/lib/subscription/ai-billing.ts。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11435(-Notch系列AI教练页 #11435) -Notch系列AI教练页\r\n\r\n-公共AI助手页 #11436(-Notch系列公共AI助手页 #11436)：\r\n调用 src/pages/Assistant.tsx、src/components/ai/AICompanionChatDialog.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11436(-Notch系列公共AI助手页 #11436) -Notch系列公共AI助手页\r\n\r\n*Notch系列AI计费 #11437(*Notch系列Notch系列AI计费 #11437)：\r\n调用 src/lib/subscription/ai-billing.ts、src/lib/subscription/ai-credits-wp.ts。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11437(*Notch系列Notch系列AI计费 #11437) *Notch系列Notch系列AI计费⚽\r\n\r\n\r\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "10565-top.png",
+    "10565-end.png"
+  ],
+  "status": "pass"
+}

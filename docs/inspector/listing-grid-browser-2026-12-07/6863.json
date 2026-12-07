@@ -1,0 +1,85 @@
+{
+  "id": "6863",
+  "title": "2.10 护理计划总功能逻辑 #6863",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "10. 护理计划总功能逻辑 #6863(2.10 护理计划总功能逻辑 #6863)",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n《1》目的与功能逻辑简述：\n\n我们目前故意做成半残废，用户可以按自己的理解写护理计划，但我估计也不会有人写\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "《3》实际使用数据字段：",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "（数据类型1）护理计划储存在Jet Engine CCT Cared one's care plan (CCT210)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT210 Cared one's care plan（care_plan）数据类型 #10815(CCT210 Cared one's care plan（care_plan）数据类型 #10815)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Cared one's care plan (CCT210) 的各列：",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Title 储存在 Title (a55) 这一列，类型为 Text。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Content 储存在 Content (a56) 这一列，类型为 Textarea。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Is pinned 储存在 Is pinned (a57) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型2）护理计划通过Jet Engine Relation REL244「One cared one can have many related 210. cared one's care plans」关联到被护理人\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL244 One cared one can have many related cared one's care plans（One to many）数据类型 #10868(REL244 One cared one can have many related cared one's care plans（One to many）数据类型 #10868)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Cared one's care plan (CCT210)，关系类型为 One to Many。\n\n《4》实际落地功能逻辑：\n\n-被护理者护理计划页 #10884(-被护理者护理计划页 #10884)：/cared-ones/<被护理者ID>/plan\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/CarePlanCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10884(-被护理者护理计划页 #10884) -被护理者护理计划页\n\n=记录详情弹窗 #10886(=护理方案记录详情弹窗 #10886)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10886(=护理方案记录详情弹窗 #10886) =记录详情弹窗\n\n=创建护理方案弹窗 #10887(=创建护理方案弹窗 #10887)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10887(=创建护理方案弹窗 #10887) =创建护理方案弹窗\n\n=行内编辑删除按钮 #10885(=行内编辑删除按钮 #10885)：每行右侧编辑、删除；删除先打开确认删除框。调用 src/components/cared-ones/RowActions.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10885(=行内编辑删除按钮 #10885) =行内编辑删除按钮\n=护理计划卡片 · 计划列表编辑删除项 #2333(护理计划卡片 · 计划列表编辑删除项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2333(护理计划卡片 · 计划列表编辑删除项) =护理计划卡片 · 计划列表编辑删除项\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6863-top.png",
+    "6863-end.png"
+  ],
+  "status": "pass"
+}

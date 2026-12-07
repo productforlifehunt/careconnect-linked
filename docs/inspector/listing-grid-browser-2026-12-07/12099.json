@@ -1,0 +1,16 @@
+{
+  "id": "12099",
+  "title": "=课程搜索结果卡片（资源 动态读写元素134） #12099",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=课程搜索结果卡片（资源 动态读写元素134）：Care系列App；/resources。\n列表[在 ISUPPORT_MODULES 的模块和课程标题、摘要中匹配当前搜索文字，每节匹配课程一张卡片]\n模块名称[读取当前模块的本地化标题]\n课程名称[读取当前课程的本地化标题]\n点击卡片[打开 /resources/<模块>/<课程> 并清空当前搜索文字；搜索文字是页面状态，不保存]\n空结果[没有匹配课程时显示固定提示]\n调用 src/pages/Resources.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12099-top.png",
+    "12099-end.png"
+  ],
+  "status": "pass"
+}

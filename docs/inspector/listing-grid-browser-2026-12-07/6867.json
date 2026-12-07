@@ -1,0 +1,133 @@
+{
+  "id": "6867",
+  "title": "2.14 护理场所总功能逻辑 #6867",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "护理场所",
+      "color": "rgb(213, 243, 170)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "目前护理场所所有前端入口在我们所有的版本均为隐藏状态，所有涉及的推送、消息、提示也均为掩藏/不触发状态。我们目前还没有弄清楚养老院索引/评价的法律风险，在这方面确认前我们不上线相关功能",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n《1》目的与功能逻辑简述\n\n护理场所是机构类主体（养老院、日照中心、康复机构）的 directory，可被点评、可被认领。\n\n《3》实际使用数据字段\n\n（数据类型1）护理场所使用Jet Engine CCT Care Facility (CCT215)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT215 Care Facility（care_facility）数据类型 #10872(CCT215 Care Facility（care_facility）数据类型 #10872)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCare Facility (CCT215) 的各列：\n\nname 储存在 name (a55) 这一列，类型为 Text。\n\ndetail 储存在 detail (a56) 这一列，类型为 Textarea。\n\nCare facility type 储存在 Care facility type (a57) 这一列，类型为 Checkbox，可选值为 「Adult Day Care」(b55)、「Assisted living」(b56)、「Home Care」(b57)、「Hospice」(b58)、「Independent living」(b59)、「Memory care」(b60)、「Nursing homes」(b61)、「Residential care homes」(b62)、「Senior Apartments」(b63)。\n\nCare facility can care for dementia stage 储存在 Care facility can care for dementia stage (a58) 这一列，类型为 Checkbox，可选值为 「Early-stage」(b55)、「Middle-stage」(b56)、「Late-stage」(b57)。\n\nCare facility room type 储存在 Care facility room type (a59) 这一列，类型为 Checkbox，可选值为 「Studio」(b55)、「One Bed Room」(b56)、「Two Bed Room」(b57)、「More Than Two Bed Room」(b58)。\n\nCare facility provides room facility 储存在 Care facility provides room facility (a60) 这一列，类型为 Checkbox，可选值为 「Balcony」(b55)、「Toilet」(b56)、「Kitchen」(b57)。\n\nCare facility provides community facility 储存在 Care facility provides community facility (a61) 这一列，类型为 Checkbox，可选值为 「swimming pool」(b55)、「active lifestyle」(b56)、「entertainment venue」(b57)、「laundry」(b58)。\n\nCare facility people number 储存在 Care facility people number (a62) 这一列，类型为 Radio，可选值为 「Less than 5」(b55)、「5-20」(b56)、「20-50」(b57)、「More than 50」(b58)。\n\nlocation 储存在 location (a63) 这一列，类型为 Text。\n\naddress 储存在 address (a64) 这一列，类型为 Text。\n\nFacility is approved 储存在 Facility is approved (a65) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：用户提交时默认为“No”，管理员审核通过后批准为“Yes”，只有Yes才在列表显示。\n\nphone 储存在 phone (a66) 这一列，类型为 Text。\n\nemail 储存在 email (a67) 这一列，类型为 Text。\n\n（数据类型2）护理场所的主人和团体成员使用Jet Engine Relation REL249「One 215. care facility can have many related facility members」 关联到护理场所主任和团队成员 （ REL249A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL249 One care facility can have many related facility members（Many to many）数据类型 #10874(REL249 One care facility can have many related facility members（Many to many）数据类型 #10874)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Facility (CCT215)，子是 Users，关系类型为 Many to Many。\n\n这条关联本身带有以下字段：\n\nFacility member type 储存在 Facility member type (a55) 这一列，类型为 Checkbox，可选值为 「nothing special」(b55)、「owner」(b56)、「admin」(b57)。用途：普通成员为 nothing special，所有者为 owner，管理员为 admin。\n\nFacility member role 储存在 Facility member role (a56) 这一列，类型为 Text。用途：Self-described role, li",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ke I’m the fucking boss。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "（数据类型3）护理场所own",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "er申请、批准与争议储存在Jet Engine CCT Ownership claim (CCT288)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT288 Ownership claim（ownership_claim）数据类型 #10871(CCT288 Ownership claim（ownership_claim）数据类型 #10871)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n注意：我们目前提交owner申请后，提交即等于有效，如果后续有争议我们再手动处理\n\nOwnership claim (CCT288) 的各列：\n\nClaim 储存在 Claim (a55) 这一列，类型为 Text。\n\nProof 储存在 Proof (a56) 这一列，类型为 Gallery。\n\nStatus 储存在 Status (a57) 这一列，类型为 Radio，可选值为 「Pending」(b55)、「Approved」(b56)、「Rejected」(b57)。\n\nIs dispute 储存在 Is dispute (a58) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。\n\nReply 储存在 Reply (a59) 这一列，类型为 Text。\n\n提交者即作者，当下提交用户\n\n（数据类型4）护理场所owner申请、批准与争议通过Jet Engine Relation REL291「One 215. Care Facility can have many related ownership claims」 关联到护理场所与owner （ REL291A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL291 One 215. Care Facility can have many related ownership claims（Many to many）数据类型 #10873(REL291 One 215. Care Facility can have many related ownership claims（Many to many）数据类型 #10873)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Facility (CCT215)，子是 Ownership claim (CCT288)，关系类型为 Many to Many（使用many to many以保证后续可拓展性)。\n\n（数据类型5）护理场所评价储存在通用评价CCT Jet Engine CCT Review (CCT31)，详见笔记#6856(2.3 付费护理者总功能逻辑 #6856)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT31 Review（review）数据类型 #10826(CCT31 Review（review）数据类型 #10826)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型6）护理场所评价通过Jet Engine Relation REL294「One 215 care facility can have many related 31. reviews」关联到护理场所\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL294 One 215 care facility can have many related 31. reviews（One to many）数据类型 #10876(REL294 One 215 care facility can have many related 31. reviews（One to many）数据类型 #10876)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Facility (CCT215)，子是 Review (CCT31)，关系类型为 One to Many。\n\n（数据类型7）评价回复储存在通用回复CCT Jet Engine CCT Comment (CCT141)，详见笔记#10761(1.3 论坛与朋友圈总功能逻辑 #10761)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT141 Comment（comment）数据类型 #10831(CCT141 Comment（comment）数据类型 #10831)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型8）评价回复通过Jet Engine Relation REL143「One review can have many related comments」关联到评价\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL143 One review can have many related comments（One to many）数据类型 #10877(REL143 One review can have many related comments（One to many）数据类型 #10877)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Review (CCT31)，子是 Comment (CCT141)，关系类型为 One to Many。\n\n（数据类型9）下一级回复通过Jet Engine Relation REL142关联到上一级回复，详见笔记#10761(1.3 论坛与朋友圈总功能逻辑 #10761)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL142 One comment can have many related comments（One to many）数据类型 #10850(REL142 One comment can have many related comments（One to many）数据类型 #10850)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型10）评论赞踩储存在通用赞踩CCT Jet Engine CCT Vote (CCT30)，详见笔记#10761(1.3 论坛与朋友圈总功能逻辑 #10761)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT30 Vote（vote）数据类型 #10858(CCT30 Vote（vote）数据类型 #10858)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型11）评论赞踩通过Jet Engine Relation REL167关联到评论，详见笔记#10761(1.3 论坛与朋友圈总功能逻辑 #10761)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL167 One comment can have many related 30. votes（One to many）数据类型 #10860(REL167 One comment can have many related 30. votes（One to many）数据类型 #10860)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-搜索护理场所页 #10918(-搜索护理场所页 #10918)：/search-care-facility\n调用：src/app/routes/search-care-facility.tsx、src/pages/SearchResults.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10918(-搜索护理场所页 #10918) -搜索护理场所页\n\n-提交场所页 #10923(-提交场所页 #10923)：/facilities/new\n调用：src/app/routes/facilities.new.tsx、src/pages/CareFacilityForm.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10923(-提交场所页 #10923) -提交场所页\n\n-护理场所详情页 #10922(-护理场所详情页 #10922)：/facility/<场所ID>\n调用：src/app/routes/facility.$id.tsx、src/pages/CareFacilityProfile.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10922(-护理场所详情页 #10922) -护理场所详情页\n\n-编辑场所页 #10924(-编辑场所页 #10924)：/facilities/<场所ID>/edit\n调用：src/app/routes/facilities.$id.edit.tsx、src/pages/CareFacilityForm.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10924(-编辑场所页 #10924) -编辑场所页\n\n=认领/异议弹窗 #10921(=认领/异议弹窗 #10921)：\n调用 src/pages/CareFacilityProfile.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10921(=认领/异议弹窗 #10921) =认领/异议弹窗\n\n=评价这家护理机构弹窗 #10919(=评价这家护理机构弹窗 #10919)：\n调用 src/pages/CareFacilityProfile.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10919(=评价这家护理机构弹窗 #10919) =评价这家护理机构弹窗\n\n=机构认领与异议列表卡片 #12096(=机构认领与异议列表卡片（护理场所详情 动态读写元素133） #12096):\n调用 src/pages/CareFacilityProfile.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12096(=机构认领与异议列表卡片（护理场所详情 动态读写元素133） #12096) =机构认领与异议列表卡片\n\n=评论列表 · 评论项信息 #3926(评论列表 · 评论项信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3926(评论列表 · 评论项信息) =评论列表 · 评论项信息\n\n=评论列表 · 评论作者与时间 #3936(评论列表 · 评论作者与时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3936(评论列表 · 评论作者与时间) =评论列表 · 评论作者与时间\n\n=机构详情页 · 认领记录证明文件 #4391(机构详情页 · 认领记录证明文件):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4391(机构详情页 · 认领记录证明文件) =机构详情页 · 认领记录证明文件\n\n=机构详情页 · 机构平均分与评价总数 #4404(机构详情页 · 机构平均分与评价总数):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4404(机构详情页 · 机构平均分与评价总数) =机构详情页 · 机构平均分与评价总数\n\n=评价列表 · 评价人姓名与发布时间 #4417(评价列表 · 评价人姓名与发布时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4417(评价列表 · 评价人姓名与发布时间) =评价列表 · 评价人姓名与发布时间\n\n=机构详情页 · 机构所有者姓名与角色 #4440(机构详情页 · 机构所有者姓名与角色):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4440(机构详情页 · 机构所有者姓名与角色) =机构详情页 · 机构所有者姓名与角色\n\n=场所详情页 · 成员详细信息与角色 #4449(场所详情页 · 成员详细信息与角色):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4449(场所详情页 · 成员详细信息与角色) =场所详情页 · 成员详细信息与角色\n\n+所有权争议告知 #10920(+所有权争议告知 #10920)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10920(+所有权争议告知 #10920) +所有权争议告知\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6867-top.png",
+    "6867-end.png"
+  ],
+  "status": "pass"
+}

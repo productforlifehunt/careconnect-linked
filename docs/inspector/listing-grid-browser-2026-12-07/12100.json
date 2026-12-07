@@ -1,0 +1,16 @@
+{
+  "id": "12100",
+  "title": "=课程模块列表卡片（资源 动态读写元素135） #12100",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=课程模块列表卡片（资源 动态读写元素135）：Care系列App；/resources。\n列表[按 ISUPPORT_MODULES 顺序显示五个学习模块，每个模块一张卡片]\n模块编号、标题与简介[读取当前模块的固定本地化资料]\n完成进度[读取浏览器 localStorage 的 isupport_completed_lessons，计算当前模块已完成课程数和百分比]\n点击卡片[打开 /resources/<模块>；模块进度保留在浏览器 localStorage]\n继续学习[根据同一完成记录找出下一节未完成课程并打开对应课程]\n调用 src/pages/Resources.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12100-top.png",
+    "12100-end.png"
+  ],
+  "status": "pass"
+}

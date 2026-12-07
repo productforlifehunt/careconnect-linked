@@ -1,0 +1,57 @@
+{
+  "id": "6855",
+  "title": "2.2 被护理者信息卡片总功能逻辑 #6855",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\n\n被护理者走失、突发状况，或需要托付亲友/付费照顾者临时照顾时，把「这个人是谁、这次是什么情况、联系谁、现在在哪」一次性交给 app 外的人（警察、路人、医院、邻居、临时照顾者）。每位被护理者可以有多张卡片，不同场景一张，每张卡片可以只放这次需要的信息和联系人。\n\n《3》实际使用数据字段：\n\n（数据类型1）信息卡片储存在Jet Engine CCT Cared one's information card (CCT198)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT198 Cared one's information card（cared_one_info_card）数据类型 #10820(CCT198 Cared one's information card（cared_one_info_card）数据类型 #10820)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCared one's information card (CCT198) 的各列：\n\nCared one’s information card name 储存在 Cared one’s information card name (a57) 这一列，类型为 Text。用途：卡片名字。\n\nCared one’s name 储存在 Cared one’s name (a55) 这一列，类型为 Text。用途：被护理者对外显示的名字。在设置时前端表单placeholder默认写入被关联的被照顾者的用户名（Jet Engine CCT “151. User‘s extended profile”a556或a557），但允许修改，因为用户在展示时有可能并不希望使用真名。\n\nCared one’s description 储存在 Cared one’s description (a56) 这一列，类型为 Textarea。在设置时前端表单placeholder默认写入被关联的被照顾者的用户详情（Jet Engine CCT “258. User‘s extended profile 2 a106 Cared one’s description )”，但允许修改，因为用户在展示时有可能希望写入不同的信息。\n\nCared one’s information card description 储存在 Cared one’s information card description (a63) 这一列，类型为 Textarea。用途：这次的情况说明，例如“请早上七点到九点帮忙照顾老人两小时，八点服药”。\n\nStatus 储存在 Status (a58) 这一列，类型为 Radio，可选值为 「Draft」(b55)、「Active」(b56)、「Paused」(b57)。用途：Draft 草稿、Active 有效、Paused 暂停。\n\nDisplays location 储存在 Displays location (a59) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否显示位置。\n\nPublic Share starts at 储存在 Public Share starts at (a60) 这一列，类型为 Datetime。\n\nPublic Share expires at 储存在 Public Share expires at (a61) 这一列，类型为 Datetime。用途：过期时间。\n\nPublic Share expires 储存在 Public Share expires (a622) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。\n\nShare visibility 储存在 Share visibility (a62) 这一列，类型为 Radio，可选值为 「Visible to public」(b55)、「Visible to the care group of the cared one」(b56)、「Visible to caregivers of the cared one」(b57)、「Visible to author」(b58)。用途：谁能看；b55 公开任何人、b56 只群组、b57 只护理者、b58 只作者自己。\n\nShare visibility after public expires 储存在 Share visibility after public expires (a621) 这一列，类型为 Radio，可选值为 「Visible to the care group of the cared one」(b56)、「Visible to caregivers of the cared one」(b57)、「Visible to the care group of the cared one and the caregivers of the cared one」(b58)。\n\n（数据类型2）信息卡片通过Jet Engine Relation REL220「One cared one can have many related 198. cared one's information cards」关联到被护理者\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL220 One cared one can have many related 198. cared one's information cards（One to many）数据类型 #10823(REL220 One cared one can have many related 198. cared one's information cards（One to many）数据类型 #10823)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Cared one's information card (CCT198)，关系类型为 One to Many。\n\n（数据类型3）卡片使用的紧急联系人通过Jet Engine Relation REL221「One cared one's information card can have many related cared one's emergency contact persons」关联到卡片\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL221 One cared one's information card can have many related cared one's emergency contact persons（One to many）数据类型 #10822(REL221 One cared one's information card can have many related cared one's emergency contact persons（One to many）数据类型 #10822)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Cared one's information card (CCT198)，子是 Users，关系类型为 One to Many。\n\n（数据类型4）被护理者的全部紧急联系人储存在Jet Engine CCT Cared one's emergency contact person (CCT211)，数据结构见相关笔记 #6864(2.11 紧急联系人总功能逻辑 #6864)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819(CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型5）紧急联系人通过Jet Engine Relation REL245关联到被护理者，详见笔记#6864(2.11 紧急联系人总功能逻辑 #6864)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL245 One cared one can have many related cared one's emergency contact persons（One to many）数据类型 #10870(REL245 One cared one can have many related cared one's emergency contact persons（One to many）数据类型 #10870)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-被护理者信息卡片页 #10903(-被护理者信息卡片页 #10903)：/cared-ones/<被护理者ID>/info-card\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/InformationCardCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10903(-被护理者信息卡片页 #10903) -被护理者信息卡片页\n\n-被护理者位置页 #10909(-被护理者位置页 #10909)：/cared-ones/<被护理者ID>/location\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/care/LocationCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10909(-被护理者位置页 #10909) -被护理者位置页\n\n-信息卡片分享页 #10905(-信息卡片分享页 #10905)：/share/card/<卡片ID>\n调用：src/app/routes/share.card.$token.tsx、src/pages/SharedInformationCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10905(-信息卡片分享页 #10905) -信息卡片分享页\n\n=新建/编辑信息卡弹窗 #10910(=新建/编辑信息卡弹窗 #10910)：\n调用：src/components/cared-ones/InformationCardCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10910(=新建/编辑信息卡弹窗 #10910) =新建/编辑信息卡弹窗\n\n=信息卡查看弹窗 #10907(=信息卡查看弹窗 #10907)：显示同一张卡片；\n调用：src/components/cared-ones/InformationCardCard.tsx、src/components/cared-ones/info-sheet-parts.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10907(=信息卡查看弹窗 #10907) =信息卡查看弹窗\n\n=显示哪些紧急联系人弹窗 #10908(=显示哪些紧急联系人弹窗 #10908)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10908(=显示哪些紧急联系人弹窗 #10908) =显示哪些紧急联系人弹窗\n\n=分享信息卡弹窗 #10906(=分享信息卡弹窗 #10906)：复制或发送信息卡片分享页 #10905(-信息卡片分享页 #10905)网址。调用 src/components/cared-ones/InformationCardCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10906(=分享信息卡弹窗 #10906) =分享信息卡弹窗\n\n=删除信息卡确认框 #10904(=删除信息卡确认框 #10904)：确认后删除该 CCT198 卡片。调用 src/components/cared-ones/InformationCardCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10904(=删除信息卡确认框 #10904) =删除信息卡确认框\n\n=位置卡片 · 区域类别名称与数字徽标 #223(位置卡片 · 区域类别名称与数字徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#223(位置卡片 · 区域类别名称与数字徽标) =位置卡片 · 区域类别名称与数字徽标\n\n=位置卡 · 地理围栏区域地图显示 #247(位置卡 · 地理围栏区域地图显示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#247(位置卡 · 地理围栏区域地图显示) =位置卡 · 地理围栏区域地图显示\n\n=位置卡 · 位置区域与轨迹汇总 #275(位置卡 · 位置区域与轨迹汇总):\n具体功能逻辑见关联相关页面元素/数据类型笔记#275(位置卡 · 位置区域与轨迹汇总) =位置卡 · 位置区域与轨迹汇总\n\n=位置页 · 区域名称及统计徽标 #289(位置页 · 区域名称及统计徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#289(位置页 · 区域名称及统计徽标) =位置页 · 区域名称及统计徽标\n\n=位置页 · 地理围栏管理面板 #305(位置页 · 地理围栏管理面板):\n具体功能逻辑见关联相关页面元素/数据类型笔记#305(位置页 · 地理围栏管理面板) =位置页 · 地理围栏管理面板\n\n=区域管理页 · 区域类型展示按钮 #326(区域管理页 · 区域类型展示按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#326(区域管理页 · 区域类型展示按钮) =区域管理页 · 区域类型展示按钮\n\n=位置历史页 · 区域待处理请求未读数 #328(位置历史页 · 区域待处理请求未读数):\n具体功能逻辑见关联相关页面元素/数据类型笔记#328(位置历史页 · 区域待处理请求未读数) =位置历史页 · 区域待处理请求未读数\n\n=区域类型判定按钮 #371(区域类型判定按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#371(区域类型判定按钮) =区域类型判定按钮\n\n=位置围栏信息列表项 #384(位置围栏信息列表项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#384(位置围栏信息列表项) =位置围栏信息列表项\n\n=位置卡片 · 被看护人位置详情 #402(位置卡片 · 被看护人位置详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#402(位置卡片 · 被看护人位置详情) =位置卡片 · 被看护人位置详情\n\n=区域编辑器 · 路径坐标编辑容器 #448(区域编辑器 · 路径坐标编辑容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#448(区域编辑器 · 路径坐标编辑容器) =区域编辑器 · 路径坐标编辑容器\n\n=被护理者信息卡 · 卡片基本信息项 #3275(被护理者信息卡 · 卡片基本信息项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3275(被护理者信息卡 · 卡片基本信息项) =被护理者信息卡 · 卡片基本信息项\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6855-top.png",
+    "6855-end.png"
+  ],
+  "status": "pass"
+}

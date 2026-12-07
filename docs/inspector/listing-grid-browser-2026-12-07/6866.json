@@ -1,0 +1,121 @@
+{
+  "id": "6866",
+  "title": "2.13 地点定位与安全危险区域总功能逻辑 #6866",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "2.13 地点定位与安全危险区域总功能逻辑 #6866(2.13 地点定位与安全危险区域总功能逻辑 #6866)\n\n《1》目的与功能逻辑简述：\n\n定位，安全/危险区域功能\n\n《3》实际使用数据字段：\n\n\n（数据类型1）用户的当前位置使用Jet Engine CCT The current location of one user (CCT213) \n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT213 The current location of one user（current_location）数据类型 #10814(CCT213 The current location of one user（current_location）数据类型 #10814)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nThe current location of one user (CCT213) 的各列：\n\nLatitude 储存在 Latitude (a55) 这一列，类型为 Text。\n\nLongitude 储存在 Longitude (a56) 这一列，类型为 Text。\n\nAccuracy meters 储存在 Accuracy meters (a57) 这一列，类型为 Number。用途：对应horizontalAccuracy。\n\nAltitude meters 储存在 Altitude meters (a58) 这一列，类型为 Number。用途：对应altitude。\n\nHeading degrees 储存在 Heading degrees (a59) 这一列，类型为 Number。用途：对应course。\n\nSpeed 储存在 Speed (a60) 这一列，类型为 Number。用途：对应speed。\n\nIs moving：已废弃。用途：已废弃，我们使用a62判定，当stationary时判定为静止。\n\nMoving type 储存在 Moving type (a62) 这一列，类型为 Radio，可选值为 「stationary」(b55)、「walking」(b56)、「running」(b57)、「cycling」(b58)、「automotive」(b59)、「unknown」(b60)。用途：对应CMMotionActivity。\n\nPlatform 储存在 Platform (a63) 这一列，类型为 Radio，可选值为 「iOS」(b55)、「Android 」(b56)、「Web」(b57)。\n\nBattery level 储存在 Battery level (a64) 这一列，类型为 Number。用途：对应Web Battery API level（0–100）。\n\nPhone is charing 储存在 Phone is charing (a65) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：对应charging。\n\nAddress text 储存在 Address text (a66) 这一列，类型为 Text。\n\nCaptured at 储存在 Captured at (a67) 这一列，类型为 Datetime。\n\nIs so much of an emergency that we don’t bother to ask for the cared one’s permission 储存在 Is so much of an emergency that we don’t bother to ask for the cared one’s permission (a68) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：当用户Allow emergency location request 设为 “Yes“时，允许在紧急模式下不经过用户允许获取用户信息，紧急模式下所有位置snapshot均写入紧急模式为“Yes”，这样用户可以在查看记录时知道这段时间未经允许被获取了位置。\n\n（数据类型2）用户的当前位置使用使用Jet Engine Relation REL247「One user can have many related 213. current location snapshots」 连接用户与当前位置 （ REL247A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL247 One user can have many related current location snapshots（One to many）数据类型 #10840(REL247 One user can have many related current location snapshots（One to many）数据类型 #10840)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 The current location of one user (CCT213)，关系类型为 One to many。\n\n这条关联本身带有以下字段：\n\nUser type 储存在 User type (a55) 这一列，类型为 Radio，可选值为 「Not someone special」(b55)、「Cared one」(b56)。用途：如果是cared one，选Cared one。\n\n（数据类型3）安全区域与危险区域都使用Jet Engine CCT Safe Zone (CCT214) （ CCT214A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT214 Safe Zone（safe_zone）数据类型 #10810(CCT214 Safe Zone（safe_zone）数据类型 #10810)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nSafe Zone (CCT214) 的各列：\n\nZone type 储存在 Zone type (a55) 这一列，类型为 Radio，可选值为 「Safe」(b55)、「Danger」(b56)、「Custom」(b57)。用途：用户也可以自定义区域类型，自定义区域名称储存在a57。\n\nShape type 储存在 Shape type (a56) 这一列，类型为 Radio，可选值为 「Radius」(b55)、「Polygon」(b56)。用途：Radius是基于半径的区域，Polygon是基于自定义精确描边的区域。\n\nZone name 储存在 Zone name (a57) 这一列，类型为 Text。用途：如果是safe/danger则写入Safe或Danger，备注在a58里写，如果是custom则在这里储存自定义名称。\n\nZone description 储存在 Zone description (a58) 这一列，类型为 Text。用途：任何类型的Zone都可以在这里加入详情介绍。\n\nCustom color 储存在 Custom color (a59) 这一列，类型为 Colorpicker。用途：任何类型的Zone都可以在这里自定义颜色，safe zone默认为绿色，danger zone默认为红色，custom zone默认为蓝色，但是用户可以更改为一切颜色，所有zone的颜色选项列表都必须有标准绿红蓝三色。\n\nLatitude 储存在 Latitude (a60) 这一列，类型为 Text。用途：记录半径类区域的Latitude，只有半径类区域需要记录。\n\nLongitude 储存在 Longitude (a61) 这一列，类型为 Text。用途：记录半径类区域的Longitude，只有半径类区域需要记录。\n\nRadius meters 储存在 Radius meters (a62) 这一列，类型为 Number（Default:100）。用途：记录半径类区域的半径，只有半径类区域需要记录。\n\nPolygon points 储存在 Polygon points (a63) 这一列，类型为 Textarea。用途：记录Polygon区域的边界点，储存为json。\n\nNotify on enter 储存在 Notify on enter (a64) 这一列，类型为 Radio，可选值为 「Off」(b55)、「On」(b56)。用途：进入区域时提醒。\n\nNotify on exit 储存在 Notify on exit (a65) 这一列，类型为 Radio，可选值为 「Off」(b55)、「On」(b56)。用途：离开区域时提醒。\n\nSchedule enabled 储存在 Schedule enabled (a66) 这一列，类型为 Radio，可选值为 「Off」(b55)、「On」(b56)。用途：是否在预设时间启用。\n\nSchedule start time 储存在 Schedule start time (a67) 这一列，类型为 Textarea。用途：预设启用时间开始时间，使用RFC 5545写入。\n\nSchedule end time 储存在 Schedule end time (a68) 这一列，类型为 Textarea。用途：预设启用时间结束时间，使用RFC 5545写入。\n\nIs active 储存在 Is active (a69) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：是否启用。\n\n（数据类型4）安全区域与危险区域都使用Jet Engine Relation REL248「One user can have many related safe zones」 关联到用户 （ REL248A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL248 One user can have many related safe zones（One to many）数据类型 #10855(REL248 One user can have many related safe zones（One to many）数据类型 #10855)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Safe Zone (CCT214)，关系类型为 One to many。\n\n（数据类型5）地点类信息推送接收人用Jet Engine Relation REL290「One cared one’s location notification can have many added related receivers」 （ REL290A ）\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL290 One cared one’s location notification can have many added related receivers（One to many）数据类型 #10856(REL290 One cared one’s location notification can have many added related receivers（One to many）数据类型 #10856)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Users，关系类型为 One to many。\n\n（数据类型6）站内通知储存在通用通知CCT Jet Engine CCT Notification (CCT185)，通过REL188关联到接收人，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT185 Notification（users_notification）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)；REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794(REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n位置快照的紧急标记、REL247归属及本机持续采集规则见本笔记（数据类型1）、（数据类型2）、（数据类型7）和《4》；紧急应答操作详见笔记#11082(*紧急请求应答代理 #11082)。\n\n（数据类型7）位置共享开关储存在Jet Engine CCT User‘s extended profile 2 (CCT258)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT258 User‘s extended profile 2（user_ext_profile_2）数据类型 #10800(CCT258 User‘s extended profile 2（user_ext_profile_2）数据类型 #10800)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nUser‘s extended profile 2 (CCT258) 的各列：\n\nLocation share is on 储存在 Location share is on (a56) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：本机持续采集总开关。\n\nAllow emergency location request 储存在 Allow emergency location request (a55) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：紧急请求许可。\n\n（数据类型8）用户暂停对某个群组共享位置通过Jet Engine Relation REL330「Users pause location sharing with care groups」关联到护理群组\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL330 Users pause location sharing with care groups（Many to many）数据类型 #10845(REL330 Users pause location sharing with care groups（Many to many）数据类型 #10845)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Care Group (CCT199)，关系类型为 Many to Many。\n\n（数据类型9）泡泡储存在Jet Engine CCT Location bubble (CCT327)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT327 Location bubble（location_bubble）数据类型 #10828(CCT327 Location bubble（location_bubble）数据类型 #10828)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nLocation bubble (CCT327) 的各列：\n\nCenter latitude 储存在 Center latitude (a55) 这一列，类型为 Text。用途：中心纬度。\n\nCenter longitude 储存在 Center longitude (a56) 这一列，类型为 Text。用途：中心经度。\n\nRadius meters 储存在 Radius meters (a57) 这一列，类型为 Number。用途：半径（米）。\n\nStart time 储存在 Start time (a58) 这一列，类型为 Text。用途：开始时间，ISO UTC。\n\nEnd time 储存在 End time (a59) 这一列，类型为 Text。用途：结束时间，ISO UTC。\n\nStatus 储存在 Status (a60) 这一列，类型为 Radio，可选值为 「Active」(b55)、「Popped by creator」(b56)、「Burst」(b57)。用途：「Active」(b55) 进行中，「Popped by creator」(b56) 本人结束或离开范围结束，「Burst」(b57) 成员戳破或紧急戳破。\n\n（数据类型10）泡泡通过Jet Engine Relation REL328「One user can have many created location bubbles」关联到创建者\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL328 One user can have many created location bubbles（One to many）数据类型 #10848(REL328 One user can have many created location bubbles（One to many）数据类型 #10848)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users（创建者），子是 Location bubble (CCT327)，关系类型为 One to Many。\n\n（数据类型11）泡泡通过Jet Engine Relation REL329「One care group can have many related location bubbles」关联到护理群组\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL329 One care group can have many related location bubbles（One to many）数据类型 #10844(REL329 One care group can have many related location bubbles（One to many）数据类型 #10844)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Group (CCT199)，子是 Location bubble (CCT327)，关系类型为 One to Many。\n\n（数据类型12）成员能否使用泡泡读取Jet Engine CCT Care Group (CCT199) Members can use bubbles (a60)；「Yes」(b55)允许、「No」(b56)不允许，空值按允许，详见笔记#10590(2.4 护理群组总功能逻辑 #10590)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT199 Care Group（care_group）数据类型 #10780(CCT199 Care Group（care_group）数据类型 #10780)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型13）签到和低电量提醒复用Notification (CCT185)，通过REL188关联到接收人，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT185 Notification（users_notification）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)；REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794(REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-定位页 #11084(-定位页 #11084)：/find（src/app/routes/find.tsx / src/pages/FindCaredOnes.tsx，需登录）\n具体功能逻辑见关联相关页面元素/数据类型笔记#11084(-定位页 #11084) -定位页\n\n-被护理者位置卡片 #11049(-被护理者位置卡片 #11049)：/cared-ones/<被护理者ID>/location（src/app/routes/cared-ones.$personId.$card.tsx / src/components/care/LocationCard.tsx，需登录）\n具体功能逻辑见关联相关页面元素/数据类型笔记#11049(-被护理者位置卡片 #11049) -被护理者位置卡片\n\n-护理群组页 #11148(-Care系列护理群组页 #11148)：/care-circle/<群ID>\n调用 src/pages/CareCircle.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11148(-Care系列护理群组页 #11148) -护理群组页\n\n-信息卡片分享页 #10905(-信息卡片分享页 #10905)：/share/card/<卡片ID>（src/pages/SharedInformationCard.tsx，位置卡片只读模式）\n具体功能逻辑见关联相关页面元素/数据类型笔记#10905(-信息卡片分享页 #10905) -信息卡片分享页\n\n--我 #11048(--我 #11048)：/find\n具体功能逻辑见关联相关页面元素/数据类型笔记#11048(--我 #11048) --我\n\n--我的亲友 #11055(--我的亲友 #11055)：/find\n具体功能逻辑见关联相关页面元素/数据类型笔记#11055(--我的亲友 #11055) --我的亲友\n\n--我的群组 #11054(--我的群组 #11054)：/find\n具体功能逻辑见关联相关页面元素/数据类型笔记#11054(--我的群组 #11054) --我的群组\n\n--实时位置 #11053(--实时位置 #11053)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11053(--实时位置 #11053) --实时位置\n\n--共享请求 #11052(--共享请求 #11052)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11052(--共享请求 #11052) --共享请求\n\n--提醒 #11050(--提醒 #11050)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11050(--提醒 #11050) --提醒\n\n--安全区域 #11056(--安全区域 #11056)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11056(--安全区域 #11056) --安全区域\n\n--历史记录 #11057(--历史记录 #11057)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11057(--历史记录 #11057) --历史记录\n\n--被护理者位置 #11058(--被护理者位置 #11058)：/care-circle/<群ID>?tab=location（src/components/care-circle/tabs/GroupLocationTab.tsx）\n具体功能逻辑见关联相关页面元素/数据类型笔记#11058(--被护理者位置 #11058) --被护理者位置\n\n--群设置 #11060(--群设置 #11060)：/care-circle/<群ID>?tab=settings\n具体功能逻辑见关联相关页面元素/数据类型笔记#11060(--群设置 #11060) --群设置\n\n=创建泡泡弹窗 #11061(=创建泡泡弹窗 #11061)：src/components/location/BubbleControls.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11061(=创建泡泡弹窗 #11061) =创建泡泡弹窗\n\n=戳破泡泡确认框 #11059(=戳破泡泡确认框 #11059)：src/components/location/BubbleControls.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11059(=戳破泡泡确认框 #11059) =戳破泡泡确认框\n\n=紧急共享确认框 #11063(=紧急共享确认框 #11063)：src/components/care/EmergencySharingToggle.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11063(=紧急共享确认框 #11063) =紧急共享确认框\n\n=位置卡片 · 区域类别名称与数字徽标 #223(位置卡片 · 区域类别名称与数字徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#223(位置卡片 · 区域类别名称与数字徽标) =位置卡片 · 区域类别名称与数字徽标\n\n=位置卡 · 地理围栏区域地图显示 #247(位置卡 · 地理围栏区域地图显示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#247(位置卡 · 地理围栏区域地图显示) =位置卡 · 地理围栏区域地图显示\n\n=位置卡 · 位置区域与轨迹汇总 #275(位置卡 · 位置区域与轨迹汇总):\n具体功能逻辑见关联相关页面元素/数据类型笔记#275(位置卡 · 位置区域与轨迹汇总) =位置卡 · 位置区域与轨迹汇总\n\n=位置页 · 区域名称及统计徽标 #289(位置页 · 区域名称及统计徽标):\n具体功能逻辑见关联相关页面元素/数据类型笔记#289(位置页 · 区域名称及统计徽标) =位置页 · 区域名称及统计徽标\n\n=位置页 · 地理围栏管理面板 #305(位置页 · 地理围栏管理面板):\n具体功能逻辑见关联相关页面元素/数据类型笔记#305(位置页 · 地理围栏管理面板) =位置页 · 地理围栏管理面板\n\n=区域管理页 · 区域类型展示按钮 #326(区域管理页 · 区域类型展示按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#326(区域管理页 · 区域类型展示按钮) =区域管理页 · 区域类型展示按钮\n\n=位置历史页 · 区域待处理请求未读数 #328(位置历史页 · 区域待处理请求未读数):\n具体功能逻辑见关联相关页面元素/数据类型笔记#328(位置历史页 · 区域待处理请求未读数) =位置历史页 · 区域待处理请求未读数\n\n=区域类型判定按钮 #371(区域类型判定按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#371(区域类型判定按钮) =区域类型判定按钮\n\n=位置围栏信息列表项 #384(位置围栏信息列表项):\n具体功能逻辑见关联相关页面元素/数据类型笔记#384(位置围栏信息列表项) =位置围栏信息列表项\n\n=位置卡片 · 被看护人位置详情 #402(位置卡片 · 被看护人位置详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#402(位置卡片 · 被看护人位置详情) =位置卡片 · 被看护人位置详情\n\n=区域编辑器 · 路径坐标编辑容器 #448(区域编辑器 · 路径坐标编辑容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#448(区域编辑器 · 路径坐标编辑容器) =区域编辑器 · 路径坐标编辑容器\n\n=GPS追踪页 · 地理围栏详情 #776(GPS追踪页 · 地理围栏详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#776(GPS追踪页 · 地理围栏详情) =GPS追踪页 · 地理围栏详情\n\n=区域颜色选择器 · 颜色值读取与选中 #887(区域颜色选择器 · 颜色值读取与选中):\n具体功能逻辑见关联相关页面元素/数据类型笔记#887(区域颜色选择器 · 颜色值读取与选中) =区域颜色选择器 · 颜色值读取与选中\n\n=位置跟踪页 · 成员共享状态详情 #954(位置跟踪页 · 成员共享状态详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#954(位置跟踪页 · 成员共享状态详情) =位置跟踪页 · 成员共享状态详情\n\n=GPS追踪页 · 实时警报图标与内容 #1055(GPS追踪页 · 实时警报图标与内容):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1055(GPS追踪页 · 实时警报图标与内容) =GPS追踪页 · 实时警报图标与内容\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n=定位人员列表卡片 #12098(=定位人员列表卡片（定位 动态读写元素187） #12098):\n调用 src/pages/GPSTracking.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#12098(=定位人员列表卡片（定位 动态读写元素187） #12098) =定位人员列表卡片\n\n+离开安全区域 #11062(+离开安全区域 #11062)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11062(+离开安全区域 #11062) +离开安全区域\n\n+进入危险区域 #11064(+进入危险区域 #11064)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11064(+进入危险区域 #11064) +进入危险区域\n\n+进入自定义区域 #11065(+进入自定义区域 #11065)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11065(+进入自定义区域 #11065) +进入自定义区域\n\n+离开自定义区域 #11066(+离开自定义区域 #11066)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11066(+离开自定义区域 #11066) +离开自定义区域\n\n+SOS求救 #11068(+SOS求救 #11068)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11068(+SOS求救 #11068) +SOS求救\n\n+普通位置请求 #11069(+普通位置请求 #11069)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11069(+普通位置请求 #11069) +普通位置请求\n\n+紧急位置请求 #11071(+紧急位置请求 #11071)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11071(+紧急位置请求 #11071) +紧急位置请求\n\n+允许位置请求 #11067(+允许位置请求 #11067)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11067(+允许位置请求 #11067) +允许位置请求\n\n+拒绝位置请求 #11072(+拒绝位置请求 #11072)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11072(+拒绝位置请求 #11072) +拒绝位置请求\n\n+紧急位置应答 #11070(+紧急位置应答 #11070)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11070(+紧急位置应答 #11070) +紧急位置应答\n\n+开启紧急定位许可 #11073(+开启紧急定位许可 #11073)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11073(+开启紧急定位许可 #11073) +开启紧急定位许可\n\n+圈子地点签到 #11132(+圈子地点签到 #11132)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11132(+圈子地点签到 #11132) +圈子地点签到\n\n+圈子低电量提醒 #11134(+圈子低电量提醒 #11134)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11134(+圈子低电量提醒 #11134) +圈子低电量提醒\n\n+创建泡泡 #11133(+创建泡泡 #11133)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11133(+创建泡泡 #11133) +创建泡泡\n\n+本人结束泡泡 #11136(+本人结束泡泡 #11136)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11136(+本人结束泡泡 #11136) +本人结束泡泡\n\n+离开范围结束泡泡 #11137(+离开范围结束泡泡 #11137)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11137(+离开范围结束泡泡 #11137) +离开范围结束泡泡\n\n+成员戳破泡泡 #11135(+成员戳破泡泡 #11135)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11135(+成员戳破泡泡 #11135) +成员戳破泡泡\n\n+紧急情况结束泡泡 #11139(+紧急情况结束泡泡 #11139)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11139(+紧急情况结束泡泡 #11139) +紧急情况结束泡泡\n\n*普通位置共享代理 #11081(*普通位置共享代理 #11081)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11081(*普通位置共享代理 #11081) *普通位置共享代理\n\n*紧急请求应答代理 #11082(*紧急请求应答代理 #11082)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11082(*紧急请求应答代理 #11082) *紧急请求应答代理\n\n*区域提醒去重 #11083(*区域提醒去重 #11083)：\n调用 src/components/location/LocationSharingAgent.tsx、src/features/location/source.wordpress-extended.ts。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11083(*区域提醒去重 #11083) *区域提醒去重\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6866-top.png",
+    "6866-end.png"
+  ],
+  "status": "pass"
+}

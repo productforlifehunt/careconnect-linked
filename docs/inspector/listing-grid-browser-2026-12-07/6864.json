@@ -1,0 +1,33 @@
+{
+  "id": "6864",
+  "title": "2.11 紧急联系人总功能逻辑 #6864",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "紧急联系人\n\n《1》目的与功能逻辑简述：\n\n紧急联系人是「出事找谁」的名单，按被照护者维护；同一名单既用于 app 内的紧急呼叫，也用于信息卡片的对外展示，勾选到某张卡片上（Relation REL221）的联系人显示在该卡片的信息卡片分享页（/share/card/<卡片ID>，src/app/routes/share.card.$token.tsx / src/pages/SharedInformationCard.tsx）。\n\n《3》实际使用数据字段：\n\n（数据类型1）紧急联系人储存在Jet Engine CCT Cared one's emergency contact person (CCT211)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819(CCT211 Cared one's emergency contact person（emergency_contact）数据类型 #10819)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCared one's emergency contact person (CCT211) 的各列：\n\nName 储存在 Name (a55) 这一列，类型为 Text。\n\nContent 储存在 Content (a56) 这一列，类型为 Textarea。\n\nPhone 储存在 Phone (a57) 这一列，类型为 Text。\n\nAddress 储存在 Address (a58) 这一列，类型为 Text。\n\nRelationship 储存在 Relationship (a59) 这一列，类型为 Text。\n\nNote 储存在 Note (a60) 这一列，类型为 Text。\n\n（数据类型2）紧急联系人通过Jet Engine Relation REL245「One cared one can have many related 211. cared one's emergency contact persons」关联到被护理人\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL245 One cared one can have many related cared one's emergency contact persons（One to many）数据类型 #10870(REL245 One cared one can have many related cared one's emergency contact persons（One to many）数据类型 #10870)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Cared one's emergency contact person (CCT211)，关系类型为 One to Many。\n\n《4》实际落地功能逻辑：\n\n-被护理者紧急联系人页 #10897(-被护理者紧急联系人页 #10897)：/cared-ones/<被护理者ID>/emergency\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/EmergencyCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10897(-被护理者紧急联系人页 #10897) -被护理者紧急联系人页\n\n-被护理者信息卡片页 #10903(-被护理者信息卡片页 #10903)：/cared-ones/<被护理者ID>/info-card\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/InformationCardCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10903(-被护理者信息卡片页 #10903) -被护理者信息卡片页\n\n-信息卡片分享页 #10905(-信息卡片分享页 #10905)：/share/card/<卡片ID>\n调用：src/app/routes/share.card.$token.tsx、src/pages/SharedInformationCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10905(-信息卡片分享页 #10905) -信息卡片分享页\n\n=记录详情弹窗 #10902(=紧急联系人记录详情弹窗 #10902)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10902(=紧急联系人记录详情弹窗 #10902) =记录详情弹窗\n\n=添加紧急联系人弹窗 #10900(=添加紧急联系人弹窗 #10900)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10900(=添加紧急联系人弹窗 #10900) =添加紧急联系人弹窗\n\n=行内编辑删除按钮 #10885(=行内编辑删除按钮 #10885)：每行右侧编辑、删除；删除先打开确认删除框。调用 src/components/cared-ones/RowActions.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10885(=行内编辑删除按钮 #10885) =行内编辑删除按钮 #10885(=行内编辑删除按钮 #10885)\n=紧急联系人卡片 · 信息展示及删除操作 #3063(紧急联系人卡片 · 信息展示及删除操作):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3063(紧急联系人卡片 · 信息展示及删除操作) =紧急联系人卡片 · 信息展示及删除操作\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6864-top.png",
+    "6864-end.png"
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "6865",
+  "title": "2.12 被护理人文档总功能逻辑 #6865",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "12.被护理人文档总功能逻辑 #6865(2.12 被护理人文档总功能逻辑 #6865)\n\n《1》目的与功能逻辑简述：\n\n被照护人文档用于存放证件、诊断书、处方、授权书等文件，按被照护者归档，集中保存关键材料；访问权限同样由 Relation REL219 与群组成员关系决定。文档功能故意做成残废，不被人说没有或者不能用，但尽量不让人用的舒服\n\n《3》实际使用数据字段：\n\n（数据类型1）被护理人文档储存在Jet Engine CCT Cared one's care document (CCT212)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT212 Cared one's care document（care_document）数据类型 #10818(CCT212 Cared one's care document（care_document）数据类型 #10818)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nCared one's care document (CCT212) 的各列：\n\nName 储存在 Name (a55) 这一列，类型为 Text。\n\nContent 储存在 Content (a56) 这一列，类型为 Textarea。\n\nAttachments 储存在 Attachments (a57) 这一列，类型为 Gallery。\n\n（数据类型2）被护理人文档通过Jet Engine Relation REL246「One cared one can have many related cared 212. one's care documents」关联到被护理人\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL246 One cared one can have many related cared one's care documents（One to many）数据类型 #10875(REL246 One cared one can have many related cared one's care documents（One to many）数据类型 #10875)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Users，子是 Cared one's care document (CCT212)，关系类型为 One to Many。\n\n《4》实际落地功能逻辑：\n\n-被护理者文档页 #10888(-被护理者文档页 #10888)：/cared-ones/<被护理者ID>/documents\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/DocumentsCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10888(-被护理者文档页 #10888) -被护理者文档页\n\n=记录详情弹窗 #10889(=护理文档记录详情弹窗 #10889)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10889(=护理文档记录详情弹窗 #10889) =记录详情弹窗\n\n=添加文件弹窗 #10891(=添加文件弹窗 #10891)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10891(=添加文件弹窗 #10891) =添加文件弹窗\n\n=行内编辑删除按钮 #10885(=行内编辑删除按钮 #10885)：每行右侧编辑、删除；删除先打开确认删除框。调用 src/components/cared-ones/RowActions.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10885(=行内编辑删除按钮 #10885) =行内编辑删除按钮 #10885(=行内编辑删除按钮 #10885)\n=媒体附件 · 图片或文件预览 #1746(媒体附件 · 图片或文件预览):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1746(媒体附件 · 图片或文件预览) =媒体附件 · 图片或文件预览\n\n=文档页 · 档案详情与附件关联展示 #2872(文档页 · 档案详情与附件关联展示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2872(文档页 · 档案详情与附件关联展示) =文档页 · 档案详情与附件关联展示\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6865-top.png",
+    "6865-end.png"
+  ],
+  "status": "pass"
+}

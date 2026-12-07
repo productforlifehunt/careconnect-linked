@@ -1,0 +1,97 @@
+{
+  "id": "10564",
+  "title": "20. Settings 全部设置总功能逻辑",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "Settings 全部设置\n\n《1》目的功能逻辑：\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "说明 Settings 个人、显示、通知、隐私四个页签的所有输入、开关与操作，明确账户资料、当前子 App 设置、护理关系、设备权限各自读取与写入的位置。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\n《2》数据结构、功能与读写逻辑：\n\n20.1 审计口径与页面范围。\n本说明根据仓库实际源码静态读取形成，不调用外部 API，不修改应用或 WordPress。\n设置入口是 src/routes/settings.tsx，经 RequireAuth 渲染 src/pages/Profile.tsx；/profile 也复用该资料页面。\n完整覆盖本页面实际导入的两个业务设置组件 AppSettingsPanel.tsx、WhoCaresForMePanel.tsx，以及其个人资料、应用资料、设置技能、设备权限、推送令牌、护理关系、媒体上传、账户关闭、通知偏好服务读取链。\n真正的页签只有 personal（个人）、display（显示）、notifications（通知）、privacy（隐私），默认 personal。\n不存在独立 security、language、AI、family、voice 页签，不能把其他页面或注册表里存在的技能写成此处已有控件。\n\n20.2 访问与账户角色。\nRequireAuth 在会话加载时显示转圈，未登录跳 /auth 并携带返回地址；登录后按当前 app 检查引导完成状态，明确未完成才跳 /onboarding，检查失败不阻塞。\n设置页不要求管理员或付费护理者角色，隐私护理关系面板也不按“被护理者”角色隐藏。\n个人页两项身份是 cared one 与 caring one，允许并选或全不选，只决定护理工具身份，不等于 WordPress 管理员、研究者、Dokan vendor 或付费服务者。\n当前保存只写通用护理身份，不写 WP roles，也不改变 CCT258 的服务者、上架或背景检查状态。\n\n20.3 字典依据与冲突必须保留。\n准确运行时映射见 src/integrations/wp-schema.ts 的 WP.cct、WP.rel；业务字段的新用途见 src/features/shared/app-profile.ts 的 APP_PROFILE_F。\n本地 docs/wp-cct-field-map.json 和 docs/wp-relation-map.json 是不同版本的快照：前者仍把 users_extended_prof 标为110且字段像旧扩展资料，后者把152标为 care_job→users；这与现行源码不符，不能混用或声称已通过线上字典验证。\n本次无外部调用，所有线上 GUI、数据库实际列类型和部署状态均未复验。\n以下明确区分“字典原名”“当前业务用途”，不从 a 编号猜字段意义。\n\n20.4 设置用到的 CCT 和 REL。\n运行时字典 CCT151 slug=users_extended_prof，name=User‘s extended profile；REL152 字典 parent=Users、child=151. User's extended profile、type=One to One。\n业务现已要求每用户每 app 一行，因此同一用户多应用行与该一对一声明存在结构张力，需线上确认。\nCCT258 slug=user_ext_profile_2，name=User‘s extended profile 2；REL259 parent=Users→child=258. User‘s extended profile 2，One to One。\nREL219 parent=Users→child=Users，Many to Many，业务方向是护理者为 parent、被护理者为 child，不能反转。\nCCT186 slug=users_notif_token，name=User's notification token；REL189 parent=Users→child=186. User's notification token，One to Many。\n\n20.5 CCT151 的逐项准确映射。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "当前业务 CCT151 a01（Label/Name: This is for app） 为 app 标识，但运行时字典151没有该字段，类型尚无独立字典证据。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\nCCT151 a55（Label/Name: User name） 字典键 USER_NAME_FOR_AFRESH、注释类型 Text，业务改作本 app 姓名；CCT151 a56（Label/Name: User name in community） 字典键 USER_NAME_IN_AFRESH_COMMUNITY、Text，业务改作本 app 社区名。\nCCT151 a57（Label/Name: Timezone） TIMEZONE、CCT151 a58（Label/Name: Language） LANGUAGE、CCT151 a59（Label/Name: Currency） CURRENCY 均 Text。\nCCT151 a70（Label/Name: User finished or skipped onboarding for afresh） USER_FINISHED_OR_SKIPPED_ONBOARDING_FOR_AFRESH 为 Radio，YES=b55（Label/Name: Yes）、NO=b56（Label/Name: No），业务改作本 app 引导状态。\nCCT151 a87（Label/Name: User's app setting for afresh） USER_S_APP_SETTING_FOR_AFRESH 为 Textarea，当前所有 app 在各自行上保存设置 JSON。\nCCT151 a91（Label/Name: User’s ai credits for afresh） USER_S_AI_CREDITS_FOR_AFRESH 为 Number，当前作各 app AI积分。\nCCT151 a92（Label/Name: User has decided to hide the floating ai app help button for this app） USER_S_AI_CREDITS_FOR_ADRY 为 Number，而业务改作帮助按钮隐藏标记，写数值1隐藏、0显示，不写 b55（Label/Name: Yes）/b56（Label/Name: No）。\n这些是实际源码用途与字典历史名称冲突，并非字典已一致改名。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "历史 CCT151 a95（Label/Name: User's app setting for challenged） USER_S_APP_SETTING_FOR_CHALLENGED、CCT151 a96（Label/Name: User's app setting for carecnc） USER_S_APP_SETTING_FOR_CARECNC 为 Textarea，旧 CCT151 a556（Label/Name: User name for Challenged） USER_NAME_FOR_CHALLENGED、CCT151 a557（Label/Name: User name for CareCNC） USER_NAME_FOR_CARECNC 为 Text，只用于迁移，不能当现行设置写入列。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\n20.6 应用隔离和进入页面的隐式动作。\nProfile mount 调 ensureAppProfile，社区名另调 fetchMyCommunityName；个人资料读取也会进入 app-profile。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "currentAppId() 单独识别 NotchSafety，即使其护理数据作用域被 currentAppScope() 折叠为 challenged，设置行仍按 a01=notchsafety 分开；carecnc、challenged 同理。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\napp-profile 先 GET jet-rel/152/children/{当前用户}，再读取关联 CCT151行、按 CCT151 a01（Label/Name: This is for app）筛当前 app，不直接信任作者过滤。\n重复行向保留行补空字段、PUT后删除其余行，删除失败被吞掉，保留行已有值优先，设置 JSON 不进行键级深合并。\n无 CCT151 a01（Label/Name: This is for app） 的旧行会被当前 app 认领，PUT CCT151 a01（Label/Name: This is for app）并迁移对应旧姓名和设置列。\n不存在才 POST151并建立152；创建时写作者、设备时区和浏览器语言。\n故“打开设置”本身可能创建、迁移、合并和删除记录，不是纯读操作；并发创建没有可见数据库唯一约束保证。\n页面虽保留赠送积分 toast，ensureAppProfile 实际返回 grantedCredits=0；10分由 completeOnboarding 在完成/跳过引导时给付费 app 首次写入，不是在每次打开设置时发放。\n\n20.7 个人页读取链。\nuseMyProfile→fetchMyProfileWordPress 并行读取 getWordPressFeature('profile_me')、fetchMyAppUserName、findOwnRow(REL259, user_ext_profile_2)。\n前者经 wordpress-adapter→wordpress-schema 请求 GET wp/v2/users/me?context=edit，映射 email、avatar_urls、description等；姓名始终被本 app 的151.a55覆盖，不用共享 WP 显示名兜底。\n259按当前用户关联找扩展资料，不能把 cct_author_id 当可靠所有权过滤。\n头像读取CCT151 当前App记录 a99（单张头像URL）；Users→REL152→CCT151，a01=当前App，简介来自 WP description，地址由258.a64覆盖，护理身份从258.a58解码。\n加载时骨架；页面没有显式资料读取失败后的重试面板，不能把服务层抛错等同于 UI 已正确提示。\n\n20.8 个人页全部输入和保存。\n可编辑姓名、电话、头像 URL、地址、当前 app论坛名、个人简介，以及“我接受护理”“我护理他人”两个开关；邮箱展示但 disabled，不是改邮箱功能。\n姓名/电话/地址无必填或格式校验，简介为三行 textarea，头像 URL未校验 URL。\n所有这些先在 React内存改草稿，点击“保存更改”才执行 runSettingSkill('set-personal-profile', {full_name,phone,location,bio,avatar_url,general_user_role})，成功后再 saveMyCommunityName，再 invalidate ['myProfile']，最后成功 toast。\n保存中按钮禁用；异常 toast 显示 err.message，并恢复按钮。\n以上多步没有事务：简介、姓名、地址/角色可能已保存而论坛名失败；没有离页未保存确认，也没有撤销按钮。\nprofile重取会重新填充表单，可能覆盖草稿。\n\n20.9 个人资料真实写入与缺口。\nset-personal-profile→updateProfileWordPress：bio 经 updateWordPressFeature('profile_me')→POST wp/v2/users/me 的 description；full_name 经 saveMyAppUserName→ensure151→PUT当前 app行 a55；location→258.a64 CARE_PROVIDER_S_LOCATION，但该字典注释类型是 ?，不能称已证实 Text；general_user_role→258.a58 GENERAL_USER_ROLE，Checkbox，CARED_ONE=b55、CARING_ONE=b56，以 JSON数组字符串保存。\n已有259行则PUT，没有则POST258并link259。\n用户填的是“地址”，实际列字典却是服务者位置，不能推定为完整地址模型。\navatar_url 由 updateProfileWordPress 写入经REL152解析的当前App CCT151 a99；空值写空字符串。\n保存不会更新或删除258.a59 IS_PAID_CARE_PROVIDER（Radio b55/b56）、a60活跃状态等，现有服务者身份保留；该表单没有触发开通vendor的分支。\n\n20.10 头像上传两个入口。\n同一隐藏 file input由头像上的相机按钮与“上传”按钮触发，accept=image/*；拒绝大于5MiB的文件，其他仅依赖浏览器选择器，无内容鉴别。\nwpUploadMedia要求JWT，以 FormData POST wp/v2/media，取 source_url或guid.rendered写入 avatarUrl草稿并提示上传成功；上传中禁用两个按钮、显示转圈，错误显示上传失败及服务端内容，结束清空input。\n头像预览读取本页 avatarUrl 草稿；上传创建WordPress媒体并回填URL，点击保存资料写入当前App CCT151 a99。\n直接填入的头像URL也随保存资料写入当前App CCT151 a99。\n\n20.11 设置技能共同读写链。\n显示与通知页均用 AppSettingsPanel，useQuery(['appSettings'])→fetchAppSettings，并行取151.a87 JSON和a92帮助开关。\nJSON解析失败、读取失败分别回退默认，帮助状态失败默认可见，因此失败可能被表现为默认设置。\n写入 runSettingSkill→注册表技能patch→saveAppSettings→再次 fetch当前值→saveHelpBubbleVisible（改变时先写a92）→saveAppSettingsJson（JSON.stringify至a87）→React Query setQueryData并“已保存”。\n失败统一“没能保存，请再试一次”。\n读取默认并不证明服务端为空，随后保存可能覆盖原设置；帮助列成功而JSON失败也可能部分成功。\npatch可取页面旧快照，合并只到notifications/display等一级，并非并发字段级原子更新，多窗口/多设备改动可能互相覆盖。\n\n20.12 显示页全部控件。\n“字的大小”按钮三选一 default（标准）、large（大）、xlarge（特大），技能 set-text-size→display.text_size；“减少晃动效果”开关 set-reduce-motion→display.reduce_motion；“显示‘问号’帮助按钮”开关 set-help-bubble→display.help_bubble并同步a92。\n前三项均为账户当前 app服务器设置，非单设备偏好；默认标准、不减少动画、显示帮助。\n选择/开关每次立即保存，不需个人页的保存按钮，保存中禁用这些控件。\napplyDisplaySettings立即调整document根节点的 text-size-large、text-size-xlarge、reduce-motion；全局 useApplyDisplaySettings同样监听，查询 staleTime=60秒。\n界面没有主题选择控件；JSON类型和默认值虽残留 theme='system'，不能据此宣称支持暗色或跟随系统，项目约束为强制浅色。\n\n20.13 通知页通道全部控件。\n“手机提醒”set-alerts-on-phone→notifications.push，默认false；“邮件”set-alerts-by-email→email，默认true；“短信”set-alerts-by-text→sms，默认false。\n都是服务器JSON中的偏好开关，点击即写；并不直接申请浏览器权限、不自动验证令牌、不确保邮件短信网关或收件信息配置。\n关闭push没有调用取消订阅、删除/停用token或撤销设备权限。\n页面里 emailNotifs/pushNotifs 两个旧React状态虽被设为true，但未渲染，不是实际持久化值。\n\n20.14 通知页分类全部控件。\n消息 set-category-messages→chat；预约 set-category-appointments→booking；探望与签到 set-category-visits→check_in；吃药提醒 set-category-medicine→medicine；走失提醒 set-category-safety-alerts→location；账号消息 set-category-account→system。\nJSON字段是 notifications.muted_types 字符串数组，开表示从数组移除该类型，关表示加入，不是逐列boolean；默认空数组即全部开启。\nlocation在 UI locked，且公共校验禁止写false；但旧JSON若已包含location，读取仍可能显示关闭又无法操作，不存在读取时强制修复。\n分类禁用不等同于删除历史通知。\n\n20.15 通知页安静时段。\n“免打扰”技能 set-quiet-hours→notifications.quiet_hours.enabled；开启后才显示两个time输入 set-quiet-hours-start→from、set-quiet-hours-end→to。\n缺省为关闭、22:00至07:00，输入每次变化即保存；时间输入没有跟开关一样绑定save.isPending禁用，快速连续编辑可能并发。\n通用技能仅校验两位数字冒号两位数字，未严格限制小时分钟范围或核验时区，不能承诺按设备本地时间执行。\n\n20.16 通知读取执行链存在重大断链。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "护理关系答复/解除等调用 sendNotification→当前 app的 challenged-notify 或 carecnc-notify→supabase/functions/_shared/notify-core.ts。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "静态源码的 loadPrefs仍以 cct_author_id + _limit:1读151，并取 challenged.a95或carecnc.a96，没有走152、a01或a87；默认push=true，与前端默认false也不一致。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "因此现在设置页的偏好写入不能保证被通知服务读到，NotchSafety独立设置也未贯通。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n服务执行分类mute时直接跳过整条分发；普通安静时段只静音push/sms，保留站内通知，走失类urgent绕过安静时段；其时间计算用UTC小时分钟，不使用151.a57时区。\n此处只说明本地代码，不声称已验证部署服务或真实发送。\n页面“走失不能关闭”也不构成对服务端所有入口的强制保证。\n\n20.17 设备权限全部控件。\n通知页最后有手机提醒push、位置location、日历calendar三行。\n初始化 permissionSkillStates只检查不请求；每行显示granted（已允许）、denied（已在手机设置里关闭）、prompt（还没设置）、unsupported（这台设备用不了）。\ndenied给“打开设置”；其他给“允许”或“重新检查”，请求中仅禁用该行按钮。\n所谓重新检查仍走 askPermissionSkill→requestPermission，并非只读check。\n请求结束无论允许、拒绝或不支持，均 runSettingSkill(对应permission技能,true)，把permissions_asked.push/location/calendar写入服务器JSON；此字段仅表示问过，不能当作当前设备授权。\n真正权限归浏览器/OS、不会跨设备同步，组件状态只在挂载或点击时刷新。\n\n20.18 三种权限平台差异与错误。\n原生push用Capacitor PushNotifications，Web用Notification；原生位置用Capacitor Geolocation，Web用navigator.permissions检查及getCurrentPosition请求，10秒timeout，非明确拒绝错误回prompt；这里只请求位置，不开启位置分享，也不写地理位置历史。\n日历仅原生动态导入 @ebarooni/capacitor-calendar，检查/请求readCalendar，Web或缺插件为unsupported；点击允许不会创建日历事件。\n库中的ICS导出辅助函数未由此页直接调用。\n拒绝后给系统/浏览器设置指引；原生 openAppSettings尝试capacitor-native-settings再app-settings兜底，Web直接返回false，按钮本身不打开浏览器站点设置，返回值也不展示。\nunsupported仍可点允许，可能继续写“问过”。\nask只有finally清busy、没有catch，所以权限后的服务器写入错误没有统一失败toast。\n\n20.19 push订阅与令牌完整链。\n权限请求返回granted后，面板调用 subscribeWebPushAndRegister(VITE_VAPID_PUBLIC_KEY)，随后无条件再设置push=true。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Web订阅要求serviceWorker、PushManager、VAPID存在，读取或创建浏览器订阅→registerNotificationToken→按REL189读取已有令牌、按app过滤、endpoint去重，已有inactive则PUT激活，否则POST186并POST189链接。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "字典186：a55 ENDPOINT_OR_TOKEN Text；a56 NOTIFICATION_PROVIDER Radio，WEB_PUSH_NOTIFICATION=b55、FIREBASE_FCM=b56、APPLE_APN=b57、J_PUSH=b58、WECHAT=b59；a57 DEVICE_LABEL Text；a58 AUTH_KEY Text；a59 P256DH Text；a60 IS_ACTIVE Radio YES=b55/NO=b56；a61 APP Radio CHALLENGED=b59/CARECNC=b60（另有其他应用选项）。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n这是服务器上的用户-app-设备端点记录，不是设备授权本体。\n读列表最多500行，失败回空，可能失去去重；建关系失败被吞掉。\nWeb注册辅助函数缺能力/配置或出错返回null，面板仍会把push设true，故“已允许/已开启”不证明可送达。\n原生requestPushPermission支持onToken回调，但当前ask调用未传onToken，未形成原生APN/FCM令牌持久化链，是显著缺口。\n\n20.20 隐私页“谁在护理我”的读取。\n组件 useQuery(['myCaregivers'])→fetchMyCaregiversWordPress→读取当前登录用户作为child的 GET jet-rel/219/parents/{me}；按parent去重、排除自己，declined不展示，同一人accepted优先，再 fetchWPUserProfile加载姓名/头像，邮箱以maskEmail遮罩。\nREL219自定义字段准确键为a58 CARED_ONE_INVITATION_STATUS，Radio，ACCEPTED=b55、PENDING=b56、DECLINED=b57，来源是运行时字典及 rel219-meta.ts。\n待同意显示说明和“同意”“拒绝”；非pending显示“解除”。\n旧空状态怎样回退由解码器规则决定，不可把所有历史关系都称重新取得同意。\n此面板没有角色选择、亲属称谓或分享项目细分开关。\n\n20.21 护理关系全部操作与权限边界。\n“同意/拒绝”→respondToCaregiverRequestWordPress，校验登录与双方ID，POST jet-rel/219，parent_id=对方护理者、child_id=当前用户，context=child、store_items_type=update，meta a58写accepted/declined；不创建另一条请求。\n“解除”先二次确认，有取消和确认，确认→removeMyCaregiverWordPress，用相同方向POST219、store_items_type=disconnect。\n响应和移除成功仅invalidate myCaregivers并toast；失败显示错误消息，通知对方是best effort，不影响主操作成功。\n面板文案承诺对方失去用药、签到、记录、文件和位置权限，但静态前端关系断开不等于已审计所有业务读取端与服务器鉴权；其他已加载页面缓存没有在此逐一失效，不能承诺对方屏幕中的既有数据立即消失。\n服务端是否限制只能当前child答复/解绑，仍需端点鉴权核验，前端传context不是安全边界。\n\n20.22 隐私页下载数据。\n按钮→runSettingSkill('download-my-data')→并行读当前个人资料和当前app设置→返回exported_at、profile、settings。\nprofile仅full_name、email、phone、location、bio、avatar_url、general_user_role；浏览器JSON.stringify→Blob→临时ObjectURL→下载 my-data-YYYY-MM-DD.json并回收URL。\n下载中禁用按钮、显示准备状态；异常toast含错误。\n两次读取内部各自catch回null，故失败可能仍下载成功但缺数据。\n此功能不是全部账户备份：不含论坛名、完整151/258原始行、护理关系、任务、药物、位置历史、消息、文件或亲人声音；导出的头像值读取当前App CCT151 a99。\n没有服务端导出归档或分享链接。\n\n20.23 隐私页危险区“注销账号”。\n按钮打开AlertDialog，含取消和最终确认，确认→runSettingSkill('close-my-account')→wpDeleteAccount。\n需要JWT，实际是POST wp/v2/users/me，只改first_name='Deleted'、last_name='User'、name='deleted_'+随机后缀、description和url置空；成功后wpLogout并跳首页，失败显示响应错误。\n不是DELETE用户，不删除email、用户名、账户认证凭据、CCT151/258的姓名/资料、积分、护理关系、token、媒体、订单等，不是可靠的全量匿名化，更不能承诺不能再次登录。\n当前app姓名来自151.CCT151 a55（Label/Name: User name），因此连用户可见的本app姓名都没有随之清理。\nUI“账户删除/数据匿名化”与实际行为存在差距。\n\n20.24 本地、设备、服务器、缓存分别是什么。\n个人表单草稿、权限busy和badge为React内存；字体/动画DOM类是服务器设置在本设备的即时效果；i18nextLng为浏览器localStorage语言；系统权限及Web Push subscription是设备/浏览器状态；151 JSON、帮助隐藏值、258角色地址、219关系、186令牌和WP简介/媒体是服务器数据。\nReact Query使用通用 myProfile、appSettings、myCaregivers键，不含user/app；AuthContext账户切换调用queryClient.clear等清读缓存，不能据此证明同会话切app已全面隔离。\n底层 wordpressFetchRaw对GET以URL+token短缓存4秒，写前写后发wp-write清缓存；app-profile还有dedupeRead关系读取。\n普通错误抛出、JWT过期尝试刷新后跳登录，404却统一转换为空数组，连缺失CCT或关系也可能被表现成“没有记录”。\n缓存是性能层，不能作为权限或数据删除证明。\n\n20.25 本地化控件边界。\n设置页没有语言页签，也没有渲染language组；注册表确有 set-language，供其他入口调用，写localStorage.i18nextLng并i18n.changeLanguage，不保存151.a58。\n语言清单为en、zh-CN、zh-TW、ja、ko、es、fr、de、pt、hi、ar、vi、th、id、tl、ru、it。\nAppSettingsPanel及护理面板部分文案仅按startsWith('zh')二分中英文，其余页面用t翻译，所以语言选项存在不证明每个文案都有对应翻译。\n151.a57时区、a58语言只是创建时采集，a59货币没有本页编辑控件；不存在时区、货币、地区、日期格式设置。\n\n20.26 AI、家庭、声音、安全及其他页面的范围结论。\n此页AI相关实际只有“显示问号帮助按钮”和进入时应用资料检查；没有模型、温度、语气、system prompt、语音、积分充值或自动生成控件。\n151字典虽有AI_TONE/a62 Radio、CUSTOM_AI_TONE/a63 Text、CUSTOM_AI_SYSTEM_PROMPT/a68 Textarea，258有CARED_ONE_S_AI_SYSTEM_PROMPT/a90 Text，均未由本页渲染或写入，不能据字段存在编造设置。\n亲人声音属于被护理者工具的FamilyVoiceCard，不是Profile导入项；独立字典说明记录其CCT322和被护理者→声音REL323，本次未把其录音/克隆/播放全链审成设置页功能。\n家庭权限在此仅219关系同意/拒绝/解除，不是家庭组管理。\n无安全页签、改密码、2FA、会话列表、设备退出、改邮箱控件；wpChangePassword与wpRequestPasswordReset存在于认证服务但未连接此页。\n没有清缓存、恢复默认、退出登录按钮；logout仅为未使用的解构变量，不应写成页面动作。\n\n20.27 注册表与其他设置页面不能混淆。\n注册表另有set-provider-availability、set-location-sharing、set-safe-zone-alerts，但Profile未渲染provider/location组。\n服务者入口 /caregiver-setting与ProviderDashboard的独立ProviderSettingsTab，以及care-circle的GroupSettingsTab不是本设置页的导入子区块。\n本次只定位和边界检查，没有完整展开服务者收款、预约时段、群组设置、被护理者AI/亲人声音的所有控件和服务链，因而不声称已经审计“全站所有名称含设置的页面”。\n若需求包括这些独立页面，必须后续单独扩审；它们不是本页遗漏页签。\n\n20.28 公共校验与失败一致性。\n技能未知名拒绝；不适用app拒绝；locked技能拒绝false；switch必须boolean；choice必须列出的值；time只校验HH:MM形状；form/action没有同等字段级严格校验。\nrunSettingSkill决定真实持久化路径并在JSON写成功后应用显示；其返回类型标AppSettings但下载动作实际返回导出对象，不应据类型推导下载内容。\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "settingSkillAppliesTo基于currentAppScope，NotchSafety折叠为challenged可能使注册表中仅challenged/carecnc的provider技能也通过通用作用域检查，虽然本设置页未露出；不能把注释“NotchSafety不提供市场”当作该写入器已独立拒绝。",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n所有权限、订阅、账户操作均未在本审计实际执行。\n\n20.29 明确缺口与验收边界。\n已证实的优先缺口是通知服务仍读旧a95/a96与作者首行、前端改写a87/a01；头像保存使用当前App CCT151 a99；注销只是WP少量字段改名；push权限成功不保证token注册；免打扰按UTC；字段字典历史语义与当前业务复用不一致；151一对一关系与每app多行设计需核验；权限错误缺少catch、读取错误回默认/空列表、跨app查询键和并发覆盖风险。\n未完成的验证包括实际数据库DDL和a01字段、线上字典原名更新、端点所有权鉴权、部署通知函数、原生插件/APN/FCM、Web Push配置、真实邮件短信交付，以及独立服务者/群组/AI/声音页面全链。\n没有网络调用、运行写入、应用/WP修改或真实删除测试。\n本稿仅说明当前代码及待核验差异，不修改业务实现。\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。\n=提现账户 · 提现历史数据列表 #1382(提现账户 · 提现历史数据列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1382(提现账户 · 提现历史数据列表) =提现账户 · 提现历史数据列表\n\n=应用设置页 · 整页读写元素 #1573(应用设置页 · 整页读写元素):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1573(应用设置页 · 整页读写元素) =应用设置页 · 整页读写元素\n\n=谁在护理我页 · 护理者列表项与管理按钮 #1657(谁在护理我页 · 护理者列表项与管理按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1657(谁在护理我页 · 护理者列表项与管理按钮) =谁在护理我页 · 护理者列表项与管理按钮\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "10564-top.png",
+    "10564-end.png"
+  ],
+  "status": "pass"
+}

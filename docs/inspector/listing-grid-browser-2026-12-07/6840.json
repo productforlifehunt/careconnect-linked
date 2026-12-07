@@ -1,0 +1,361 @@
+{
+  "id": "6840",
+  "title": "1.15+2.19 用户档案、设置、新手引导，App内付费、金币、广告与盈利模式总功能逻辑 #6840",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\r\n\r\n跨子 App 共用的总说明：用户从新手引导建立或确认档案，在设置中查看和修改该 App 的个人资料、偏好、健康资料与设备选项；\r\nChallengeD(Care系)所有子 App 的 AI 点数无限，不赠送、不扣减、不收费；用量只在后台统计，使用相同统计结构。\r\n各 App 显示的表单和设置按各自页面挂载的内容。\r\n\r\n🏀【Care系列App：ChallengeD/忆畅、CareCNC/护畅、Notch Safety/诺驰安全】同样有新手引导与设置，只有一个 Onboarding 页面和一个设置页面，不分“系”，三个子 App 共用。路径：ChallengeD 与 CareCNC 为 /onboarding、/settings；Notch Safety 走自己的精简路由 /onboarding、/me，/settings 会转到 /me。/welcome（src/app/routes/welcome.tsx）转到注册页（/auth?mode=signup，src/app/routes/auth.tsx / src/pages/Auth.tsx）。品牌名称和语言来自当前站点，三者文案不互相串用。consent（知情同意，/?__site=consent，src/pages/consent/ConsentApp.tsx）和 sick（病假单图，/?__site=sick，src/pages/sick/SickApp.tsx）是两个独立单页。三个子 App 都没有独立的 /pricing、/subscription 页面，也没有付费弹窗。🏀\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "\n⚽️适用页面：Afresh、Adry、Ablocked、BeNotch、NotchSleep、NotchMood、NotchNote、NotchShape、NotchFocus、NotchNoise 各自 /onboarding 和 /app/settings，共 20 个页面模板。其余 front 没有这两个页面。档案编辑在这些设置页中；付费是共享弹窗。\r\n\r\nNotch系列App（Afresh、Adry、Ablocked、BeNotch、NotchSleep、NotchMood、NotchNote、NotchShape、NotchFocus、NotchNoise）全部收费，订阅与AI点数数据见本笔记（数据类型10）至（数据类型13），收费规则见 #10773(金币和App内付费总功能逻辑 #10773)；ChallengeD 系列暂时免费。⚽️\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(127, 40, 189)"
+    },
+    {
+      "text": "\n❌疑错：上文写“所有子 App 的 AI 点数无限，不赠送、不扣减、不收费”，与 Notch系列全部收费、代码按订阅或点数扣减不一致。❌\r\n\r\n《3》实际使用数据字段：\r\n\r\n（数据类型1）用户附加资料储存在Jet Engine CCT User‘s extended profile (CCT151)\r\n\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n详见关联笔记：CCT151 User‘s extended profile（users_extended_prof）数据类型 #1077",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "9(CCT151 User‘s extended profile（users_extended_prof）数据类型 #10779)\r\n\r\nUser‘s extended profile (CCT151) 的各列：\r\n\r\nThis is for app 储存在 This is for app (a01) 这一列，类型为 Text。\n\n用户 App 内用户名字段、旧字段迁移及统一读写规则详见 #12077(用户App内用户名 #12077)。\r\n\r\n\r\n\r\nUser name in community 储存在 User name in community (a56) 这一列，类型为 Text。\r\n\r\nTimezone 储存在 Timezone (a57) 这一列，类型为 Text。\r\n\r\nLanguage 储存在 Language (a58) 这一列，类型为 Text。\r\n\r\nCurrency 储存在 Currency (a59) 这一列，类型为 Text。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nAI tone 储存在 AI tone (a62) 这一列，类型为 Radio，可选值为 「Coach」(b55)、「Friend」(b56)、「Butler」(b57)、「Fella」(b58)、「Custom」(b59",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": ")。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nCustom AI tone 储存在 Custom AI tone (a63) 这一列，类型为 Tex",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "t。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nAllows speaking “F” word in Fella mode 储存在 Allows speaking “F” word in Fella mode (a64) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": ")。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nHow should fella call you 储存在 How should fella call you (a65) 这一列，类型为 Tex",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "t。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nHow much fella-ness should our fella be 储存在 How much fella-ness should our fella be (a66) 这一列，类型为 Numbe",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "r。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nAi strictness level 储存在 Ai strictness level (a67) 这一列，类型为 Numbe",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "r。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nCustom ai system prompt 储存在 Custom ai system prompt (a68) 这一列，类型为 Textare",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "a。\r\n\r\nNotification enabled 储存在 Notification enabled (a73) 这一列，类型为 Text。\r\n\r\nUser’s biologicalSex 储存在 User’s biologicalSex (a82) 这一列，类型为 Radio，可选值为 「notSet=0」(b55)、「female=1」(b56)、「male=2」(b57)、「other=3」(b58)。\r\n\r\nUser’s DateOfBirth 储存在 User’s DateOfBirth (a83) 这一列，类型为 Datetime。\r\n\r\nUser's BloodType 储存在 User's BloodType (a84) 这一列，类型为 Radio，可选值为 「notSet=0」(b55)、「aPositive=1」(b56)、「aNegative=2」(b57)、「bPositive=3」(b58)、「bNegative=4」(b59)、「abPositive=5」(b60)、「abNegative=6」(b61)、「oPositive=7」(b62)、「oNegative=8」(b63)。\r\n\r\nFitzpatrickSkinType 储存在 FitzpatrickSkinType (a85) 这一列，类型为 Radio，可选值为 「notSet=0」(b55)、「I=1」(b56)、「II=2」(b57)、「III=3」(b58)、「IV=4」(b59)、「V=5」(b60)、「VI=6」(b61)。\r\n\r\nWheelchairUse 储存在 WheelchairUse (a86) 这一列，类型为 Radio，可选值为 「notSet=0」(b55)、「no=1」(b56)、「yes=2」(b57)。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nUser has decided to hide the floating ai app help button for this app 储存在 User has decided to hide the floating ai app help button for this app (a92) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": ")。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nAI memory rule 储存在 AI memory rule (a97) 这一列，类型为 Radio，可选值为 「Auto save」(b55)、「Ask before saving」(b56)、「Approve every save」(b57)、「Never save」(b58",
+      "color": "rgb(231, 35, 133)"
+    },
+    {
+      "text": ")。\r\n\r\nUser’s phone number 储存在 User’s phone number (a98) 这一列，类型为 Text。\r\n\r\nUser’s other sex detail 储存在 User’s other sex detail (a821) 这一列，类型为 Text。\r\n\r\nUser’s sex detail 储存在 User’s sex detail (a822) 这一列，类型为 Text。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "\n\r\n🏀User’s app setting for challenged 储存在 User’s app setting for challenged (a95) 这一列，类型为 Textarea。\r\n\r\nUser’s app setting for carecnc 储存在 User’s app setting for carecnc (a96) 这一列，类型为 Textarea。\r\n\r\n\r\n\r\n\r\n\r\nUser's avatar 储存在 User's avatar (a99) 这一列，类型为 Media，值格式 Media URL。用途：ChallengeD系列每个App各自的用户头像，不共享，不用WordPress头像。",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "�",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "�",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "\n\r\n⚽️User's general role for afresh 储存在 User's general role for afresh (a60) 这一列，类型为 Checkbox，可选值为 「Quitter」(b55)、「Doctor」(b56)、「Researcher」(b57)。\r\n\r\nUser's goal for quit smoking 储存在 User's goal for quit smoking (a61) 这一列，类型为 Radio，可选值为 「Get Afresh」(b55)、「Get fresher」(b56)、「Stay Fresh」(b57)。\r\n\r\nQuit smoking start date 储存在 Quit smoking start date (a69) 这一列，类型为 Datetime。\r\n\r\nUser finished or skipped onboarding for afresh 储存在 User finished or skipped onboarding for afresh (a70) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。\r\n\r\nUser finished or skipped onboarding for adry 储存在 User finished or skipped onboarding for adry (a71) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。\r\n\r\nUser finished or skipped onboarding for benotch 储存在 User finished or skipped onboarding for benotch (a72) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。\r\n\r\nUser’s baseline porn watch time per day 储存在 User’s baseline porn watch time per day (a74) 这一列，类型为 Number。\r\n\r\nUser’s baseline porn watching category 储存在 User’s baseline porn watching category (a75) 这一列，类型为 Text。\r\n\r\nUser’s baseline porn watching detail 储存在 User’s baseline porn watching detail (a76) 这一列，类型为 Text。\r\n\r\nQuit porn start date 储存在 Quit porn start date (a77) 这一列，类型为 Datetime。\r\n\r\nUser’s freshcoin balance 储存在 User’s freshcoin balance (a78) 这一列，类型为 Text。\r\n\r\nUser’s drycoin balance 储存在 User’s drycoin balance (a79) 这一列，类型为 Text。\r\n\r\nUser’s blocked coin balance 储存在 User’s blocked coin balance (a80) 这一列，类型为 Text。\r\n\r\nUser’s notch coin balance 储存在 User’s notch coin balance (a81) 这一列，类型为 Text。\r\n\r\nUser's app setting for afresh 储存在 User's app setting for afresh (a87) 这一列，类型为 Textarea。\r\n\r\nUser’s app setting for adry 储存在 User’s app setting for adry (a88) 这一列，类型为 Textarea。\r\n\r\nUser’s app setting for ablocked 储存在 User’s app setting for ablocked (a89) 这一列，类型为 Textarea。\r\n\r\nUser’s app setting for benotch 储存在 User’s app setting for benotch (a90) 这一列，类型为 Textarea。\r\n\r\nUser’s ai credits for afresh 储存在 User’s ai credits for afresh (a91) 这一列，类型为 Number。\r\n\r\nUser’s ai credits for ablocked 储存在 User’s ai credits for ablocked (a93) 这一列，类型为 Number。\r\n\r\nUser’s ai credits for benotch 储存在 User’s ai credits for benotch (a94) 这一列，类型为 Number。\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nUser's goal for quit drinking alcohol 储存在 User's goal for quit drinking alcohol (a611) 这一列，类型为 Radio，可选值为 「Get Adry」(b55)、「Get dryer」(b56)、「Stay Dry」(b57)。\r\n\r\nUser's goal for quit porn 储存在 User's goal for quit porn (a612) 这一列，类型为 Radio，可选值为 「Get Ablocked」(b55)、「Get more blocked」(b56)、「Stay Blocked」(b57)。\r\n\r\nQuit drinking alcohol start date 储存在 Quit drinking alcohol start date (a691) 这一列，类型为 Datetime。\r\n\r\nUser's silver freshcoin balance 储存在 User's silver freshcoin balance (a781) 这一列，类型为 Text。\r\n\r\nUser's silver drycoin balance 储存在 User's silver drycoin balance (a791) 这一列，类型为 Text。\r\n\r\nUser's silver blocked coin balance 储存在 User's silver blocked coin balance (a801) 这一列，类型为 Text。\r\n\r\nUser's silver notch coin balance 储存在 User's silver notch coin balance (a811) 这一列，类型为 Text。⚽️\r\n\r\n（数据类型2）用户附加资料通过Jet Engine Relation REL152「One user can have one related user's extended profile」关联到用户\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n\r\n详见关联笔记：REL152 One user can have one related user‘s extended profile（One to many）数据类型 #10788(REL152 One user can have one related user‘s extended profile（One to many）数据类型 #10788)；CCT151 User‘s extended profile（users_extended_prof）数据类型 #10",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "779(CCT151 User‘s extended profile（users_extended_prof）数据类型 #10779)\r\n\r\n这条关联的父是 Users，子是 User‘s extended profile (CCT151)，关系类型为 One to Many。\r\n\r\n（数据类型3）推送令牌储存在通用设备CCT Jet Engine CCT User's notification token (CCT186)，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "。\r\n\r\n详见关联笔记：CCT186 User's notification token（users_notif_token）数据类型 #",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "10778(CCT186 User's notification token（users_notif_token）数据类型 #10778)\r\n\r\n（数据类型4）推送令牌通过Jet Engine Relation REL189关联到用户，详见笔记#",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "1",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "05",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "89(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\r\n\r\n详见关联笔记：REL189 One user can have many related notification tokens（One to many）数据类型",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " ",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "#",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "10781(REL189 One user can have many related notification tokens（One to many）数据类型 #10781)\r\n\r\n🏀（数据类型5）用户附加资料2储存在Jet Engine CCT User‘s extended profile 2 (CCT258)；护理身份和护理者资料详见笔记#6856(2.3 付费护理者总功能逻辑 #6856)，位置共享开关，详见笔记",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "#6866(2.13 地点定位与安全危险区域总功能逻辑 #6866)。\r\n\r\n详见关联笔记：CCT258 User‘s extended profile 2（user_ext_profile_2）数",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "据类型 #10800(CCT258 User‘s extended profile 2（user_ext_profile_2）数据类型 #10800)\r\n\r\n（数据类型6）用户附加资料2通过Jet Engine Relation REL259关联到用户，",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见笔",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "记#",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "6856(2.3 付费护理者总功能逻辑 #6856)。🏀\r\n\r\n详见关联笔记：REL259 One user can have one related 258. user's extended profile 2（One to one）",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "数",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "据",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "类型 #10803(REL259 One user can have one related 258. user's extended profile 2（One to one）数据类型 #10803)\r\n\r\n⚽️（数据类型7）戒除计划储存在Jet Engine CCT User's quit plan (CCT153)，详",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：CCT153 User's quit plan（users_quit_plan）数据类型 #10799(CCT153 User's quit plan（users_quit_plan）数据类型 #10799)；REL129 One user can have many user's quit plans（One to ma",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "ny）数据类型 #10807(REL129 One user can have many user's quit plans（One to many）数据类型 #10807)\r\n本功能在新手引导读取和保存当前用户的戒除计划，经REL129关联用户。\r\n\r\n（数据类型8）戒除原因储存在Jet Engine CCT User‘s reason to quit (CCT181)，",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：CCT181 User‘s reason to quit（users_reason_to_",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "qui）数据类型 #10795(CCT181 User‘s reason to quit（users_reason_to_qui）数据类型 #10795)\r\n本功能在新手引导和设置读取/保存当前戒除对象的原因。\r\n\r\n（数据类型9）戒除原因通过Jet Engine Relation REL182「One user can have many related user‘s 181. User‘s reason to quit」关联到用",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "户，详见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：REL182 One user can have many related user‘s 181. User‘s reason to quit（One to",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " many）数据类型 #10804(REL182 One user can have many related user‘s 181. User‘s reason to quit（One to many）数据类型 #10804)\r\n本功能通过REL182将戒除原因关联到当前用户。\r\n\r\n（数据类型10）订阅储存在Jet Engine CCT User's subscription (CCT1",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "92)，详见笔记#10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n详见关联笔记：CCT192 User's subscription（users_subsc",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "ription）数据类型 #10801(CCT192 User's subscription（users_subscription）数据类型 #10801)\r\n本功能在个人资料和设置显示当前App订阅期限与状态。\r\n\r\n（数据类型11）订阅通过Jet Engine Relation REL194「One user can have many related 192. User's subscription」",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "关联到用户，详见笔记#10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n详见关联笔记：REL194 One user can have many related 192. User's subscription（On",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "e to many）数据类型 #10811(REL194 One user can have many related 192. User's subscription（One to many）数据类型 #10811)\r\n本功能通过REL194取得当前用户的订阅记录，再按当前App选择。\r\n\r\n（数据类型12）AI 额度储存在Jet Engine CCT User's ai credit (",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "CCT193)，详见笔记#10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n详见关联笔记：CCT193 User's ai credit（users_cr",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "edit_ledger）数据类型 #10798(CCT193 User's ai credit（users_credit_ledger）数据类型 #10798)\r\n本功能用于个人资料和设置里的AI点数记录显示；AI点数流水及付费规则详见笔记#10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n（数据类型13）AI 额度通过Jet Engine Relation REL195「One user can have many related 193. User's ai cre",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "dit」关联到用户，详见笔记#10773(金币和App内付费总功能逻辑 #10773)。\r\n\r\n详见关联笔记：REL195 One user can have many related 193. User's ai credi",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "t（One to many）数据类型 #10805(REL195 One user can have many related 193. User's ai credit（One to many）数据类型 #10805)\r\n本功能通过REL195取得当前用户的AI点数流水。\r\n\r\n（数据类型14）产品通过Jet Engine Relation REL128「One user can have many related nicotine pro",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ducts」关联到用户，详见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：REL128 One user can have many related nicotine produ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "cts（One to many）数据类型 #10809(REL128 One user can have many related nicotine products（One to many）数据类型 #10809)\r\n本功能经REL128将本人记录产品关联当前用户；产品字段详见笔记#10733(1.1 产品总功能逻辑 #10733)。\r\n\r\n（数据类型15）User‘s quit plan通过Jet Engine Relation REL129「One user can have many user's qui",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "t plans」关联到用户，详见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：REL129 One user can have many user's quit ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "plans（One to many）数据类型 #10807(REL129 One user can have many user's quit plans（One to many）数据类型 #10807)\r\n本功能通过REL129关联当前用户的戒除计划。\r\n\r\n（数据类型16）产品通过Jet Engine Relation REL154「One user's quit plan can have many related nicotine p",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "roducts」关联到戒除计划，详见笔记#10742(尼古丁记录与戒烟总功能逻辑 #10742)。\r\n\r\n详见关联笔记：REL154 One user’s quit plan can have many related nicotine p",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "roducts（One to many）数据类型 #10808(REL154 One user’s quit plan can have many related nicotine products（One to many）数据类型 #10808)\r\n本功能经REL154把计划关联到选择的目标戒断产品与NRT。⚽️\r\n\r\n《4》实际落地功能逻辑：\r\n\r\n🏀-新手引导 #10936(-Care系列新手引导 #10936)：\r\n调用 src/pages/Onboarding.tsx、src/pages/benotch/BenotchOnboarding.tsx、src/lib/onboarding-complete.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10936(-Care系列新手引导 #10936) -Care系列新手引导\r\n\r\n\r\n\r\n-设置 #10942(-Care系列设置 #10942)：\r\n调用 src/pages/app/AppSettings.tsx、src/pages/benotch/BenotchSettings.tsx、src/pages/notchnote/NotchNoteSettings.tsx、src/hooks/use-settings-sync.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10942(-Care系列设置 #10942) -Care系列设置\r\n\r\n\r\n\r\n=付费弹窗 #10938(=Care系列付费弹窗 #10938)：\r\n调用 src/components/notch/NotchPaywall.tsx、src/lib/subscription-wp.ts、src/lib/ai-credits-wp.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10938(=Care系列付费弹窗 #10938) =Care系列付费弹窗\r\n\r\n\r\n\r\n\n=运作原理页 · 工作流程与功能特性详情 #1249(运作原理页 · 工作流程与功能特性详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1249(运作原理页 · 工作流程与功能特性详情) =运作原理页 · 工作流程与功能特性详情\n\n+通知推送 #10932(+Care系列通知推送 #10932)：\r\n调用 src/pages/app/AppSettings.tsx、src/lib/user-profile.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10932(+Care系列通知推送 #10932) +Care系列通知推送\r\n\r\n\r\n\r\n*页面与存储分开 #10933(*Care系列页面与存储分开 #10933)：\r\n调用 src/pages/app/AppSettings.tsx、src/lib/user-profile.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10933(*Care系列页面与存储分开 #10933) *Care系列页面与存储分开\r\n\r\n\r\n\r\n*定时任务 #10939(*Care系列定时任务 #10939)：\r\n调用 src/pages/app/AppSettings.tsx、src/lib/user-profile.ts\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10939(*Care系列定时任务 #10939) *Care系列定时任务🏀\r\n\r\n⚽️-新手引导 #10937(-Notch系列新手引导 #10937)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10937(-Notch系列新手引导 #10937) -Notch系列新手引导\r\n\r\n-设置 #10943(-Notch系列设置 #10943)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10943(-Notch系列设置 #10943) -Notch系列设置\r\n\r\n=付费弹窗 #10934(=Notch系列付费弹窗 #10934)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10934(=Notch系列付费弹窗 #10934) =Notch系列付费弹窗\r\n\r\n+通知推送 #10935(+Notch系列通知推送 #10935)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10935(+Notch系列通知推送 #10935) +Notch系列通知推送\r\n\r\n*页面与存储分开 #10940(*Notch系列页面与存储分开 #10940)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10940(*Notch系列页面与存储分开 #10940) *Notch系列页面与存储分开\r\n\r\n*定时任务 #10941(*Notch系列定时任务 #10941)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#10941(*Notch系列定时任务 #10941) *Notch系列定时任务⚽️\r\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6840-top.png",
+    "6840-end.png"
+  ],
+  "status": "pass"
+}

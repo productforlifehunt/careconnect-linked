@@ -1,0 +1,16 @@
+{
+  "id": "12098",
+  "title": "=定位人员列表卡片（定位 动态读写元素187） #12098",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=定位人员列表卡片（定位 动态读写元素187）：Care系列App、NotchSafety；/location；/cared-ones/<被护理者ID>/location。\n列表[Care系列App 经已接受 REL219、诺驰安全经已接受 REL72 取得人员，再经 REL165 读取每人的 CCT213 当前位置快照，每位一张卡片]\n头像[读取当前 App 的 CCT151 资料行 Avatar (a99)；为空时显示姓名首字]\n姓名[读取当前 App 的 CCT151 资料行 Name (a55)；唯一标准见 #12077(用户App内用户名 #12077)]\n共享状态[根据当前位置共享与暂停状态显示是否正在共享]\n位置[读取 CCT213 Address text (a66)；没有地址时由 Latitude (a55)、Longitude (a56) 格式化；命中泡泡时只显示大概范围提示]\n时间[读取 CCT213 Captured at (a67) 并格式化]\n点击卡片[把该人员写入当前选中状态，地图和详情切换到同一人；不写 CCT 或 REL]\n泡泡控制[见关联的位置泡泡逻辑；精确位置按 REL328、REL329、REL330 的权限隐藏]\n调用 src/pages/GPSTracking.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12098-top.png",
+    "12098-end.png"
+  ],
+  "status": "pass"
+}

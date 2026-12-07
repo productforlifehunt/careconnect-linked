@@ -1,0 +1,97 @@
+{
+  "id": "6861",
+  "title": "2.8 护理记录总功能逻辑 #6861",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "护理记录总功能逻辑 #6861(2.8 护理记录总功能逻辑 #6861)\n\n《1》目的与功能逻辑简述：\n\n我们目前故意做成半残废，用户可以按自己的理解写护理记录，但我估计也不会有人写，我们不做任何类别、选项，这样尽量少让人用，也减少维护和客服，宁烂勿缺即可，少费开发和维护客服精力。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "《3》实际使用数据字段：",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型1）\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "护理记录储存在Jet Engine CCT Cared one's care note (CCT197)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT197 Cared one's care note（care_note）数据类型 #10813(CCT197 Cared one's care note（care_note）数据类型 #10813)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Cared one's care note (CCT197) 的各列：",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Title 储存在 Title (a55) 这一列，类型为 Text。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Content 储存在 Content (a56) 这一列，类型为 Textarea。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n（数据类型2）\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "护理记录通过Jet Engine Relation REL242「One cared one can have many related 197. cared one's care notes」关联到被护理人",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL242 One cared one can have many related cared one's care notes（One to many）数据类型 #10864(REL242 One cared one can have many related cared one's care notes（One to many）数据类型 #10864)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "这条关联的父是 Users，子是 Cared one's care note (CCT197)，关系类型为 One to Many。",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "不需要区分子App",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "\n\n《4》实际落地功能逻辑：\n\n-被护理者护理记录页 #10880(-被护理者护理记录页 #10880)：/cared-ones/<被护理者ID>/notes\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/NotesCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10880(-被护理者护理记录页 #10880) -被护理者护理记录页\n\n=添加护理笔记弹窗 #10883(=添加护理笔记弹窗 #10883)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10883(=添加护理笔记弹窗 #10883) =添加护理笔记弹窗\n\n=护理记录详情弹窗 #10882(=护理记录详情弹窗 #10882)：显示单条记录：\n具体功能逻辑见关联相关页面元素/数据类型笔记#10882(=护理记录详情弹窗 #10882) =护理记录详情弹窗\n\n=删除确认框 #10881(=删除确认框 #10881)：确认后删除。调用 src/components/cared-ones/RowActions.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10881(=删除确认框 #10881) =删除确认框\n\n=护理笔记 · 笔记卡片详情展示 #3658(护理笔记 · 笔记卡片详情展示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3658(护理笔记 · 笔记卡片详情展示) =护理笔记 · 笔记卡片详情展示\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6861-top.png",
+    "6861-end.png"
+  ],
+  "status": "pass"
+}

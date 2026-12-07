@@ -1,0 +1,16 @@
+{
+  "id": "12096",
+  "title": "=机构认领与异议列表卡片（护理场所详情 动态读写元素133） #12096",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=机构认领与异议列表卡片（护理场所详情 动态读写元素133）：Care系列App；/facility/<场所ID>。\n列表[经 REL291 读取当前 CCT215 场所关联的 CCT288 记录，依次显示认领和异议，每条一张卡片]\n类型[读取 CCT288 Is dispute (a58)，「Yes」(b55) 显示异议，「No」(b56) 显示认领]\n状态[读取 CCT288 Status (a57)，显示待审核、已通过或已驳回]\n说明[读取 CCT288 Claim (a55)；为空时不显示]\n证明附件[读取 CCT288 Proof (a56) 的媒体地址列表，每个地址打开对应证明]\n审核回复[读取 CCT288 Reply (a59)；为空时不显示]\n空列表[没有关联 CCT288 记录时显示固定提示]\n调用 src/pages/CareFacilityProfile.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12096-top.png",
+    "12096-end.png"
+  ],
+  "status": "pass"
+}

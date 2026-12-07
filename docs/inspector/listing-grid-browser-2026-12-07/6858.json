@@ -1,0 +1,177 @@
+{
+  "id": "6858",
+  "title": "2.5 护理任务总功能逻辑 #6858",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "5. 护理任务总功能逻辑 #6858(2.5 护理任务总功能逻辑 #6858)\n\n《1》",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "目的与功能逻辑简述：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "让群组成员和护理者发布、认领和完成照顾被护理者的具体任务，大家分工协作。故意做的半残废，因为有人用的可能性不大，但如果没有会被人骂，所以我们只保留现有功能，不做任何拓展，以降低维护和客服负担。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n《3》实际使用数据字段：\n\n\n护理任务使用Jet Engine CCT Care Task (CCT204), 群组内护理任务、对被护理者的直接护理任务均使用此CCT\n\nCare Task (CCT204) 的各列：\n\nTitle 储存在 Title (a55) 这一列，类型为 Text。\n\nDescription 储存在 Description (a56) 这一列，类型为 Textarea。\n\nTask type 储存在 Task type (a57) 这一列，类型为Text。这里不做选项，以降低维护负担\n\nPeople needed 储存在 People needed (a58) 这一列，类型为 Number。\n\nLocation 储存在 Location (a59) 这一列，类型为 Text。\n\nPhoto 储存在 Photo (a60) 这一列，",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "类型为 Gallery。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Date of the task 储存在 Date of the task (a61) 这一列，类型为 Date。任务经 REL263 关联 CCT187 日程后此列为空，日期以 ",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "CC",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "T187 a57 为准。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Task start time 储存在 Task start time (a62) 这一列，类型为 Datetime。任务经 REL263 关联 CCT187 日程后此列为空，开始时间以 ",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "CC",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "T187 a57 为准。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Task end time 储存在 Task end time (a63) 这一列，类型为 Datetime。任务经 REL263 关联 CCT187 日程后此列为空，结束时间以 ",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "CCT187 a58 为准。\n\nTask completed at 储存在 Task completed at (a64) 这一列，类型为 Datetime。\n\nTask help status 储存在 Task help status (a65) 这一列，类型为 Radio，可选值为 「Task doesn’t need help」(b55)、「Task needs help」(b56)、「Task has found help」(b57)。\n\nTask finish status 储存在 Task finish status (a66) 这一列，类型为 Radio，可选值为 「Not finished」(b55)、「Finished」(b56)。\n\nDue date 储存在 Due date (a67) 这一列，类型为 Datetime。\n\nNeeds payment 储存在 Needs payment (a68) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：No即免费，Yes是提供报酬。\n\nPrice 储存在 Price (a69) 这一列，类型为 Text。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Task is shared to the open task board 储存在 Task is shared to the open task board (a70) 这一列，类型为 Radio，可选值为「Yes」(b55)、「No」(b56)。用途：决定任务是否分享并显示在公开护理市场。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n（数据类型1）Care task通过Jet Engine Relation REL231「One 204. care task can have many related cared ones」 关联到被护理者\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL231 One 204. care task can have many related cared ones（One to many）数据类型 #10847(REL231 One 204. care task can have many related cared ones（One to many）数据类型 #10847)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 Users，关系类型为 One to Many。\n\n（数据类型2）Care task通过Jet Engine Relation REL232「One 204. care task can have many related assigned caregivers」 关联到被分配的照顾者\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL232 One 204. care task can have many related assigned caregivers（One to many）数据类型 #10787(REL232 One 204. care task can have many related assigned caregivers（One to many）数据类型 #10787)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 Users，关系类型为 One to Many。\n\n这条关联本身带有以下字段：\n\nAssigned caregiver status 储存在 Assigned caregiver status (a55) 这一列，类型为 Radio，可选值为 「pending」(b55)、「accepted」(b56)、「rejected」(b57)。\n\n（数据类型3）Care task通过Jet Engine Relation REL233「One 199. care group can have many related 204. care tasks」 关联到照顾群组\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL233 One care group can have many related 204. care tasks（Many to many）数据类型 #10846(REL233 One care group can have many related 204. care tasks（Many to many）数据类型 #10846)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Group (CCT199)，子是 Care Task (CCT204)，关系类型为 Many to Many。\n\n（数据类型4）Care task通过 Jet Engine Relation REL234「One care task can have many related care group’s private member groups that it’s visible to」 关联到照顾群组内的私密群组，用户可在创建时勾选仅对哪些私密群组可见\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL234 One 204. care task can have many related care group's private member groups that it's visible to（One to many）数据类型 #10838(REL234 One 204. care task can have many related care group's private member groups that it's visible to（One to many）数据类型 #10838)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 The related private member groups of one care group (CCT201)，关系类型为 One to Many。\n\n（数据类型5）Care task通过 Jet Engine Relation REL235「One 204. care task can have many related users that it’s only visible to」 关联到可见者，用户可在创建时勾选仅对哪些人可见\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL235 One 204. care task can have many related users that it's only visible to（Many to many）数据类型 #10852(REL235 One 204. care task can have many related users that it's only visible to（Many to many）数据类型 #10852)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 Users，关系类型为 Many to Many。\n\n（数据类型6）Care task 通过 Jet Engine Relation REL236「One 204. care task can have many related comments」 关联到通用回复CCT 141. “Comment”，回复的回复使用通用Jet Engine Relation REL142「One comment can have many related comments」来连接子评论\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL236 One 204. care task can have many related comments（One to many）数据类型 #10854(REL236 One 204. care task can have many related comments（One to many）数据类型 #10854)；REL142 One comment can have many related comments（One to many）数据类型 #10850(REL142 One comment can have many related comments（One to many）数据类型 #10850)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 Comment (CCT141)，关系类型为 One to Many。\n\n（数据类型7）Care task 通过 Jet Engine Relation REL253「One 204 care task can have many related 204. care tasks」关联子task\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL253 One 204 care task can have many related 204. care tasks（Many to many）数据类型 #10853(REL253 One 204 care task can have many related 204. care tasks（Many to many）数据类型 #10853)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n这条关联的父是 Care Task (CCT204)，子是 Care Task (CCT204)，关系类型为 M",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "any to Many。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "个人日历事件通过Jet Engine Relation REL263关联到护理任务，父为Care Task (CCT204)、子为User’s calendar event (CCT187)，One to Many；创建群组任务时建立，日历字段详见笔记#6859(2.6 用药管理总功能逻辑 #6859)。任务有关联日程时，日期、时间和重复规则以 CCT187 a57、a58、a66、a68、a69 为准，CCT204 a61、a62、a63 为空；没有关联日程时以 CCT204 a",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "61、a62、a63 为准。\n\n注意：Care task的创建者使用jet engine CCT默认的作者\n\n《4》实际落地功能逻辑：\n\n-被护理者任务页 #10777(-被护理者任务页 #10777)：/cared-ones/<被护理者ID>/tasks\n调用：src/app/routes/cared-ones.$personId.$card.tsx、src/components/cared-ones/CareTasksCard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10777(-被护理者任务页 #10777) 被护理者护理任务页护理任务功能\n\n-护理群组页 #11148(-Care系列护理群组页 #11148)：/care-circle/<群ID>\n调用 src/pages/CareCircle.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11148(-Care系列护理群组页 #11148) -护理群组页\n\n-任务求助页 #11005(-任务求助页 #11005)：/tasks\n调用：src/pages/TasksNeedingHelp.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11005(-任务求助页 #11005) -任务求助页\n\n-控制面板 #11006(-控制面板 #11006)：/dashboard\n调用：src/pages/Dashboard.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11006(-控制面板 #11006) -控制面板\n\n--护理群组 任务 #11021(--护理群组 任务 #11021)：/care-circle/<群ID>?tab=tasks\n调用：src/pages/CareCircle.tsx、src/components/care-circle/tabs/TasksTab.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11021(--护理群组 任务 #11021) --护理群组 任务\n\n--浏览 #11009(--浏览 #11009)\n具体功能逻辑见关联相关页面元素/数据类型笔记#11009(--浏览 #11009) --浏览\n\n--我要帮的 #11010(--我要帮的 #11010)\n具体功能逻辑见关联相关页面元素/数据类型笔记#11010(--我要帮的 #11010) --我要帮的\n\n--我分享的 #11004(--我分享的 #11004)\n具体功能逻辑见关联相关页面元素/数据类型笔记#11004(--我分享的 #11004) --我分享的\n\n=任务详情弹窗 #11020(=任务详情弹窗 #11020)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11020(=任务详情弹窗 #11020) =任务详情弹窗\n\n=删除确认框 #10881(=删除确认框 #10881)：确认后删除。调用 src/components/cared-ones/RowActions.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#10881(=删除确认框 #10881) =删除确认框\n\n=添加/编辑任务弹窗 #11008(=添加/编辑任务弹窗 #11008)\n调用 src/components/care-circle/tabs/TasksTab.tsx\n具体功能逻辑见关联相关页面元素/数据类型笔记#11008(=添加/编辑任务弹窗 #11008) =添加/编辑任务弹窗\n\n=分享确认框 #11011(=分享确认框 #11011)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11011(=分享确认框 #11011) =分享确认框\n\n=帮忙留言框 #11017(=帮忙留言框 #11017)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11017(=帮忙留言框 #11017) =帮忙留言框\n\n=被护理者页 · 护理对象姓名链接 #4540(被护理者页 · 护理对象姓名链接):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4540(被护理者页 · 护理对象姓名链接) =被护理者页 · 护理对象姓名链接\n\n=求助任务页 · 任务卡片综合信息 #5629(求助任务页 · 任务卡片综合信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5629(求助任务页 · 任务卡片综合信息) =求助任务页 · 任务卡片综合信息\n\n=求助任务页 · 求助任务卡片列表 #5642(求助任务页 · 求助任务卡片列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5642(求助任务页 · 求助任务卡片列表) =求助任务页 · 求助任务卡片列表\n\n=求助任务页 · 待处理申请状态详情 #5658(求助任务页 · 待处理申请状态详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5658(求助任务页 · 待处理申请状态详情) =求助任务页 · 待处理申请状态详情\n\n+创建任务并指派 #11015(+创建任务并指派 #11015)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11015(+创建任务并指派 #11015) +创建任务并指派\n\n+编辑任务并指派 #11014(+编辑任务并指派 #11014)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11014(+编辑任务并指派 #11014) +编辑任务并指派\n\n+任务标为完成 #11012(+任务标为完成 #11012)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11012(+任务标为完成 #11012) +任务标为完成\n\n+任务标为未完成 #11016(+任务标为未完成 #11016)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11016(+任务标为未完成 #11016) +任务标为未完成\n\n+有人提出帮忙 #11018(+有人提出帮忙 #11018)：\n调用 src/features/care-tasks/source.wordpress.ts、src/features/care-tasks/tasks-needing-help.ts、src/features/notifications/notify-events.ts；通用投递见 #10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11018(+有人提出帮忙 #11018) +有人提出帮忙\n\n*任务可见范围 #11013(*任务可见范围 #11013)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11013(*任务可见范围 #11013) *任务可见范围\n\n*任务",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "与个人日历关联（其他2）：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "具体功能逻辑见关联相关页面元素/数据类型笔记#11019(*任务与个人日历关联 #11019) *任务与个人日历关联（护理任务 其他2）",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6858-top.png",
+    "6858-end.png"
+  ],
+  "status": "pass"
+}

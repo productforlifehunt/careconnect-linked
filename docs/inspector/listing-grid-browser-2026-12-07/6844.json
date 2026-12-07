@@ -1,0 +1,17 @@
+{
+  "id": "6844",
+  "title": "社区讨论总功能逻辑",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "社区帖子、文章、评论、回复与赞踩\r\n\r\nCCT149「Community post」供社区讨论与文章共用。字段：Title CCT149 a55（Label/Name: Title） Text；Content CCT149 a56（Label/Name: Content） Textarea；Community type CCT149 a01（Label/Name: Community type） Text；Language CCT149 a58（Label/Name: Language） Radio（English=b55、Simplified Chinese=b56）；app area CCT149 a59（Label/Name: app area） Checkbox（Global English=b55、China=b56）；Community post category CCT149 a60（Label/Name: Community post category） Radio（Discussion=b55、Article=b56）。发布者使用 CCT 默认作者。\r\n\r\n🔵⟪a01 存当前子App的标准小写名称：afresh、adry、ablocked、benotch、challenged、carecnc。⟫列表、按 ID 读取、编辑和删除均检查当前 App，不能跨 App 展示或改动帖子；文章与讨论也使用同一字段隔离。\r\n\r\nCCT141「Comment」字段为 title CCT141 a55（Label/Name: title）、content CCT141 a56（Label/Name: content），作者使用 CCT 默认作者。REL150：CCT149 帖子父 → CCT141 评论子，一对多。REL142：CCT141 评论父 → CCT141 回复子，多对多。\r\n\r\nCCT30「Vote」的 Upvote or downvote 在 CCT30 a55（Label/Name: Upvote or downvote） Radio（Upvote=b55、Downvote=b56）。REL166：CCT149 帖子父 → CCT30 投票子，一对多。REL167：CCT141 评论父 → CCT30 投票子，一对多。作者使用 CCT 默认作者；帖子与评论只通过这两条字典关系连投票。\r\n\r\n页面使用共享源：src/features/community-posts/source.wordpress.ts、src/features/posts/source.wordpress.ts、src/features/votes/source.wordpress.ts；关系定义以 src/integrations/wp-schema.ts 为准。\n=评论列表 · 评论项信息 #3926(评论列表 · 评论项信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3926(评论列表 · 评论项信息) =评论列表 · 评论项信息\n\n=评论列表 · 评论作者与时间 #3936(评论列表 · 评论作者与时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3936(评论列表 · 评论作者与时间) =评论列表 · 评论作者与时间\n\n=社区页 · 帖子互动投票统计 #4869(社区页 · 帖子互动投票统计):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4869(社区页 · 帖子互动投票统计) =社区页 · 帖子互动投票统计\n\n",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6844-top.png",
+    "6844-end.png"
+  ],
+  "status": "pass"
+}

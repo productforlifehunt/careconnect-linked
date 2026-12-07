@@ -1,0 +1,289 @@
+{
+  "id": "10589",
+  "title": "1.19+2.18 收件箱、对话与推送总功能逻辑 #10589",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\r\n\r\n聚合单人对话、多人对话与站内信和推送\r\n\r\n\r\n\r\n《3》实际使用数据字段：\r\n\r\n1. 对话\r\n\r\n（数据类型1）对话储存在Jet Engine CCT Chat Conversation (CCT121)\r\n\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n详见关联笔记：CCT121 Chat Conversation（chat_conversation）数据类型 #1078",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "3(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)\r\n\r\nChat Conversation (CCT121) 的各列：\r\n\r\nChat type 储存在 Chat type (a55) 这一列，类型为 Radio，可选值为 「One to One」(b55)、「Many users」(b56)、「AI」(b57)。\r\n\r\nChat name 储存在 Chat name (a56) 这一列，类型为 Text。\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nLast message at 储存在 Last message at (a57) 这一列，类型为 Datetim",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "e。\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nAPP 分类储存在 CCT121 a58（Label/Name: App） 这一列，类型为 text。记录是哪个 app 的对话，以防不同 app 显示其他 app 的对话；严格按照小写字母和我们规定的标准 App 名写法写入 App 名，Afresh App 写入小写 afresh，Adry App 写入小写 adry， Ablocked 写入小写 ablocke",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "d，\r\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\r\nBenotch App 写入小写 benotch, ChallengeD App 写入小写 challenged，Carecnc 写入小写 carec",
+      "color": "rgb(255, 102, 0)"
+    },
+    {
+      "text": "nc\r\n\r\n（数据类型2）聊天成员通过Jet Engine Relation REL137「One chat conversation can have many related chatters」关联到对话\r",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "\n\r\n详见关联笔记：REL137 One chat conversation can have many related chatters（Many to many）数据类型 #10791(REL137 One chat conversation can have many related chatters（Many to many）数据类型 #10791)；CCT121 Chat Conversation（chat_conversation）数据类型 #10",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "783(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)\r\n\r\n这条关联的父是 Chat Conversation (CCT121)，子是 Users（聊天成员），关系类型为 Many to Many。\r\n\r\n这条关联本身带有以下字段：\r\n\r\nThe user joined this chat conversation at this time 储存在 The user joined this chat conversation at this time (a55) 这一列，类型为 Datetime。用途：加入时间。\r\n\r\nThe user last read this chat conversation at this time 储存在 The user last read this chat conversation at this time (a56) 这一列，类型为 Datetime。用途：最后阅读时间。\r\n\r\nThe user has fucking muted this chat 储存在 The user has fucking muted this chat (a57) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：静音。\r\n\r\n🏀（数据类型3）群聊对话通过Jet Engine Relation REL265「One 199. care group can have one related group live 121. chat conversation」关联到护理",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "群组\r\n\r\n详见关联笔记：REL265 One 199. care group can have one related group live 121. chat conversation（One to one）数据类型 #10786(REL265 One 199. care group can have one related group live 121. chat conversation（One to one）数据类型 #10786)；CCT199 Care Group（care_group）数据类型 #10780(CCT199 Care Group（care_group）数据类型 #10780)；CCT121 Chat Conversation（chat_conversation）数据类型 ",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "#10783(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)\r\n\r\n这条关联的父是 Care Group (CCT199)，子是 Chat Conversation (CCT121)，关系类型为 One to One。🏀\r\n\r\n\r\n\r\n\r\n（数据类型4）单条消息储存在Jet Engine CCT Chat Message (CCT1",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "26)\r\n\r\n详见关联笔记：CCT126 Chat Message（chat_message）数据类型",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " #10784(CCT126 Chat Message（chat_message）数据类型 #10784)\r\n\r\nChat Message (CCT126) 的各列：\r\n\r\nChat message content 储存在 Chat message content (a55) 这一列，类型为 Text。\r\n\r\nChat message type 储存在 Chat message type (a56) 这一列，类型为 Radio，可选值为 「Text」(b55)、「Image」(b56)、「AI」(b57)、「System message」(b58)、「Price card」(b59)。\r\n\r\nImage 储存在 Image (a57) 这一列，类型为 Media。用途：存 WordPress 媒体 ID。\r\n\r\nPrice card data 储存在 Price card data (a58) 这一列，类型为 Textarea。\r\n\r\n（数据类型5）消息通过Jet Engine Relation REL138「One chat conversation can have many related chat messages」",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "关联到对话\r\n\r\n详见关联笔记：REL138 One chat conversation can have many related chat messages（One to many）数据类型 #10789(REL138 One chat conversation can have many related chat messages（One to many）数据类型 #10789)；CCT121 Chat Conversation（chat_conversation）数据类型 #10783(CCT121 Chat Conversation（chat_conversation）数据类型 #10783)；CCT126 Chat Message（chat_message）数据",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "类型 #10784(CCT126 Chat Message（chat_message）数据类型 #10784)\r\n\r\n这条关联的父是 Chat Conversation (CCT121)，子是 Chat Message (CCT126)，关系类型为 One to Many。\r\n\r\n用途：读取对话消息。\r\n\r\n（数据类型6）回复消息通过Jet Engine Relation REL139「One chat message can have one parent chat message that it is specifically replying to」关联",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "到被回复的消息\r\n\r\n详见关联笔记：REL139 One chat message can have one parent chat message that it is specifically replying to（One to many）数据类型 #10796(REL139 One chat message can have one parent chat message that it is specifically replying to（One to many）数据类型 #10796)；CCT126 Chat Message（chat_message）",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "数据类型 #10784(CCT126 Chat Message（chat_message）数据类型 #10784)\r\n\r\n这条关联的父是 Chat Message (CCT126)（被回复的消息），子是 Chat Message (CCT126)（回复消息），关系类型为 One to Many。\r\n\r\n用途：消息回复。\r\n\r\n\r\n\r\nNotification\r\n\r\n（数据类型7）通知储存在Jet Engine CCT Notification",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " (CCT185)\r\n\r\n详见关联笔记：CCT185 Notification（users_notificatio",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "n）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)\r\n\r\nNotification (CCT185) 的各列：\r\n\r\nNotification type 储存在 Notification type (a55) 这一列，类型为 Radio，可选值为 「User chat」(b55)、「Booking」(b56)、「System」(b57)、「Location alert」(b58)、「Check in」(b59)、「Medicine」(b60)。\r\n\r\nNotification title 储存在 Notification title (a56) 这一列，类型为 Text。\r\n\r\nNotification content 储存在 Notification content (a57) 这一列，类型为 Textarea。\r\n\r\nAction url 储存在 Action url (a58) 这",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "一",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "列",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "，类型为 Text。\r\n\r\nNotification is read 储存在 Notification is read (a59) 这一列，类型为 Radio，可选值为 「Yes」",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "(b55",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": ")",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "、",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "「No」(b56)。\r\n\r\nThis is the notification for App 储存在 This is the notification for App (a60) 这一列，类型为 Radio，可选值为 「Afresh」(b55)、「Adry」(b56)、「Ablocked」(b57)、「BeNotch」(b58)、「ChallengeD」(b59)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "、「CareCNC」(b60)。\r\n\r\n\r\n（数据类型8）通知通过Jet Engine Relation REL188「One user can have many related 185. Notifications to re",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ceive」关联到用户\r\n\r\n详见关联笔记：REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794(REL188 One user can have many related 185. Notifications to receive（One to many）数据类型 #10794)；CCT185 Notification（users_notificat",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "ion）数据类型 #10785(CCT185 Notification（users_notification）数据类型 #10785)\r\n\r\n这条关联的父是 Users（接收人），子是 Notification (CCT185)，关系类型为 One to Many。\r\n\r\n用途：只读取当前用户关联的通知。\r\n\r\n\r\n（数据类型9）推送设备储存在Jet Engine CCT User's notification t",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "oken (CCT186)\r\n\r\n详见关联笔记：CCT186 User's notification token（users_notif_",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "token）数据类型 #10778(CCT186 User's notification token（users_notif_token）数据类型 #10778)\r\n\r\nUser's notification token (CCT186) 的各列：\r\n\r\nEndpoint or token 储存在 Endpoint or token (a5",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "5",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": ")",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " 这一列，类型为 Text。\r\n\r\nNotification provider 储存在 Notification provider (a56) 这一列，类型为 Radio，可选值为 「Web push notification」(b55)、「FIREBASE FCM」(b56（Label/Name: Firebase FCM）)、「APPLE APN」(b57（Label/Name: Apple APN）)、「J PUSH」(b58（Label/Name: J Push）)、「WECHAT」(b59（L",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "abel/Name: WeChat）)。\r\n\r\nDevice label 储存在 Device label (a57) 这一列，类型为 Text。\r\n\r\nAuth Key 储存在 Auth Key (a5",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "8",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": ")",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " 这一列，类型为 Text。\r\n\r\nP256dh 储存在 P256dh",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": " (a5",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "9",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": ")",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " 这一列，类型为 Text。\r\n\r\nIs active 储存在 Is active (a60) 这一列，类型为 Radio，可选值为 「",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "Yes」",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "(",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "b",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "55)、「No」(b56)。\r\n\r\nThis token is for App 储存在 This token is for App (a61) 这一列，类型为 Radio，可选值为 「Afresh」(b55)、「Adry」(b56)、「Ablocked」(b57)、「BeNotch」(b58)、「ChallengeD」(",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "b59)、「CareCNC」(b60)。\r\n\r\n（数据类型10）推送设备通过Jet Engine Relation REL189「One user can have many related notificati",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "on tokens」关联到用户\r\n\r\n详见关联笔记：REL189 One user can have many related notification tokens（One to many）数据类型 #10781(REL189 One user can have many related notification tokens（One to many）数据类型 #10781)；CCT186 User's notification token（users_noti",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "f_token）数据类型 #10778(CCT186 User's notification token（users_notif_token）数据类型 #10778)\r\n\r\n这条关联的父是 Users，子是 User's notification token (CCT186)，关系类型为 One to M",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "a",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "ny。\r\n\r\n用途：查找接收设备。\r\n\r\n🏀（数据类型11）任务储存在Jet Engine CCT Care Task (",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "CCT204)，详见笔记#6858(2.5 护理任务总功能逻辑 #6858)。\r\n\r\n详见关联笔记：CCT204 Care Task",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "（care_task）数据类型 #10782(CCT204 Care Task（care_task）数据类型 #10782)\r\n\r\n（数据类型12）指派的护理者通过Jet Engine Relation REL",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "232关联到任务，详见笔记#6858(2.5 护理任务总功能逻辑 #6858)。\r\n\r\n详见关联笔记：REL232 One 204. care task can have many related assigned caregivers（",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "One to many）数据类型 #10787(REL232 One 204. care task can have many related assigned caregivers（One to many）数据类型 #10787)\r\n\r\n（数据类型13）日历事件通过Jet Engine Relation R",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "EL263关联到任务，详见笔记#6858(2.5 护理任务总功能逻辑 #6858)。\r\n\r\n详见关联笔记：REL263 One 204. care task can have many related 187. user's calendar event",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "s（One to many）数据类型 #10790(REL263 One 204. care task can have many related 187. user's calendar events（One to many）数据类型 #10790)\r\n\r\n（数据类型14）受邀成员通过Jet Engine Relation REL223关联到护理群组；邀请状态「pending",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "」(b56)表示待回应，详见笔记#10590(2.4 护理群组总功能逻辑 #10590)。\r\n\r\n详见关联笔记：REL223 One care group can have many related care group membe",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "rs（Many to many）数据类型 #10797(REL223 One care group can have many related care group members（Many to many）数据类型 #10797)\r\n\r\n（数据类型15）私有成员组通过Jet Engine Relation ",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "REL224关联到护理群组，详见笔记#10590(2.4 护理群组总功能逻辑 #10590)。\r\n\r\n详见关联笔记：REL224 One care group can have many related private member g",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "roups（One to many）数据类型 #10792(REL224 One care group can have many related private member groups（One to many）数据类型 #10792)\r\n\r\n（数据类型16）私有成员组成员通过Jet Engine Relation",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " REL225关联到私有成员组，详见笔记#10590(2.4 护理群组总功能逻辑 #10590)。\r\n\r\n详见关联笔记：REL225 One care group's private member group can have related m",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "embers（Many to many）数据类型 #10793(REL225 One care group's private member group can have related members（Many to many）数据类型 #10793)\r\n\r\n用药与探望安排详见笔记",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "#",
+      "color": "rgb(28, 89, 64)"
+    },
+    {
+      "text": "6859(2.6 用药管理总功能逻辑 #6859)、#6860(2.7 查看探望Checkin总功能逻辑 #6860)。🏀\r\n\r\n《4》实际落地功能逻辑：\r\n\r\n🏀-收件箱页 #11241(-Care系列收件箱页 #11241)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11241(-Care系列收件箱页 #11241) -Care系列收件箱页\r\n\r\n\r\n-旧通知入口 #11149(-Care系列旧通知入口 #11149)：\r\n调用 src/app/routes/notifications.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11149(-Care系列旧通知入口 #11149) -Care系列旧通知入口\r\n\r\n-旧消息入口 #11146(-Care系列旧消息入口 #11146)：\r\n调用 src/app/routes/messages.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11146(-Care系列旧消息入口 #11146) -Care系列旧消息入口\r\n\r\n-护理群组页 #11148(-Care系列护理群组页 #11148)：\r\n调用 src/pages/CareCircle.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11148(-Care系列护理群组页 #11148) -Care系列护理群组页\r\n\r\n-任务求助页 #11150(-Care系列任务求助页 #11150)：\r\n调用 src/pages/TasksNeedingHelp.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11150(-Care系列任务求助页 #11150) -Care系列任务求助页\r\n\r\n-我的预约页 #11216(-Care系列我的预约页 #11216)：\r\n调用 src/pages/Bookings.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11216(-Care系列我的预约页 #11216) -Care系列我的预约页\r\n\r\n-定位追踪页 #11147(-Care系列定位追踪页 #11147)：\r\n调用 src/pages/FindCaredOnes.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11147(-Care系列定位追踪页 #11147) -Care系列定位追踪页\r\n\r\n-被护理者位置页 #11145(-Care系列被护理者位置页 #11145)：\r\n调用 src/components/care/LocationCard.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11145(-Care系列被护理者位置页 #11145) -Care系列被护理者位置页\r\n\r\n-设置页 #11143(-Care系列设置页 #11143)：\r\n调用 src/pages/Profile.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11143(-Care系列设置页 #11143) -Care系列设置页\r\n\r\n-被护理者页 #11144(-Care系列被护理者页 #11144)：\r\n调用 src/pages/CaredOnes.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11144(-Care系列被护理者页 #11144) -Care系列被护理者页\r\n\r\n\r\n--全部 #11151(--Care系列全部 #11151)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11151(--Care系列全部 #11151) --Care系列全部\r\n\r\n--通知 #11152(--Care系列通知 #11152)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11152(--Care系列通知 #11152) --Care系列通知\r\n\r\n\r\n--消息 #11154(--Care系列消息 #11154)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11154(--Care系列消息 #11154) --Care系列消息\r\n\r\n--群任务 #11156(--Care系列群任务 #11156)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11156(--Care系列群任务 #11156) --Care系列群任务\r\n\r\n--群公告 #11153(--Care系列群公告 #11153)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11153(--Care系列群公告 #11153) --Care系列群公告\r\n\r\n--群成员 #11157(--Care系列群成员 #11157)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11157(--Care系列群成员 #11157) --Care系列群成员\r\n\r\n\r\n=推送权限与设备设置 #11155(=Care系列推送权限与设备设置 #11155)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11155(=Care系列推送权限与设备设置 #11155) =Care系列推送权限与设备设置\r\n\r\n=报价弹窗 #11158(=Care系列报价弹窗 #11158)：\r\n调用 src/components/messages/QuoteDialog.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11158(=Care系列报价弹窗 #11158) =Care系列报价弹窗\r\n\r\n\n=收件箱 · 消息标题正文及时间列表 #1387(收件箱 · 消息标题正文及时间列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1387(收件箱 · 消息标题正文及时间列表) =收件箱 · 消息标题正文及时间列表\n\n=消息 · 会话结果列表 #1723 #1723(消息 · 会话结果列表 #1723):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1723(消息 · 会话结果列表 #1723) =消息 · 会话结果列表 #1723\n\n=消息页 · 会话列表项详情 #1768(消息页 · 会话列表项详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1768(消息页 · 会话列表项详情) =消息页 · 会话列表项详情\n\n=消息页 · 聊天消息列表容器 #1820(消息页 · 聊天消息列表容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1820(消息页 · 聊天消息列表容器) =消息页 · 聊天消息列表容器\n\n=消息页 · 聊天气泡消息内容 #1873(消息页 · 聊天气泡消息内容):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1873(消息页 · 聊天气泡消息内容) =消息页 · 聊天气泡消息内容\n\n=消息页·新建会话联系人按钮 #1918(消息页·新建会话联系人按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1918(消息页·新建会话联系人按钮) =消息页·新建会话联系人按钮\n\n=通知页 · 待处理群组邀请详情 #1961(通知页 · 待处理群组邀请详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1961(通知页 · 待处理群组邀请详情) =通知页 · 待处理群组邀请详情\n\n=通知页·通知卡片 #2014(通知页·通知卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2014(通知页·通知卡片) =通知页·通知卡片\n\n+新聊天消息 #11159(+Care系列新聊天消息 #11159)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11159(+Care系列新聊天消息 #11159) +Care系列新聊天消息\r\n\r\n+创建任务并指派 #11160(+Care系列创建任务并指派 #11160)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11160(+Care系列创建任务并指派 #11160) +Care系列创建任务并指派\r\n\r\n+编辑任务并指派 #11161(+Care系列编辑任务并指派 #11161)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11161(+Care系列编辑任务并指派 #11161) +Care系列编辑任务并指派\r\n\r\n+任务标为完成 #11162(+Care系列任务标为完成 #11162)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11162(+Care系列任务标为完成 #11162) +Care系列任务标为完成\r\n\r\n+任务标为未完成 #11164(+Care系列任务标为未完成 #11164)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11164(+Care系列任务标为未完成 #11164) +Care系列任务标为未完成\r\n\r\n+有人提出帮忙 #11163(+Care系列有人提出帮忙 #11163)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11163(+Care系列有人提出帮忙 #11163) +Care系列有人提出帮忙\r\n\r\n+发布群讨论 #11165(+Care系列发布群讨论 #11165)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11165(+Care系列发布群讨论 #11165) +Care系列发布群讨论\r\n\r\n+发布群公告 #11166(+Care系列发布群公告 #11166)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11166(+Care系列发布群公告 #11166) +Care系列发布群公告\r\n\r\n+发布群祝福 #11168(+Care系列发布群祝福 #11168)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11168(+Care系列发布群祝福 #11168) +Care系列发布群祝福\r\n\r\n+邀请站内用户 #11167(+Care系列邀请站内用户 #11167)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11167(+Care系列邀请站内用户 #11167) +Care系列邀请站内用户\r\n\r\n+接受入群邀请 #11169(+Care系列接受入群邀请 #11169)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11169(+Care系列接受入群邀请 #11169) +Care系列接受入群邀请\r\n\r\n+拒绝入群邀请 #11171(+Care系列拒绝入群邀请 #11171)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11171(+Care系列拒绝入群邀请 #11171) +Care系列拒绝入群邀请\r\n\r\n+申请入群 #11172(+Care系列申请入群 #11172)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11172(+Care系列申请入群 #11172) +Care系列申请入群\r\n\r\n+批准入群申请 #11170(+Care系列批准入群申请 #11170)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11170(+Care系列批准入群申请 #11170) +Care系列批准入群申请\r\n\r\n+拒绝入群申请 #11173(+Care系列拒绝入群申请 #11173)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11173(+Care系列拒绝入群申请 #11173) +Care系列拒绝入群申请\r\n\r\n+成员身份变更 #11174(+Care系列成员身份变更 #11174)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11174(+Care系列成员身份变更 #11174) +Care系列成员身份变更\r\n\r\n+移除群成员 #11175(+Care系列移除群成员 #11175)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11175(+Care系列移除群成员 #11175) +Care系列移除群成员\r\n\r\n+添加子群成员 #11176(+Care系列添加子群成员 #11176)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11176(+Care系列添加子群成员 #11176) +Care系列添加子群成员\r\n\r\n+邀请站外邮箱 #11177(+Care系列邀请站外邮箱 #11177)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11177(+Care系列邀请站外邮箱 #11177) +Care系列邀请站外邮箱\r\n\r\n+手动用药提醒 #11179(+Care系列手动用药提醒 #11179)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11179(+Care系列手动用药提醒 #11179) +Care系列手动用药提醒\r\n\r\n+AI用药提醒 #11178(+Care系列AI用药提醒 #11178)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11178(+Care系列AI用药提醒 #11178) +Care系列AI用药提醒\r\n\r\n+已服用记录 #11180(+Care系列已服用记录 #11180)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11180(+Care系列已服用记录 #11180) +Care系列已服用记录\r\n\r\n+跳过服药记录 #11181(+Care系列跳过服药记录 #11181)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11181(+Care系列跳过服药记录 #11181) +Care系列跳过服药记录\r\n\r\n+漏服记录 #11182(+Care系列漏服记录 #11182)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11182(+Care系列漏服记录 #11182) +Care系列漏服记录\r\n\r\n+手动探望提醒 #11184(+Care系列手动探望提醒 #11184)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11184(+Care系列手动探望提醒 #11184) +Care系列手动探望提醒\r\n\r\n+AI探望提醒 #11185(+Care系列AI探望提醒 #11185)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11185(+Care系列AI探望提醒 #11185) +Care系列AI探望提醒\r\n\r\n+已签到记录 #11186(+Care系列已签到记录 #11186)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11186(+Care系列已签到记录 #11186) +Care系列已签到记录\r\n\r\n+跳过签到记录 #11183(+Care系列跳过签到记录 #11183)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11183(+Care系列跳过签到记录 #11183) +Care系列跳过签到记录\r\n\r\n+漏签记录 #11188(+Care系列漏签记录 #11188)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11188(+Care系列漏签记录 #11188) +Care系列漏签记录\r\n\r\n+超时未签到 #11187(+Care系列超时未签到 #11187)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11187(+Care系列超时未签到 #11187) +Care系列超时未签到\r\n\r\n+预约确认 #11190(+Care系列预约确认 #11190)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11190(+Care系列预约确认 #11190) +Care系列预约确认\r\n\r\n+预约完成 #11189(+Care系列预约完成 #11189)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11189(+Care系列预约完成 #11189) +Care系列预约完成\r\n\r\n+预约等待确认 #11193(+Care系列预约等待确认 #11193)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11193(+Care系列预约等待确认 #11193) +Care系列预约等待确认\r\n\r\n+预约取消 #11191(+Care系列预约取消 #11191)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11191(+Care系列预约取消 #11191) +Care系列预约取消\r\n\r\n+其他预约状态更新 #11192(+Care系列其他预约状态更新 #11192)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11192(+Care系列其他预约状态更新 #11192) +Care系列其他预约状态更新\r\n\r\n+离开安全区域 #11195(+Care系列离开安全区域 #11195)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11195(+Care系列离开安全区域 #11195) +Care系列离开安全区域\r\n\r\n+进入危险区域 #11194(+Care系列进入危险区域 #11194)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11194(+Care系列进入危险区域 #11194) +Care系列进入危险区域\r\n\r\n+进入自定义区域 #11197(+Care系列进入自定义区域 #11197)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11197(+Care系列进入自定义区域 #11197) +Care系列进入自定义区域\r\n\r\n+离开自定义区域 #11196(+Care系列离开自定义区域 #11196)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11196(+Care系列离开自定义区域 #11196) +Care系列离开自定义区域\r\n\r\n+SOS求救 #11198(+Care系列SOS求救 #11198)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11198(+Care系列SOS求救 #11198) +Care系列SOS求救\r\n\r\n+普通位置请求 #11199(+Care系列普通位置请求 #11199)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11199(+Care系列普通位置请求 #11199) +Care系列普通位置请求\r\n\r\n+紧急位置请求 #11200(+Care系列紧急位置请求 #11200)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11200(+Care系列紧急位置请求 #11200) +Care系列紧急位置请求\r\n\r\n+允许位置请求 #11202(+Care系列允许位置请求 #11202)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11202(+Care系列允许位置请求 #11202) +Care系列允许位置请求\r\n\r\n+拒绝位置请求 #11201(+Care系列拒绝位置请求 #11201)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11201(+Care系列拒绝位置请求 #11201) +Care系列拒绝位置请求\r\n\r\n+紧急位置应答 #11203(+Care系列紧急位置应答 #11203)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11203(+Care系列紧急位置应答 #11203) +Care系列紧急位置应答\r\n\r\n+开启紧急定位许可 #11204(+Care系列开启紧急定位许可 #11204)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11204(+Care系列开启紧急定位许可 #11204) +Care系列开启紧急定位许可\r\n\r\n+圈子地点签到 #11205(+Care系列圈子地点签到 #11205)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11205(+Care系列圈子地点签到 #11205) +Care系列圈子地点签到\r\n\r\n+圈子低电量提醒 #11206(+Care系列圈子低电量提醒 #11206)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11206(+Care系列圈子低电量提醒 #11206) +Care系列圈子低电量提醒\r\n\r\n+创建泡泡 #11207(+Care系列创建泡泡 #11207)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11207(+Care系列创建泡泡 #11207) +Care系列创建泡泡\r\n\r\n+本人结束泡泡 #11208(+Care系列本人结束泡泡 #11208)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11208(+Care系列本人结束泡泡 #11208) +Care系列本人结束泡泡\r\n\r\n+离开范围结束泡泡 #11209(+Care系列离开范围结束泡泡 #11209)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11209(+Care系列离开范围结束泡泡 #11209) +Care系列离开范围结束泡泡\r\n\r\n+成员戳破泡泡 #11210(+Care系列成员戳破泡泡 #11210)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11210(+Care系列成员戳破泡泡 #11210) +Care系列成员戳破泡泡\r\n\r\n+紧急情况结束泡泡 #11211(+Care系列紧急情况结束泡泡 #11211)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11211(+Care系列紧急情况结束泡泡 #11211) +Care系列紧急情况结束泡泡\r\n\r\n+请求成为护理者 #11212(+Care系列请求成为护理者 #11212)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11212(+Care系列请求成为护理者 #11212) +Care系列请求成为护理者\r\n\r\n+接受护理关联 #11213(+Care系列接受护理关联 #11213)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11213(+Care系列接受护理关联 #11213) +Care系列接受护理关联\r\n\r\n+拒绝护理关联 #11214(+Care系列拒绝护理关联 #11214)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11214(+Care系列拒绝护理关联 #11214) +Care系列拒绝护理关联\r\n\r\n+被护理者结束护理关联 #11215(+Care系列被护理者结束护理关联 #11215)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11215(+Care系列被护理者结束护理关联 #11215) +Care系列被护理者结束护理关联\r\n\r\n*通知轮询 #11217(*Care系列通知轮询 #11217)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11217(*Care系列通知轮询 #11217) *Care系列通知轮询\r\n\r\n*会话轮询 #11218(*Care系列会话轮询 #11218)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11218(*Care系列会话轮询 #11218) *Care系列会话轮询\r\n\r\n*统一通知投递 #11240(*Care系列统一通知投递 #11240)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11240(*Care系列统一通知投递 #11240) *Care系列统一通知投递\r\n\r\n*接收人去重 #11219(*Care系列接收人去重 #11219)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11219(*Care系列接收人去重 #11219) *Care系列接收人去重\r\n\r\n*事件短时去重 #11220(*Care系列事件短时去重 #11220)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11220(*Care系列事件短时去重 #11220) *Care系列事件短时去重\r\n\r\n*发送失败处理 #11221(*Care系列发送失败处理 #11221)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11221(*Care系列发送失败处理 #11221) *Care系列发送失败处理\r\n\r\n*分类接收开关 #11222(*Care系列分类接收开关 #11222)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11222(*Care系列分类接收开关 #11222) *Care系列分类接收开关\r\n\r\n*免打扰时段 #11223(*Care系列免打扰时段 #11223)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11223(*Care系列免打扰时段 #11223) *Care系列免打扰时段\r\n\r\n*推送通道 #11224(*Care系列推送通道 #11224)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11224(*Care系列推送通道 #11224) *Care系列推送通道\r\n\r\n*邮件通道 #11225(*Care系列邮件通道 #11225)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11225(*Care系列邮件通道 #11225) *Care系列邮件通道\r\n\r\n*短信通道 #11227(*Care系列短信通道 #11227)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11227(*Care系列短信通道 #11227) *Care系列短信通道\r\n\r\n*普通位置共享代理 #11228(*Care系列普通位置共享代理 #11228)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11228(*Care系列普通位置共享代理 #11228) *Care系列普通位置共享代理\r\n\r\n*紧急请求应答代理 #11226(*Care系列紧急请求应答代理 #11226)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11226(*Care系列紧急请求应答代理 #11226) *Care系列紧急请求应答代理\r\n\r\n\r\n*子App数据范围 #11229(*Care系列子App数据范围 #11229)：\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11229(*Care系列子App数据范围 #11229) *Care系列子App数据范围🏀\r\n\r\n⚽️+Notch系列每日提醒 #11230(+Notch系列Notch系列每日提醒 #11230)：\r\n调用 src/lib/notify-events.ts、src/components/settings/NotificationSettingsCard.tsx、src/AppShell.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11230(+Notch系列Notch系列每日提醒 #11230) +Notch系列Notch系列每日提醒\r\n\r\n+Notch系列连续天数里程碑 #11231(+Notch系列Notch系列连续天数里程碑 #11231)：\r\n调用 src/pages/app/Overview.tsx、src/lib/notify-events.ts。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11231(+Notch系列Notch系列连续天数里程碑 #11231) +Notch系列Notch系列连续天数里程碑\r\n\r\n+Notch系列危险地点提醒 #11233(+Notch系列Notch系列危险地点提醒 #11233)：\r\n调用 src/hooks/use-location-jitai.ts、src/lib/notify-events.ts。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11233(+Notch系列Notch系列危险地点提醒 #11233) +Notch系列Notch系列危险地点提醒\r\n\r\n+BeNotch目标到期 #11232(+Notch系列BeNotch目标到期 #11232)：\r\n调用 src/pages/benotch/BenotchGoals.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11232(+Notch系列BeNotch目标到期 #11232) +Notch系列BeNotch目标到期\r\n\r\n+BeNotch按计划服药 #11234(+Notch系列BeNotch按计划服药 #11234)：\r\n调用 src/pages/benotch/BenotchMedicine.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11234(+Notch系列BeNotch按计划服药 #11234) +Notch系列BeNotch按计划服药\r\n\r\n+BeNotch护眼休息 #11235(+Notch系列BeNotch护眼休息 #11235)：\r\n调用 src/pages/benotch/BenotchEyeCare.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11235(+Notch系列BeNotch护眼休息 #11235) +Notch系列BeNotch护眼休息\r\n\r\n+Notch闹钟 #11237(+Notch系列Notch闹钟 #11237)：\r\n调用 src/pages/notchnoise/NotchNoiseAlarm.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11237(+Notch系列Notch闹钟 #11237) +Notch系列Notch闹钟\r\n\r\n+店家认领或申诉已提交 #11236(+Notch系列店家认领或申诉已提交 #11236)：\r\n调用 src/components/nrt/ClaimShopModal.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "236(+Notch系列店家认领或申诉已提交 #11236) +Notch系列店家认领或申诉已提交\r\n\r\n+店家团队成员变更 #11238(+Notch系列店家团队成员变更 #11238)：\r\n调",
+      "color": "rgb(20, 184, 165)"
+    },
+    {
+      "text": "用 src/components/nrt/ShopTeamCard.tsx。\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11238(+Notch系列店家团队成员变更 #11238) +Notch系列店家团队成员变更\r\n\r\n+店家团队成员移除 #11239(+Notch系列店家团队成员移除 #11239)：\r\n调用 src/components/nrt/ShopTeamCard.tsx。⚽\r\n具体功能逻辑见关联相关页面元素/数据类型笔记#11239(+Notch系列店家团队成员移除 #11239) +Notch系列店家团队成员移除\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "10589-top.png",
+    "10589-end.png"
+  ],
+  "status": "pass"
+}

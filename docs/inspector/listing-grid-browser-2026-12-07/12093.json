@@ -1,0 +1,16 @@
+{
+  "id": "12093",
+  "title": "=AI消息列表卡片（AI伙伴 动态读写元素67） #12093",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=AI消息列表卡片（AI伙伴 动态读写元素67）：Care系列App；/ai-companion。\n列表[读取当前 CCT121 会话经 REL138 关联的 CCT126 记录，按记录编号升序，每条消息一项]\n消息正文[读取 CCT126 Chat message content (a55)；内容为空时显示思考状态]\n消息角色[读取 CCT126 Chat message type (a56)；「AI」(b57) 显示助手消息，「Text」(b55) 显示用户消息]\n用户图片[读取当前输入消息的图片 Data URL 页面状态；只显示本次输入图片]\n朗读、停止[对当前助手正文调用浏览器语音朗读；只改变播放状态，不写 CCT]\n权限[只读取当前用户经 REL137 关联且属于当前 App 的 CCT121 会话]\n调用 src/components/ai/AICompanionChat.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12093-top.png",
+    "12093-end.png"
+  ],
+  "status": "pass"
+}

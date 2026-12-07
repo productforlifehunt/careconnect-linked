@@ -1,0 +1,313 @@
+{
+  "id": "6856",
+  "title": "2.3 付费护理者总功能逻辑 #6856",
+  "titleAndLockEqual": true,
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "《1》目的与功能逻辑简述：\n\n让用户通过通用注册／登录成为付费护理者，在护理者设置中填写服务资料并自主决定是否公开接单；让寻找护理服务的用户浏览、筛选、收藏护理者，查看服务价格，再进入联系或预约流程。\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "注意：我们目前版本只提供最基础的搜索、展示功能，而不是成交平台，把我们想象成facebook marketplace而不是rover.com，这样为我们规避绝大多数法律风险，毕竟我们这块没打算赚钱，只是引流，未来可能会把这块的功能做全，不过也是更完整的引流，而不是盈利项，因为这个平台主要的盈利潜力就是GPS和AI Checkin、AI用药提示(这几个本质都是安全性功能，而不是治疗或平台性功能，所有治疗、陪伴、情绪、健康、社区、病程管理和市场功能对我们来说的本质都是引流、科研及宣传，不是盈利项，我们的盈利项就是安全类功能带来的(经过当下市场验证的)碎银子，而治疗、陪伴、情绪、健康、社区、病程管理和市场功能都是(经过当下市场验证的)铜板级盈利潜力，而一旦有任何风险，赔偿都是金条级的。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "我们目前的版本均只提供最基础的搜索、展示付费护理者功能，付费护理者可以提交显示四类报价，但不可以通过平台成交，只可以通过平台自带的聊天功能或自己的通讯工具沟通，平台也不提供验证无犯罪记录功能(铜板级微利，还容易赔上金条)，我们只提示用户可以用哪些第三方平台自行验证。已经开发的相关功能不删除，均做隐藏处理。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n《3》实际使用数据字段：\n\n（数据类型1）护理者扩展资料储存在Jet Engine CCT User‘s extended profile 2 (CCT258)\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：CCT258 User‘s extended profile 2（user_ext_profile_2）数据类型 #10800(CCT258 User‘s extended profile 2（user_ext_profile_2）数据类型 #10800)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\nUser‘s extended profile 2 (CCT258) 的各列：\n\nIs care provider 储存在 Is care provider (a59) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：「Yes」(b55) 表示护理者身份。\n\nCare provider is active 储存在 Care provider is active (a60) 这一列，类型为 Radio，可选值为 「Yes」(b55)、「No」(b56)。用途：「Yes」(b55) 表示公开接单，「No」(b56) 表示暂不公开。\n\nGeneral user role 储存在 General user role (a58) 这一列",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "，类型为 Checkbox，可选值为 「cared one」(b55)、「caring one」(b56)。用途：普通",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "护理身",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "份，与 a59、a60 分开储存。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "（数据类型2）护理者扩展资料通过Jet Engine Relation REL259「One user can have one related 258. user's ext",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "e",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "nd",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "ed",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": " profile 2」关联到本人账户",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "详见关联笔记：REL259 One user can have one related 258. user's extended profile 2（One to one）数据类型 #10803(REL259 One user can have one related 258. user's extended profile 2（One to one）数据类型 #10803)",
+      "color": "rgb(224, 202, 0)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "这条关联的父是 Users，子是 User‘s extended profile 2 (CCT258)，关系类型为 One to One。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "2. a64「Care provider‘s location／CARE_PROVIDER_S_LOCATION」保存所在地；",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "a65「Care provider offers service type 储存提供服务类型大类／CARE_PROVIDER_OFFERS_SERVICE_TYPE」（Checkbox）保存方式：b55上门、b56远程。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "a68「Care provider offers care service type／CARE_PROVIDER_OFFERS_CARE_SERVICE_TYPE」（Checkbox）保存具体服务类型，1. “Pet care and companion” (Name/ID: b55) 2. “In person Child care and companion” (Name/ID: b56) 3. “Remote Child companion” (Name/ID: b57) 4. “Adult care and companion” (Name/ID: b58) 5. “Adult Remote companion” (Name/ID: b59). 6.“ In person Elderly care and companion” (Name/ID: b60) 7. “Remote Elderly companion” (Name/ID: b61) ",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "8. ",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "“Housekeeping” (Name/ID: b62) 9. “Errand and Delivery”",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": " (Nam",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "e/ID: b63) 10. “Transportation” (Name/ID: b64) 11. “Medical Escort” (Name/ID: b65) 12. “In-person checkin” (Name/",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "I",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "D: b66) 13. “Remote checkin” (Name/ID: b67) 14. “Remote medicine supervision (Name/ID: b68)。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "3. 价格只分为四种，不要多事，因为真用我们收费系统的概率不大，而且大部分应该会使用我们的砍价系统，因此我们只储存四个大类。分别保存 a66「",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "Care provider‘s hourly rate for in person service」（Number，上门小时价）、a67「Care provider‘s hourly rate for remote ",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "service」（Number，远程小时价）、a69「Care provider‘s rate for remote checkins」（Number，远程签到每次价）、a70「Care provider‘s rate for remote medicine supervision」（Number，远程用药提醒每次价）。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "Care provider’s cancellation policy 储存在 Care provider’s cancellation policy (a63) 这一列，类型为 Text。用途：取消政策。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "4. a61「Care provider is background checked」（Radio）和a62「Care provider‘s background check detail」（Text）储存背景核查情况",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "，背",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "景核查不是成为护理者的申请或必填门槛。姓名使用当前应用的 CCT151「User‘s extended profile」资料，经 REL152（父 Users→子 CCT151）读取，App分区储存在CCT151 a01（Label/Name: This is for app）；本人简介来自护理类App专用附加个人信息CCT258 a107（Label/Name: Care provider des",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "cr",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "iption）。电话储存在通用个人信息CCT151 a98（Label/Name: User’s phone number）。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "5. 收藏护理者使用 REL295「One user can have many ",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "re",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "lated saved/favorite care givers」，父为收藏者 Users、子为被收藏护",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "理者 Us",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ers，Many to Many。护理者评分来自 REL264（父护理者 Users→子 CCT31「Review」）及评论 CCT31 a57（Label/Name: rating）「Rating」。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "搜索从CCT258读取服务大类、服务小类、位置和四类价格，补充姓名、头",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "像[读取 CCT151 当前App记录 a99（单张头像URL）；Users→REL152→CCT151，a01=当前App]及真实评论汇总；\n\n联系护理者复用通用对话CCT121、消息CCT126及REL137、REL138，详见笔记#10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n\n2. 评论表单要求登录，创建 CCT31「Review」，写CCT31 a55（Label/Name: title）标题、CCT31 a56（Label/Name: content）内容、CCT31 a57（Label/Name: rating）评分，再建立REL264关联护理者；\n\n可用窗口及已有冲突读取通用日历CCT187，数据结构详见笔记#6859(2.6 用药管理总功能逻辑 #6859)；\n\n1. 购物车页 /cart 读取 WooCommerce Store API wc/store/v1/cart 的 items、coupons、totals；这是 Woo 原生数据。每个预约是一件隐藏、虚拟、单独出售的即时服务商品，件数为1，小时数、日期、开始时间、服务类型、备注写在商品 metadata；\n\n状态映射：pending/on-hold→待处理，processing→已确认，completed→已完成，cancelled→已取消，refunded→已退款。\n\n2. 订单读取日期、时间、时长、服务类型、价格、护理者、备注（meta _appointment_date/_appointment_time/_duration_hours/_service_type/_hourly_rate/_provider_id/_special_instru",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "ctions）以及退款状态；",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "3. 收款账户读取 Dokan 的 payment、balance、withdrawals：保存 PayPal 邮箱或银行（账户名、账号、银行名）至少一种；",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "4. Dokan 商家：店铺编号等于本人 WP 用户编号，一人一店；",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "《4》实际落地功能逻辑：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "-护理者设置页（页面1）：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "调用 src/app/routes/caregiver-setting.tsx、src/pages/ProviderDashboard.tsx。",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "具体功能逻辑见关联相关页面元素/数据类型笔记#11046(-护理者设置页 #11046) -护理者设置页（付费护理者 页面1）",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "-护理者详情页（页面2）：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "具体功能逻辑见关联相关页面元素/数据类型笔记#11025(-护理者详情页 #11025) -护理者详情页（付费护理者 页面2）",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n-购物车页 #11029(-购物车页 #11029)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11029(-购物车页 #11029) -购物车页\n\n-搜索护理者页 #11047(-搜索护理者页 #11047)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11047(-搜索护理者页 #11047) -搜索护理者页\n\n-收藏护理者页 #11023(-收藏护理者页 #11023)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11023(-收藏护理者页 #11023) -收藏护理者页\n\n-订单确认页 #11026(-订单确认页 #11026)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11026(-订单确认页 #11026) -订单确认页\n\n-我的预约页 #11027(-我的预约页 #11027)：\n调用 src/app/routes/bookings.tsx、src/pages/Bookings.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11027(-我的预约页 #11027) -我的预约页\n\n--预约请求 #11022(--预约请求 #11022)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11022(--预约请求 #11022) --预约请求\n\n--退款处理 #11024(--退款处理 #11024)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11024(--退款处理 #11024) --退款处理\n\n\n--可约时间 #11028(--可约时间 #11028)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11028(--可约时间 #11028) --可约时间\n\n--收款账户 #11030(--收款账户 #11030)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11030(--收款账户 #11030) --收款账户\n\n--收款记录 #11031(--收款记录 #11031)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11031(--收款记录 #11031) --收款记录\n\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "--基本资料（页面1 tab6）：",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n",
+      "color": "rgb(31, 36, 46)"
+    },
+    {
+      "text": "具体功能逻辑见关联相关页面元素/数据类型笔记#11032(--基本资料 #11032) --基本资料（付费护理者 页面1 tab6）",
+      "color": "rgb(187, 27, 27)"
+    },
+    {
+      "text": "\n\n--待进行 #11033(--待进行 #11033)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11033(--待进行 #11033) --待进行\n\n--历史 #11035(--历史 #11035)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11035(--历史 #11035) --历史\n\n=预约弹窗 #11037(=预约弹窗 #11037)：\n调用 src/pages/CaregiverProfile.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11037(=预约弹窗 #11037) =预约弹窗\n\n=取消预约确认弹窗 #11034(=取消预约确认弹窗 #11034)：\n调用 src/pages/Bookings.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11034(=取消预约确认弹窗 #11034) =取消预约确认弹窗\n\n=改期弹窗 #11036(=改期弹窗 #11036)：\n调用 src/pages/Bookings.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11036(=改期弹窗 #11036) =改期弹窗\n\n=评价弹窗 #11039(=评价弹窗 #11039)：\n调用 src/pages/Bookings.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11039(=评价弹窗 #11039) =评价弹窗\n\n=退款申请弹窗 #11040(=退款申请弹窗 #11040)：\n调用 src/pages/Bookings.tsx。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11040(=退款申请弹窗 #11040) =退款申请弹窗\n\n=预约详情页 · 排序后的备注列表 #188(预约详情页 · 排序后的备注列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#188(预约详情页 · 排序后的备注列表) =预约详情页 · 排序后的备注列表\n\n=提现账户 · 提现历史数据列表 #1382(提现账户 · 提现历史数据列表):\n具体功能逻辑见关联相关页面元素/数据类型笔记#1382(提现账户 · 提现历史数据列表) =提现账户 · 提现历史数据列表\n\n=预约页 · 预约记录卡片 #2738(预约页 · 预约记录卡片):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2738(预约页 · 预约记录卡片) =预约页 · 预约记录卡片\n\n=预约页 · 预约列表数据统计 #2757(预约页 · 预约列表数据统计):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2757(预约页 · 预约列表数据统计) =预约页 · 预约列表数据统计\n\n=预约页 · 预约统计与服务者名称 #2854(预约页 · 预约统计与服务者名称):\n具体功能逻辑见关联相关页面元素/数据类型笔记#2854(预约页 · 预约统计与服务者名称) =预约页 · 预约统计与服务者名称\n\n=护理员首页 · 退款状态统计 #3033(护理员首页 · 退款状态统计):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3033(护理员首页 · 退款状态统计) =护理员首页 · 退款状态统计\n\n=护理员工作台 · 各状态预约数量统计 #3080(护理员工作台 · 各状态预约数量统计):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3080(护理员工作台 · 各状态预约数量统计) =护理员工作台 · 各状态预约数量统计\n\n=服务商概览 · 预约收入概览与排班详情 #3130(服务商概览 · 预约收入概览与排班详情):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3130(服务商概览 · 预约收入概览与排班详情) =服务商概览 · 预约收入概览与排班详情\n\n=服务商概览 · 订单状态数量统计 #3160(服务商概览 · 订单状态数量统计):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3160(服务商概览 · 订单状态数量统计) =服务商概览 · 订单状态数量统计\n\n=评论列表 · 评论项信息 #3926(评论列表 · 评论项信息):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3926(评论列表 · 评论项信息) =评论列表 · 评论项信息\n\n=评论列表 · 评论作者与时间 #3936(评论列表 · 评论作者与时间):\n具体功能逻辑见关联相关页面元素/数据类型笔记#3936(评论列表 · 评论作者与时间) =评论列表 · 评论作者与时间\n\n=评价弹窗 · 星级按钮 #4706(评价弹窗 · 星级按钮):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4706(评价弹窗 · 星级按钮) =评价弹窗 · 星级按钮\n\n=护理服务者 · 评价作者与内容 #4718(护理服务者 · 评价作者与内容):\n具体功能逻辑见关联相关页面元素/数据类型笔记#4718(护理服务者 · 评价作者与内容) =护理服务者 · 评价作者与内容\n\n=收藏夹页 · 护理者基本信息与取消收藏 #5159(收藏夹页 · 护理者基本信息与取消收藏):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5159(收藏夹页 · 护理者基本信息与取消收藏) =收藏夹页 · 护理者基本信息与取消收藏\n\n=服务商面板 · 收入汇总与退款状态展示 #5239(服务商面板 · 收入汇总与退款状态展示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5239(服务商面板 · 收入汇总与退款状态展示) =服务商面板 · 收入汇总与退款状态展示\n\n=搜索结果页 · 结果列表容器 #5486(搜索结果页 · 结果列表容器):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5486(搜索结果页 · 结果列表容器) =搜索结果页 · 结果列表容器\n\n=搜索结果页 · 筛选文案与状态显示 #5489(搜索结果页 · 筛选文案与状态显示):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5489(搜索结果页 · 筛选文案与状态显示) =搜索结果页 · 筛选文案与状态显示\n\n=搜索结果页 · 护理者个人信息概览 #5507(搜索结果页 · 护理者个人信息概览):\n具体功能逻辑见关联相关页面元素/数据类型笔记#5507(搜索结果页 · 护理者个人信息概览) =搜索结果页 · 护理者个人信息概览\n\n+预约确认 #11041(+预约确认 #11041)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11041(+预约确认 #11041) +预约确认\n\n+预约完成 #11038(+预约完成 #11038)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11038(+预约完成 #11038) +预约完成\n\n+预约等待确认 #11042(+预约等待确认 #11042)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11042(+预约等待确认 #11042) +预约等待确认\n\n+预约取消 #11044(+预约取消 #11044)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11044(+预约取消 #11044) +预约取消\n\n+其他预约状态更新 #11043(+其他预约状态更新 #11043)：\n具体功能逻辑见关联相关页面元素/数据类型笔记#11043(+其他预约状态更新 #11043) +其他预约状态更新\n\n+护理者联系新消息 #11045(+护理者联系新消息 #11045)：\n调用 src/features/bookings/source.wordpress.ts、src/features/notifications/notify-events.ts；通用投递见 #10589(1.19+2.18 收件箱、对话与推送总功能逻辑 #10589)。\n具体功能逻辑见关联相关页面元素/数据类型笔记#11045(+护理者联系新消息 #11045) +护理者联系新消息\n\n用户 App 内用户名的唯一读写标准见 #12077(用户App内用户名 #12077)。",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "6856-top.png",
+    "6856-end.png"
+  ],
+  "status": "pass"
+}

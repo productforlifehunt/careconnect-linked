@@ -1,0 +1,16 @@
+{
+  "id": "12095",
+  "title": "=群组加入码列表卡片（护理圈 动态读写元素183） #12095",
+  "fullBodyEqual": true,
+  "renderedSpans": [
+    {
+      "text": "类别：动态读写元素。\n=群组加入码列表卡片（护理圈 动态读写元素183）：Care系列App；/care-circle/<群组ID> 的邀请成员 tab。\n列表[经 REL222 读取当前 CCT199 群组关联的 CCT200 记录，只保留 Invite link or join code (a64)=「Pass code」(b56) 的加入码]\n加入码[读取 CCT200 Join code (a65)]\n名称[读取 CCT200 Name (a56)；为空时不显示]\n状态[读取 CCT200 Is active (a60)、Has expiration (a571)、Expires at (a572)、Has max uses (a581)、Max uses (a582)、Use count (a59)，显示有效、已停用、已过期或已用完]\n加入身份[读取 CCT200 The user is invited as (a62)，显示普通成员、拥有者或管理员]\n复制[复制当前卡片 Join code (a65)，不写数据]\n停用、重新启用[更新同一条 CCT200 Is active (a60)]\n删除[删除同一条 CCT200 记录及既有群组关联]\n权限[仅当前群组管理员显示管理操作]\n调用 src/components/care-circle/tabs/InviteMembersTab.tsx",
+      "color": "rgb(31, 36, 46)"
+    }
+  ],
+  "screenshots": [
+    "12095-top.png",
+    "12095-end.png"
+  ],
+  "status": "pass"
+}
